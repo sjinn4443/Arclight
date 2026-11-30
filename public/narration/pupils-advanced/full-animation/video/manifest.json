@@ -7,10 +7,10 @@
       "captions": "en.vtt",
       "label": "English",
       "voice": "en-GB-SoniaNeural",
-      "bytes": 1331879,
-      "sha256": "9c7f8fa421bee3451c4a0f2fd7dd7983fb5fa2da51664e640d644e92a9fb89c6",
+      "bytes": 1340814,
+      "sha256": "6a04a1ead6c61e77bd49dd925e0af2472137a7a0679919d55a4bd592b3dd1727",
       "durationSeconds": 326.1,
-      "sourceSha256": "b372d233a70db39a73da3f066bc61141e5e1acd2ccba584b12b791acef120f42"
+      "sourceSha256": "26fc498817e9e53dc489e64a6890dda9ef11770133c830f8525b1b1e88da2b48"
     },
     "ko": {
       "src": "ko.m4a",

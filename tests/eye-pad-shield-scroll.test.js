@@ -65,6 +65,7 @@ test("captions and narration retain every supplied English instruction in order"
     "yo",
     "ig",
     "ur",
+    "ny",
   ]);
   expect(script.cues[0].id).toBe("equipment");
   expect(script.cues.some((c) => c.id === "hygiene")).toBe(false);
@@ -96,6 +97,12 @@ test("captions and narration retain every supplied English instruction in order"
   }
   const manifest = JSON.parse(
     fs.readFileSync(`${folder}/manifest.json`, "utf8"),
+  );
+  expect(Object.keys(manifest.tracks).sort()).toEqual(
+    Object.keys(script.languages).sort(),
+  );
+  expect(Object.keys(cfg.narrationTracks).sort()).toEqual(
+    Object.keys(script.languages).sort(),
   );
   const audio = fs.readFileSync(`${folder}/${manifest.tracks.en.src}`);
   expect(manifest.durationSeconds).toBe(cfg.narrationClipsByFile.at(-1).end);
