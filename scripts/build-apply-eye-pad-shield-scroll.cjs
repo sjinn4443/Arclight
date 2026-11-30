@@ -197,6 +197,116 @@ function sourcePaths(svg, keep) {
     .filter((s) => keep(Number(s.match(/data-source-node="(\d+)"/)?.[1])))
     .join("");
 }
+
+// In the source artwork the circular rim projects to an ellipse centred 321 px
+// below the apex. A ray from the apex meets the near half of that ellipse.
+// Its azimuth fixes the normal along the entire straight side of the cone.
+function lightShieldPaper(pixels, i, x, y, tape = false) {
+  const radius = 383,
+    rimHeight = 165,
+    rimCenter = 321;
+  const cosTilt = rimHeight / radius;
+  const sinTilt = Math.sqrt(1 - cosTilt * cosTilt);
+  const slope = rimCenter / (radius * sinTilt);
+  let nx = 0,
+    ny = 0,
+    nz = 1,
+    proximity = 1;
+  if (y > 0) {
+    const tangent = Math.sqrt(rimCenter * rimCenter - rimHeight * rimHeight);
+    const sourceDx = (x - 383) / radius;
+    const sideMargin = y - tangent * Math.abs(sourceDx);
+    const dx = Math.max(-y / tangent, Math.min(y / tangent, sourceDx));
+    const discriminant = Math.max(0, y * y - (tangent * dx) ** 2);
+    // Near root of the projected cone equation, zero at the tip and one at the rim.
+    const along =
+      (y * y + (rimHeight * dx) ** 2) /
+      (y * rimCenter + rimHeight * Math.sqrt(discriminant));
+    const sinPhi = (y / along - rimCenter) / rimHeight;
+    const cosPhi = dx / along;
+    // Across the rim, tape flattens onto the skin over a short contact patch.
+    const wrap = tape
+      ? Math.max(0, Math.min(1, (1.04 - along) / 0.1, 1 + sideMargin / 14))
+      : 1;
+    nx = wrap * (-sinTilt + slope * cosTilt * sinPhi);
+    ny = -wrap * slope * cosPhi;
+    nz = 1 - wrap + wrap * (cosTilt + slope * sinTilt * sinPhi);
+    proximity = Math.min(1, along);
+  }
+  const length = Math.hypot(nx, ny, nz);
+  nx /= length;
+  ny /= length;
+  nz /= length;
+  // A broad upper-left key casts toward (+3,+5) in dressing coordinates.
+  // The half-vector bisects that light and the orthographic viewing direction.
+  const key = Math.max(0, -0.36 * nx - 0.6 * ny + 0.714 * nz);
+  const halfDot = Math.max(0, (-0.36 * nx - 0.6 * ny + 1.714 * nz) / 1.852);
+  const sheen = (tape ? 0.037 : 0.016) * halfDot ** (tape ? 24 : 12);
+  const bounce = 0.105 * proximity * Math.max(0, (1 + 0.7 * nx + 0.7 * ny) / 2);
+  const diffuse = 0.42 + 0.62 * key + sheen;
+  for (let c = 0; c < 3; c++) {
+    const irradiance = diffuse + bounce * [1, 0.69, 0.47][c];
+    pixels[i + c] = Math.min(
+      255,
+      Math.round(pixels[i + c] * irradiance ** (1 / 2.2)),
+    );
+  }
+}
+
+function lightShieldTape(pixels, i, stageX, stageY) {
+  // Invert the source image's quarter turn and the two asset scales.
+  const scale = (0.49 * SHIELD_WIDTH) / 400;
+  lightShieldPaper(
+    pixels,
+    i,
+    384 - (stageY - SHIELD_Y) / scale,
+    295 + (stageX - SHIELD_X) / scale,
+    true,
+  );
+}
+
+function closeUpConePaper(source, info, grain) {
+  const pixels = Buffer.from(source);
+  const tab = new Float32Array(info.width * info.height);
+  for (let y = 0; y < info.height; y++) {
+    // The paper overlap runs from the apex (382, 0) to the rim (668, 437)
+    // in 12cone.webp. Keep its original dark edge within a narrow strip.
+    const seamX = 382 + (286 * y) / 437;
+    const width = 3 * (2 + 0.027 * y);
+    for (let x = 0; x < info.width; x++) {
+      const p = y * info.width + x;
+      const i = p * 4;
+      if (!source[i + 3]) continue;
+      const seam = Math.max(0, 1 - Math.abs(x - seamX) / width);
+      // The cream tab has a warm edge even where it crosses the grey fold.
+      tab[p] = Math.max(
+        0,
+        Math.min(
+          1,
+          (source[i] - 214) / 16,
+          (source[i + 1] - source[i + 2] - 3) / 9,
+        ),
+      );
+      // The source turns -90° on screen. Its down-left cast therefore
+      // follows the same light as the tape. Soften the outer penumbra.
+      let tabShadow = 0;
+      for (const step of [1, 2, 3]) {
+        if (y >= 2 * step && x + 3 * step < info.width)
+          tabShadow += tab[p - 2 * step * info.width + 3 * step] / 3;
+      }
+      const grainIndex = ((y % 30) * 30 + (x % 30)) * 3;
+      for (let k = 0; k < 3; k++) {
+        const body = 243 + (source[i + k] - 243) * seam - 38 * tabShadow;
+        pixels[i + k] = Math.round(
+          body * (1 - tab[p]) + grain[grainIndex + k] * tab[p],
+        );
+      }
+      lightShieldPaper(pixels, i, x, y);
+    }
+  }
+  return pixels;
+}
+
 async function deriveArtwork() {
   await fs.mkdir(path.join(OUT, "images"), { recursive: true });
   const sourceSpec = JSON.parse(
@@ -346,6 +456,7 @@ async function deriveArtwork() {
     .raw()
     .toBuffer({ resolveWithObject: true });
   const grain = await sharp(paperGrain).removeAlpha().raw().toBuffer();
+  const closeUp = closeUpConePaper(conePixels, coneInfo, grain);
   for (let y = 0; y < coneInfo.height; y++)
     for (let x = 0; x < coneInfo.width; x++) {
       const i = (y * coneInfo.width + x) * 4;
@@ -365,7 +476,7 @@ async function deriveArtwork() {
   await sharp(conePixels, { raw: coneInfo })
     .webp({ lossless: true })
     .toFile(coneFile);
-  const cone = await sharp(coneFile).png().toBuffer();
+  const cone = await sharp(closeUp, { raw: coneInfo }).png().toBuffer();
   await sharp(
     Buffer.from(
       `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><image width="767" height="486" transform="translate(224 200) rotate(-90) scale(.49) translate(-384 -295)" href="data:image/png;base64,${cone.toString("base64")}"/></svg>`,
@@ -637,7 +748,11 @@ async function ribbon(
         points,
         width,
         paper: paperGrain,
-        shadeBySlope: id === "shield-tape-1" || id === "shield-outer-tape",
+        highlightLeftEdge: id === "shield-tape-1",
+        lightPaper:
+          id === "shield-tape-1" || id === "shield-outer-tape"
+            ? lightShieldTape
+            : null,
         outDir: path.join(OUT, "images"),
       }),
     );

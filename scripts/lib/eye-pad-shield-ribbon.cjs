@@ -86,7 +86,8 @@ async function buildRibbon({
   outDir,
   squareStart = false,
   solidFill = null,
-  shadeBySlope = false,
+  lightPaper = null,
+  highlightLeftEdge = false,
 }) {
   const outline = ribbonOutline(points, width, 0, 1, 6, squareStart);
   const left = Math.floor(Math.min(...outline.map((p) => p[0]))) - 12;
@@ -96,42 +97,56 @@ async function buildRibbon({
   const start = points[0],
     end = points.at(-1),
     d = svgPath(outline);
-  // Positive relief slopes face the upper light. The underside darkens as the
-  // paper rounds the crown, then returns to the skin's flatter lighting.
-  const slopeStops = shadeBySlope
-    ? Array.from({ length: 17 }, (_, i) => {
-        const t = i / 16,
-          before = sample(points, t - 0.012),
-          after = sample(points, t + 0.012);
-        const slope =
-          (100 * (after[2] - before[2])) / Math.max(1, after[1] - before[1]);
-        const opacity = Math.min(0.34, 0.06 + Math.abs(slope) * 0.24);
-        return `<stop offset="${t}" stop-color="${slope < 0 ? "#625a50" : "#ffffff"}" stop-opacity="${opacity}"/>`;
-      }).join("")
-    : "";
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${left} ${top} ${w} ${h}">
     <defs>
       <pattern id="paper" width="30" height="30" patternUnits="userSpaceOnUse"><image width="30" height="30" href="data:image/png;base64,${paper.toString("base64")}"/></pattern>
       <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.4"/></filter>
       <linearGradient id="contour" x1="${start[0]}" y1="${start[1]}" x2="${end[0]}" y2="${end[1]}" gradientUnits="userSpaceOnUse">
-        ${
-          slopeStops ||
-          `<stop stop-color="#fff" stop-opacity=".16"/>
+        <stop stop-color="#fff" stop-opacity=".16"/>
         <stop offset=".27" stop-color="#6e695e" stop-opacity=".09"/>
         <stop offset=".44" stop-color="#fff" stop-opacity=".32"/>
         <stop offset=".62" stop-color="#fff" stop-opacity=".12"/>
         <stop offset=".76" stop-color="#635d51" stop-opacity=".13"/>
-        <stop offset="1" stop-color="#fff" stop-opacity=".09"/>`
-        }
+        <stop offset="1" stop-color="#fff" stop-opacity=".09"/>
       </linearGradient>
     </defs>
     <path d="${d}" transform="translate(3 5)" fill="#392f24" opacity=".27" filter="url(#soft)"/>
     <path d="${d}" fill="${solidFill || "url(#paper)"}"/>
-    <path d="${d}" fill="${solidFill ? "none" : "url(#contour)"}" stroke="#b8b3a4" stroke-width=".6" stroke-opacity=".42"/>
+    <path d="${d}" fill="${solidFill || lightPaper ? "none" : "url(#contour)"}" stroke="#b8b3a4" stroke-width=".6" stroke-opacity=".42"/>
   </svg>`;
-  await sharp(Buffer.from(svg))
-    .webp({ lossless: true })
-    .toFile(path.join(outDir, `${id}.webp`));
+  let art = sharp(Buffer.from(svg));
+  if (lightPaper) {
+    const { data, info } = await art
+      .ensureAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    for (let y = 0; y < h; y++) {
+      const stageY = top + y + 0.5;
+      // The thin paper lip catches the key light where the strip wraps the
+      // shield. Taper the glint to zero as the ends flatten onto the skin.
+      const relief = highlightLeftEdge
+        ? sample(points, (stageY - start[1]) / (end[1] - start[1]))[2]
+        : 0;
+      let edgeX;
+      for (let x = 0; x < w; x++) {
+        const i = (y * w + x) * 4;
+        if (!data[i + 3]) continue;
+        lightPaper(data, i, left + x + 0.5, stageY);
+        if (!relief || data[i + 3] < 180) continue;
+        edgeX ??= x - (data[i + 3] / 255 - 0.5);
+        const inset = x - edgeX;
+        if (inset > 3.5) continue;
+        const glint = Math.min(
+          1,
+          1.2 * Math.sqrt(relief) * Math.exp(-((inset - 1.1) ** 2) / 2),
+        );
+        for (let k = 0; k < 3; k++)
+          data[i + k] += Math.round((255 - data[i + k]) * glint);
+      }
+    }
+    art = sharp(data, { raw: info });
+  }
+  await art.webp({ lossless: true }).toFile(path.join(outDir, `${id}.webp`));
   return {
     file: `${id}.webp`,
     left,
