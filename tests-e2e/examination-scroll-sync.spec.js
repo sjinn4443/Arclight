@@ -112,6 +112,9 @@ for (const [pageId, timing] of Object.entries(EXAMINATION_SCROLL_TIMING)) {
               : end;
       const stage = guide.locator(".childhood-fundal-prep-stage").nth(index);
       const slot = stage.locator("..");
+      const captions = slot.locator(
+        ".childhood-fundal-segment-text__line, .childhood-fundal-segment-text__bullet-item",
+      );
       const replay = stage.locator(".childhood-fundal-stage-replay-btn");
       const arrow = slot.locator(".childhood-fundal-scroll-down-arrow");
       const state = () =>
@@ -150,15 +153,13 @@ for (const [pageId, timing] of Object.entries(EXAMINATION_SCROLL_TIMING)) {
         await expect
           .poll(async () => (await state())?.currentFrame)
           .toBe(frameAtNarrationTime(points, time));
-        await expect(
-          slot.locator(
-            ".childhood-fundal-segment-text__line, .childhood-fundal-segment-text__bullet-item",
-          ),
-        ).toHaveText(
-          cues
-            .filter((cue) => cue.start <= time)
-            .map((entry) => entry.caption?.en ?? entry.en)
-            .filter(Boolean),
+        const startedCues = cues.filter((cue) => cue.start <= time);
+        const visibleCues =
+          timing.captionMode === "replace"
+            ? startedCues.slice(-1)
+            : startedCues;
+        await expect(captions).toHaveText(
+          visibleCues.map((cue) => cue.caption?.en ?? cue.en).filter(Boolean),
         );
         if (landmarks.includes(sampleTime))
           await page.screenshot({
@@ -191,6 +192,11 @@ for (const [pageId, timing] of Object.entries(EXAMINATION_SCROLL_TIMING)) {
         await expect(arrow).not.toHaveClass(/is-visible/);
       }
       await expect(replay).toBeVisible();
+      if (timing.captionMode === "replace") {
+        await expect(captions).toHaveText(
+          cues.map((cue) => cue.caption?.en ?? cue.en).filter(Boolean),
+        );
+      }
       await expect
         .poll(async () => (await state())?.currentFrame)
         .toBe(points.at(-1)[1]);
