@@ -1017,9 +1017,7 @@
   #unifiedDashboard .dw-route-main #settingsPage .settings-section {
     background: white !important;
   }
-  #unifiedDashboard
-    .dw-route-main
-    :is(#likedPage, #eyesCatalogPage, #earsCatalogPage) {
+  #unifiedDashboard .dw-route-main #likedPage {
     max-width: 1384px;
     margin-inline: auto;
   }
@@ -1027,25 +1025,25 @@
     .dw-route-main
     :is(#eyesCatalogPage, #earsCatalogPage)
     .eyes-carousel {
-    grid-auto-columns: 224px;
-    gap: 96px;
+    grid-auto-columns: calc(224 * var(--catalog-unit, 1px));
+    gap: calc(96 * var(--catalog-unit, 1px));
   }
   #unifiedDashboard
     .dw-route-main
     :is(#eyesCatalogPage, #earsCatalogPage)
     .eyes-card {
-    width: 224px;
-    height: 148px !important;
+    width: 100%;
+    height: calc(148 * var(--catalog-unit, 1px)) !important;
   }
   #unifiedDashboard
     .dw-route-main
     :is(#eyesCatalogPage, #earsCatalogPage)
     .catalog-h2 {
-    margin-top: 30px;
-    margin-bottom: 12px;
+    margin-top: calc(30 * var(--catalog-unit, 1px));
+    margin-bottom: calc(12 * var(--catalog-unit, 1px));
     flex-wrap: wrap;
     gap: 8px 16px;
-    font-size: 18px;
+    font-size: calc(18 * var(--catalog-unit, 1px));
     font-weight: 650;
     line-height: 1.35;
   }
@@ -1058,22 +1056,30 @@
     margin-inline-start: auto;
   }
   #unifiedDashboard .dw-route-main .catalog-h2 .carousel-dots .dot {
-    width: 24px;
-    height: 24px;
-    flex-basis: 24px;
+    width: calc(24 * var(--catalog-unit, 1px));
+    height: calc(24 * var(--catalog-unit, 1px));
+    flex-basis: calc(24 * var(--catalog-unit, 1px));
     border-radius: 50%;
   }
+  #unifiedDashboard .dw-route-main .catalog-h2 .dot::before {
+    --catalog-dot-diameter: calc(
+      var(--catalog-dot-size, 5) * var(--catalog-unit, 1px)
+    );
+    width: var(--catalog-dot-diameter);
+    height: var(--catalog-dot-diameter);
+    flex-basis: var(--catalog-dot-diameter);
+  }
   #unifiedDashboard .dw-route-main .catalog-h2 .dot.active::before {
-    width: 8px;
-    height: 8px;
-    flex-basis: 8px;
+    --catalog-dot-diameter: calc(
+      var(--catalog-dot-size, 8) * var(--catalog-unit, 1px)
+    );
     background: var(--dw-red);
   }
   #unifiedDashboard
     .dw-route-main
     :is(#eyesCatalogPage, #earsCatalogPage)
     .catalog-h2:first-of-type {
-    margin-top: 24px;
+    margin-top: calc(24 * var(--catalog-unit, 1px));
   }
   #unifiedDashboard .dw-route-main #likedPage .ml-tab {
     min-height: 40px;
@@ -1493,6 +1499,64 @@
   }
   #unifiedDashboard .dw-topbar {
     padding-inline: 44px;
+  }
+  #unifiedDashboard .dw-route-title .eyes-top {
+    display: none;
+  }
+  #unifiedDashboard .dw-route-main .eyes-container {
+    container-type: inline-size;
+    /* Fit four rows between the top bar and the workspace's outer padding. */
+    --catalog-unit: min(100cqi / 1328, max(0.82px, (100vh - 114px) / 930));
+    --catalog-dot-size: 6.75;
+  }
+  #unifiedDashboard
+    .dw-route-main
+    :is(#eyesCatalogPage, #earsCatalogPage)
+    .catalog-h2 {
+    font: 550 calc(14 * var(--catalog-unit)) / 1.45 var(--font-family);
+  }
+  #unifiedDashboard .dw-route-main .eyes-container .catalog-h2 .carousel-dots {
+    column-gap: 0;
+  }
+  #unifiedDashboard
+    .dw-route-main
+    :is(#eyesCatalogPage, #earsCatalogPage)
+    .eyes-carousel {
+    /* Use about 23% of the four-card layout's gap. */
+    column-gap: calc(
+      ((100cqi - 48 * var(--catalog-unit)) / 4 - 224 * var(--catalog-unit)) *
+        0.2333
+    );
+    margin-block: calc(6 * var(--catalog-unit)) calc(16 * var(--catalog-unit));
+    padding-bottom: calc(4 * var(--catalog-unit));
+  }
+  #unifiedDashboard .dw-route-main .eyes-container .eyes-carousel-divider {
+    height: calc(2 * var(--catalog-unit));
+  }
+  #unifiedDashboard .dw-route-main .eyes-container .eyes-card {
+    padding: calc(25 * var(--catalog-unit)) calc(18 * var(--catalog-unit)) !important;
+    border-radius: calc(18 * var(--catalog-unit));
+    font-size: calc(13 * var(--catalog-unit));
+  }
+  #unifiedDashboard .dw-route-main .eyes-container .eyes-card .tag-row {
+    inset-inline-start: calc(18 * var(--catalog-unit));
+    bottom: calc(12 * var(--catalog-unit));
+    gap: calc(6 * var(--catalog-unit));
+  }
+  #unifiedDashboard .dw-route-main .eyes-container .eyes-card .tag {
+    padding: calc(6 * var(--catalog-unit)) calc(15 * var(--catalog-unit));
+    border-radius: calc(9 * var(--catalog-unit));
+    font-size: calc(10 * var(--catalog-unit));
+  }
+  #unifiedDashboard .dw-route-main .eyes-container .eyes-card .heart-btn {
+    top: calc(10 * var(--catalog-unit));
+    inset-inline-end: calc(10 * var(--catalog-unit));
+    width: calc(28 * var(--catalog-unit));
+    height: calc(28 * var(--catalog-unit));
+  }
+  #unifiedDashboard .dw-route-main .eyes-container .eyes-card .heart-btn svg {
+    width: calc(18 * var(--catalog-unit));
+    height: calc(18 * var(--catalog-unit));
   }
   #unifiedDashboard .dw-bento {
     gap: 24px;

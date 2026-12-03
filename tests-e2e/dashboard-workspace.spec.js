@@ -561,6 +561,107 @@ test("all requested desktop pages retain the sidebar and the workspace backgroun
   }
 });
 
+test("wide Eyes and Ears catalogs fit all four rows with narrower card gaps", async ({
+  page,
+}) => {
+  for (const [route, carouselId] of [
+    ["eyes", "coreCarousel"],
+    ["ears", "earsExamCarousel"],
+  ]) {
+    await page.locator(`.dw-nav[data-dashboard-route="${route}"]`).click();
+    const carousel = page.locator(`#${carouselId}`);
+    const cards = carousel.locator(".eyes-card");
+    await expect(cards.nth(4)).toBeAttached();
+    await expect(page.locator(".dw-main .eyes-carousel")).toHaveCount(4);
+    const topbar = page.locator(".dw-topbar");
+    const dots = page.locator(`.catalog-h2:has(+ #${carouselId}) .dot`);
+    await expect(dots.and(page.locator(".active"))).toHaveCount(1);
+
+    for (const [width, height] of [
+      [1600, 900],
+      [1920, 1080],
+      [2520, 1080],
+      [2520, 1268],
+      [3840, 2160],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await expect(topbar.locator(".dw-top-actions")).toBeVisible();
+      await expect(topbar.locator(".topbar-home-logo")).toBeHidden();
+      const layout = await carousel.evaluate((el) => {
+        const row = el.getBoundingClientRect();
+        const main = el.closest(".dw-main");
+        const available = main.getBoundingClientRect();
+        const viewportTop = el
+          .closest(".dashboard-desktop")
+          .getBoundingClientRect().top;
+        const lastRow = main.querySelector(".eyes-carousel:last-child");
+        const { paddingLeft, paddingRight } = getComputedStyle(main);
+        const cards = [...el.querySelectorAll(".eyes-card")].map((card) =>
+          card.getBoundingClientRect(),
+        );
+        const [first, second, , , fifth] = cards;
+        const referencePreview = (48 / 224) * first.width;
+        const referenceGap = (row.width - referencePreview) / 4 - first.width;
+        const heading = el.previousElementSibling;
+        const headingStyle = getComputedStyle(heading);
+        const cardTitleStyle = getComputedStyle(
+          el.querySelector(".eyes-card__title"),
+        );
+        const activeDot = getComputedStyle(
+          heading.querySelector(".dot.active"),
+          "::before",
+        );
+        const inactiveDot = getComputedStyle(
+          heading.querySelector(".dot:not(.active)"),
+          "::before",
+        );
+        return {
+          leftGap: row.left - available.left - parseFloat(paddingLeft),
+          rightGap: available.right - row.right - parseFloat(paddingRight),
+          cardRatio: first.width / first.height,
+          gapDifference: second.left - first.right - referenceGap * 0.2333,
+          fifthRight: fifth.right - row.right,
+          rowsBottom: lastRow.getBoundingClientRect().bottom - viewportTop,
+          sameFont: headingStyle.fontFamily === cardTitleStyle.fontFamily,
+          headingWeight: headingStyle.fontWeight,
+          headingSizeRatio:
+            parseFloat(headingStyle.fontSize) /
+            parseFloat(cardTitleStyle.fontSize),
+          sameDotSize:
+            activeDot.width === inactiveDot.width &&
+            activeDot.height === inactiveDot.height,
+          dotSizeRatio: parseFloat(activeDot.width) / first.width,
+          distinctDotColors:
+            activeDot.backgroundColor !== inactiveDot.backgroundColor,
+          dotGap: getComputedStyle(heading.querySelector(".carousel-dots"))
+            .columnGap,
+        };
+      });
+      expect(Math.abs(layout.leftGap)).toBeLessThan(1);
+      expect(Math.abs(layout.rightGap)).toBeLessThan(1);
+      expect(layout.cardRatio).toBeCloseTo(224 / 148, 2);
+      expect(Math.abs(layout.gapDifference)).toBeLessThan(1);
+      expect(layout.fifthRight).toBeLessThanOrEqual(0);
+      expect(layout.rowsBottom).toBeLessThanOrEqual(height);
+      expect(layout.sameFont).toBe(true);
+      expect(layout.headingWeight).toBe("550");
+      expect(layout.headingSizeRatio).toBeCloseTo(14 / 13, 3);
+      expect(layout.sameDotSize).toBe(true);
+      expect(layout.dotSizeRatio).toBeCloseTo(6.75 / 224, 3);
+      expect(layout.distinctDotColors).toBe(true);
+      expect(layout.dotGap).toBe("0px");
+    }
+
+    await page.setViewportSize({ width: 1600, height: 1080 });
+    await dots.last().click();
+    await expect(dots.last()).toHaveClass(/active/);
+    await dots.first().click();
+    await expect(dots.first()).toHaveClass(/active/);
+    await page.locator('.dw-nav[data-dashboard-route="dashboard"]').click();
+    await expect(page).toHaveURL(/#\/dashboard$/);
+  }
+});
+
 test("desktop Atoms contents stay open without a toggle and retain keyboard topic selection", async ({
   page,
 }) => {
