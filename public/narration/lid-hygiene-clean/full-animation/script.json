@@ -1,0 +1,534 @@
+{
+  "schemaVersion": 1,
+  "title": "Clean an Eye",
+  "sourceVideo": "/videos/Workshop/PEC/1.Cleananeye_720p.mp4",
+  "sourceStart": 3.7,
+  "durationSeconds": 72.95,
+  "defaultLanguage": "en",
+  "languages": {
+    "en": {
+      "label": "English",
+      "voice": "Original PEC English narration"
+    },
+    "ko": {
+      "label": "한국어",
+      "voice": "Microsoft Heami Desktop"
+    },
+    "ur": {
+      "label": "اردو",
+      "voice": "Original PEC Urdu dub"
+    },
+    "ny": {
+      "label": "Chichewa",
+      "voice": "Original PEC Chichewa dub (MMS)"
+    }
+  },
+  "cues": [
+    {
+      "id": "clean_eye-1",
+      "start": 0,
+      "end": 3,
+      "en": "This video shows how to clean an eye.",
+      "ko": "눈을 청결하게 닦는 방법입니다.",
+      "ur": "یہ ویڈیو آنکھ صاف کرنے کا طریقہ دکھاتی ہے۔",
+      "ny": "Vidiyoyi ikusonyeza mmene mungayeretsere diso."
+    },
+    {
+      "id": "clean_eye-2",
+      "start": 3,
+      "end": 10.3,
+      "en": "Wash your hands and put on personal protective equipment.",
+      "ko": "손을 씻고 개인 보호 장비를 착용합니다.",
+      "ur": "ہاتھ دھوئیں اور ذاتی حفاظتی سامان پہنیں۔",
+      "ny": "Sambani m'manja ndi kuvala zipangizo zodzitetezera."
+    },
+    {
+      "id": "clean_eye-3",
+      "start": 10.3,
+      "end": 18.54,
+      "en": "Prepare gauze, cotton buds, a cup and saline or clean water.",
+      "ko": "거즈, 면봉, 컵과 식염수 또는 깨끗한 물을 준비합니다.",
+      "ur": "گوج، روئی والی تیلی، کپ، اور نمکین محلول یا صاف پانی تیار رکھیں۔",
+      "ny": "Konzani gauze, timitengo ta thonje, kapu ndi madzi amchere oyera kapena madzi oyera."
+    },
+    {
+      "id": "clean_eye-4",
+      "start": 18.54,
+      "end": 21.1,
+      "en": "Explain the procedure and obtain consent.",
+      "ko": "절차를 설명하고 동의를 구합니다.",
+      "ur": "طریقہ سمجھائیں اور رضامندی لیں۔",
+      "ny": "Fotokozerani wodwala zimene muchite ndipo pemphani chilolezo."
+    },
+    {
+      "id": "clean_eye-5",
+      "start": 21.1,
+      "end": 23.54,
+      "en": "Moisten folded gauze or a cotton bud.",
+      "ko": "접은 거즈나 면봉을 적십니다.",
+      "ur": "تہ کیا ہوا گوج یا روئی والی تیلی نم کریں۔",
+      "ny": "Nyowetsani gauze yopindidwa kapena kathonje."
+    },
+    {
+      "id": "clean_eye-6",
+      "start": 23.54,
+      "end": 27.95,
+      "en": "Ask the patient to close both eyes.",
+      "ko": "양쪽 눈을 감도록 합니다.",
+      "ur": "مریض سے دونوں آنکھیں بند کرنے کو کہیں۔",
+      "ny": "Pemphani wodwala kuti atseke maso onse awiri."
+    },
+    {
+      "id": "clean_eye-7",
+      "start": 27.95,
+      "end": 33.95,
+      "en": "Gently wipe the upper and lower lash lines from the inner corner outwards.",
+      "ko": "위아래 속눈썹 뿌리를 눈 안쪽에서 바깥쪽으로 부드럽게 닦습니다.",
+      "ur": "اوپری اور نچلی پلکوں کی جڑ پر ہلکا دباؤ دیں۔ اندرونی کونے سے بیرونی کونے تک صاف کریں۔",
+      "ny": "Kanikizani mofatsa pamizu ya tsitsi la zikope zonse. Yambani pakona yamkati n'kupita yakunja."
+    },
+    {
+      "id": "clean_eye-8",
+      "start": 33.95,
+      "end": 37.95,
+      "en": "Discard the used swab and repeat with a fresh one until clean.",
+      "ko": "사용한 거즈나 면봉은 버리고 새것으로 깨끗해질 때까지 반복합니다.",
+      "ur": "گوج پھینک دیں اور صاف گوج یا تیلی سے صفائی دہرائیں۔",
+      "ny": "Tayani gauze kapena kathonje kogwiritsidwako. Bwerezani ndi katsopano mpaka paukhondo."
+    },
+    {
+      "id": "clean_eye-9",
+      "start": 37.95,
+      "end": 41.95,
+      "en": "Clean the lid margins carefully, avoiding the cornea.",
+      "ko": "각막에 닿지 않게 눈꺼풀 가장자리를 닦습니다.",
+      "ur": "پلک کے کنارے صاف کرتے وقت قرنیے کو نہ چھوئیں۔",
+      "ny": "Yeretsani m'mphepete mwa zikope. Musakhudze cornea, khungu lowonekera kutsogolo kwa diso."
+    },
+    {
+      "id": "clean_eye-10",
+      "start": 41.95,
+      "end": 46.95,
+      "en": "Ask the patient to look up and gently pull the lower lid down.",
+      "ko": "위를 보도록 하고 아래 눈꺼풀을 살짝 내립니다.",
+      "ur": "نچلی پلک کے لیے مریض کو اوپر دیکھنے کو کہیں اور پلک آہستہ سے نیچے کھینچیں۔",
+      "ny": "Pa chikope chapansi, pemphani wodwala kuti ayang'ane mmwamba. Kokani chikopecho pansi mofatsa."
+    },
+    {
+      "id": "clean_eye-11",
+      "start": 46.95,
+      "end": 51.95,
+      "en": "Gently wipe the lower lid margin from the inner corner outwards.",
+      "ko": "아래 눈꺼풀 가장자리를 안쪽에서 바깥쪽으로 닦습니다.",
+      "ur": "نچلی پلک کا کنارہ اندرونی کونے سے بیرونی کونے کی طرف آہستہ سے پونچھیں۔",
+      "ny": "Pukutani m'mphepete mwa chikope chapansi mofatsa, kuchokera pakona yamkati kupita yakunja."
+    },
+    {
+      "id": "clean_eye-12",
+      "start": 51.95,
+      "end": 55.95,
+      "en": "Discard the swab and repeat with a fresh one until clean.",
+      "ko": "사용한 면봉은 버리고 새 면봉으로 반복합니다.",
+      "ur": "صاف گوج یا تیلی سے دہرائیں، جب تک کنارہ صاف ہو جائے۔",
+      "ny": "Tayani zomwe mwagwiritsa ntchito ndipo bwerezani ndi zatsopano mpaka paukhondo."
+    },
+    {
+      "id": "clean_eye-13",
+      "start": 55.95,
+      "end": 64.95,
+      "en": "Ask the patient to look down. Gently lift the upper lid skin with your thumb to turn the margin out.",
+      "ko": "아래를 보도록 하고 엄지로 위 눈꺼풀 피부를 부드럽게 들어 가장자리가 밖을 향하게 합니다.",
+      "ur": "اوپری پلک کے لیے مریض کو نیچے دیکھنے کو کہیں۔ انگوٹھے سے جلد کو آہستہ دبا کر اوپر اٹھائیں تاکہ کنارہ باہر ہو جائے۔",
+      "ny": "Pa chikope chakumtunda, pemphani wodwala kuti ayang'ane pansi. Kanikizani ndi kukweza khungu la chikope ndi chala chachikulu kuti m'mphepete mwake mutembenukire kunja."
+    },
+    {
+      "id": "clean_eye-14",
+      "start": 64.95,
+      "end": 72.95,
+      "en": "Wipe the upper lid margin from the inner corner outwards. Repeat with fresh gauze or a fresh bud until clean.",
+      "ko": "위 눈꺼풀 가장자리를 안쪽에서 바깥쪽으로 닦습니다. 새 거즈나 면봉으로 깨끗해질 때까지 반복합니다.",
+      "ur": "اوپری پلک کا کنارہ اندر سے باہر کی طرف پونچھیں۔ صاف گوج یا تیلی سے دہرائیں۔",
+      "ny": "Pukutani m'mphepete mwa chikope chakumtunda kuchokera mkati kupita kunja. Bwerezani ndi gauze kapena kathonje katsopano mpaka paukhondo."
+    }
+  ],
+  "videoTitleCues": [
+    {
+      "sourceText": "Preparation",
+      "translations": {
+        "ko": "준비",
+        "ur": "تیاری",
+        "ny": "Kukonzekera"
+      }
+    },
+    {
+      "sourceText": "Clean the lash line",
+      "translations": {
+        "ko": "속눈썹 뿌리 닦기",
+        "ur": "پلکوں کی جڑ صاف کرنا",
+        "ny": "Kuyeretsa mizu ya tsitsi la zikope"
+      }
+    },
+    {
+      "sourceText": "Lower lid margin",
+      "translations": {
+        "ko": "아래 눈꺼풀 가장자리",
+        "ur": "نچلی پلک کا کنارہ",
+        "ny": "M'mphepete mwa chikope chapansi"
+      }
+    },
+    {
+      "sourceText": "Upper lid margin",
+      "translations": {
+        "ko": "위 눈꺼풀 가장자리",
+        "ur": "اوپری پلک کا کنارہ",
+        "ny": "M'mphepete mwa chikope chakumtunda"
+      }
+    }
+  ],
+  "timedCues": {
+    "en": [
+      {
+        "id": "clean_eye-1",
+        "start": 0,
+        "end": 3,
+        "text": "This video shows how to clean an eye."
+      },
+      {
+        "id": "clean_eye-2",
+        "start": 3,
+        "end": 10.3,
+        "text": "Wash your hands and put on personal protective equipment."
+      },
+      {
+        "id": "clean_eye-3",
+        "start": 10.3,
+        "end": 18.54,
+        "text": "Prepare gauze, cotton buds, a cup and saline or clean water."
+      },
+      {
+        "id": "clean_eye-4",
+        "start": 18.54,
+        "end": 21.1,
+        "text": "Explain the procedure and obtain consent."
+      },
+      {
+        "id": "clean_eye-5",
+        "start": 21.1,
+        "end": 23.54,
+        "text": "Moisten folded gauze or a cotton bud."
+      },
+      {
+        "id": "clean_eye-6",
+        "start": 23.54,
+        "end": 27.95,
+        "text": "Ask the patient to close both eyes."
+      },
+      {
+        "id": "clean_eye-7",
+        "start": 27.95,
+        "end": 33.95,
+        "text": "Gently wipe the upper and lower lash lines from the inner corner outwards."
+      },
+      {
+        "id": "clean_eye-8",
+        "start": 33.95,
+        "end": 37.95,
+        "text": "Discard the used swab and repeat with a fresh one until clean."
+      },
+      {
+        "id": "clean_eye-9",
+        "start": 37.95,
+        "end": 41.95,
+        "text": "Clean the lid margins carefully, avoiding the cornea."
+      },
+      {
+        "id": "clean_eye-10",
+        "start": 41.95,
+        "end": 46.95,
+        "text": "Ask the patient to look up and gently pull the lower lid down."
+      },
+      {
+        "id": "clean_eye-11",
+        "start": 46.95,
+        "end": 51.95,
+        "text": "Gently wipe the lower lid margin from the inner corner outwards."
+      },
+      {
+        "id": "clean_eye-12",
+        "start": 51.95,
+        "end": 55.95,
+        "text": "Discard the swab and repeat with a fresh one until clean."
+      },
+      {
+        "id": "clean_eye-13",
+        "start": 55.95,
+        "end": 64.95,
+        "text": "Ask the patient to look down. Gently lift the upper lid skin with your thumb to turn the margin out."
+      },
+      {
+        "id": "clean_eye-14",
+        "start": 64.95,
+        "end": 72.95,
+        "text": "Wipe the upper lid margin from the inner corner outwards. Repeat with fresh gauze or a fresh bud until clean."
+      }
+    ],
+    "ko": [
+      {
+        "id": "clean_eye-1",
+        "start": 0,
+        "end": 3,
+        "text": "눈을 청결하게 닦는 방법입니다."
+      },
+      {
+        "id": "clean_eye-2",
+        "start": 3,
+        "end": 10.3,
+        "text": "손을 씻고 개인 보호 장비를 착용합니다."
+      },
+      {
+        "id": "clean_eye-3",
+        "start": 10.3,
+        "end": 18.54,
+        "text": "거즈, 면봉, 컵과 식염수 또는 깨끗한 물을 준비합니다."
+      },
+      {
+        "id": "clean_eye-4",
+        "start": 18.54,
+        "end": 21.1,
+        "text": "절차를 설명하고 동의를 구합니다."
+      },
+      {
+        "id": "clean_eye-5",
+        "start": 21.1,
+        "end": 23.54,
+        "text": "접은 거즈나 면봉을 적십니다."
+      },
+      {
+        "id": "clean_eye-6",
+        "start": 23.54,
+        "end": 27.95,
+        "text": "양쪽 눈을 감도록 합니다."
+      },
+      {
+        "id": "clean_eye-7",
+        "start": 27.95,
+        "end": 33.95,
+        "text": "위아래 속눈썹 뿌리를 눈 안쪽에서 바깥쪽으로 부드럽게 닦습니다."
+      },
+      {
+        "id": "clean_eye-8",
+        "start": 33.95,
+        "end": 37.95,
+        "text": "사용한 거즈나 면봉은 버리고 새것으로 깨끗해질 때까지 반복합니다."
+      },
+      {
+        "id": "clean_eye-9",
+        "start": 37.95,
+        "end": 41.95,
+        "text": "각막에 닿지 않게 눈꺼풀 가장자리를 닦습니다."
+      },
+      {
+        "id": "clean_eye-10",
+        "start": 41.95,
+        "end": 46.95,
+        "text": "위를 보도록 하고 아래 눈꺼풀을 살짝 내립니다."
+      },
+      {
+        "id": "clean_eye-11",
+        "start": 46.95,
+        "end": 51.95,
+        "text": "아래 눈꺼풀 가장자리를 안쪽에서 바깥쪽으로 닦습니다."
+      },
+      {
+        "id": "clean_eye-12",
+        "start": 51.95,
+        "end": 55.95,
+        "text": "사용한 면봉은 버리고 새 면봉으로 반복합니다."
+      },
+      {
+        "id": "clean_eye-13",
+        "start": 55.95,
+        "end": 64.95,
+        "text": "아래를 보도록 하고 엄지로 위 눈꺼풀 피부를 부드럽게 들어 가장자리가 밖을 향하게 합니다."
+      },
+      {
+        "id": "clean_eye-14",
+        "start": 64.95,
+        "end": 72.95,
+        "text": "위 눈꺼풀 가장자리를 안쪽에서 바깥쪽으로 닦습니다. 새 거즈나 면봉으로 깨끗해질 때까지 반복합니다."
+      }
+    ],
+    "ur": [
+      {
+        "id": "clean_eye-1",
+        "start": 0,
+        "end": 3,
+        "text": "یہ ویڈیو آنکھ صاف کرنے کا طریقہ دکھاتی ہے۔"
+      },
+      {
+        "id": "clean_eye-2",
+        "start": 3,
+        "end": 10.3,
+        "text": "ہاتھ دھوئیں اور ذاتی حفاظتی سامان پہنیں۔"
+      },
+      {
+        "id": "clean_eye-3",
+        "start": 10.3,
+        "end": 18.54,
+        "text": "گوج، روئی والی تیلی، کپ، اور نمکین محلول یا صاف پانی تیار رکھیں۔"
+      },
+      {
+        "id": "clean_eye-4",
+        "start": 18.54,
+        "end": 21.1,
+        "text": "طریقہ سمجھائیں اور رضامندی لیں۔"
+      },
+      {
+        "id": "clean_eye-5",
+        "start": 21.1,
+        "end": 23.54,
+        "text": "تہ کیا ہوا گوج یا روئی والی تیلی نم کریں۔"
+      },
+      {
+        "id": "clean_eye-6",
+        "start": 23.54,
+        "end": 27.95,
+        "text": "مریض سے دونوں آنکھیں بند کرنے کو کہیں۔"
+      },
+      {
+        "id": "clean_eye-7",
+        "start": 27.95,
+        "end": 33.95,
+        "text": "اوپری اور نچلی پلکوں کی جڑ پر ہلکا دباؤ دیں۔ اندرونی کونے سے بیرونی کونے تک صاف کریں۔"
+      },
+      {
+        "id": "clean_eye-8",
+        "start": 33.95,
+        "end": 37.95,
+        "text": "گوج پھینک دیں اور صاف گوج یا تیلی سے صفائی دہرائیں۔"
+      },
+      {
+        "id": "clean_eye-9",
+        "start": 37.95,
+        "end": 41.95,
+        "text": "پلک کے کنارے صاف کرتے وقت قرنیے کو نہ چھوئیں۔"
+      },
+      {
+        "id": "clean_eye-10",
+        "start": 41.95,
+        "end": 46.95,
+        "text": "نچلی پلک کے لیے مریض کو اوپر دیکھنے کو کہیں اور پلک آہستہ سے نیچے کھینچیں۔"
+      },
+      {
+        "id": "clean_eye-11",
+        "start": 46.95,
+        "end": 51.95,
+        "text": "نچلی پلک کا کنارہ اندرونی کونے سے بیرونی کونے کی طرف آہستہ سے پونچھیں۔"
+      },
+      {
+        "id": "clean_eye-12",
+        "start": 51.95,
+        "end": 55.95,
+        "text": "صاف گوج یا تیلی سے دہرائیں، جب تک کنارہ صاف ہو جائے۔"
+      },
+      {
+        "id": "clean_eye-13",
+        "start": 55.95,
+        "end": 64.95,
+        "text": "اوپری پلک کے لیے مریض کو نیچے دیکھنے کو کہیں۔ انگوٹھے سے جلد کو آہستہ دبا کر اوپر اٹھائیں تاکہ کنارہ باہر ہو جائے۔"
+      },
+      {
+        "id": "clean_eye-14",
+        "start": 64.95,
+        "end": 72.95,
+        "text": "اوپری پلک کا کنارہ اندر سے باہر کی طرف پونچھیں۔ صاف گوج یا تیلی سے دہرائیں۔"
+      }
+    ],
+    "ny": [
+      {
+        "id": "clean_eye-1",
+        "start": 0,
+        "end": 3,
+        "text": "Vidiyoyi ikusonyeza mmene mungayeretsere diso."
+      },
+      {
+        "id": "clean_eye-2",
+        "start": 3,
+        "end": 10.3,
+        "text": "Sambani m'manja ndi kuvala zipangizo zodzitetezera."
+      },
+      {
+        "id": "clean_eye-3",
+        "start": 10.3,
+        "end": 18.54,
+        "text": "Konzani gauze, timitengo ta thonje, kapu ndi madzi amchere oyera kapena madzi oyera."
+      },
+      {
+        "id": "clean_eye-4",
+        "start": 18.54,
+        "end": 21.1,
+        "text": "Fotokozerani wodwala zimene muchite ndipo pemphani chilolezo."
+      },
+      {
+        "id": "clean_eye-5",
+        "start": 21.1,
+        "end": 23.54,
+        "text": "Nyowetsani gauze yopindidwa kapena kathonje."
+      },
+      {
+        "id": "clean_eye-6",
+        "start": 23.54,
+        "end": 27.95,
+        "text": "Pemphani wodwala kuti atseke maso onse awiri."
+      },
+      {
+        "id": "clean_eye-7",
+        "start": 27.95,
+        "end": 33.95,
+        "text": "Kanikizani mofatsa pamizu ya tsitsi la zikope zonse. Yambani pakona yamkati n'kupita yakunja."
+      },
+      {
+        "id": "clean_eye-8",
+        "start": 33.95,
+        "end": 37.95,
+        "text": "Tayani gauze kapena kathonje kogwiritsidwako. Bwerezani ndi katsopano mpaka paukhondo."
+      },
+      {
+        "id": "clean_eye-9",
+        "start": 37.95,
+        "end": 41.95,
+        "text": "Yeretsani m'mphepete mwa zikope. Musakhudze cornea, khungu lowonekera kutsogolo kwa diso."
+      },
+      {
+        "id": "clean_eye-10",
+        "start": 41.95,
+        "end": 46.95,
+        "text": "Pa chikope chapansi, pemphani wodwala kuti ayang'ane mmwamba. Kokani chikopecho pansi mofatsa."
+      },
+      {
+        "id": "clean_eye-11",
+        "start": 46.95,
+        "end": 51.95,
+        "text": "Pukutani m'mphepete mwa chikope chapansi mofatsa, kuchokera pakona yamkati kupita yakunja."
+      },
+      {
+        "id": "clean_eye-12",
+        "start": 51.95,
+        "end": 55.95,
+        "text": "Tayani zomwe mwagwiritsa ntchito ndipo bwerezani ndi zatsopano mpaka paukhondo."
+      },
+      {
+        "id": "clean_eye-13",
+        "start": 55.95,
+        "end": 64.95,
+        "text": "Pa chikope chakumtunda, pemphani wodwala kuti ayang'ane pansi. Kanikizani ndi kukweza khungu la chikope ndi chala chachikulu kuti m'mphepete mwake mutembenukire kunja."
+      },
+      {
+        "id": "clean_eye-14",
+        "start": 64.95,
+        "end": 72.95,
+        "text": "Pukutani m'mphepete mwa chikope chakumtunda kuchokera mkati kupita kunja. Bwerezani ndi gauze kapena kathonje katsopano mpaka paukhondo."
+      }
+    ]
+  }
+}

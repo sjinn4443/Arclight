@@ -140,7 +140,7 @@ test("PEC folders use the workshop's dark layout and close at both levels", asyn
     "Visual Acuity",
     "Fundal Reflex",
     "Fundoscopy",
-    "Lid Hygeine",
+    "Lid Hygiene",
   ]);
   await expectPecBottomSpacing(workshop);
   const closedTopGap = await workshop.evaluate(
@@ -426,7 +426,7 @@ test("PEC procedure rows, video lessons and ear link are available", async ({
   const procedures = workshop.locator('[data-section="procedures"]');
   await expect(
     procedures.locator('[data-nested-folder="lidHygiene"] .lesson-type'),
-  ).toHaveText("Lid Hygeine");
+  ).toHaveText("Lid Hygiene");
   await expect(
     procedures.locator(".pec-procedure-rows .lesson-row--video .lesson-type"),
   ).toHaveText([

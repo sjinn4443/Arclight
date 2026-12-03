@@ -1,0 +1,103 @@
+{
+  "sourceVideo": "/videos/Workshop/PEC/2.Warmcompress_720p.mp4",
+  "sourceStart": 3.25,
+  "sourceHashes": {
+    "videos/Workshop/PEC/2.Warmcompress_720p.mp4": "7dffd298cc603edf90c47304ecf2922521e47f266aded1511b66a4a61209b1d8",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-base.webp": "e23272fce92dc9e249e2b7824651469f0dff2987a27c888eaef941415cd29b31",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-left-eye.webp": "bb785fee605cd284dbae4a7b4d582a2fe6250f4ba3b08c676d25633f1d51553a",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-right-eye.webp": "7dd4a0409f6f2a47021af3c75e51ee761a0efb2034d9087aa24c76ac4d0a7ecc",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-closed-lid.webp": "909844126ed4d19bbcc50e40064811b4add390e6811f358d906c99af8379bb95",
+    "scrolly/eyeprocedures/make-eye-pad-shield/images/03and04foldedgauze.webp": "fcb3ac645e187e31f1d8a3b4d7133c41fc88cd8624b52e1e6cddd9d34614f7c4",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-seated.webp": "67f57900eb62f8010113059c3f4a837ada62382ef1aed5a81efb24bba9f202da",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/examiner.webp": "f0a7c6cd834a5bf9ce2f55189105534695e495533b0a50781fbffb6b27ccec74",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/examiner-arm.webp": "44e8f928f19ef1302a6b3e12ee832865351f8b1033d488df8e0b9938c8488dec",
+    "images/pdf/Workshop/CoreExamination/front-of-eye-book/eye-examination-hd.webp": "bad45e5b72c07293c8351fd25822e7d79204e150df6f69e5eb16798fac1cff2a",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-nose.webp": "ea09d9f9c10c7d800d98a3748c48576c62381e115ebccc5cd567da18847a03fe"
+  },
+  "stages": [
+    {
+      "title": "Preparation",
+      "sourceStart": 3.25,
+      "sourceEnd": 7.09,
+      "art": ["compress"]
+    },
+    {
+      "title": "Preparation",
+      "sourceStart": 7.09,
+      "sourceEnd": 15.54,
+      "art": ["hygiene"]
+    },
+    {
+      "title": "Preparation",
+      "sourceStart": 15.54,
+      "sourceEnd": 18.94,
+      "art": ["clothKit"]
+    },
+    {
+      "title": "Preparation",
+      "sourceStart": 18.94,
+      "sourceEnd": 22.02,
+      "art": ["consent"]
+    },
+    {
+      "title": "Apply the compress",
+      "sourceStart": 22.02,
+      "sourceEnd": 27.22,
+      "art": ["soakCloth"]
+    },
+    {
+      "title": "Apply the compress",
+      "sourceStart": 27.22,
+      "sourceEnd": 35.42,
+      "art": ["compress"]
+    },
+    {
+      "title": "Clean the lower lid",
+      "sourceStart": 35.42,
+      "sourceEnd": 39.82,
+      "art": ["lower"]
+    },
+    {
+      "title": "Clean the lower lid",
+      "sourceStart": 39.82,
+      "sourceEnd": 44.78,
+      "art": ["lower"]
+    },
+    {
+      "title": "Clean the lower lid",
+      "sourceStart": 44.78,
+      "sourceEnd": 53.38,
+      "art": ["wipeLower"]
+    },
+    {
+      "title": "Clean the upper lid",
+      "sourceStart": 53.38,
+      "sourceEnd": 62.5,
+      "art": ["upper"]
+    },
+    {
+      "title": "Clean the upper lid",
+      "sourceStart": 62.5,
+      "sourceEnd": 74.08,
+      "art": ["wipeUpper"]
+    },
+    {
+      "title": "Massage and practise",
+      "sourceStart": 74.08,
+      "sourceEnd": 79.68,
+      "art": ["massage"]
+    },
+    {
+      "title": "Massage and practise",
+      "sourceStart": 79.68,
+      "sourceEnd": 83.08,
+      "art": ["massage"]
+    },
+    {
+      "title": "Massage and practise",
+      "sourceStart": 83.08,
+      "sourceEnd": 90,
+      "art": ["practise"]
+    }
+  ]
+}

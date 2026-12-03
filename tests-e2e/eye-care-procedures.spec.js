@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const procedures = [
   [
-    "Lid Hygeine",
+    "Lid Hygiene",
     "lidHygiene",
     ["clean_eye", "warm_compress"],
     ["1.Cleananeye", "2.Warmcompress"],

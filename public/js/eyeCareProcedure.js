@@ -1,4 +1,5 @@
 import { EYE_CARE_PROCEDURES } from "./eyeCareProcedureData.js";
+import { procedureScrollLessons } from "./pecProcedureScroll.js";
 import { getRouteFromHash, loadPage } from "./navigation.js";
 import { openMenu } from "./menu.js";
 import { renderProcedureVideo } from "./pecWorkshop.js";
@@ -17,7 +18,7 @@ import {
   LESSON_PROGRESS_EVENT,
 } from "./lessonProgress.js";
 
-let padShieldInitialization = Promise.resolve();
+let procedureScrollInitialization = Promise.resolve();
 const PAD_SHIELD_FULL_ANIMATION_PAGE = "makeEyePadShieldFullAnimationVideoPage";
 let padShieldFullAnimationPage = null;
 
@@ -48,58 +49,67 @@ async function initializePadShieldFullAnimation() {
   initializeFullAnimationVideoPage(PAD_SHIELD_FULL_ANIMATION_PAGE);
 }
 
-const pendingPadShieldPages = new WeakMap();
-function initializePadShieldScroll(pageId = EYE_PAD_SHIELD_SCROLL_PAGE) {
+const pendingProcedurePages = new WeakMap();
+const procedureScrollPages = new Map([
+  [
+    EYE_PAD_SHIELD_SCROLL_PAGE,
+    { route: "eyePadShield", engineKey: EYE_PAD_SHIELD_SCROLL_ROUTE },
+  ],
+  [
+    APPLY_EYE_PAD_SHIELD_SCROLL_PAGE,
+    { route: "eyePadShield", engineKey: APPLY_EYE_PAD_SHIELD_SCROLL_ROUTE },
+  ],
+  ...procedureScrollLessons.map((lesson) => [lesson.pageId, lesson]),
+]);
+function initializeProcedureScroll(pageId = EYE_PAD_SHIELD_SCROLL_PAGE) {
   const page = document.getElementById(pageId);
   if (!page) return Promise.resolve();
-  if (pendingPadShieldPages.has(page)) return pendingPadShieldPages.get(page);
+  if (pendingProcedurePages.has(page)) return pendingProcedurePages.get(page);
   // A WebKit hash refresh can replace the fragment while imports are pending.
   // Serialise initialisation and coalesce requests for the same live page.
-  const task = padShieldInitialization
+  const task = procedureScrollInitialization
     .catch(() => {})
     .then(async () => {
       const { initializeChildhoodFundalReflexScrollPage } =
         await import("./childhoodFundalPreparation.js");
       if (
-        document.body.dataset.currentRoute !== "eyePadShield" ||
+        document.body.dataset.currentRoute !==
+          procedureScrollPages.get(pageId)?.route ||
         document.getElementById(pageId) !== page ||
         page.style.display === "none"
       )
         return;
       await initializeChildhoodFundalReflexScrollPage(
-        pageId === APPLY_EYE_PAD_SHIELD_SCROLL_PAGE
-          ? APPLY_EYE_PAD_SHIELD_SCROLL_ROUTE
-          : EYE_PAD_SHIELD_SCROLL_ROUTE,
+        procedureScrollPages.get(pageId).engineKey,
       );
     });
-  padShieldInitialization = task;
-  pendingPadShieldPages.set(page, task);
-  return task.finally(() => pendingPadShieldPages.delete(page));
+  procedureScrollInitialization = task;
+  pendingProcedurePages.set(page, task);
+  return task.finally(() => pendingProcedurePages.delete(page));
 }
 
 // The engine owns playback and cleanup; this route owns earned progress.
 document.addEventListener("childhoodWorkshop:route-complete", (event) => {
-  if (
-    [EYE_PAD_SHIELD_SCROLL_PAGE, APPLY_EYE_PAD_SHIELD_SCROLL_PAGE].includes(
-      event.detail?.target,
-    )
-  )
+  if (procedureScrollPages.has(event.detail?.target))
     setLessonProgress(event.detail.target, 100);
 });
 document.addEventListener(LESSON_PROGRESS_EVENT, () => {
-  updateLessonProgressRows(document.getElementById("eyePadShield"));
+  const route = document.body.dataset.currentRoute;
+  if (EYE_CARE_PROCEDURES[route])
+    updateLessonProgressRows(document.getElementById(route));
 });
 let scrollUpdateQueued = false;
-function syncPadShieldScrollProgress() {
+function syncProcedureScrollProgress() {
   if (scrollUpdateQueued) return;
   scrollUpdateQueued = true;
   requestAnimationFrame(() => {
     scrollUpdateQueued = false;
-    const page = [EYE_PAD_SHIELD_SCROLL_PAGE, APPLY_EYE_PAD_SHIELD_SCROLL_PAGE]
+    const page = Array.from(procedureScrollPages.keys())
       .map((id) => document.getElementById(id))
       .find((node) => node && node.style.display !== "none");
     if (
-      document.body.dataset.currentRoute !== "eyePadShield" ||
+      document.body.dataset.currentRoute !==
+        procedureScrollPages.get(page?.id)?.route ||
       !page ||
       page.style.display === "none"
     )
@@ -114,13 +124,13 @@ function syncPadShieldScrollProgress() {
       setLessonProgress(page.id, Math.min(95, (95 * scrollTop) / range));
   });
 }
-window.addEventListener("scroll", syncPadShieldScrollProgress, {
+window.addEventListener("scroll", syncProcedureScrollProgress, {
   passive: true,
 });
-window.addEventListener("resize", syncPadShieldScrollProgress, {
+window.addEventListener("resize", syncProcedureScrollProgress, {
   passive: true,
 });
-document.addEventListener("scroll", syncPadShieldScrollProgress, {
+document.addEventListener("scroll", syncProcedureScrollProgress, {
   passive: true,
   capture: true,
 });
@@ -176,7 +186,7 @@ function lessonRow(key, type, activate) {
 
 // Reuse the procedure folder's in-place expansion and focus restoration.
 function appendProcedureFolder(host, { key, label, rows, titleKey, remember }) {
-  const storageKey = `eyeCareProcedure:eyePadShield:${key}:open`;
+  const storageKey = `eyeCareProcedure:${document.body.dataset.currentRoute}:${key}:open`;
   const rememberOpen = (open) => {
     if (!remember) return;
     try {
@@ -266,36 +276,46 @@ export async function initializeEyeCareProcedure(route) {
     });
     row.dataset.pecVideo = key;
     videoRows.append(row);
-    if (route === "eyePadShield" && key === "apply_eye_pad") {
+    const lesson = procedureScrollLessons.find(
+      (item) => item.key === key && item.route === route,
+    );
+    if (lesson || (route === "eyePadShield" && key === "apply_eye_pad")) {
+      const pageId = lesson?.pageId ?? APPLY_EYE_PAD_SHIELD_SCROLL_PAGE;
+      const slug = lesson?.slug ?? "apply-eye-pad-shield";
+      const label = lesson?.title ?? "Apply an Eye Pad and Eye Shield";
       const page = document
         .getElementById("eyePadShieldScrollTemplate")
         .content.firstElementChild.cloneNode(true);
-      page.id = APPLY_EYE_PAD_SHIELD_SCROLL_PAGE;
+      page.id = pageId;
+      page.classList.add("eye-care-scroll-page");
+      if (lesson) page.classList.add("pec-video-scroll");
       const heading = page.querySelector(".eyes-topbar__title");
       heading.removeAttribute("data-i18n");
-      heading.textContent = "Apply an Eye Pad and Eye Shield";
+      heading.textContent = label;
+      if (lesson) heading.dataset.i18n = "pecWorkshop." + key;
       page
         .querySelector(".childhood-fundal-prep-list")
-        .setAttribute("aria-label", "Apply an Eye Pad and Eye Shield guide");
+        .setAttribute("aria-label", label + " guide");
       root.parentElement.append(page);
       const applyRow = lessonRow(key, "scroll", async () => {
         primeExaminationNarration(
-          APPLY_EYE_PAD_SHIELD_SCROLL_PAGE,
+          pageId,
           window.I18N?.getLanguage?.() ||
             localStorage.getItem("prefLang") ||
             "en",
         );
-        await loadPage(route, { subPageId: APPLY_EYE_PAD_SHIELD_SCROLL_PAGE });
-        await initializePadShieldScroll(APPLY_EYE_PAD_SHIELD_SCROLL_PAGE);
+        await loadPage(route, { subPageId: pageId });
+        await initializeProcedureScroll(pageId);
       });
       applyRow.classList.add("lesson-row--scrollytelling");
-      applyRow.dataset.lesson = "apply-eye-pad-shield-scroll";
-      applyRow.dataset.target = APPLY_EYE_PAD_SHIELD_SCROLL_PAGE;
-      applyRow.dataset.page = APPLY_EYE_PAD_SHIELD_SCROLL_PAGE;
+      applyRow.dataset.lesson = slug + "-scroll";
+      applyRow.dataset.target = pageId;
+      applyRow.dataset.page = pageId;
       const title = applyRow.querySelector(".lesson-type");
       title.removeAttribute("data-i18n");
-      title.textContent = "Apply an Eye Pad and Eye Shield";
-      title.id = "apply-eye-pad-shield-lesson-title";
+      title.textContent = label;
+      if (lesson) title.dataset.i18n = "pecWorkshop." + key;
+      title.id = slug + "-lesson-title";
       const cta = applyRow.querySelector(".lesson-cta");
       cta.removeAttribute("data-i18n");
       cta.replaceChildren(
@@ -330,7 +350,7 @@ export async function initializeEyeCareProcedure(route) {
             "en",
         );
         await loadPage(route, { subPageId: EYE_PAD_SHIELD_SCROLL_PAGE });
-        await initializePadShieldScroll();
+        await initializeProcedureScroll();
       });
       scrollRow.dataset.lesson = "make-eye-pad-shield-scroll";
       scrollRow.dataset.target = EYE_PAD_SHIELD_SCROLL_PAGE;
@@ -406,6 +426,7 @@ export async function initializeEyeCareProcedure(route) {
       label: procedure.label,
       rows: videoRows,
       titleKey: `pecWorkshop.${procedure.folder}`,
+      remember: true,
     });
   } else lessons.append(videoRows);
 
@@ -431,14 +452,11 @@ export async function initializeEyeCareProcedure(route) {
   const videoKey = procedure.videos.find(
     (key) => requested === `eyeCareVideo-${key}`,
   );
-  if (
-    route === "eyePadShield" &&
-    [EYE_PAD_SHIELD_SCROLL_PAGE, APPLY_EYE_PAD_SHIELD_SCROLL_PAGE].includes(
-      requested,
-    )
-  ) {
+  if (procedureScrollPages.get(requested)?.route === route) {
+    if (procedure.folder)
+      lessons.querySelector("[data-nested-folder]:not([hidden])")?.click();
     showProcedurePage(requested);
-    await initializePadShieldScroll(requested);
+    await initializeProcedureScroll(requested);
   } else if (
     route === "eyePadShield" &&
     requested === PAD_SHIELD_FULL_ANIMATION_PAGE
@@ -446,7 +464,8 @@ export async function initializeEyeCareProcedure(route) {
     showProcedurePage(requested);
     await initializePadShieldFullAnimation();
   } else if (videoKey) {
-    if (procedure.folder) lessons.querySelector("[data-nested-folder]").click();
+    if (procedure.folder)
+      lessons.querySelector("[data-nested-folder]:not([hidden])")?.click();
     showProcedurePage(requested);
     renderProcedureVideo(videoKey, requested);
   } else showProcedurePage(route);

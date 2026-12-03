@@ -1,0 +1,103 @@
+{
+  "sourceVideo": "/videos/Workshop/PEC/1.Cleananeye_720p.mp4",
+  "sourceStart": 3.7,
+  "sourceHashes": {
+    "videos/Workshop/PEC/1.Cleananeye_720p.mp4": "e75c86fa252e76b097f6efa1a671fc74566f3a87c6ba054a4d25af59f0966ae8",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-base.webp": "e23272fce92dc9e249e2b7824651469f0dff2987a27c888eaef941415cd29b31",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-left-eye.webp": "bb785fee605cd284dbae4a7b4d582a2fe6250f4ba3b08c676d25633f1d51553a",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-right-eye.webp": "7dd4a0409f6f2a47021af3c75e51ee761a0efb2034d9087aa24c76ac4d0a7ecc",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-closed-lid.webp": "909844126ed4d19bbcc50e40064811b4add390e6811f358d906c99af8379bb95",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-nose.webp": "ea09d9f9c10c7d800d98a3748c48576c62381e115ebccc5cd567da18847a03fe",
+    "scrolly/eyeprocedures/make-eye-pad-shield/images/03and04foldedgauze.webp": "fcb3ac645e187e31f1d8a3b4d7133c41fc88cd8624b52e1e6cddd9d34614f7c4",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-seated.webp": "67f57900eb62f8010113059c3f4a837ada62382ef1aed5a81efb24bba9f202da",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/examiner.webp": "f0a7c6cd834a5bf9ce2f55189105534695e495533b0a50781fbffb6b27ccec74",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/examiner-arm.webp": "44e8f928f19ef1302a6b3e12ee832865351f8b1033d488df8e0b9938c8488dec",
+    "images/pdf/Workshop/CoreExamination/front-of-eye-book/eye-examination-hd.webp": "bad45e5b72c07293c8351fd25822e7d79204e150df6f69e5eb16798fac1cff2a"
+  },
+  "stages": [
+    {
+      "title": "Preparation",
+      "sourceStart": 3.7,
+      "sourceEnd": 6.7,
+      "art": ["wipeClosed"]
+    },
+    {
+      "title": "Preparation",
+      "sourceStart": 6.7,
+      "sourceEnd": 14,
+      "art": ["hygiene"]
+    },
+    {
+      "title": "Preparation",
+      "sourceStart": 14,
+      "sourceEnd": 22.24,
+      "art": ["cleanKit"]
+    },
+    {
+      "title": "Preparation",
+      "sourceStart": 22.24,
+      "sourceEnd": 24.8,
+      "art": ["consent"]
+    },
+    {
+      "title": "Clean the lash line",
+      "sourceStart": 24.8,
+      "sourceEnd": 27.24,
+      "art": ["moisten"]
+    },
+    {
+      "title": "Clean the lash line",
+      "sourceStart": 27.24,
+      "sourceEnd": 31.65,
+      "art": ["close"]
+    },
+    {
+      "title": "Clean the lash line",
+      "sourceStart": 31.65,
+      "sourceEnd": 37.65,
+      "art": ["wipeClosed"]
+    },
+    {
+      "title": "Clean the lash line",
+      "sourceStart": 37.65,
+      "sourceEnd": 41.65,
+      "art": ["freshBud"]
+    },
+    {
+      "title": "Lower lid margin",
+      "sourceStart": 41.65,
+      "sourceEnd": 45.65,
+      "art": ["lower"]
+    },
+    {
+      "title": "Lower lid margin",
+      "sourceStart": 45.65,
+      "sourceEnd": 50.65,
+      "art": ["lower"]
+    },
+    {
+      "title": "Lower lid margin",
+      "sourceStart": 50.65,
+      "sourceEnd": 55.65,
+      "art": ["wipeLower"]
+    },
+    {
+      "title": "Lower lid margin",
+      "sourceStart": 55.65,
+      "sourceEnd": 59.65,
+      "art": ["freshBud"]
+    },
+    {
+      "title": "Upper lid margin",
+      "sourceStart": 59.65,
+      "sourceEnd": 68.65,
+      "art": ["upper"]
+    },
+    {
+      "title": "Upper lid margin",
+      "sourceStart": 68.65,
+      "sourceEnd": 76.65,
+      "art": ["wipeUpper"]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "sourceVideo": "/videos/Workshop/PEC/6.InstileyedropsNointment_720p.mp4",
+  "sourceStart": 4.98,
+  "sourceHashes": {
+    "videos/Workshop/PEC/6.InstileyedropsNointment_720p.mp4": "a00813252a75b8c46410c1d1af495e080fe9c4510742ffe2ac89bde66196ae9e",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-base.webp": "e23272fce92dc9e249e2b7824651469f0dff2987a27c888eaef941415cd29b31",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-left-eye.webp": "bb785fee605cd284dbae4a7b4d582a2fe6250f4ba3b08c676d25633f1d51553a",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-right-eye.webp": "7dd4a0409f6f2a47021af3c75e51ee761a0efb2034d9087aa24c76ac4d0a7ecc",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-nose.webp": "ea09d9f9c10c7d800d98a3748c48576c62381e115ebccc5cd567da18847a03fe",
+    "scrolly/eyeprocedures/make-eye-pad-shield/images/03and04foldedgauze.webp": "fcb3ac645e187e31f1d8a3b4d7133c41fc88cd8624b52e1e6cddd9d34614f7c4",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-seated.webp": "67f57900eb62f8010113059c3f4a837ada62382ef1aed5a81efb24bba9f202da",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/examiner.webp": "f0a7c6cd834a5bf9ce2f55189105534695e495533b0a50781fbffb6b27ccec74",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/examiner-arm.webp": "44e8f928f19ef1302a6b3e12ee832865351f8b1033d488df8e0b9938c8488dec",
+    "images/pdf/Workshop/CoreExamination/front-of-eye-book/eye-examination-hd.webp": "bad45e5b72c07293c8351fd25822e7d79204e150df6f69e5eb16798fac1cff2a",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-closed-lid.webp": "909844126ed4d19bbcc50e40064811b4add390e6811f358d906c99af8379bb95"
+  },
+  "stages": [
+    {
+      "title": "Preparation",
+      "sourceStart": 4.98,
+      "sourceEnd": 8.94,
+      "art": ["drops"]
+    },
+    {
+      "title": "Preparation",
+      "sourceStart": 8.94,
+      "sourceEnd": 17.64,
+      "art": ["hygiene"]
+    },
+    {
+      "title": "Preparation",
+      "sourceStart": 17.64,
+      "sourceEnd": 26.28,
+      "art": ["medKit"]
+    },
+    {
+      "title": "Preparation",
+      "sourceStart": 26.28,
+      "sourceEnd": 31.4,
+      "art": ["consent"]
+    },
+    {
+      "title": "Preparation",
+      "sourceStart": 31.4,
+      "sourceEnd": 36.36,
+      "art": ["consent"]
+    },
+    {
+      "title": "Preparation",
+      "sourceStart": 36.36,
+      "sourceEnd": 42.24,
+      "art": ["practise"]
+    },
+    {
+      "title": "Check the medicine and position",
+      "sourceStart": 42.24,
+      "sourceEnd": 48.04,
+      "art": ["checkBottle"]
+    },
+    {
+      "title": "Check the medicine and position",
+      "sourceStart": 48.04,
+      "sourceEnd": 51.68,
+      "art": ["tiltBack"]
+    },
+    {
+      "title": "Check the medicine and position",
+      "sourceStart": 51.68,
+      "sourceEnd": 56.12,
+      "art": ["lower"]
+    },
+    {
+      "title": "Apply drops or ointment",
+      "sourceStart": 56.12,
+      "sourceEnd": 61.68,
+      "art": ["drops"]
+    },
+    {
+      "title": "Apply drops or ointment",
+      "sourceStart": 61.68,
+      "sourceEnd": 65.08,
+      "art": ["drops"]
+    },
+    {
+      "title": "Apply drops or ointment",
+      "sourceStart": 65.08,
+      "sourceEnd": 70.04,
+      "art": ["ointment"]
+    },
+    {
+      "title": "After application",
+      "sourceStart": 70.04,
+      "sourceEnd": 73.76,
+      "art": ["close"]
+    },
+    {
+      "title": "After application",
+      "sourceStart": 73.76,
+      "sourceEnd": 79,
+      "art": ["pressCorner"]
+    },
+    {
+      "title": "After application",
+      "sourceStart": 79,
+      "sourceEnd": 82.96,
+      "art": ["wipeExcess"]
+    },
+    {
+      "title": "Practise and record",
+      "sourceStart": 82.96,
+      "sourceEnd": 89.8,
+      "art": ["mirror"]
+    },
+    {
+      "title": "Practise and record",
+      "sourceStart": 89.8,
+      "sourceEnd": 93.4,
+      "art": ["leaflet"]
+    },
+    {
+      "title": "Practise and record",
+      "sourceStart": 93.4,
+      "sourceEnd": 99.3,
+      "art": ["record"]
+    }
+  ]
+}

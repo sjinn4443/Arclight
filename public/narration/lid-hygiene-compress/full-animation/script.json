@@ -1,0 +1,542 @@
+{
+  "schemaVersion": 1,
+  "title": "Warm Compress",
+  "sourceVideo": "/videos/Workshop/PEC/2.Warmcompress_720p.mp4",
+  "sourceStart": 3.25,
+  "durationSeconds": 86.75,
+  "defaultLanguage": "en",
+  "languages": {
+    "en": {
+      "label": "English",
+      "voice": "Original PEC English narration"
+    },
+    "ko": {
+      "label": "한국어",
+      "voice": "Microsoft Heami Desktop"
+    },
+    "ur": {
+      "label": "اردو",
+      "voice": "Original PEC Urdu dub"
+    },
+    "ny": {
+      "label": "Chichewa",
+      "voice": "Original PEC Chichewa dub (MMS)"
+    }
+  },
+  "cues": [
+    {
+      "id": "warm_compress-1",
+      "start": 0,
+      "end": 3.84,
+      "en": "This video shows how to apply a warm compress.",
+      "ko": "온찜질하는 방법입니다.",
+      "ur": "یہ ویڈیو گرم پٹی لگانے کا طریقہ دکھاتی ہے۔",
+      "ny": "Vidiyoyi ikusonyeza mmene mungayikire nsalu yofunda pa maso."
+    },
+    {
+      "id": "warm_compress-2",
+      "start": 3.84,
+      "end": 12.29,
+      "en": "Wash your hands and put on personal protective equipment.",
+      "ko": "손을 씻고 개인 보호 장비를 착용합니다.",
+      "ur": "ہاتھ دھوئیں اور ذاتی حفاظتی سامان پہنیں۔",
+      "ny": "Sambani m'manja ndi kuvala zipangizo zodzitetezera."
+    },
+    {
+      "id": "warm_compress-3",
+      "start": 12.29,
+      "end": 15.69,
+      "en": "Prepare a clean cloth and a bowl of warm water.",
+      "ko": "깨끗한 천과 따뜻한 물이 담긴 그릇을 준비합니다.",
+      "ur": "صاف کپڑا اور گرم پانی کا پیالہ تیار رکھیں۔",
+      "ny": "Konzani nsalu yoyera ndi mbale ya madzi ofunda."
+    },
+    {
+      "id": "warm_compress-4",
+      "start": 15.69,
+      "end": 18.77,
+      "en": "Explain the procedure and obtain consent.",
+      "ko": "절차를 설명하고 동의를 구합니다.",
+      "ur": "طریقہ سمجھائیں اور رضامندی لیں۔",
+      "ny": "Fotokozerani wodwala zimene muchite ndipo pemphani chilolezo."
+    },
+    {
+      "id": "warm_compress-5",
+      "start": 18.77,
+      "end": 23.97,
+      "en": "Soak the cloth, wring it out and place it over the closed eyes.",
+      "ko": "천을 물에 적셔 짠 뒤 감은 눈 위에 올립니다.",
+      "ur": "کپڑا گرم پانی میں بھگو کر نچوڑیں اور بند آنکھوں پر رکھیں۔",
+      "ny": "Viikani nsaluyo m'madzi ofunda, ifinyeni, kenako iyikeni pa maso otsekedwa."
+    },
+    {
+      "id": "warm_compress-6",
+      "start": 23.97,
+      "end": 32.17,
+      "en": "Leave it for two to three minutes. Repeat four to five times.",
+      "ko": "이삼 분 동안 그대로 둡니다. 네다섯 번 반복합니다.",
+      "ur": "دو سے تین منٹ رکھیں۔ یہ عمل چار سے پانچ بار دہرائیں۔",
+      "ny": "Isiyeni kwa mphindi ziwiri kapena zitatu. Bwerezani kanayi kapena kasanu."
+    },
+    {
+      "id": "warm_compress-7",
+      "start": 32.17,
+      "end": 36.57,
+      "en": "Clean the lid margins carefully, avoiding the cornea.",
+      "ko": "각막에 닿지 않게 눈꺼풀 가장자리를 닦습니다.",
+      "ur": "اب پلکوں کے کنارے صاف کریں۔ قرنیے کو چھونے سے بچیں۔",
+      "ny": "Kenako yeretsani m'mphepete mwa zikope. Musakhudze cornea."
+    },
+    {
+      "id": "warm_compress-8",
+      "start": 36.57,
+      "end": 41.53,
+      "en": "Ask the patient to look up and gently pull the lower lid down.",
+      "ko": "위를 보도록 하고 아래 눈꺼풀을 살짝 내립니다.",
+      "ur": "مریض کو اوپر دیکھنے کو کہیں اور نچلی پلک آہستہ سے نیچے کھینچیں۔",
+      "ny": "Pemphani wodwala kuti ayang'ane mmwamba ndipo kokani chikope chapansi mofatsa."
+    },
+    {
+      "id": "warm_compress-9",
+      "start": 41.53,
+      "end": 50.13,
+      "en": "Wipe the lower lid margin from the inner corner outwards. Repeat with fresh gauze or a fresh bud until clean.",
+      "ko": "아래 눈꺼풀 가장자리를 안쪽에서 바깥쪽으로 닦습니다. 새 거즈나 면봉으로 반복합니다.",
+      "ur": "نچلی پلک کا کنارہ اندر سے باہر کی طرف صاف کریں۔ نیا گوج لے کر صفائی دہرائیں۔",
+      "ny": "Pukutani m'mphepete mwa chikope chapansi kuchokera mkati kupita kunja. Bwerezani ndi gauze kapena kathonje katsopano mpaka paukhondo."
+    },
+    {
+      "id": "warm_compress-10",
+      "start": 50.13,
+      "end": 59.25,
+      "en": "Ask the patient to look down. Gently lift the upper lid skin with your thumb to turn the margin out.",
+      "ko": "아래를 보도록 하고 엄지로 위 눈꺼풀 피부를 살짝 들어 가장자리가 밖을 향하게 합니다.",
+      "ur": "مریض کو نیچے دیکھنے کو کہیں۔ انگوٹھے سے اوپری پلک کی جلد کو آہستہ دبا کر اوپر اٹھائیں۔",
+      "ny": "Pemphani wodwala kuti ayang'ane pansi. Kanikizani ndi kukweza khungu la chikope chakumtunda mofatsa ndi chala chachikulu."
+    },
+    {
+      "id": "warm_compress-11",
+      "start": 59.25,
+      "end": 70.83,
+      "en": "Wipe the upper lid margin from the inner corner outwards. Repeat with a fresh swab until clean.",
+      "ko": "위 눈꺼풀 가장자리를 안쪽에서 바깥쪽으로 닦습니다. 새 면봉으로 반복합니다.",
+      "ur": "اوپری پلک کا کنارہ اندر سے باہر کی طرف صاف کریں۔ تازہ گوج یا تیلی سے دہرائیں۔",
+      "ny": "Pukutani m'mphepete mwa chikope chakumtunda kuchokera mkati kupita kunja. Bwerezani ndi gauze kapena kathonje katsopano mpaka paukhondo."
+    },
+    {
+      "id": "warm_compress-12",
+      "start": 70.83,
+      "end": 76.43,
+      "en": "Massage the upper and lower lids and any lumps towards the lid margins.",
+      "ko": "위아래 눈꺼풀과 멍울을 눈꺼풀 가장자리 방향으로 마사지합니다.",
+      "ur": "دونوں پلکوں اور کسی بھی گانٹھ کو پلک کے کنارے کی طرف ملیں۔",
+      "ny": "Kenako sisitani zikope zonse ndi malo alionse otupa, molunjika m'mphepete mwa zikope."
+    },
+    {
+      "id": "warm_compress-13",
+      "start": 76.43,
+      "end": 79.83,
+      "en": "Repeat the massage three to four times.",
+      "ko": "마사지를 서너 번 반복합니다.",
+      "ur": "مالش تین سے چار بار دہرائیں۔",
+      "ny": "Bwerezani kusisita katatu kapena kanayi."
+    },
+    {
+      "id": "warm_compress-14",
+      "start": 79.83,
+      "end": 86.75,
+      "en": "Ask the patient and carer to practise and check their technique.",
+      "ko": "환자와 보호자가 직접 해 보도록 하고 방법을 확인합니다.",
+      "ur": "مریض اور دیکھ بھال کرنے والے سے خود کروا کر دیکھیں کہ وہ طریقہ درست کر رہے ہیں۔",
+      "ny": "Pemphani wodwala ndi womusamalira kuti ayesere. Onetsetsani kuti akuchita bwino."
+    }
+  ],
+  "videoTitleCues": [
+    {
+      "sourceText": "Preparation",
+      "translations": {
+        "ko": "준비",
+        "ur": "تیاری",
+        "ny": "Kukonzekera"
+      }
+    },
+    {
+      "sourceText": "Apply the compress",
+      "translations": {
+        "ko": "온찜질하기",
+        "ur": "گرم پٹی لگانا",
+        "ny": "Kuika nsalu yofunda"
+      }
+    },
+    {
+      "sourceText": "Clean the lower lid",
+      "translations": {
+        "ko": "아래 눈꺼풀 닦기",
+        "ur": "نچلی پلک کی صفائی",
+        "ny": "Kuyeretsa chikope chapansi"
+      }
+    },
+    {
+      "sourceText": "Clean the upper lid",
+      "translations": {
+        "ko": "위 눈꺼풀 닦기",
+        "ur": "اوپری پلک کی صفائی",
+        "ny": "Kuyeretsa chikope chakumtunda"
+      }
+    },
+    {
+      "sourceText": "Massage and practise",
+      "translations": {
+        "ko": "마사지와 실습",
+        "ur": "مالش اور مشق",
+        "ny": "Kusisita ndi kuyesera"
+      }
+    }
+  ],
+  "timedCues": {
+    "en": [
+      {
+        "id": "warm_compress-1",
+        "start": 0,
+        "end": 3.84,
+        "text": "This video shows how to apply a warm compress."
+      },
+      {
+        "id": "warm_compress-2",
+        "start": 3.84,
+        "end": 12.29,
+        "text": "Wash your hands and put on personal protective equipment."
+      },
+      {
+        "id": "warm_compress-3",
+        "start": 12.29,
+        "end": 15.69,
+        "text": "Prepare a clean cloth and a bowl of warm water."
+      },
+      {
+        "id": "warm_compress-4",
+        "start": 15.69,
+        "end": 18.77,
+        "text": "Explain the procedure and obtain consent."
+      },
+      {
+        "id": "warm_compress-5",
+        "start": 18.77,
+        "end": 23.97,
+        "text": "Soak the cloth, wring it out and place it over the closed eyes."
+      },
+      {
+        "id": "warm_compress-6",
+        "start": 23.97,
+        "end": 32.17,
+        "text": "Leave it for two to three minutes. Repeat four to five times."
+      },
+      {
+        "id": "warm_compress-7",
+        "start": 32.17,
+        "end": 36.57,
+        "text": "Clean the lid margins carefully, avoiding the cornea."
+      },
+      {
+        "id": "warm_compress-8",
+        "start": 36.57,
+        "end": 41.53,
+        "text": "Ask the patient to look up and gently pull the lower lid down."
+      },
+      {
+        "id": "warm_compress-9",
+        "start": 41.53,
+        "end": 50.13,
+        "text": "Wipe the lower lid margin from the inner corner outwards. Repeat with fresh gauze or a fresh bud until clean."
+      },
+      {
+        "id": "warm_compress-10",
+        "start": 50.13,
+        "end": 59.25,
+        "text": "Ask the patient to look down. Gently lift the upper lid skin with your thumb to turn the margin out."
+      },
+      {
+        "id": "warm_compress-11",
+        "start": 59.25,
+        "end": 70.83,
+        "text": "Wipe the upper lid margin from the inner corner outwards. Repeat with a fresh swab until clean."
+      },
+      {
+        "id": "warm_compress-12",
+        "start": 70.83,
+        "end": 76.43,
+        "text": "Massage the upper and lower lids and any lumps towards the lid margins."
+      },
+      {
+        "id": "warm_compress-13",
+        "start": 76.43,
+        "end": 79.83,
+        "text": "Repeat the massage three to four times."
+      },
+      {
+        "id": "warm_compress-14",
+        "start": 79.83,
+        "end": 86.75,
+        "text": "Ask the patient and carer to practise and check their technique."
+      }
+    ],
+    "ko": [
+      {
+        "id": "warm_compress-1",
+        "start": 0,
+        "end": 3.84,
+        "text": "온찜질하는 방법입니다."
+      },
+      {
+        "id": "warm_compress-2",
+        "start": 3.84,
+        "end": 12.29,
+        "text": "손을 씻고 개인 보호 장비를 착용합니다."
+      },
+      {
+        "id": "warm_compress-3",
+        "start": 12.29,
+        "end": 15.69,
+        "text": "깨끗한 천과 따뜻한 물이 담긴 그릇을 준비합니다."
+      },
+      {
+        "id": "warm_compress-4",
+        "start": 15.69,
+        "end": 18.77,
+        "text": "절차를 설명하고 동의를 구합니다."
+      },
+      {
+        "id": "warm_compress-5",
+        "start": 18.77,
+        "end": 23.97,
+        "text": "천을 물에 적셔 짠 뒤 감은 눈 위에 올립니다."
+      },
+      {
+        "id": "warm_compress-6",
+        "start": 23.97,
+        "end": 32.17,
+        "text": "이삼 분 동안 그대로 둡니다. 네다섯 번 반복합니다."
+      },
+      {
+        "id": "warm_compress-7",
+        "start": 32.17,
+        "end": 36.57,
+        "text": "각막에 닿지 않게 눈꺼풀 가장자리를 닦습니다."
+      },
+      {
+        "id": "warm_compress-8",
+        "start": 36.57,
+        "end": 41.53,
+        "text": "위를 보도록 하고 아래 눈꺼풀을 살짝 내립니다."
+      },
+      {
+        "id": "warm_compress-9",
+        "start": 41.53,
+        "end": 50.13,
+        "text": "아래 눈꺼풀 가장자리를 안쪽에서 바깥쪽으로 닦습니다. 새 거즈나 면봉으로 반복합니다."
+      },
+      {
+        "id": "warm_compress-10",
+        "start": 50.13,
+        "end": 59.25,
+        "text": "아래를 보도록 하고 엄지로 위 눈꺼풀 피부를 살짝 들어 가장자리가 밖을 향하게 합니다."
+      },
+      {
+        "id": "warm_compress-11",
+        "start": 59.25,
+        "end": 70.83,
+        "text": "위 눈꺼풀 가장자리를 안쪽에서 바깥쪽으로 닦습니다. 새 면봉으로 반복합니다."
+      },
+      {
+        "id": "warm_compress-12",
+        "start": 70.83,
+        "end": 76.43,
+        "text": "위아래 눈꺼풀과 멍울을 눈꺼풀 가장자리 방향으로 마사지합니다."
+      },
+      {
+        "id": "warm_compress-13",
+        "start": 76.43,
+        "end": 79.83,
+        "text": "마사지를 서너 번 반복합니다."
+      },
+      {
+        "id": "warm_compress-14",
+        "start": 79.83,
+        "end": 86.75,
+        "text": "환자와 보호자가 직접 해 보도록 하고 방법을 확인합니다."
+      }
+    ],
+    "ur": [
+      {
+        "id": "warm_compress-1",
+        "start": 0,
+        "end": 3.84,
+        "text": "یہ ویڈیو گرم پٹی لگانے کا طریقہ دکھاتی ہے۔"
+      },
+      {
+        "id": "warm_compress-2",
+        "start": 3.84,
+        "end": 12.29,
+        "text": "ہاتھ دھوئیں اور ذاتی حفاظتی سامان پہنیں۔"
+      },
+      {
+        "id": "warm_compress-3",
+        "start": 12.29,
+        "end": 15.69,
+        "text": "صاف کپڑا اور گرم پانی کا پیالہ تیار رکھیں۔"
+      },
+      {
+        "id": "warm_compress-4",
+        "start": 15.69,
+        "end": 18.77,
+        "text": "طریقہ سمجھائیں اور رضامندی لیں۔"
+      },
+      {
+        "id": "warm_compress-5",
+        "start": 18.77,
+        "end": 23.97,
+        "text": "کپڑا گرم پانی میں بھگو کر نچوڑیں اور بند آنکھوں پر رکھیں۔"
+      },
+      {
+        "id": "warm_compress-6",
+        "start": 23.97,
+        "end": 32.17,
+        "text": "دو سے تین منٹ رکھیں۔ یہ عمل چار سے پانچ بار دہرائیں۔"
+      },
+      {
+        "id": "warm_compress-7",
+        "start": 32.17,
+        "end": 36.57,
+        "text": "اب پلکوں کے کنارے صاف کریں۔ قرنیے کو چھونے سے بچیں۔"
+      },
+      {
+        "id": "warm_compress-8",
+        "start": 36.57,
+        "end": 41.53,
+        "text": "مریض کو اوپر دیکھنے کو کہیں اور نچلی پلک آہستہ سے نیچے کھینچیں۔"
+      },
+      {
+        "id": "warm_compress-9",
+        "start": 41.53,
+        "end": 50.13,
+        "text": "نچلی پلک کا کنارہ اندر سے باہر کی طرف صاف کریں۔ نیا گوج لے کر صفائی دہرائیں۔"
+      },
+      {
+        "id": "warm_compress-10",
+        "start": 50.13,
+        "end": 59.25,
+        "text": "مریض کو نیچے دیکھنے کو کہیں۔ انگوٹھے سے اوپری پلک کی جلد کو آہستہ دبا کر اوپر اٹھائیں۔"
+      },
+      {
+        "id": "warm_compress-11",
+        "start": 59.25,
+        "end": 70.83,
+        "text": "اوپری پلک کا کنارہ اندر سے باہر کی طرف صاف کریں۔ تازہ گوج یا تیلی سے دہرائیں۔"
+      },
+      {
+        "id": "warm_compress-12",
+        "start": 70.83,
+        "end": 76.43,
+        "text": "دونوں پلکوں اور کسی بھی گانٹھ کو پلک کے کنارے کی طرف ملیں۔"
+      },
+      {
+        "id": "warm_compress-13",
+        "start": 76.43,
+        "end": 79.83,
+        "text": "مالش تین سے چار بار دہرائیں۔"
+      },
+      {
+        "id": "warm_compress-14",
+        "start": 79.83,
+        "end": 86.75,
+        "text": "مریض اور دیکھ بھال کرنے والے سے خود کروا کر دیکھیں کہ وہ طریقہ درست کر رہے ہیں۔"
+      }
+    ],
+    "ny": [
+      {
+        "id": "warm_compress-1",
+        "start": 0,
+        "end": 3.84,
+        "text": "Vidiyoyi ikusonyeza mmene mungayikire nsalu yofunda pa maso."
+      },
+      {
+        "id": "warm_compress-2",
+        "start": 3.84,
+        "end": 12.29,
+        "text": "Sambani m'manja ndi kuvala zipangizo zodzitetezera."
+      },
+      {
+        "id": "warm_compress-3",
+        "start": 12.29,
+        "end": 15.69,
+        "text": "Konzani nsalu yoyera ndi mbale ya madzi ofunda."
+      },
+      {
+        "id": "warm_compress-4",
+        "start": 15.69,
+        "end": 18.77,
+        "text": "Fotokozerani wodwala zimene muchite ndipo pemphani chilolezo."
+      },
+      {
+        "id": "warm_compress-5",
+        "start": 18.77,
+        "end": 23.97,
+        "text": "Viikani nsaluyo m'madzi ofunda, ifinyeni, kenako iyikeni pa maso otsekedwa."
+      },
+      {
+        "id": "warm_compress-6",
+        "start": 23.97,
+        "end": 32.17,
+        "text": "Isiyeni kwa mphindi ziwiri kapena zitatu. Bwerezani kanayi kapena kasanu."
+      },
+      {
+        "id": "warm_compress-7",
+        "start": 32.17,
+        "end": 36.57,
+        "text": "Kenako yeretsani m'mphepete mwa zikope. Musakhudze cornea."
+      },
+      {
+        "id": "warm_compress-8",
+        "start": 36.57,
+        "end": 41.53,
+        "text": "Pemphani wodwala kuti ayang'ane mmwamba ndipo kokani chikope chapansi mofatsa."
+      },
+      {
+        "id": "warm_compress-9",
+        "start": 41.53,
+        "end": 50.13,
+        "text": "Pukutani m'mphepete mwa chikope chapansi kuchokera mkati kupita kunja. Bwerezani ndi gauze kapena kathonje katsopano mpaka paukhondo."
+      },
+      {
+        "id": "warm_compress-10",
+        "start": 50.13,
+        "end": 59.25,
+        "text": "Pemphani wodwala kuti ayang'ane pansi. Kanikizani ndi kukweza khungu la chikope chakumtunda mofatsa ndi chala chachikulu."
+      },
+      {
+        "id": "warm_compress-11",
+        "start": 59.25,
+        "end": 70.83,
+        "text": "Pukutani m'mphepete mwa chikope chakumtunda kuchokera mkati kupita kunja. Bwerezani ndi gauze kapena kathonje katsopano mpaka paukhondo."
+      },
+      {
+        "id": "warm_compress-12",
+        "start": 70.83,
+        "end": 76.43,
+        "text": "Kenako sisitani zikope zonse ndi malo alionse otupa, molunjika m'mphepete mwa zikope."
+      },
+      {
+        "id": "warm_compress-13",
+        "start": 76.43,
+        "end": 79.83,
+        "text": "Bwerezani kusisita katatu kapena kanayi."
+      },
+      {
+        "id": "warm_compress-14",
+        "start": 79.83,
+        "end": 86.75,
+        "text": "Pemphani wodwala ndi womusamalira kuti ayesere. Onetsetsani kuti akuchita bwino."
+      }
+    ]
+  }
+}

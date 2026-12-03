@@ -1,0 +1,674 @@
+{
+  "schemaVersion": 1,
+  "title": "Irrigate an Eye",
+  "sourceVideo": "/videos/Workshop/PEC/3.Irrigateaneye_720p.mp4",
+  "sourceStart": 5.1,
+  "durationSeconds": 110.9,
+  "defaultLanguage": "en",
+  "languages": {
+    "en": {
+      "label": "English",
+      "voice": "Original PEC English narration"
+    },
+    "ko": {
+      "label": "한국어",
+      "voice": "Microsoft Heami Desktop"
+    },
+    "ur": {
+      "label": "اردو",
+      "voice": "Original PEC Urdu dub"
+    },
+    "ny": {
+      "label": "Chichewa",
+      "voice": "Original PEC Chichewa dub (MMS)"
+    }
+  },
+  "cues": [
+    {
+      "id": "irrigate_eye-1",
+      "start": 0,
+      "end": 5.12,
+      "en": "This video shows how to irrigate an eye after chemical injury.",
+      "ko": "화학 물질에 노출된 눈을 세척하는 방법입니다.",
+      "ur": "یہ ویڈیو آنکھ دھونے کا طریقہ دکھاتی ہے۔",
+      "ny": "Vidiyoyi ikusonyeza mmene mungatsukire diso ndi madzi."
+    },
+    {
+      "id": "irrigate_eye-2",
+      "start": 5.12,
+      "end": 10.24,
+      "en": "Irrigate a chemical injury as soon as possible. Work quickly and carefully.",
+      "ko": "화학 손상을 입으면 즉시 세척합니다. 신속하고 주의 깊게 진행합니다.",
+      "ur": "کیمیائی چوٹ میں جتنی جلد ہو سکے آنکھ دھوئیں۔ تیزی سے مگر احتیاط کے ساتھ کام کریں۔",
+      "ny": "Diso likavulala ndi mankhwala, litsukeni mwamsanga. Chitani mofulumira komanso mosamala."
+    },
+    {
+      "id": "irrigate_eye-3",
+      "start": 10.24,
+      "end": 13.96,
+      "en": "Respect the patient, wash your hands and put on protective equipment.",
+      "ko": "환자를 배려하고 손을 씻은 뒤 보호 장비를 착용합니다.",
+      "ur": "مریض کا خیال رکھیں۔ ہاتھ دھوئیں اور ذاتی حفاظتی سامان پہنیں۔",
+      "ny": "Samalani wodwalayo. Sambani m'manja ndi kuvala zipangizo zodzitetezera."
+    },
+    {
+      "id": "irrigate_eye-4",
+      "start": 13.96,
+      "end": 21.84,
+      "en": "Prepare local anaesthetic drops, pH paper, a speculum, towel, bowl, cotton buds and a jug.",
+      "ko": "점안 마취제, 산도 시험지, 개검기, 수건, 그릇, 면봉과 물통을 준비합니다.",
+      "ur": "مقامی بے حسی کے قطرے، پی ایچ کاغذ، پلک کھولنے کا آلہ، تولیہ، پیالہ، روئی کی تیلی اور جگ لیں۔",
+      "ny": "Konzani madontho ochotsa ululu m'diso, pepala loyezera pH, chotsegulira zikope, thaulo, mbale, kathonje ndi jugi."
+    },
+    {
+      "id": "irrigate_eye-5",
+      "start": 21.84,
+      "end": 28,
+      "en": "Prepare a syringe, giving set and clean irrigating fluid.",
+      "ko": "주사기와 수액 세트, 깨끗한 세척액을 준비합니다.",
+      "ur": "سرنج، محلول پہنچانے کی نلکی اور دھونے کا صاف محلول بھی تیار کریں۔",
+      "ny": "Konzaninso sirinji, chubu choyendetsera madzi ndi madzi oyera otsukira diso."
+    },
+    {
+      "id": "irrigate_eye-6",
+      "start": 28,
+      "end": 32.16,
+      "en": "Explain the procedure and obtain consent. Lie the patient down or help them lean back.",
+      "ko": "설명하고 동의를 구한 뒤 환자를 눕히거나 뒤로 기대게 합니다.",
+      "ur": "طریقہ سمجھا کر رضامندی لیں۔ مریض کو لٹائیں یا کرسی پر پیچھے ٹکائیں۔",
+      "ny": "Fotokozani zimene muchite ndi kupempha chilolezo. Mugoneke wodwala kapena mumutsamiritsire pampando."
+    },
+    {
+      "id": "irrigate_eye-7",
+      "start": 32.16,
+      "end": 38.3,
+      "en": "Tilt the head towards the affected eye and place a towel and bowl to collect the fluid.",
+      "ko": "머리를 다친 눈 쪽으로 기울이고 수건과 그릇으로 세척액을 받습니다.",
+      "ur": "سر متاثرہ آنکھ کی طرف جھکائیں۔ بہنے والا پانی لینے کے لیے تولیہ اور پیالہ رکھیں۔",
+      "ny": "Pendeketsani mutu kumbali ya diso lovulala. Ikani thaulo ndi mbale yolandira madzi otuluka."
+    },
+    {
+      "id": "irrigate_eye-8",
+      "start": 38.3,
+      "end": 45.48,
+      "en": "Instil local anaesthetic drops and remove any contact lenses.",
+      "ko": "점안 마취제를 넣고 착용한 콘택트렌즈를 제거합니다.",
+      "ur": "آنکھ میں بے حسی کے قطرے ڈالیں۔ کانٹیکٹ لینس نکال دیں۔",
+      "ny": "Ikani madontho ochotsa ululu m'diso. Chotsani magalasi ovala m'diso ngati alipo."
+    },
+    {
+      "id": "irrigate_eye-9",
+      "start": 45.48,
+      "end": 50.76,
+      "en": "Hold the lids open and pour fluid from close range with a jug or giving set.",
+      "ko": "눈꺼풀을 벌리고 가까운 거리에서 물통이나 수액 세트로 세척액을 흘립니다.",
+      "ur": "انگلیوں سے پلکیں کھولیں اور قریب سے جگ یا نلکی کے ذریعے محلول ڈالیں۔",
+      "ny": "Tsegulani zikope ndi zala. Thirani madzi kuchokera pafupi pogwiritsa ntchito jugi kapena chubu."
+    },
+    {
+      "id": "irrigate_eye-10",
+      "start": 50.76,
+      "end": 57.6,
+      "en": "A speculum can hold the lids open while you irrigate with a large syringe.",
+      "ko": "개검기로 눈꺼풀을 벌린 채 큰 주사기로 세척할 수도 있습니다.",
+      "ur": "پلک کھولنے کے آلے سے بھی آنکھ کھلی رکھ سکتے ہیں۔ بڑی سرنج سے محلول ڈالیں۔",
+      "ny": "Mungagwiritsenso ntchito chotsegulira zikope kuti diso likhale lotseguka, kenako litsukeni ndi sirinji yaikulu."
+    },
+    {
+      "id": "irrigate_eye-11",
+      "start": 57.6,
+      "end": 62.82,
+      "en": "Ask the patient to look in different directions and irrigate the lower fornix.",
+      "ko": "여러 방향을 보게 하면서 아래 결막낭을 세척합니다.",
+      "ur": "مریض سے مختلف سمتوں میں دیکھنے کو کہیں۔ نچلی پلک کے اندرونی حصے کو خوب دھوئیں۔",
+      "ny": "Pemphani wodwala kuyang'ana mbali zosiyanasiyana. Tsukani bwino mkati mwa chikope chapansi."
+    },
+    {
+      "id": "irrigate_eye-12",
+      "start": 62.82,
+      "end": 69.44,
+      "en": "Irrigate beneath the upper lid too. Remove any remaining particles with a cotton bud.",
+      "ko": "위 눈꺼풀 안쪽도 세척하고 남은 이물질은 면봉으로 제거합니다.",
+      "ur": "اوپری پلک کے نیچے بھی دھوئیں تاکہ ذرات نکل جائیں۔ باقی ذرات روئی والی تیلی سے نکالیں۔",
+      "ny": "Tsukaninso mkati mwa chikope chakumtunda kuti muchotse tinthu. Chotsani zotsalazo ndi kathonje."
+    },
+    {
+      "id": "irrigate_eye-13",
+      "start": 69.44,
+      "end": 76.84,
+      "en": "Continue irrigation for at least 15 to 30 minutes as demonstrated.",
+      "ko": "영상에서처럼 적어도 십오 분에서 삼십 분 동안 세척합니다.",
+      "ur": "دھلائی کم از کم پندرہ سے تیس منٹ تک جاری رکھیں۔",
+      "ny": "Pitirizani kutsuka kwa mphindi zosachepera khumi ndi zisanu mpaka makumi atatu."
+    },
+    {
+      "id": "irrigate_eye-14",
+      "start": 76.84,
+      "end": 81.76,
+      "en": "If pH paper is available, check that the pH is neutral before stopping.",
+      "ko": "산도 시험지가 있으면 중성이 되었는지 확인한 후 세척을 마칩니다.",
+      "ur": "اگر پی ایچ کاغذ ہو تو پی ایچ غیر جانبدار ہونے پر رکیں۔",
+      "ny": "Ngati muli ndi pepala loyezera pH, imani pH ikafika pa mlingo wapakati."
+    },
+    {
+      "id": "irrigate_eye-15",
+      "start": 81.76,
+      "end": 87.96,
+      "en": "Examine the eye closely after irrigation. The Arclight anterior segment loupe can help.",
+      "ko": "세척 후 눈을 자세히 검사합니다. 아크라이트 전안부 확대경을 사용할 수 있습니다.",
+      "ur": "دھلائی کے بعد آنکھ قریب سے دیکھیں۔ آرک لائٹ کا عدسہ استعمال کر سکتے ہیں۔",
+      "ny": "Mukamaliza, yang'anani diso pafupi. Mungagwiritse ntchito galasi lokulitsa la Arclight."
+    },
+    {
+      "id": "irrigate_eye-16",
+      "start": 87.96,
+      "end": 96,
+      "en": "Look for serious injury, including blanched vessels or a hazy cornea.",
+      "ko": "혈관이 하얗게 보이거나 각막이 혼탁해지는 등 심한 손상 징후를 확인합니다.",
+      "ur": "سنگین چوٹ کی علامات دیکھیں، مثلاً خون کی نالیوں کا سفید پڑنا یا قرنیے کی دھندلاہٹ۔",
+      "ny": "Yang'anani zizindikiro za kuvulala koopsa, monga mitsempha yoyera kapena cornea ya chifunga."
+    },
+    {
+      "id": "irrigate_eye-17",
+      "start": 96,
+      "end": 103,
+      "en": "Apply fluorescein and examine with blue light for corneal epithelial loss.",
+      "ko": "플루오레세인을 넣고 청색광으로 각막 상피 결손을 확인합니다.",
+      "ur": "فلوریسین ڈال کر آرک لائٹ کی نیلی روشنی میں قرنیے کی سطح کا نقصان دیکھیں۔",
+      "ny": "Ikani fluorescein ndipo yang'anani ndi kuwala kwabuluu kwa Arclight kuti muone ngati pamwamba pa cornea pawonongeka."
+    },
+    {
+      "id": "irrigate_eye-18",
+      "start": 103,
+      "end": 110.9,
+      "en": "Refer to an eye specialist if any of these signs are present.",
+      "ko": "이런 소견이 있으면 안과 전문의에게 의뢰합니다.",
+      "ur": "ان میں سے کوئی علامت ہو تو مریض کو ماہر امراض چشم کے پاس بھیجیں۔",
+      "ny": "Mukaona chimodzi mwa zizindikirozi, tumizani wodwalayo kwa katswiri wa maso."
+    }
+  ],
+  "videoTitleCues": [
+    {
+      "sourceText": "Preparation",
+      "translations": {
+        "ko": "준비",
+        "ur": "تیاری",
+        "ny": "Kukonzekera"
+      }
+    },
+    {
+      "sourceText": "Position the patient",
+      "translations": {
+        "ko": "환자 자세 잡기",
+        "ur": "مریض کی پوزیشن",
+        "ny": "Kukhazikitsa wodwala"
+      }
+    },
+    {
+      "sourceText": "Irrigate the eye",
+      "translations": {
+        "ko": "눈 세척하기",
+        "ur": "آنکھ دھونا",
+        "ny": "Kutsuka diso"
+      }
+    },
+    {
+      "sourceText": "Check the endpoint",
+      "translations": {
+        "ko": "세척 종료 시점 확인",
+        "ur": "دھلائی مکمل ہونے کی جانچ",
+        "ny": "Kuona nthawi yomaliza kutsuka"
+      }
+    },
+    {
+      "sourceText": "Examine and refer",
+      "translations": {
+        "ko": "검사와 의뢰",
+        "ur": "معائنہ اور ریفرل",
+        "ny": "Kuunika ndi kutumiza kwa katswiri"
+      }
+    }
+  ],
+  "timedCues": {
+    "en": [
+      {
+        "id": "irrigate_eye-1",
+        "start": 0,
+        "end": 5.12,
+        "text": "This video shows how to irrigate an eye after chemical injury."
+      },
+      {
+        "id": "irrigate_eye-2",
+        "start": 5.12,
+        "end": 10.24,
+        "text": "Irrigate a chemical injury as soon as possible. Work quickly and carefully."
+      },
+      {
+        "id": "irrigate_eye-3",
+        "start": 10.24,
+        "end": 13.96,
+        "text": "Respect the patient, wash your hands and put on protective equipment."
+      },
+      {
+        "id": "irrigate_eye-4",
+        "start": 13.96,
+        "end": 21.84,
+        "text": "Prepare local anaesthetic drops, pH paper, a speculum, towel, bowl, cotton buds and a jug."
+      },
+      {
+        "id": "irrigate_eye-5",
+        "start": 21.84,
+        "end": 28,
+        "text": "Prepare a syringe, giving set and clean irrigating fluid."
+      },
+      {
+        "id": "irrigate_eye-6",
+        "start": 28,
+        "end": 32.16,
+        "text": "Explain the procedure and obtain consent. Lie the patient down or help them lean back."
+      },
+      {
+        "id": "irrigate_eye-7",
+        "start": 32.16,
+        "end": 38.3,
+        "text": "Tilt the head towards the affected eye and place a towel and bowl to collect the fluid."
+      },
+      {
+        "id": "irrigate_eye-8",
+        "start": 38.3,
+        "end": 45.48,
+        "text": "Instil local anaesthetic drops and remove any contact lenses."
+      },
+      {
+        "id": "irrigate_eye-9",
+        "start": 45.48,
+        "end": 50.76,
+        "text": "Hold the lids open and pour fluid from close range with a jug or giving set."
+      },
+      {
+        "id": "irrigate_eye-10",
+        "start": 50.76,
+        "end": 57.6,
+        "text": "A speculum can hold the lids open while you irrigate with a large syringe."
+      },
+      {
+        "id": "irrigate_eye-11",
+        "start": 57.6,
+        "end": 62.82,
+        "text": "Ask the patient to look in different directions and irrigate the lower fornix."
+      },
+      {
+        "id": "irrigate_eye-12",
+        "start": 62.82,
+        "end": 69.44,
+        "text": "Irrigate beneath the upper lid too. Remove any remaining particles with a cotton bud."
+      },
+      {
+        "id": "irrigate_eye-13",
+        "start": 69.44,
+        "end": 76.84,
+        "text": "Continue irrigation for at least 15 to 30 minutes as demonstrated."
+      },
+      {
+        "id": "irrigate_eye-14",
+        "start": 76.84,
+        "end": 81.76,
+        "text": "If pH paper is available, check that the pH is neutral before stopping."
+      },
+      {
+        "id": "irrigate_eye-15",
+        "start": 81.76,
+        "end": 87.96,
+        "text": "Examine the eye closely after irrigation. The Arclight anterior segment loupe can help."
+      },
+      {
+        "id": "irrigate_eye-16",
+        "start": 87.96,
+        "end": 96,
+        "text": "Look for serious injury, including blanched vessels or a hazy cornea."
+      },
+      {
+        "id": "irrigate_eye-17",
+        "start": 96,
+        "end": 103,
+        "text": "Apply fluorescein and examine with blue light for corneal epithelial loss."
+      },
+      {
+        "id": "irrigate_eye-18",
+        "start": 103,
+        "end": 110.9,
+        "text": "Refer to an eye specialist if any of these signs are present."
+      }
+    ],
+    "ko": [
+      {
+        "id": "irrigate_eye-1",
+        "start": 0,
+        "end": 5.12,
+        "text": "화학 물질에 노출된 눈을 세척하는 방법입니다."
+      },
+      {
+        "id": "irrigate_eye-2",
+        "start": 5.12,
+        "end": 10.24,
+        "text": "화학 손상을 입으면 즉시 세척합니다. 신속하고 주의 깊게 진행합니다."
+      },
+      {
+        "id": "irrigate_eye-3",
+        "start": 10.24,
+        "end": 13.96,
+        "text": "환자를 배려하고 손을 씻은 뒤 보호 장비를 착용합니다."
+      },
+      {
+        "id": "irrigate_eye-4",
+        "start": 13.96,
+        "end": 21.84,
+        "text": "점안 마취제, 산도 시험지, 개검기, 수건, 그릇, 면봉과 물통을 준비합니다."
+      },
+      {
+        "id": "irrigate_eye-5",
+        "start": 21.84,
+        "end": 28,
+        "text": "주사기와 수액 세트, 깨끗한 세척액을 준비합니다."
+      },
+      {
+        "id": "irrigate_eye-6",
+        "start": 28,
+        "end": 32.16,
+        "text": "설명하고 동의를 구한 뒤 환자를 눕히거나 뒤로 기대게 합니다."
+      },
+      {
+        "id": "irrigate_eye-7",
+        "start": 32.16,
+        "end": 38.3,
+        "text": "머리를 다친 눈 쪽으로 기울이고 수건과 그릇으로 세척액을 받습니다."
+      },
+      {
+        "id": "irrigate_eye-8",
+        "start": 38.3,
+        "end": 45.48,
+        "text": "점안 마취제를 넣고 착용한 콘택트렌즈를 제거합니다."
+      },
+      {
+        "id": "irrigate_eye-9",
+        "start": 45.48,
+        "end": 50.76,
+        "text": "눈꺼풀을 벌리고 가까운 거리에서 물통이나 수액 세트로 세척액을 흘립니다."
+      },
+      {
+        "id": "irrigate_eye-10",
+        "start": 50.76,
+        "end": 57.6,
+        "text": "개검기로 눈꺼풀을 벌린 채 큰 주사기로 세척할 수도 있습니다."
+      },
+      {
+        "id": "irrigate_eye-11",
+        "start": 57.6,
+        "end": 62.82,
+        "text": "여러 방향을 보게 하면서 아래 결막낭을 세척합니다."
+      },
+      {
+        "id": "irrigate_eye-12",
+        "start": 62.82,
+        "end": 69.44,
+        "text": "위 눈꺼풀 안쪽도 세척하고 남은 이물질은 면봉으로 제거합니다."
+      },
+      {
+        "id": "irrigate_eye-13",
+        "start": 69.44,
+        "end": 76.84,
+        "text": "영상에서처럼 적어도 십오 분에서 삼십 분 동안 세척합니다."
+      },
+      {
+        "id": "irrigate_eye-14",
+        "start": 76.84,
+        "end": 81.76,
+        "text": "산도 시험지가 있으면 중성이 되었는지 확인한 후 세척을 마칩니다."
+      },
+      {
+        "id": "irrigate_eye-15",
+        "start": 81.76,
+        "end": 87.96,
+        "text": "세척 후 눈을 자세히 검사합니다. 아크라이트 전안부 확대경을 사용할 수 있습니다."
+      },
+      {
+        "id": "irrigate_eye-16",
+        "start": 87.96,
+        "end": 96,
+        "text": "혈관이 하얗게 보이거나 각막이 혼탁해지는 등 심한 손상 징후를 확인합니다."
+      },
+      {
+        "id": "irrigate_eye-17",
+        "start": 96,
+        "end": 103,
+        "text": "플루오레세인을 넣고 청색광으로 각막 상피 결손을 확인합니다."
+      },
+      {
+        "id": "irrigate_eye-18",
+        "start": 103,
+        "end": 110.9,
+        "text": "이런 소견이 있으면 안과 전문의에게 의뢰합니다."
+      }
+    ],
+    "ur": [
+      {
+        "id": "irrigate_eye-1",
+        "start": 0,
+        "end": 5.12,
+        "text": "یہ ویڈیو آنکھ دھونے کا طریقہ دکھاتی ہے۔"
+      },
+      {
+        "id": "irrigate_eye-2",
+        "start": 5.12,
+        "end": 10.24,
+        "text": "کیمیائی چوٹ میں جتنی جلد ہو سکے آنکھ دھوئیں۔ تیزی سے مگر احتیاط کے ساتھ کام کریں۔"
+      },
+      {
+        "id": "irrigate_eye-3",
+        "start": 10.24,
+        "end": 13.96,
+        "text": "مریض کا خیال رکھیں۔ ہاتھ دھوئیں اور ذاتی حفاظتی سامان پہنیں۔"
+      },
+      {
+        "id": "irrigate_eye-4",
+        "start": 13.96,
+        "end": 21.84,
+        "text": "مقامی بے حسی کے قطرے، پی ایچ کاغذ، پلک کھولنے کا آلہ، تولیہ، پیالہ، روئی کی تیلی اور جگ لیں۔"
+      },
+      {
+        "id": "irrigate_eye-5",
+        "start": 21.84,
+        "end": 28,
+        "text": "سرنج، محلول پہنچانے کی نلکی اور دھونے کا صاف محلول بھی تیار کریں۔"
+      },
+      {
+        "id": "irrigate_eye-6",
+        "start": 28,
+        "end": 32.16,
+        "text": "طریقہ سمجھا کر رضامندی لیں۔ مریض کو لٹائیں یا کرسی پر پیچھے ٹکائیں۔"
+      },
+      {
+        "id": "irrigate_eye-7",
+        "start": 32.16,
+        "end": 38.3,
+        "text": "سر متاثرہ آنکھ کی طرف جھکائیں۔ بہنے والا پانی لینے کے لیے تولیہ اور پیالہ رکھیں۔"
+      },
+      {
+        "id": "irrigate_eye-8",
+        "start": 38.3,
+        "end": 45.48,
+        "text": "آنکھ میں بے حسی کے قطرے ڈالیں۔ کانٹیکٹ لینس نکال دیں۔"
+      },
+      {
+        "id": "irrigate_eye-9",
+        "start": 45.48,
+        "end": 50.76,
+        "text": "انگلیوں سے پلکیں کھولیں اور قریب سے جگ یا نلکی کے ذریعے محلول ڈالیں۔"
+      },
+      {
+        "id": "irrigate_eye-10",
+        "start": 50.76,
+        "end": 57.6,
+        "text": "پلک کھولنے کے آلے سے بھی آنکھ کھلی رکھ سکتے ہیں۔ بڑی سرنج سے محلول ڈالیں۔"
+      },
+      {
+        "id": "irrigate_eye-11",
+        "start": 57.6,
+        "end": 62.82,
+        "text": "مریض سے مختلف سمتوں میں دیکھنے کو کہیں۔ نچلی پلک کے اندرونی حصے کو خوب دھوئیں۔"
+      },
+      {
+        "id": "irrigate_eye-12",
+        "start": 62.82,
+        "end": 69.44,
+        "text": "اوپری پلک کے نیچے بھی دھوئیں تاکہ ذرات نکل جائیں۔ باقی ذرات روئی والی تیلی سے نکالیں۔"
+      },
+      {
+        "id": "irrigate_eye-13",
+        "start": 69.44,
+        "end": 76.84,
+        "text": "دھلائی کم از کم پندرہ سے تیس منٹ تک جاری رکھیں۔"
+      },
+      {
+        "id": "irrigate_eye-14",
+        "start": 76.84,
+        "end": 81.76,
+        "text": "اگر پی ایچ کاغذ ہو تو پی ایچ غیر جانبدار ہونے پر رکیں۔"
+      },
+      {
+        "id": "irrigate_eye-15",
+        "start": 81.76,
+        "end": 87.96,
+        "text": "دھلائی کے بعد آنکھ قریب سے دیکھیں۔ آرک لائٹ کا عدسہ استعمال کر سکتے ہیں۔"
+      },
+      {
+        "id": "irrigate_eye-16",
+        "start": 87.96,
+        "end": 96,
+        "text": "سنگین چوٹ کی علامات دیکھیں، مثلاً خون کی نالیوں کا سفید پڑنا یا قرنیے کی دھندلاہٹ۔"
+      },
+      {
+        "id": "irrigate_eye-17",
+        "start": 96,
+        "end": 103,
+        "text": "فلوریسین ڈال کر آرک لائٹ کی نیلی روشنی میں قرنیے کی سطح کا نقصان دیکھیں۔"
+      },
+      {
+        "id": "irrigate_eye-18",
+        "start": 103,
+        "end": 110.9,
+        "text": "ان میں سے کوئی علامت ہو تو مریض کو ماہر امراض چشم کے پاس بھیجیں۔"
+      }
+    ],
+    "ny": [
+      {
+        "id": "irrigate_eye-1",
+        "start": 0,
+        "end": 5.12,
+        "text": "Vidiyoyi ikusonyeza mmene mungatsukire diso ndi madzi."
+      },
+      {
+        "id": "irrigate_eye-2",
+        "start": 5.12,
+        "end": 10.24,
+        "text": "Diso likavulala ndi mankhwala, litsukeni mwamsanga. Chitani mofulumira komanso mosamala."
+      },
+      {
+        "id": "irrigate_eye-3",
+        "start": 10.24,
+        "end": 13.96,
+        "text": "Samalani wodwalayo. Sambani m'manja ndi kuvala zipangizo zodzitetezera."
+      },
+      {
+        "id": "irrigate_eye-4",
+        "start": 13.96,
+        "end": 21.84,
+        "text": "Konzani madontho ochotsa ululu m'diso, pepala loyezera pH, chotsegulira zikope, thaulo, mbale, kathonje ndi jugi."
+      },
+      {
+        "id": "irrigate_eye-5",
+        "start": 21.84,
+        "end": 28,
+        "text": "Konzaninso sirinji, chubu choyendetsera madzi ndi madzi oyera otsukira diso."
+      },
+      {
+        "id": "irrigate_eye-6",
+        "start": 28,
+        "end": 32.16,
+        "text": "Fotokozani zimene muchite ndi kupempha chilolezo. Mugoneke wodwala kapena mumutsamiritsire pampando."
+      },
+      {
+        "id": "irrigate_eye-7",
+        "start": 32.16,
+        "end": 38.3,
+        "text": "Pendeketsani mutu kumbali ya diso lovulala. Ikani thaulo ndi mbale yolandira madzi otuluka."
+      },
+      {
+        "id": "irrigate_eye-8",
+        "start": 38.3,
+        "end": 45.48,
+        "text": "Ikani madontho ochotsa ululu m'diso. Chotsani magalasi ovala m'diso ngati alipo."
+      },
+      {
+        "id": "irrigate_eye-9",
+        "start": 45.48,
+        "end": 50.76,
+        "text": "Tsegulani zikope ndi zala. Thirani madzi kuchokera pafupi pogwiritsa ntchito jugi kapena chubu."
+      },
+      {
+        "id": "irrigate_eye-10",
+        "start": 50.76,
+        "end": 57.6,
+        "text": "Mungagwiritsenso ntchito chotsegulira zikope kuti diso likhale lotseguka, kenako litsukeni ndi sirinji yaikulu."
+      },
+      {
+        "id": "irrigate_eye-11",
+        "start": 57.6,
+        "end": 62.82,
+        "text": "Pemphani wodwala kuyang'ana mbali zosiyanasiyana. Tsukani bwino mkati mwa chikope chapansi."
+      },
+      {
+        "id": "irrigate_eye-12",
+        "start": 62.82,
+        "end": 69.44,
+        "text": "Tsukaninso mkati mwa chikope chakumtunda kuti muchotse tinthu. Chotsani zotsalazo ndi kathonje."
+      },
+      {
+        "id": "irrigate_eye-13",
+        "start": 69.44,
+        "end": 76.84,
+        "text": "Pitirizani kutsuka kwa mphindi zosachepera khumi ndi zisanu mpaka makumi atatu."
+      },
+      {
+        "id": "irrigate_eye-14",
+        "start": 76.84,
+        "end": 81.76,
+        "text": "Ngati muli ndi pepala loyezera pH, imani pH ikafika pa mlingo wapakati."
+      },
+      {
+        "id": "irrigate_eye-15",
+        "start": 81.76,
+        "end": 87.96,
+        "text": "Mukamaliza, yang'anani diso pafupi. Mungagwiritse ntchito galasi lokulitsa la Arclight."
+      },
+      {
+        "id": "irrigate_eye-16",
+        "start": 87.96,
+        "end": 96,
+        "text": "Yang'anani zizindikiro za kuvulala koopsa, monga mitsempha yoyera kapena cornea ya chifunga."
+      },
+      {
+        "id": "irrigate_eye-17",
+        "start": 96,
+        "end": 103,
+        "text": "Ikani fluorescein ndipo yang'anani ndi kuwala kwabuluu kwa Arclight kuti muone ngati pamwamba pa cornea pawonongeka."
+      },
+      {
+        "id": "irrigate_eye-18",
+        "start": 103,
+        "end": 110.9,
+        "text": "Mukaona chimodzi mwa zizindikirozi, tumizani wodwalayo kwa katswiri wa maso."
+      }
+    ]
+  }
+}

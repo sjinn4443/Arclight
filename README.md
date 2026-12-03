@@ -1,5 +1,8 @@
 # Arclight App
 
+To build an illustrated lesson below an existing real-life procedure video,
+follow the [video-to-scrolly authoring guide](./docs/real-life-video-to-scrolly.md).
+
 The desktop dashboard opens the introduction through **Take a quick tour**.
 
 Arclight is a media-rich, offline-capable (PWA) educational web application for clinical learning (ophthalmology + otoscopy).

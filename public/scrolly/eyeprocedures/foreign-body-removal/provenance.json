@@ -1,0 +1,201 @@
+{
+  "sourceVideo": "/videos/Workshop/PEC/4.ForeignBodyRemoval_720p.mp4",
+  "sourceStart": 6.51,
+  "sourceHashes": {
+    "videos/Workshop/PEC/4.ForeignBodyRemoval_720p.mp4": "6fabfd6667428e2f484ead05d2fdb434197491d9c2dbdee9b0eeacbf352c33b6",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-base.webp": "e23272fce92dc9e249e2b7824651469f0dff2987a27c888eaef941415cd29b31",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-left-eye.webp": "bb785fee605cd284dbae4a7b4d582a2fe6250f4ba3b08c676d25633f1d51553a",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-right-eye.webp": "7dd4a0409f6f2a47021af3c75e51ee761a0efb2034d9087aa24c76ac4d0a7ecc",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-nose.webp": "ea09d9f9c10c7d800d98a3748c48576c62381e115ebccc5cd567da18847a03fe",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-seated.webp": "67f57900eb62f8010113059c3f4a837ada62382ef1aed5a81efb24bba9f202da",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/examiner.webp": "f0a7c6cd834a5bf9ce2f55189105534695e495533b0a50781fbffb6b27ccec74",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/examiner-arm.webp": "44e8f928f19ef1302a6b3e12ee832865351f8b1033d488df8e0b9938c8488dec",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/applied-shield.webp": "445e38c2e0dad201a1fc38a4cb352e3eae520a9a5ecd5eff3ed7a70a05d7d7cc",
+    "images/pdf/Workshop/CoreExamination/front-of-eye-book/eversion-1-hd.webp": "352474b427b4a140df410054b3fd98d4a5915b3123a4f639e1d3a8cb877b3333",
+    "images/pdf/Workshop/CoreExamination/front-of-eye-book/eversion-2-hd.webp": "94117d4b0451289dd5198bee355ce9f9d77c1b2ad1f8356a314c5392883c8b83",
+    "images/pdf/Workshop/CoreExamination/front-of-eye-book/eversion-3-hd.webp": "4e8d86fc9598333a6fcae4ea8ff8398495a470c8464bd26eea991a01d438cd7c",
+    "images/pdf/Workshop/CoreExamination/front-of-eye-book/eversion-4-hd.webp": "7e86f3875af300537bc78052eed2d994974348b53776fc4a57ec61a5e8e38c70"
+  },
+  "stages": [
+    {
+      "title": "Preparation",
+      "sourceStart": 6.51,
+      "sourceEnd": 10.61,
+      "art": ["budLift"]
+    },
+    {
+      "title": "Preparation",
+      "sourceStart": 10.61,
+      "sourceEnd": 17.79,
+      "art": ["foreignKit"]
+    },
+    {
+      "title": "Preparation",
+      "sourceStart": 17.79,
+      "sourceEnd": 22.51,
+      "art": ["consent"]
+    },
+    {
+      "title": "Position the patient",
+      "sourceStart": 22.51,
+      "sourceEnd": 32.47,
+      "art": ["slitLamp"]
+    },
+    {
+      "title": "Position the patient",
+      "sourceStart": 32.47,
+      "sourceEnd": 43.83,
+      "art": ["supine"]
+    },
+    {
+      "title": "Examine for serious injury",
+      "sourceStart": 43.83,
+      "sourceEnd": 48.27,
+      "art": ["findSpeck"]
+    },
+    {
+      "title": "Examine for serious injury",
+      "sourceStart": 48.27,
+      "sourceEnd": 56.95,
+      "art": ["seriousSigns"]
+    },
+    {
+      "title": "Examine for serious injury",
+      "sourceStart": 56.95,
+      "sourceEnd": 60.19,
+      "art": ["medication"]
+    },
+    {
+      "title": "Examine for serious injury",
+      "sourceStart": 60.19,
+      "sourceEnd": 64.99,
+      "art": ["shield"]
+    },
+    {
+      "title": "Examine for serious injury",
+      "sourceStart": 64.99,
+      "sourceEnd": 71.51,
+      "art": ["evert"]
+    },
+    {
+      "title": "Remove with a cotton bud",
+      "sourceStart": 71.51,
+      "sourceEnd": 81.63,
+      "art": ["consent"]
+    },
+    {
+      "title": "Remove with a cotton bud",
+      "sourceStart": 81.63,
+      "sourceEnd": 83.83,
+      "art": ["wetBud"]
+    },
+    {
+      "title": "Remove with a cotton bud",
+      "sourceStart": 83.83,
+      "sourceEnd": 90.31,
+      "art": ["approachBud"]
+    },
+    {
+      "title": "Remove with a cotton bud",
+      "sourceStart": 90.31,
+      "sourceEnd": 97.95,
+      "art": ["magnifiedBud"]
+    },
+    {
+      "title": "Remove with a cotton bud",
+      "sourceStart": 97.95,
+      "sourceEnd": 103.03,
+      "art": ["budLift"]
+    },
+    {
+      "title": "Reassess and decide whether to refer",
+      "sourceStart": 103.03,
+      "sourceEnd": 106.95,
+      "art": ["needleKit"]
+    },
+    {
+      "title": "Reassess and decide whether to refer",
+      "sourceStart": 106.95,
+      "sourceEnd": 119.75,
+      "art": ["refer"]
+    },
+    {
+      "title": "Needle approach under magnification",
+      "sourceStart": 119.75,
+      "sourceEnd": 126.67,
+      "art": ["parallelNeedle"]
+    },
+    {
+      "title": "Needle approach under magnification",
+      "sourceStart": 126.67,
+      "sourceEnd": 130.63,
+      "art": ["needleTip"]
+    },
+    {
+      "title": "Needle approach under magnification",
+      "sourceStart": 130.63,
+      "sourceEnd": 137.19,
+      "art": ["approachNeedle"]
+    },
+    {
+      "title": "Needle approach under magnification",
+      "sourceStart": 137.19,
+      "sourceEnd": 143.15,
+      "art": ["magnifiedNeedle"]
+    },
+    {
+      "title": "Needle approach under magnification",
+      "sourceStart": 143.15,
+      "sourceEnd": 147.27,
+      "art": ["liftSpeck"]
+    },
+    {
+      "title": "Residual infiltrate or rust",
+      "sourceStart": 147.27,
+      "sourceEnd": 156.19,
+      "art": ["infiltrate"]
+    },
+    {
+      "title": "Residual infiltrate or rust",
+      "sourceStart": 156.19,
+      "sourceEnd": 161.27,
+      "art": ["rust"]
+    },
+    {
+      "title": "Residual infiltrate or rust",
+      "sourceStart": 161.27,
+      "sourceEnd": 168.03,
+      "art": ["reviewRust"]
+    },
+    {
+      "title": "Residual infiltrate or rust",
+      "sourceStart": 168.03,
+      "sourceEnd": 172.51,
+      "art": ["liftRust"]
+    },
+    {
+      "title": "Residual infiltrate or rust",
+      "sourceStart": 172.51,
+      "sourceEnd": 177.95,
+      "art": ["clearRust"]
+    },
+    {
+      "title": "Aftercare",
+      "sourceStart": 177.95,
+      "sourceEnd": 183.63,
+      "art": ["dispose"]
+    },
+    {
+      "title": "Aftercare",
+      "sourceStart": 183.63,
+      "sourceEnd": 188.83,
+      "art": ["consent"]
+    },
+    {
+      "title": "Aftercare",
+      "sourceStart": 188.83,
+      "sourceEnd": 197.1,
+      "art": ["refer"]
+    }
+  ]
+}

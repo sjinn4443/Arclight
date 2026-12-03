@@ -1,0 +1,66 @@
+{
+  "v": "5.13.0",
+  "fr": 30,
+  "ip": 0,
+  "op": 158,
+  "w": 640,
+  "h": 480,
+  "nm": "guide_sight_loss-6",
+  "ddd": 0,
+  "assets": [
+    {
+      "id": "image0",
+      "w": 640,
+      "h": 480,
+      "u": "../images/",
+      "p": "guidance-offer-setting.webp",
+      "e": 0
+    },
+    {
+      "id": "image1",
+      "w": 720,
+      "h": 584,
+      "u": "../images/",
+      "p": "guidance-offer-0.webp",
+      "e": 0
+    }
+  ],
+  "layers": [
+    {
+      "ty": 2,
+      "ind": 2,
+      "nm": "Guided person holding the guide’s arm",
+      "sr": 1,
+      "ks": {
+        "o": { "a": 0, "k": 100 },
+        "r": { "a": 0, "k": 0 },
+        "p": { "a": 0, "k": [56, 29, 0] },
+        "a": { "a": 0, "k": [0, 0, 0] },
+        "s": { "a": 0, "k": [68.19444444444444, 68.19444444444444, 100] }
+      },
+      "ip": 0,
+      "op": 158,
+      "st": 0,
+      "bm": 0,
+      "refId": "image1"
+    },
+    {
+      "ty": 2,
+      "ind": 1,
+      "nm": "Route and surroundings",
+      "sr": 1,
+      "ks": {
+        "o": { "a": 0, "k": 100 },
+        "r": { "a": 0, "k": 0 },
+        "p": { "a": 0, "k": [0, 0, 0] },
+        "a": { "a": 0, "k": [0, 0, 0] },
+        "s": { "a": 0, "k": [100, 100, 100] }
+      },
+      "ip": 0,
+      "op": 158,
+      "st": 0,
+      "bm": 0,
+      "refId": "image0"
+    }
+  ]
+}

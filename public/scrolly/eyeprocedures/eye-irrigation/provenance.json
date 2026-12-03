@@ -1,0 +1,129 @@
+{
+  "sourceVideo": "/videos/Workshop/PEC/3.Irrigateaneye_720p.mp4",
+  "sourceStart": 5.1,
+  "sourceHashes": {
+    "videos/Workshop/PEC/3.Irrigateaneye_720p.mp4": "6a5f1c2d9c2d21e9fa078bd4fb96d297cf9489a12730b36f9c3732f941ebf7c4",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-base.webp": "e23272fce92dc9e249e2b7824651469f0dff2987a27c888eaef941415cd29b31",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-left-eye.webp": "bb785fee605cd284dbae4a7b4d582a2fe6250f4ba3b08c676d25633f1d51553a",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-right-eye.webp": "7dd4a0409f6f2a47021af3c75e51ee761a0efb2034d9087aa24c76ac4d0a7ecc",
+    "scrolly/eyeprocedures/make-eye-pad-shield/images/03and04foldedgauze.webp": "fcb3ac645e187e31f1d8a3b4d7133c41fc88cd8624b52e1e6cddd9d34614f7c4",
+    "images/pdf/Workshop/CoreExamination/front-of-eye-book/eye-examination-hd.webp": "bad45e5b72c07293c8351fd25822e7d79204e150df6f69e5eb16798fac1cff2a",
+    "images/pdf/Workshop/CoreExamination/front-of-eye-book/illumination-hd.webp": "a7bd8fdfdd57a02c240e7cdaf97c08255953cc1a5d0da3a0590109e53d65b783",
+    "images/pdf/Workshop/CoreExamination/front-of-eye-book/fluorescein-hd.webp": "f38390f69a04136468b3f3a731780e1deb4663b040739026254bfb0024c1a448",
+    "images/pdf/Workshop/CoreExamination/front-of-eye-book/blue-light-hd.webp": "212f4f30021465564447e0ba4d6d7893b44b9753839943227a5c46f81622e9ba",
+    "images/pdf/Workshop/CoreExamination/front-of-eye-book/staining-hd.webp": "e558523adbc319d0c17a35721e3fbc53d0e610c68e3e19ff4c5d76f757edbd06",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-seated.webp": "67f57900eb62f8010113059c3f4a837ada62382ef1aed5a81efb24bba9f202da",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/examiner.webp": "f0a7c6cd834a5bf9ce2f55189105534695e495533b0a50781fbffb6b27ccec74",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/examiner-arm.webp": "44e8f928f19ef1302a6b3e12ee832865351f8b1033d488df8e0b9938c8488dec"
+  },
+  "stages": [
+    {
+      "title": "Preparation",
+      "sourceStart": 5.1,
+      "sourceEnd": 10.22,
+      "art": ["pour"]
+    },
+    {
+      "title": "Preparation",
+      "sourceStart": 10.22,
+      "sourceEnd": 15.34,
+      "art": ["urgentFlush"]
+    },
+    {
+      "title": "Preparation",
+      "sourceStart": 15.34,
+      "sourceEnd": 19.06,
+      "art": ["hygiene"]
+    },
+    {
+      "title": "Preparation",
+      "sourceStart": 19.06,
+      "sourceEnd": 26.94,
+      "art": ["irrigationKit"]
+    },
+    {
+      "title": "Preparation",
+      "sourceStart": 26.94,
+      "sourceEnd": 33.1,
+      "art": ["fluidKit"]
+    },
+    {
+      "title": "Position the patient",
+      "sourceStart": 33.1,
+      "sourceEnd": 37.26,
+      "art": ["recline"]
+    },
+    {
+      "title": "Position the patient",
+      "sourceStart": 37.26,
+      "sourceEnd": 43.4,
+      "art": ["collectFluid"]
+    },
+    {
+      "title": "Position the patient",
+      "sourceStart": 43.4,
+      "sourceEnd": 50.58,
+      "art": ["lensAndDrops"]
+    },
+    {
+      "title": "Irrigate the eye",
+      "sourceStart": 50.58,
+      "sourceEnd": 55.86,
+      "art": ["pour"]
+    },
+    {
+      "title": "Irrigate the eye",
+      "sourceStart": 55.86,
+      "sourceEnd": 62.7,
+      "art": ["flushSyringe"]
+    },
+    {
+      "title": "Irrigate the eye",
+      "sourceStart": 62.7,
+      "sourceEnd": 67.92,
+      "art": ["gazeFlush"]
+    },
+    {
+      "title": "Irrigate the eye",
+      "sourceStart": 67.92,
+      "sourceEnd": 74.54,
+      "art": ["upperFlush"]
+    },
+    {
+      "title": "Check the endpoint",
+      "sourceStart": 74.54,
+      "sourceEnd": 81.94,
+      "art": ["timedFlush"]
+    },
+    {
+      "title": "Check the endpoint",
+      "sourceStart": 81.94,
+      "sourceEnd": 86.86,
+      "art": ["phTest"]
+    },
+    {
+      "title": "Examine and refer",
+      "sourceStart": 86.86,
+      "sourceEnd": 93.06,
+      "art": ["illumination"]
+    },
+    {
+      "title": "Examine and refer",
+      "sourceStart": 93.06,
+      "sourceEnd": 101.1,
+      "art": ["chemicalSigns"]
+    },
+    {
+      "title": "Examine and refer",
+      "sourceStart": 101.1,
+      "sourceEnd": 108.1,
+      "art": ["fluorescein"]
+    },
+    {
+      "title": "Examine and refer",
+      "sourceStart": 108.1,
+      "sourceEnd": 116,
+      "art": ["refer"]
+    }
+  ]
+}

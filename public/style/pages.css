@@ -7553,7 +7553,11 @@ select.onb-input.has-value + .onb-select-caret {
     #frontOfEyeExaminationScrollPage,
     #visualAcuityExaminationScrollPage,
     #fundalReflexExaminationScrollPage,
-    :is(#makeEyePadShieldScrollPage, #applyEyePadShieldScrollPage),
+    :is(
+      #makeEyePadShieldScrollPage,
+      #applyEyePadShieldScrollPage,
+      .eye-care-scroll-page
+    ),
     #cataractScrollPage,
     #pupilsPecScrollPage,
     #pupilsAdvancedScrollPage,
@@ -7819,7 +7823,11 @@ select.onb-input.has-value + .onb-select-caret {
     #frontOfEyeExaminationScrollPage,
     #visualAcuityExaminationScrollPage,
     #fundalReflexExaminationScrollPage,
-    :is(#makeEyePadShieldScrollPage, #applyEyePadShieldScrollPage),
+    :is(
+      #makeEyePadShieldScrollPage,
+      #applyEyePadShieldScrollPage,
+      .eye-care-scroll-page
+    ),
     #cataractScrollPage,
     #pupilsPecScrollPage,
     #pupilsAdvancedScrollPage,
@@ -7836,7 +7844,11 @@ select.onb-input.has-value + .onb-select-caret {
     #frontOfEyeExaminationScrollPage,
     #visualAcuityExaminationScrollPage,
     #fundalReflexExaminationScrollPage,
-    :is(#makeEyePadShieldScrollPage, #applyEyePadShieldScrollPage),
+    :is(
+      #makeEyePadShieldScrollPage,
+      #applyEyePadShieldScrollPage,
+      .eye-care-scroll-page
+    ),
     #cataractScrollPage,
     #pupilsPecScrollPage,
     #pupilsAdvancedScrollPage,
@@ -7853,7 +7865,11 @@ select.onb-input.has-value + .onb-select-caret {
     #frontOfEyeExaminationScrollPage,
     #visualAcuityExaminationScrollPage,
     #fundalReflexExaminationScrollPage,
-    :is(#makeEyePadShieldScrollPage, #applyEyePadShieldScrollPage),
+    :is(
+      #makeEyePadShieldScrollPage,
+      #applyEyePadShieldScrollPage,
+      .eye-care-scroll-page
+    ),
     #cataractScrollPage,
     #pupilsPecScrollPage,
     #pupilsAdvancedScrollPage,
@@ -7877,7 +7893,11 @@ select.onb-input.has-value + .onb-select-caret {
     #frontOfEyeExaminationScrollPage,
     #visualAcuityExaminationScrollPage,
     #fundalReflexExaminationScrollPage,
-    :is(#makeEyePadShieldScrollPage, #applyEyePadShieldScrollPage),
+    :is(
+      #makeEyePadShieldScrollPage,
+      #applyEyePadShieldScrollPage,
+      .eye-care-scroll-page
+    ),
     #cataractScrollPage,
     #pupilsPecScrollPage,
     #pupilsAdvancedScrollPage,
@@ -7893,7 +7913,11 @@ select.onb-input.has-value + .onb-select-caret {
     #frontOfEyeExaminationScrollPage,
     #visualAcuityExaminationScrollPage,
     #fundalReflexExaminationScrollPage,
-    :is(#makeEyePadShieldScrollPage, #applyEyePadShieldScrollPage),
+    :is(
+      #makeEyePadShieldScrollPage,
+      #applyEyePadShieldScrollPage,
+      .eye-care-scroll-page
+    ),
     #cataractScrollPage,
     #pupilsPecScrollPage,
     #pupilsAdvancedScrollPage,
@@ -8799,7 +8823,11 @@ select.onb-input.has-value + .onb-select-caret {
       #frontOfEyeExaminationScrollPage,
       #visualAcuityExaminationScrollPage,
       #fundalReflexExaminationScrollPage,
-      :is(#makeEyePadShieldScrollPage, #applyEyePadShieldScrollPage),
+      :is(
+        #makeEyePadShieldScrollPage,
+        #applyEyePadShieldScrollPage,
+        .eye-care-scroll-page
+      ),
       #cataractScrollPage,
       #pupilsPecScrollPage,
       #pupilsAdvancedScrollPage,
@@ -8815,7 +8843,11 @@ select.onb-input.has-value + .onb-select-caret {
       #frontOfEyeExaminationScrollPage,
       #visualAcuityExaminationScrollPage,
       #fundalReflexExaminationScrollPage,
-      :is(#makeEyePadShieldScrollPage, #applyEyePadShieldScrollPage),
+      :is(
+        #makeEyePadShieldScrollPage,
+        #applyEyePadShieldScrollPage,
+        .eye-care-scroll-page
+      ),
       #cataractScrollPage,
       #pupilsPecScrollPage,
       #pupilsAdvancedScrollPage,

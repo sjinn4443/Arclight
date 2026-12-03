@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "durationSeconds": 86.75,
+  "script": "script.json",
+  "tracks": {
+    "en": {
+      "src": "en.m4a",
+      "captions": "en.vtt",
+      "voice": "Original PEC English narration",
+      "bytes": 179432,
+      "sha256": "e2a9526181818241e921e08f1d14427588d9a4763f492a5dfab92adc72ffc79b"
+    },
+    "ko": {
+      "src": "ko.m4a",
+      "captions": "ko.vtt",
+      "voice": "Microsoft Heami Desktop",
+      "bytes": 127690,
+      "sha256": "f2bcbd8b421a1c68554b418211e1cc63810bcf3ba352738816995df6d042dd67"
+    },
+    "ur": {
+      "src": "ur.m4a",
+      "captions": "ur.vtt",
+      "voice": "Original PEC Urdu dub",
+      "bytes": 153523,
+      "sha256": "57b71996c4809e11aac8e5926a821ddcd2c3946a4255eaca757e3e7216acaf7d"
+    },
+    "ny": {
+      "src": "ny.m4a",
+      "captions": "ny.vtt",
+      "voice": "Original PEC Chichewa dub (MMS)",
+      "bytes": 174441,
+      "sha256": "5a0c26baf051e9eb357524567b7a49559d81694479f0bb109a12fdf623e74a96",
+      "modelLicense": "CC-BY-NC-4.0"
+    }
+  }
+}

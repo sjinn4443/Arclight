@@ -87,21 +87,33 @@
   height: 100%;
   background: #15e115;
 }
-:is(#makeEyePadShieldScrollPage, #applyEyePadShieldScrollPage)
+:is(
+    #makeEyePadShieldScrollPage,
+    #applyEyePadShieldScrollPage,
+    .eye-care-scroll-page
+  )
   .childhood-fundal-segment-text {
   box-sizing: border-box;
   margin-inline: auto;
   max-width: 680px;
   text-wrap: pretty;
 }
-:is(#makeEyePadShieldScrollPage, #applyEyePadShieldScrollPage)
+:is(
+    #makeEyePadShieldScrollPage,
+    #applyEyePadShieldScrollPage,
+    .eye-care-scroll-page
+  )
   .eyes-topbar__title {
   max-width: min(52vw, 360px);
   white-space: normal;
   line-height: 1.2;
 }
 @media (min-width: 1024px) {
-  :is(#makeEyePadShieldScrollPage, #applyEyePadShieldScrollPage)
+  :is(
+      #makeEyePadShieldScrollPage,
+      #applyEyePadShieldScrollPage,
+      .eye-care-scroll-page
+    )
     .childhood-fundal-segment-text {
     width: min(66.6667%, calc(68vh * (1169 / 1280)));
   }
@@ -209,6 +221,17 @@
 .eye-care-procedure-video-page video {
   width: 100%;
   box-shadow: none;
+}
+
+/* Keep the action inside its section when translated captions wrap on a phone. */
+.pec-video-scroll.eye-care-scroll-page
+  .childhood-fundal-prep-item
+  > .childhood-fundal-scroll-down-arrow {
+  position: relative;
+  inset: auto;
+  margin: 12px auto 0;
+  transform: none;
+  scroll-margin-block: 90px;
 }
 
 @media (max-width: 600px) {

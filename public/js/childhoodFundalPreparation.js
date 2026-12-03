@@ -2,6 +2,7 @@ import { VISUAL_ACUITY_EXAMINATION_SCROLL_CONFIG } from "./visualAcuityExaminati
 import { FRONT_OF_EYE_EXAMINATION_SCROLL_CONFIG } from "./frontOfEyeExaminationScroll.js";
 import { EYE_PAD_SHIELD_SCROLL_CONFIG } from "./eyePadShieldScroll.js";
 import { APPLY_EYE_PAD_SHIELD_SCROLL_CONFIG } from "./applyEyePadShieldScroll.js";
+import { procedureScrollLessons } from "./pecProcedureScroll.js";
 import { CATARACT_SCROLL_CONFIG } from "./cataractScroll.js";
 import { PUPILS_PEC_SCROLL_CONFIG } from "./pupilsPecScroll.js";
 import {
@@ -1547,6 +1548,8 @@ ROUTE_CONFIG.visualAcuityExaminationScroll = {
 };
 
 ROUTE_CONFIG.makeEyePadShieldScroll = { ...EYE_PAD_SHIELD_SCROLL_CONFIG };
+for (const { engineKey, config } of procedureScrollLessons)
+  ROUTE_CONFIG[engineKey] = { ...config };
 ROUTE_CONFIG.applyEyePadShieldScroll = {
   ...APPLY_EYE_PAD_SHIELD_SCROLL_CONFIG,
 };

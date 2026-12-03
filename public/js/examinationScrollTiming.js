@@ -1,6 +1,7 @@
 import { VISUAL_ACUITY_SCROLL_TIMING } from "./visualAcuityExaminationScroll.js";
 import { EYE_PAD_SHIELD_SCROLL_TIMING } from "./eyePadShieldScroll.js";
 import { APPLY_EYE_PAD_SHIELD_TIMING } from "./applyEyePadShieldScroll.js";
+import { procedureScrollLessons } from "./pecProcedureScroll.js";
 import { CATARACT_SCROLL_TIMING } from "./cataractScroll.js";
 import { PUPILS_PEC_SCROLL_TIMING } from "./pupilsPecScroll.js";
 
@@ -8,6 +9,9 @@ import { PUPILS_PEC_SCROLL_TIMING } from "./pupilsPecScroll.js";
 // holds, matching the scenes/cues in the corresponding Full Animation lesson.
 // Keep the final frames and the WebKit renderer/snapshot settings in the engine.
 export const EXAMINATION_SCROLL_TIMING = {
+  ...Object.fromEntries(
+    procedureScrollLessons.map(({ pageId, timing }) => [pageId, timing]),
+  ),
   cataractScrollPage: CATARACT_SCROLL_TIMING,
   pupilsPecScrollPage: PUPILS_PEC_SCROLL_TIMING,
   makeEyePadShieldScrollPage: EYE_PAD_SHIELD_SCROLL_TIMING,

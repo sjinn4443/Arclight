@@ -1,0 +1,137 @@
+{
+  "sourceVideo": "/videos/Workshop/PEC/5.RemoveEyeLash_720p.mp4",
+  "sourceStart": 4.37,
+  "sourceHashes": {
+    "videos/Workshop/PEC/5.RemoveEyeLash_720p.mp4": "f5307dad7c6b6040ff5723fb11be90306271d35fe7ce8a03cd1ebaf596a5c44c",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-base.webp": "e23272fce92dc9e249e2b7824651469f0dff2987a27c888eaef941415cd29b31",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-left-eye.webp": "bb785fee605cd284dbae4a7b4d582a2fe6250f4ba3b08c676d25633f1d51553a",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-right-eye.webp": "7dd4a0409f6f2a47021af3c75e51ee761a0efb2034d9087aa24c76ac4d0a7ecc",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-nose.webp": "ea09d9f9c10c7d800d98a3748c48576c62381e115ebccc5cd567da18847a03fe",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-seated.webp": "67f57900eb62f8010113059c3f4a837ada62382ef1aed5a81efb24bba9f202da",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/examiner.webp": "f0a7c6cd834a5bf9ce2f55189105534695e495533b0a50781fbffb6b27ccec74",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/examiner-arm.webp": "44e8f928f19ef1302a6b3e12ee832865351f8b1033d488df8e0b9938c8488dec",
+    "images/pdf/Workshop/CoreExamination/front-of-eye-book/eye-examination-hd.webp": "bad45e5b72c07293c8351fd25822e7d79204e150df6f69e5eb16798fac1cff2a"
+  },
+  "stages": [
+    {
+      "title": "Preparation",
+      "sourceStart": 4.37,
+      "sourceEnd": 8.57,
+      "art": ["lashApproach"]
+    },
+    {
+      "title": "Preparation",
+      "sourceStart": 8.57,
+      "sourceEnd": 14.21,
+      "art": ["lashKit"]
+    },
+    {
+      "title": "Preparation",
+      "sourceStart": 14.21,
+      "sourceEnd": 19.01,
+      "art": ["consent"]
+    },
+    {
+      "title": "Position and examine",
+      "sourceStart": 19.01,
+      "sourceEnd": 29.05,
+      "art": ["slitLamp"]
+    },
+    {
+      "title": "Position and examine",
+      "sourceStart": 29.05,
+      "sourceEnd": 33.93,
+      "art": ["supine"]
+    },
+    {
+      "title": "Position and examine",
+      "sourceStart": 33.93,
+      "sourceEnd": 40.49,
+      "art": ["stillHead"]
+    },
+    {
+      "title": "Position and examine",
+      "sourceStart": 40.49,
+      "sourceEnd": 44.29,
+      "art": ["inspectLash"]
+    },
+    {
+      "title": "Lower lid and approach",
+      "sourceStart": 44.29,
+      "sourceEnd": 49.29,
+      "art": ["lower"]
+    },
+    {
+      "title": "Lower lid and approach",
+      "sourceStart": 49.29,
+      "sourceEnd": 54.09,
+      "art": ["lower"]
+    },
+    {
+      "title": "Lower lid and approach",
+      "sourceStart": 54.09,
+      "sourceEnd": 61.49,
+      "art": ["lashApproach"]
+    },
+    {
+      "title": "Lower lid and approach",
+      "sourceStart": 61.49,
+      "sourceEnd": 69.13,
+      "art": ["magnifiedLash"]
+    },
+    {
+      "title": "Remove the lash",
+      "sourceStart": 69.13,
+      "sourceEnd": 75.57,
+      "art": ["pluck"]
+    },
+    {
+      "title": "Remove the lash",
+      "sourceStart": 75.57,
+      "sourceEnd": 82.21,
+      "art": ["pluck"]
+    },
+    {
+      "title": "Upper lid",
+      "sourceStart": 82.21,
+      "sourceEnd": 85.73,
+      "art": ["upper"]
+    },
+    {
+      "title": "Upper lid",
+      "sourceStart": 85.73,
+      "sourceEnd": 92.09,
+      "art": ["upper"]
+    },
+    {
+      "title": "Upper lid",
+      "sourceStart": 92.09,
+      "sourceEnd": 100.77,
+      "art": ["upperPluck"]
+    },
+    {
+      "title": "Follow-up",
+      "sourceStart": 100.77,
+      "sourceEnd": 111.01,
+      "art": ["refer"]
+    },
+    {
+      "title": "Follow-up",
+      "sourceStart": 111.01,
+      "sourceEnd": 116.61,
+      "art": ["regrowth"]
+    },
+    {
+      "title": "Follow-up",
+      "sourceStart": 116.61,
+      "sourceEnd": 124.45,
+      "art": ["practise"]
+    },
+    {
+      "title": "Follow-up",
+      "sourceStart": 124.45,
+      "sourceEnd": 128.9,
+      "art": ["refer"]
+    }
+  ]
+}

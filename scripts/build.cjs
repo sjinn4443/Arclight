@@ -438,6 +438,15 @@ const build = async () => {
     // Illustrator/PDF authoring masters are local sources; ship their extracted
     // scrolly artwork and narration instead of adding masters to the app shell.
     const animationSourceMastersPath = path.join(publicPath, "pdfbasedanims");
+    const patientPortraitDrafts = new Set(
+      [
+        "eye-clinic-patient-portrait.png",
+        "eye-clinic-patient-portrait-v2.png",
+        "eye-clinic-patient-portrait-v3.png",
+        "eye-clinic-patient-original-edited.png",
+        "eye-clinic-patient-original-fullsize-edited.png",
+      ].map((name) => path.join(publicPath, "images", name)),
+    );
     // PEC's original masters are kept locally; the app serves their 220p/720p exports.
     const pecSourceMastersPath = path.join(
       publicPath,
@@ -448,6 +457,7 @@ const build = async () => {
     );
     await fs.copy(publicPath, distPath, {
       filter: (src) =>
+        !patientPortraitDrafts.has(src) &&
         !isOfflineAuthoringAsset(path.relative(publicPath, src)) &&
         !isSubappDevelopmentAsset(path.relative(publicPath, src)) &&
         !isLocalOnlyLessonAsset(path.relative(publicPath, src)) &&

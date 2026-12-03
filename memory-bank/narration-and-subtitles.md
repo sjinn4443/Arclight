@@ -1,5 +1,10 @@
 # Examination narration and subtitles
 
+For a new scrolly paired with an existing real-life procedure video, follow
+the [video-to-scrolly authoring guide](../docs/real-life-video-to-scrolly.md).
+It links the storyboard, spoken cues and local scene frames to the delivered
+audio, captions and lesson row.
+
 Last checked: 17 September 2026.
 
 ## Scrolly-to-Full-Animation workflow — 24 October 2026

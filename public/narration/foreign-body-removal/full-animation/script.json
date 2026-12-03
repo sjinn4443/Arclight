@@ -1,0 +1,1094 @@
+{
+  "schemaVersion": 1,
+  "title": "Remove a Corneal Foreign Body",
+  "sourceVideo": "/videos/Workshop/PEC/4.ForeignBodyRemoval_720p.mp4",
+  "sourceStart": 6.51,
+  "durationSeconds": 190.59,
+  "defaultLanguage": "en",
+  "languages": {
+    "en": {
+      "label": "English",
+      "voice": "Original PEC English narration"
+    },
+    "ko": {
+      "label": "한국어",
+      "voice": "Microsoft Heami Desktop"
+    },
+    "ur": {
+      "label": "اردو",
+      "voice": "Original PEC Urdu dub"
+    },
+    "ny": {
+      "label": "Chichewa",
+      "voice": "Original PEC Chichewa dub (MMS)"
+    }
+  },
+  "cues": [
+    {
+      "id": "remove_foreign_body-1",
+      "start": 0,
+      "end": 4.1,
+      "en": "This video demonstrates removal of a corneal foreign body.",
+      "ko": "각막 이물질 제거 과정을 보여 줍니다.",
+      "ur": "یہ ویڈیو قرنیے سے بیرونی ذرہ نکالنے کا طریقہ دکھاتی ہے۔",
+      "ny": "Vidiyoyi ikusonyeza mmene mungachotsere chinthu cholowa mu cornea, khungu lowonekera kutsogolo kwa diso."
+    },
+    {
+      "id": "remove_foreign_body-2",
+      "start": 4.1,
+      "end": 11.28,
+      "en": "Prepare local anaesthetic, saline or other clean fluid, a cup, cotton bud and needle.",
+      "ko": "점안 마취제, 식염수 등 깨끗한 액체, 컵, 면봉과 바늘을 준비합니다.",
+      "ur": "بے حسی کی دوا، نمکین محلول جیسا صاف سیال، کپ، روئی والی تیلی اور سوئی تیار کریں۔",
+      "ny": "Konzani mankhwala ochotsa ululu, madzi oyera ngati madzi amchere, kapu, kathonje ndi singano."
+    },
+    {
+      "id": "remove_foreign_body-3",
+      "start": 11.28,
+      "end": 16,
+      "en": "Explain the procedure, obtain consent, wash your hands and put on protective equipment.",
+      "ko": "설명하고 동의를 구한 뒤 손을 씻고 보호 장비를 착용합니다.",
+      "ur": "طریقہ سمجھائیں، رضامندی لیں، ہاتھ دھوئیں اور حفاظتی سامان پہنیں۔",
+      "ny": "Fotokozani zimene muchite, pemphani chilolezo, sambani m'manja ndi kuvala zipangizo zodzitetezera."
+    },
+    {
+      "id": "remove_foreign_body-4",
+      "start": 16,
+      "end": 25.96,
+      "en": "At a slit lamp, check the eye level and keep the forehead against the bar throughout.",
+      "ko": "세극등에서는 눈높이를 맞추고 이마가 받침대에 닿아 있는지 계속 확인합니다.",
+      "ur": "سلٹ لیمپ استعمال کریں تو مریض کو آرام سے بٹھائیں۔ آنکھیں درست سطح پر ہوں اور پیشانی سہارے سے لگی رہے۔ دوران عمل یہ چیک کرتے رہیں۔",
+      "ny": "Mukamagwiritsa ntchito slit lamp, wodwala akhale momasuka. Maso akhale pamtunda woyenera ndipo chipumi chikhudze chotsamirapo. Onetsetsani zimenezi panthawi yonseyi."
+    },
+    {
+      "id": "remove_foreign_body-5",
+      "start": 25.96,
+      "end": 37.32,
+      "en": "With a head torch, lie the patient flat, facing up. Ask them to keep their head still against the bed.",
+      "ko": "헤드라이트를 쓸 때는 반듯이 눕히고 머리를 들거나 돌리지 않도록 합니다.",
+      "ur": "سر پر پہنی جانے والی ٹارچ ہو تو مریض کو چہرہ اوپر کر کے لٹائیں۔ کہیں کہ سر بستر سے لگا رہے اور آگے یا پہلو کو نہ ہلے۔",
+      "ny": "Mukamagwiritsa ntchito tochi yapamutu, mugoneke wodwala chagada. Muuzeni kuti mutu ukhalebe pabedi popanda kuusuntha kutsogolo kapena kumbali."
+    },
+    {
+      "id": "remove_foreign_body-6",
+      "start": 37.32,
+      "end": 41.76,
+      "en": "Look for a foreign body, rust ring or abrasion.",
+      "ko": "이물질, 녹 고리 또는 찰과상이 있는지 확인합니다.",
+      "ur": "آنکھ میں بیرونی ذرہ، زنگ کا حلقہ یا خراش تلاش کریں۔",
+      "ny": "Yang'anani disolo kuti mupeze chinthu cholowacho, dzimbiri lozungulira kapena kukandika."
+    },
+    {
+      "id": "remove_foreign_body-7",
+      "start": 41.76,
+      "end": 50.44,
+      "en": "Refer for concerning signs such as hyphaema, hypopyon, an irregular pupil or iris prolapse.",
+      "ko": "전방 출혈, 전방 축농, 불규칙한 동공, 홍채 탈출 등 위험 소견이 있으면 전문의에게 의뢰합니다.",
+      "ur": "اگر آنکھ کے اگلے خانے میں خون یا پیپ، پتلی کی بگڑی شکل، یا عنبیہ باہر آنے کی علامت ہو تو ماہر کے پاس بھیجیں۔",
+      "ny": "Ngati pali magazi kapena mafinya m'chipinda chakutsogolo, ngati mwana wa diso wasintha kaonekedwe, kapena iris yatulukira, tumizani wodwalayo kwa katswiri."
+    },
+    {
+      "id": "remove_foreign_body-8",
+      "start": 50.44,
+      "end": 53.68,
+      "en": "Consider pain relief and antibiotics for serious injuries.",
+      "ko": "심한 손상에는 통증 조절과 항생제를 고려합니다.",
+      "ur": "سنگین چوٹ میں درد کی دوا اور اینٹی بایوٹک پر غور کریں۔",
+      "ny": "Pa kuvulala koopsa, ganizirani mankhwala ochepetsa ululu ndi opha tizilombo toyambitsa matenda."
+    },
+    {
+      "id": "remove_foreign_body-9",
+      "start": 53.68,
+      "end": 58.48,
+      "en": "If a penetrating injury is suspected, place an eye shield.",
+      "ko": "관통상이 의심되면 눈 보호대를 댑니다.",
+      "ur": "اگر آنکھ میں گہری چوٹ کا شبہ ہو تو حفاظتی شیلڈ لگائیں۔",
+      "ny": "Ngati mukuganiza kuti chinthu chinaboola diso, ikani chotetezera cholimba cha diso."
+    },
+    {
+      "id": "remove_foreign_body-10",
+      "start": 58.48,
+      "end": 65,
+      "en": "Examine the conjunctiva, sclera, lower fornix and upper tarsal plate by everting the lid.",
+      "ko": "결막, 공막, 아래 결막낭을 살피고 눈꺼풀을 뒤집어 위 눈꺼풀판도 검사합니다.",
+      "ur": "ملتحمہ، آنکھ کی سفیدی اور نچلی پلک کے اندر دیکھیں۔ اوپری پلک پلٹ کر اس کے اندر کا معائنہ بھی کریں۔",
+      "ny": "Yang'anani nembanemba ya diso, mbali yoyera ndi mkati mwa chikope chapansi. Tembenuzaninso chikope chakumtunda kuti muone mkati mwake."
+    },
+    {
+      "id": "remove_foreign_body-11",
+      "start": 65,
+      "end": 75.12,
+      "en": "If a foreign body is visible without serious signs, explain the next step and remind the patient to keep still.",
+      "ko": "위험 소견 없이 이물질이 보이면 다음 단계를 설명하고 머리를 움직이지 않도록 합니다.",
+      "ur": "اگر ذرہ نظر آئے اور سنگین چوٹ کی علامت نہ ہو تو مریض کو دوبارہ طریقہ بتائیں اور سر کی پوزیشن یاد دلائیں۔",
+      "ny": "Mukaona chinthu cholowacho ndipo palibe zizindikiro za kuvulala koopsa, fotokozeraninso wodwalayo zimene muchite ndi kumukumbutsa mmene mutu ukhalire."
+    },
+    {
+      "id": "remove_foreign_body-12",
+      "start": 75.12,
+      "end": 77.32,
+      "en": "Moisten the tip of a cotton bud.",
+      "ko": "면봉 끝을 적십니다.",
+      "ur": "روئی والی تیلی کا سرا نم کریں۔",
+      "ny": "Nyowetsani nsonga ya kathonje."
+    },
+    {
+      "id": "remove_foreign_body-13",
+      "start": 77.32,
+      "end": 83.8,
+      "en": "Approach under direct vision first.",
+      "ko": "먼저 맨눈으로 보면서 접근합니다.",
+      "ur": "شروع میں تیلی براہ راست دیکھتے ہوئے قریب لائیں۔ ابھی سلٹ لیمپ کے عدسوں سے نہ دیکھیں۔",
+      "ny": "Poyamba yandikitsani kathonje mukuyang'ana ndi maso anu. Musayang'anire m'magalasi a slit lamp panthawiyi."
+    },
+    {
+      "id": "remove_foreign_body-14",
+      "start": 83.8,
+      "end": 91.44,
+      "en": "Once close, use magnification to move the bud cautiously towards the foreign body.",
+      "ko": "가까이 오면 확대해서 보며 이물질 쪽으로 면봉을 조심스럽게 움직입니다.",
+      "ur": "جب قریب پہنچیں تو بڑا منظر دیکھ کر تیلی کو آہستہ اور احتیاط سے ذرے کی طرف لے جائیں۔",
+      "ny": "Mukayandikira, yang'anani chithunzi chokulitsidwa ndipo sunthani kathonje kupita ku chinthucho pang'onopang'ono."
+    },
+    {
+      "id": "remove_foreign_body-15",
+      "start": 91.44,
+      "end": 96.52,
+      "en": "A gentle upward or rolling movement usually lifts the foreign body away.",
+      "ko": "면봉을 부드럽게 들어 올리거나 굴려 이물질을 떼어냅니다.",
+      "ur": "ہلکی اوپر کی حرکت یا تیلی گھمانے سے اکثر ذرات نکل جاتے ہیں۔",
+      "ny": "Zinthu zambiri zimachoka mukakweza kapena kugudubuza kathonje mofatsa."
+    },
+    {
+      "id": "remove_foreign_body-16",
+      "start": 96.52,
+      "end": 100.44,
+      "en": "If the bud fails after several attempts, the demonstration considers a needle.",
+      "ko": "면봉으로 몇 차례 시도해도 남으면 영상에서는 바늘 사용을 고려합니다.",
+      "ur": "اگر کئی کوششوں کے بعد ذرہ باقی رہے تو سوئی استعمال کریں۔",
+      "ny": "Chinthucho chikatsala mutayesa kangapo ndi kathonje, gwiritsani ntchito singano."
+    },
+    {
+      "id": "remove_foreign_body-17",
+      "start": 100.44,
+      "end": 113.24,
+      "en": "Refer if confidence or cooperation is insufficient, the object is deep or there are signs of serious injury.",
+      "ko": "숙련도나 환자의 협조가 충분하지 않거나 이물질이 깊거나 심한 손상 소견이 있으면 전문의에게 의뢰합니다.",
+      "ur": "اگر سوئی استعمال کرنے کا اعتماد نہ ہو، مریض کے تعاون کی کمی سے خطرہ ہو، ذرہ گہرا ہو یا سنگین چوٹ کی علامت ہو تو ماہر کے پاس بھیجیں۔",
+      "ny": "Ngati simukutsimikiza pogwiritsa ntchito singano, wodwala sakugwirizana nanu motetezeka, chinthucho chalowa kwambiri, kapena pali zizindikiro za kuvulala koopsa, mutumizeni kwa katswiri."
+    },
+    {
+      "id": "remove_foreign_body-18",
+      "start": 113.24,
+      "end": 120.16,
+      "en": "Approach from the side and slightly behind, keeping the needle parallel to the corneal surface.",
+      "ko": "각막 표면과 평행을 유지하며 눈의 옆쪽에서 약간 뒤를 향한 위치로 접근합니다.",
+      "ur": "سوئی کو آنکھ کے پہلو اور ذرا پیچھے سے لائیں، قرنیے کی سطح کے متوازی رکھیں۔",
+      "ny": "Yandikitsani singano kuchokera m'mbali ndi kumbuyo pang'ono kwa diso. Singanoyo ikhale yofanana ndi pamwamba pa cornea."
+    },
+    {
+      "id": "remove_foreign_body-19",
+      "start": 120.16,
+      "end": 124.12,
+      "en": "Keep the point directed away from the cornea.",
+      "ko": "바늘 끝이 각막을 향하지 않도록 합니다.",
+      "ur": "سوئی کی نوک قرنیے کی طرف سیدھی نہ رکھیں۔",
+      "ny": "Musayandikitse singano yoloza molunjika ku cornea."
+    },
+    {
+      "id": "remove_foreign_body-20",
+      "start": 124.12,
+      "end": 130.68,
+      "en": "Position the needle under direct vision first.",
+      "ko": "먼저 맨눈으로 보면서 바늘 위치를 잡습니다.",
+      "ur": "پہلے براہ راست دیکھتے ہوئے سوئی کو جگہ پر لائیں۔ ابھی سلٹ لیمپ کے عدسوں سے نہ دیکھیں۔",
+      "ny": "Poyamba ikani singano pamalo ake mukuyang'ana ndi maso anu. Musayang'anire m'magalasi a slit lamp panthawiyi."
+    },
+    {
+      "id": "remove_foreign_body-21",
+      "start": 130.68,
+      "end": 136.64,
+      "en": "Once close, use magnification and advance cautiously.",
+      "ko": "가까이 오면 확대해서 보며 천천히 조심스럽게 접근합니다.",
+      "ur": "قریب پہنچ کر بڑا منظر دیکھیں اور آہستگی اور احتیاط سے مزید قریب جائیں۔",
+      "ny": "Mukayandikira, yang'anani chithunzi chokulitsidwa ndipo yandikirani pang'onopang'ono komanso mosamala."
+    },
+    {
+      "id": "remove_foreign_body-22",
+      "start": 136.64,
+      "end": 140.76,
+      "en": "Dislodge the foreign body and, if possible, the rust ring.",
+      "ko": "이물질과 가능한 경우 녹 고리도 떼어냅니다.",
+      "ur": "ذرے اور ممکن ہو تو زنگ کے حلقے کو مختصر حرکت سے ہٹا دیں۔",
+      "ny": "Chotsani chinthucho mwachidule, ndipo ngati n'kotheka chotsaninso dzimbiri lozungulira."
+    },
+    {
+      "id": "remove_foreign_body-23",
+      "start": 140.76,
+      "end": 149.68,
+      "en": "If a substantial white infiltrate remains, instil antibiotics and refer to a specialist.",
+      "ko": "흰 침윤이 많이 남아 있으면 항생제를 점안하고 전문의에게 의뢰합니다.",
+      "ur": "ذرہ نکالنے کے بعد بھی زیادہ سفید دھبہ باقی ہو تو اینٹی بایوٹک ڈالیں اور ماہر کے پاس بھیجیں۔",
+      "ny": "Ngati pakatsalabe malo oyera ambiri chinthucho chitachotsedwa, ikani mankhwala opha tizilombo toyambitsa matenda ndipo tumizani wodwala kwa katswiri."
+    },
+    {
+      "id": "remove_foreign_body-24",
+      "start": 149.68,
+      "end": 154.76,
+      "en": "Rust can be difficult to remove. Sometimes it is safer to leave it.",
+      "ko": "녹은 제거하기 어려워 그대로 두는 편이 안전할 때도 있습니다.",
+      "ur": "زنگ ہٹانا مشکل ہو سکتا ہے۔ کبھی اسے چھوڑ دینا زیادہ محفوظ ہے۔",
+      "ny": "Dzimbiri lingakhale lovuta kuchotsa. Nthawi zina kulisiya n'kotetezeka kwambiri."
+    },
+    {
+      "id": "remove_foreign_body-25",
+      "start": 154.76,
+      "end": 161.52,
+      "en": "If the patient can return in two or three days, the rust may soften and be easier to remove.",
+      "ko": "이삼 일 뒤 다시 볼 수 있다면 녹이 부드러워져 제거하기 쉬워질 수 있습니다.",
+      "ur": "اگر مریض دو یا تین دن بعد واپس آ سکے تو زنگ اکثر نرم ہو جاتا ہے اور ہٹانا آسان ہوتا ہے۔",
+      "ny": "Ngati wodwala angabwerenso patatha masiku awiri kapena atatu, dzimbiri nthawi zambiri limafewa ndipo limachoka mosavuta."
+    },
+    {
+      "id": "remove_foreign_body-26",
+      "start": 161.52,
+      "end": 166,
+      "en": "The demonstration lifts the edge of the rust ring from the cornea.",
+      "ko": "영상에서는 녹 고리 가장자리를 각막에서 들어 올립니다.",
+      "ur": "سوئی سے زنگ کے حلقے کا کنارہ اٹھا کر اسے قرنیے سے الگ کریں۔",
+      "ny": "Gwiritsani ntchito singano kukweza m'mphepete mwa dzimbirilo kuti lichoke pa cornea."
+    },
+    {
+      "id": "remove_foreign_body-27",
+      "start": 166,
+      "end": 171.44,
+      "en": "A moist cotton bud removes the remainder, leaving a small abrasion.",
+      "ko": "젖은 면봉으로 나머지를 제거하면 작은 찰과상이 남습니다.",
+      "ur": "باقی زنگ نم روئی والی تیلی سے ہٹائیں۔ معمولی خراش رہ سکتی ہے۔",
+      "ny": "Chotsani zotsala ndi kathonje konyowa. Pangatsale kukandika pang'ono."
+    },
+    {
+      "id": "remove_foreign_body-28",
+      "start": 171.44,
+      "end": 177.12,
+      "en": "Show the patient the removed object and dispose of sharps safely.",
+      "ko": "제거된 이물질을 환자에게 보여 주고 날카로운 기구를 안전하게 폐기합니다.",
+      "ur": "مریض کو نکلا ہوا ذرہ دکھا کر مطمئن کریں۔ نوکیلا سامان محفوظ طریقے سے تلف کریں۔",
+      "ny": "Sonyezani wodwala chinthu chimene mwachotsa kuti akhale wotsimikiza. Tayani zida zakuthwa motetezeka."
+    },
+    {
+      "id": "remove_foreign_body-29",
+      "start": 177.12,
+      "end": 182.32,
+      "en": "Explain that the eye may feel sore and gritty as the anaesthetic wears off in about 30 minutes.",
+      "ko": "약 삼십 분 뒤 마취가 풀리면서 통증이나 이물감이 생길 수 있다고 설명합니다.",
+      "ur": "بتائیں کہ بے حسی ختم ہونے پر تقریباً تیس منٹ میں درد اور ریت جیسا احساس ہو سکتا ہے۔",
+      "ny": "Muuzani kuti patatha pafupifupi mphindi makumi atatu, mankhwala akatha mphamvu, diso lingapweteke ndi kumva ngati muli mchenga."
+    },
+    {
+      "id": "remove_foreign_body-30",
+      "start": 182.32,
+      "end": 190.59,
+      "en": "Ask them to return if pain, redness or discharge increases or vision worsens in the next few days.",
+      "ko": "며칠 사이 통증, 충혈, 분비물이 늘거나 시력이 나빠지면 다시 방문하도록 안내합니다.",
+      "ur": "کہیں کہ اگلے چند دنوں میں درد، لالی یا رطوبت بڑھے، یا نظر خراب ہو، تو واپس آئیں۔",
+      "ny": "Muuzeni kuti adzabwerenso ngati m'masiku otsatira ululu, kufiira kapena madzi otuluka zikuchuluka, kapena kuona kukuipiraipira."
+    }
+  ],
+  "videoTitleCues": [
+    {
+      "sourceText": "Preparation",
+      "translations": {
+        "ko": "준비",
+        "ur": "تیاری",
+        "ny": "Kukonzekera"
+      }
+    },
+    {
+      "sourceText": "Position the patient",
+      "translations": {
+        "ko": "환자 자세 잡기",
+        "ur": "مریض کی پوزیشن",
+        "ny": "Kukhazikitsa wodwala"
+      }
+    },
+    {
+      "sourceText": "Examine for serious injury",
+      "translations": {
+        "ko": "심한 손상 여부 확인",
+        "ur": "سنگین چوٹ کی جانچ",
+        "ny": "Kuona ngati diso lavulala koopsa"
+      }
+    },
+    {
+      "sourceText": "Remove with a cotton bud",
+      "translations": {
+        "ko": "면봉으로 제거하기",
+        "ur": "روئی کی تیلی سے نکالنا",
+        "ny": "Kuchotsa ndi kathonje"
+      }
+    },
+    {
+      "sourceText": "Reassess and decide whether to refer",
+      "translations": {
+        "ko": "재평가와 의뢰 결정",
+        "ur": "دوبارہ جانچ اور ریفرل کا فیصلہ",
+        "ny": "Kuunikanso ndi kuganiza zotumiza kwa katswiri"
+      }
+    },
+    {
+      "sourceText": "Needle approach under magnification",
+      "translations": {
+        "ko": "확대 시야에서 바늘 접근",
+        "ur": "بڑا کر کے دیکھتے ہوئے سوئی سے کام کرنا",
+        "ny": "Kugwiritsa ntchito singano ndi galasi lokulitsa"
+      }
+    },
+    {
+      "sourceText": "Residual infiltrate or rust",
+      "translations": {
+        "ko": "남은 침윤 또는 녹",
+        "ur": "باقی ماندہ سفیدی یا زنگ",
+        "ny": "Malo oyera kapena dzimbiri lotsala"
+      }
+    },
+    {
+      "sourceText": "Aftercare",
+      "translations": {
+        "ko": "처치 후 관리",
+        "ur": "بعد کی دیکھ بھال",
+        "ny": "Chisamaliro pambuyo pa chithandizo"
+      }
+    }
+  ],
+  "timedCues": {
+    "en": [
+      {
+        "id": "remove_foreign_body-1",
+        "start": 0,
+        "end": 4.1,
+        "text": "This video demonstrates removal of a corneal foreign body."
+      },
+      {
+        "id": "remove_foreign_body-2",
+        "start": 4.1,
+        "end": 11.28,
+        "text": "Prepare local anaesthetic, saline or other clean fluid, a cup, cotton bud and needle."
+      },
+      {
+        "id": "remove_foreign_body-3",
+        "start": 11.28,
+        "end": 16,
+        "text": "Explain the procedure, obtain consent, wash your hands and put on protective equipment."
+      },
+      {
+        "id": "remove_foreign_body-4",
+        "start": 16,
+        "end": 25.96,
+        "text": "At a slit lamp, check the eye level and keep the forehead against the bar throughout."
+      },
+      {
+        "id": "remove_foreign_body-5",
+        "start": 25.96,
+        "end": 37.32,
+        "text": "With a head torch, lie the patient flat, facing up. Ask them to keep their head still against the bed."
+      },
+      {
+        "id": "remove_foreign_body-6",
+        "start": 37.32,
+        "end": 41.76,
+        "text": "Look for a foreign body, rust ring or abrasion."
+      },
+      {
+        "id": "remove_foreign_body-7",
+        "start": 41.76,
+        "end": 50.44,
+        "text": "Refer for concerning signs such as hyphaema, hypopyon, an irregular pupil or iris prolapse."
+      },
+      {
+        "id": "remove_foreign_body-8",
+        "start": 50.44,
+        "end": 53.68,
+        "text": "Consider pain relief and antibiotics for serious injuries."
+      },
+      {
+        "id": "remove_foreign_body-9",
+        "start": 53.68,
+        "end": 58.48,
+        "text": "If a penetrating injury is suspected, place an eye shield."
+      },
+      {
+        "id": "remove_foreign_body-10",
+        "start": 58.48,
+        "end": 65,
+        "text": "Examine the conjunctiva, sclera, lower fornix and upper tarsal plate by everting the lid."
+      },
+      {
+        "id": "remove_foreign_body-11",
+        "start": 65,
+        "end": 75.12,
+        "text": "If a foreign body is visible without serious signs, explain the next step and remind the patient to keep still."
+      },
+      {
+        "id": "remove_foreign_body-12",
+        "start": 75.12,
+        "end": 77.32,
+        "text": "Moisten the tip of a cotton bud."
+      },
+      {
+        "id": "remove_foreign_body-13",
+        "start": 77.32,
+        "end": 83.8,
+        "text": "Approach under direct vision first."
+      },
+      {
+        "id": "remove_foreign_body-14",
+        "start": 83.8,
+        "end": 91.44,
+        "text": "Once close, use magnification to move the bud cautiously towards the foreign body."
+      },
+      {
+        "id": "remove_foreign_body-15",
+        "start": 91.44,
+        "end": 96.52,
+        "text": "A gentle upward or rolling movement usually lifts the foreign body away."
+      },
+      {
+        "id": "remove_foreign_body-16",
+        "start": 96.52,
+        "end": 100.44,
+        "text": "If the bud fails after several attempts, the demonstration considers a needle."
+      },
+      {
+        "id": "remove_foreign_body-17",
+        "start": 100.44,
+        "end": 113.24,
+        "text": "Refer if confidence or cooperation is insufficient, the object is deep or there are signs of serious injury."
+      },
+      {
+        "id": "remove_foreign_body-18",
+        "start": 113.24,
+        "end": 120.16,
+        "text": "Approach from the side and slightly behind, keeping the needle parallel to the corneal surface."
+      },
+      {
+        "id": "remove_foreign_body-19",
+        "start": 120.16,
+        "end": 124.12,
+        "text": "Keep the point directed away from the cornea."
+      },
+      {
+        "id": "remove_foreign_body-20",
+        "start": 124.12,
+        "end": 130.68,
+        "text": "Position the needle under direct vision first."
+      },
+      {
+        "id": "remove_foreign_body-21",
+        "start": 130.68,
+        "end": 136.64,
+        "text": "Once close, use magnification and advance cautiously."
+      },
+      {
+        "id": "remove_foreign_body-22",
+        "start": 136.64,
+        "end": 140.76,
+        "text": "Dislodge the foreign body and, if possible, the rust ring."
+      },
+      {
+        "id": "remove_foreign_body-23",
+        "start": 140.76,
+        "end": 149.68,
+        "text": "If a substantial white infiltrate remains, instil antibiotics and refer to a specialist."
+      },
+      {
+        "id": "remove_foreign_body-24",
+        "start": 149.68,
+        "end": 154.76,
+        "text": "Rust can be difficult to remove. Sometimes it is safer to leave it."
+      },
+      {
+        "id": "remove_foreign_body-25",
+        "start": 154.76,
+        "end": 161.52,
+        "text": "If the patient can return in two or three days, the rust may soften and be easier to remove."
+      },
+      {
+        "id": "remove_foreign_body-26",
+        "start": 161.52,
+        "end": 166,
+        "text": "The demonstration lifts the edge of the rust ring from the cornea."
+      },
+      {
+        "id": "remove_foreign_body-27",
+        "start": 166,
+        "end": 171.44,
+        "text": "A moist cotton bud removes the remainder, leaving a small abrasion."
+      },
+      {
+        "id": "remove_foreign_body-28",
+        "start": 171.44,
+        "end": 177.12,
+        "text": "Show the patient the removed object and dispose of sharps safely."
+      },
+      {
+        "id": "remove_foreign_body-29",
+        "start": 177.12,
+        "end": 182.32,
+        "text": "Explain that the eye may feel sore and gritty as the anaesthetic wears off in about 30 minutes."
+      },
+      {
+        "id": "remove_foreign_body-30",
+        "start": 182.32,
+        "end": 190.59,
+        "text": "Ask them to return if pain, redness or discharge increases or vision worsens in the next few days."
+      }
+    ],
+    "ko": [
+      {
+        "id": "remove_foreign_body-1",
+        "start": 0,
+        "end": 4.1,
+        "text": "각막 이물질 제거 과정을 보여 줍니다."
+      },
+      {
+        "id": "remove_foreign_body-2",
+        "start": 4.1,
+        "end": 11.28,
+        "text": "점안 마취제, 식염수 등 깨끗한 액체, 컵, 면봉과 바늘을 준비합니다."
+      },
+      {
+        "id": "remove_foreign_body-3",
+        "start": 11.28,
+        "end": 16,
+        "text": "설명하고 동의를 구한 뒤 손을 씻고 보호 장비를 착용합니다."
+      },
+      {
+        "id": "remove_foreign_body-4",
+        "start": 16,
+        "end": 25.96,
+        "text": "세극등에서는 눈높이를 맞추고 이마가 받침대에 닿아 있는지 계속 확인합니다."
+      },
+      {
+        "id": "remove_foreign_body-5",
+        "start": 25.96,
+        "end": 37.32,
+        "text": "헤드라이트를 쓸 때는 반듯이 눕히고 머리를 들거나 돌리지 않도록 합니다."
+      },
+      {
+        "id": "remove_foreign_body-6",
+        "start": 37.32,
+        "end": 41.76,
+        "text": "이물질, 녹 고리 또는 찰과상이 있는지 확인합니다."
+      },
+      {
+        "id": "remove_foreign_body-7",
+        "start": 41.76,
+        "end": 50.44,
+        "text": "전방 출혈, 전방 축농, 불규칙한 동공, 홍채 탈출 등 위험 소견이 있으면 전문의에게 의뢰합니다."
+      },
+      {
+        "id": "remove_foreign_body-8",
+        "start": 50.44,
+        "end": 53.68,
+        "text": "심한 손상에는 통증 조절과 항생제를 고려합니다."
+      },
+      {
+        "id": "remove_foreign_body-9",
+        "start": 53.68,
+        "end": 58.48,
+        "text": "관통상이 의심되면 눈 보호대를 댑니다."
+      },
+      {
+        "id": "remove_foreign_body-10",
+        "start": 58.48,
+        "end": 65,
+        "text": "결막, 공막, 아래 결막낭을 살피고 눈꺼풀을 뒤집어 위 눈꺼풀판도 검사합니다."
+      },
+      {
+        "id": "remove_foreign_body-11",
+        "start": 65,
+        "end": 75.12,
+        "text": "위험 소견 없이 이물질이 보이면 다음 단계를 설명하고 머리를 움직이지 않도록 합니다."
+      },
+      {
+        "id": "remove_foreign_body-12",
+        "start": 75.12,
+        "end": 77.32,
+        "text": "면봉 끝을 적십니다."
+      },
+      {
+        "id": "remove_foreign_body-13",
+        "start": 77.32,
+        "end": 83.8,
+        "text": "먼저 맨눈으로 보면서 접근합니다."
+      },
+      {
+        "id": "remove_foreign_body-14",
+        "start": 83.8,
+        "end": 91.44,
+        "text": "가까이 오면 확대해서 보며 이물질 쪽으로 면봉을 조심스럽게 움직입니다."
+      },
+      {
+        "id": "remove_foreign_body-15",
+        "start": 91.44,
+        "end": 96.52,
+        "text": "면봉을 부드럽게 들어 올리거나 굴려 이물질을 떼어냅니다."
+      },
+      {
+        "id": "remove_foreign_body-16",
+        "start": 96.52,
+        "end": 100.44,
+        "text": "면봉으로 몇 차례 시도해도 남으면 영상에서는 바늘 사용을 고려합니다."
+      },
+      {
+        "id": "remove_foreign_body-17",
+        "start": 100.44,
+        "end": 113.24,
+        "text": "숙련도나 환자의 협조가 충분하지 않거나 이물질이 깊거나 심한 손상 소견이 있으면 전문의에게 의뢰합니다."
+      },
+      {
+        "id": "remove_foreign_body-18",
+        "start": 113.24,
+        "end": 120.16,
+        "text": "각막 표면과 평행을 유지하며 눈의 옆쪽에서 약간 뒤를 향한 위치로 접근합니다."
+      },
+      {
+        "id": "remove_foreign_body-19",
+        "start": 120.16,
+        "end": 124.12,
+        "text": "바늘 끝이 각막을 향하지 않도록 합니다."
+      },
+      {
+        "id": "remove_foreign_body-20",
+        "start": 124.12,
+        "end": 130.68,
+        "text": "먼저 맨눈으로 보면서 바늘 위치를 잡습니다."
+      },
+      {
+        "id": "remove_foreign_body-21",
+        "start": 130.68,
+        "end": 136.64,
+        "text": "가까이 오면 확대해서 보며 천천히 조심스럽게 접근합니다."
+      },
+      {
+        "id": "remove_foreign_body-22",
+        "start": 136.64,
+        "end": 140.76,
+        "text": "이물질과 가능한 경우 녹 고리도 떼어냅니다."
+      },
+      {
+        "id": "remove_foreign_body-23",
+        "start": 140.76,
+        "end": 149.68,
+        "text": "흰 침윤이 많이 남아 있으면 항생제를 점안하고 전문의에게 의뢰합니다."
+      },
+      {
+        "id": "remove_foreign_body-24",
+        "start": 149.68,
+        "end": 154.76,
+        "text": "녹은 제거하기 어려워 그대로 두는 편이 안전할 때도 있습니다."
+      },
+      {
+        "id": "remove_foreign_body-25",
+        "start": 154.76,
+        "end": 161.52,
+        "text": "이삼 일 뒤 다시 볼 수 있다면 녹이 부드러워져 제거하기 쉬워질 수 있습니다."
+      },
+      {
+        "id": "remove_foreign_body-26",
+        "start": 161.52,
+        "end": 166,
+        "text": "영상에서는 녹 고리 가장자리를 각막에서 들어 올립니다."
+      },
+      {
+        "id": "remove_foreign_body-27",
+        "start": 166,
+        "end": 171.44,
+        "text": "젖은 면봉으로 나머지를 제거하면 작은 찰과상이 남습니다."
+      },
+      {
+        "id": "remove_foreign_body-28",
+        "start": 171.44,
+        "end": 177.12,
+        "text": "제거된 이물질을 환자에게 보여 주고 날카로운 기구를 안전하게 폐기합니다."
+      },
+      {
+        "id": "remove_foreign_body-29",
+        "start": 177.12,
+        "end": 182.32,
+        "text": "약 삼십 분 뒤 마취가 풀리면서 통증이나 이물감이 생길 수 있다고 설명합니다."
+      },
+      {
+        "id": "remove_foreign_body-30",
+        "start": 182.32,
+        "end": 190.59,
+        "text": "며칠 사이 통증, 충혈, 분비물이 늘거나 시력이 나빠지면 다시 방문하도록 안내합니다."
+      }
+    ],
+    "ur": [
+      {
+        "id": "remove_foreign_body-1",
+        "start": 0,
+        "end": 4.1,
+        "text": "یہ ویڈیو قرنیے سے بیرونی ذرہ نکالنے کا طریقہ دکھاتی ہے۔"
+      },
+      {
+        "id": "remove_foreign_body-2",
+        "start": 4.1,
+        "end": 11.28,
+        "text": "بے حسی کی دوا، نمکین محلول جیسا صاف سیال، کپ، روئی والی تیلی اور سوئی تیار کریں۔"
+      },
+      {
+        "id": "remove_foreign_body-3",
+        "start": 11.28,
+        "end": 16,
+        "text": "طریقہ سمجھائیں، رضامندی لیں، ہاتھ دھوئیں اور حفاظتی سامان پہنیں۔"
+      },
+      {
+        "id": "remove_foreign_body-4",
+        "start": 16,
+        "end": 25.96,
+        "text": "سلٹ لیمپ استعمال کریں تو مریض کو آرام سے بٹھائیں۔ آنکھیں درست سطح پر ہوں اور پیشانی سہارے سے لگی رہے۔ دوران عمل یہ چیک کرتے رہیں۔"
+      },
+      {
+        "id": "remove_foreign_body-5",
+        "start": 25.96,
+        "end": 37.32,
+        "text": "سر پر پہنی جانے والی ٹارچ ہو تو مریض کو چہرہ اوپر کر کے لٹائیں۔ کہیں کہ سر بستر سے لگا رہے اور آگے یا پہلو کو نہ ہلے۔"
+      },
+      {
+        "id": "remove_foreign_body-6",
+        "start": 37.32,
+        "end": 41.76,
+        "text": "آنکھ میں بیرونی ذرہ، زنگ کا حلقہ یا خراش تلاش کریں۔"
+      },
+      {
+        "id": "remove_foreign_body-7",
+        "start": 41.76,
+        "end": 50.44,
+        "text": "اگر آنکھ کے اگلے خانے میں خون یا پیپ، پتلی کی بگڑی شکل، یا عنبیہ باہر آنے کی علامت ہو تو ماہر کے پاس بھیجیں۔"
+      },
+      {
+        "id": "remove_foreign_body-8",
+        "start": 50.44,
+        "end": 53.68,
+        "text": "سنگین چوٹ میں درد کی دوا اور اینٹی بایوٹک پر غور کریں۔"
+      },
+      {
+        "id": "remove_foreign_body-9",
+        "start": 53.68,
+        "end": 58.48,
+        "text": "اگر آنکھ میں گہری چوٹ کا شبہ ہو تو حفاظتی شیلڈ لگائیں۔"
+      },
+      {
+        "id": "remove_foreign_body-10",
+        "start": 58.48,
+        "end": 65,
+        "text": "ملتحمہ، آنکھ کی سفیدی اور نچلی پلک کے اندر دیکھیں۔ اوپری پلک پلٹ کر اس کے اندر کا معائنہ بھی کریں۔"
+      },
+      {
+        "id": "remove_foreign_body-11",
+        "start": 65,
+        "end": 75.12,
+        "text": "اگر ذرہ نظر آئے اور سنگین چوٹ کی علامت نہ ہو تو مریض کو دوبارہ طریقہ بتائیں اور سر کی پوزیشن یاد دلائیں۔"
+      },
+      {
+        "id": "remove_foreign_body-12",
+        "start": 75.12,
+        "end": 77.32,
+        "text": "روئی والی تیلی کا سرا نم کریں۔"
+      },
+      {
+        "id": "remove_foreign_body-13",
+        "start": 77.32,
+        "end": 83.8,
+        "text": "شروع میں تیلی براہ راست دیکھتے ہوئے قریب لائیں۔ ابھی سلٹ لیمپ کے عدسوں سے نہ دیکھیں۔"
+      },
+      {
+        "id": "remove_foreign_body-14",
+        "start": 83.8,
+        "end": 91.44,
+        "text": "جب قریب پہنچیں تو بڑا منظر دیکھ کر تیلی کو آہستہ اور احتیاط سے ذرے کی طرف لے جائیں۔"
+      },
+      {
+        "id": "remove_foreign_body-15",
+        "start": 91.44,
+        "end": 96.52,
+        "text": "ہلکی اوپر کی حرکت یا تیلی گھمانے سے اکثر ذرات نکل جاتے ہیں۔"
+      },
+      {
+        "id": "remove_foreign_body-16",
+        "start": 96.52,
+        "end": 100.44,
+        "text": "اگر کئی کوششوں کے بعد ذرہ باقی رہے تو سوئی استعمال کریں۔"
+      },
+      {
+        "id": "remove_foreign_body-17",
+        "start": 100.44,
+        "end": 113.24,
+        "text": "اگر سوئی استعمال کرنے کا اعتماد نہ ہو، مریض کے تعاون کی کمی سے خطرہ ہو، ذرہ گہرا ہو یا سنگین چوٹ کی علامت ہو تو ماہر کے پاس بھیجیں۔"
+      },
+      {
+        "id": "remove_foreign_body-18",
+        "start": 113.24,
+        "end": 120.16,
+        "text": "سوئی کو آنکھ کے پہلو اور ذرا پیچھے سے لائیں، قرنیے کی سطح کے متوازی رکھیں۔"
+      },
+      {
+        "id": "remove_foreign_body-19",
+        "start": 120.16,
+        "end": 124.12,
+        "text": "سوئی کی نوک قرنیے کی طرف سیدھی نہ رکھیں۔"
+      },
+      {
+        "id": "remove_foreign_body-20",
+        "start": 124.12,
+        "end": 130.68,
+        "text": "پہلے براہ راست دیکھتے ہوئے سوئی کو جگہ پر لائیں۔ ابھی سلٹ لیمپ کے عدسوں سے نہ دیکھیں۔"
+      },
+      {
+        "id": "remove_foreign_body-21",
+        "start": 130.68,
+        "end": 136.64,
+        "text": "قریب پہنچ کر بڑا منظر دیکھیں اور آہستگی اور احتیاط سے مزید قریب جائیں۔"
+      },
+      {
+        "id": "remove_foreign_body-22",
+        "start": 136.64,
+        "end": 140.76,
+        "text": "ذرے اور ممکن ہو تو زنگ کے حلقے کو مختصر حرکت سے ہٹا دیں۔"
+      },
+      {
+        "id": "remove_foreign_body-23",
+        "start": 140.76,
+        "end": 149.68,
+        "text": "ذرہ نکالنے کے بعد بھی زیادہ سفید دھبہ باقی ہو تو اینٹی بایوٹک ڈالیں اور ماہر کے پاس بھیجیں۔"
+      },
+      {
+        "id": "remove_foreign_body-24",
+        "start": 149.68,
+        "end": 154.76,
+        "text": "زنگ ہٹانا مشکل ہو سکتا ہے۔ کبھی اسے چھوڑ دینا زیادہ محفوظ ہے۔"
+      },
+      {
+        "id": "remove_foreign_body-25",
+        "start": 154.76,
+        "end": 161.52,
+        "text": "اگر مریض دو یا تین دن بعد واپس آ سکے تو زنگ اکثر نرم ہو جاتا ہے اور ہٹانا آسان ہوتا ہے۔"
+      },
+      {
+        "id": "remove_foreign_body-26",
+        "start": 161.52,
+        "end": 166,
+        "text": "سوئی سے زنگ کے حلقے کا کنارہ اٹھا کر اسے قرنیے سے الگ کریں۔"
+      },
+      {
+        "id": "remove_foreign_body-27",
+        "start": 166,
+        "end": 171.44,
+        "text": "باقی زنگ نم روئی والی تیلی سے ہٹائیں۔ معمولی خراش رہ سکتی ہے۔"
+      },
+      {
+        "id": "remove_foreign_body-28",
+        "start": 171.44,
+        "end": 177.12,
+        "text": "مریض کو نکلا ہوا ذرہ دکھا کر مطمئن کریں۔ نوکیلا سامان محفوظ طریقے سے تلف کریں۔"
+      },
+      {
+        "id": "remove_foreign_body-29",
+        "start": 177.12,
+        "end": 182.32,
+        "text": "بتائیں کہ بے حسی ختم ہونے پر تقریباً تیس منٹ میں درد اور ریت جیسا احساس ہو سکتا ہے۔"
+      },
+      {
+        "id": "remove_foreign_body-30",
+        "start": 182.32,
+        "end": 190.59,
+        "text": "کہیں کہ اگلے چند دنوں میں درد، لالی یا رطوبت بڑھے، یا نظر خراب ہو، تو واپس آئیں۔"
+      }
+    ],
+    "ny": [
+      {
+        "id": "remove_foreign_body-1",
+        "start": 0,
+        "end": 4.1,
+        "text": "Vidiyoyi ikusonyeza mmene mungachotsere chinthu cholowa mu cornea, khungu lowonekera kutsogolo kwa diso."
+      },
+      {
+        "id": "remove_foreign_body-2",
+        "start": 4.1,
+        "end": 11.28,
+        "text": "Konzani mankhwala ochotsa ululu, madzi oyera ngati madzi amchere, kapu, kathonje ndi singano."
+      },
+      {
+        "id": "remove_foreign_body-3",
+        "start": 11.28,
+        "end": 16,
+        "text": "Fotokozani zimene muchite, pemphani chilolezo, sambani m'manja ndi kuvala zipangizo zodzitetezera."
+      },
+      {
+        "id": "remove_foreign_body-4",
+        "start": 16,
+        "end": 25.96,
+        "text": "Mukamagwiritsa ntchito slit lamp, wodwala akhale momasuka. Maso akhale pamtunda woyenera ndipo chipumi chikhudze chotsamirapo. Onetsetsani zimenezi panthawi yonseyi."
+      },
+      {
+        "id": "remove_foreign_body-5",
+        "start": 25.96,
+        "end": 37.32,
+        "text": "Mukamagwiritsa ntchito tochi yapamutu, mugoneke wodwala chagada. Muuzeni kuti mutu ukhalebe pabedi popanda kuusuntha kutsogolo kapena kumbali."
+      },
+      {
+        "id": "remove_foreign_body-6",
+        "start": 37.32,
+        "end": 41.76,
+        "text": "Yang'anani disolo kuti mupeze chinthu cholowacho, dzimbiri lozungulira kapena kukandika."
+      },
+      {
+        "id": "remove_foreign_body-7",
+        "start": 41.76,
+        "end": 50.44,
+        "text": "Ngati pali magazi kapena mafinya m'chipinda chakutsogolo, ngati mwana wa diso wasintha kaonekedwe, kapena iris yatulukira, tumizani wodwalayo kwa katswiri."
+      },
+      {
+        "id": "remove_foreign_body-8",
+        "start": 50.44,
+        "end": 53.68,
+        "text": "Pa kuvulala koopsa, ganizirani mankhwala ochepetsa ululu ndi opha tizilombo toyambitsa matenda."
+      },
+      {
+        "id": "remove_foreign_body-9",
+        "start": 53.68,
+        "end": 58.48,
+        "text": "Ngati mukuganiza kuti chinthu chinaboola diso, ikani chotetezera cholimba cha diso."
+      },
+      {
+        "id": "remove_foreign_body-10",
+        "start": 58.48,
+        "end": 65,
+        "text": "Yang'anani nembanemba ya diso, mbali yoyera ndi mkati mwa chikope chapansi. Tembenuzaninso chikope chakumtunda kuti muone mkati mwake."
+      },
+      {
+        "id": "remove_foreign_body-11",
+        "start": 65,
+        "end": 75.12,
+        "text": "Mukaona chinthu cholowacho ndipo palibe zizindikiro za kuvulala koopsa, fotokozeraninso wodwalayo zimene muchite ndi kumukumbutsa mmene mutu ukhalire."
+      },
+      {
+        "id": "remove_foreign_body-12",
+        "start": 75.12,
+        "end": 77.32,
+        "text": "Nyowetsani nsonga ya kathonje."
+      },
+      {
+        "id": "remove_foreign_body-13",
+        "start": 77.32,
+        "end": 83.8,
+        "text": "Poyamba yandikitsani kathonje mukuyang'ana ndi maso anu. Musayang'anire m'magalasi a slit lamp panthawiyi."
+      },
+      {
+        "id": "remove_foreign_body-14",
+        "start": 83.8,
+        "end": 91.44,
+        "text": "Mukayandikira, yang'anani chithunzi chokulitsidwa ndipo sunthani kathonje kupita ku chinthucho pang'onopang'ono."
+      },
+      {
+        "id": "remove_foreign_body-15",
+        "start": 91.44,
+        "end": 96.52,
+        "text": "Zinthu zambiri zimachoka mukakweza kapena kugudubuza kathonje mofatsa."
+      },
+      {
+        "id": "remove_foreign_body-16",
+        "start": 96.52,
+        "end": 100.44,
+        "text": "Chinthucho chikatsala mutayesa kangapo ndi kathonje, gwiritsani ntchito singano."
+      },
+      {
+        "id": "remove_foreign_body-17",
+        "start": 100.44,
+        "end": 113.24,
+        "text": "Ngati simukutsimikiza pogwiritsa ntchito singano, wodwala sakugwirizana nanu motetezeka, chinthucho chalowa kwambiri, kapena pali zizindikiro za kuvulala koopsa, mutumizeni kwa katswiri."
+      },
+      {
+        "id": "remove_foreign_body-18",
+        "start": 113.24,
+        "end": 120.16,
+        "text": "Yandikitsani singano kuchokera m'mbali ndi kumbuyo pang'ono kwa diso. Singanoyo ikhale yofanana ndi pamwamba pa cornea."
+      },
+      {
+        "id": "remove_foreign_body-19",
+        "start": 120.16,
+        "end": 124.12,
+        "text": "Musayandikitse singano yoloza molunjika ku cornea."
+      },
+      {
+        "id": "remove_foreign_body-20",
+        "start": 124.12,
+        "end": 130.68,
+        "text": "Poyamba ikani singano pamalo ake mukuyang'ana ndi maso anu. Musayang'anire m'magalasi a slit lamp panthawiyi."
+      },
+      {
+        "id": "remove_foreign_body-21",
+        "start": 130.68,
+        "end": 136.64,
+        "text": "Mukayandikira, yang'anani chithunzi chokulitsidwa ndipo yandikirani pang'onopang'ono komanso mosamala."
+      },
+      {
+        "id": "remove_foreign_body-22",
+        "start": 136.64,
+        "end": 140.76,
+        "text": "Chotsani chinthucho mwachidule, ndipo ngati n'kotheka chotsaninso dzimbiri lozungulira."
+      },
+      {
+        "id": "remove_foreign_body-23",
+        "start": 140.76,
+        "end": 149.68,
+        "text": "Ngati pakatsalabe malo oyera ambiri chinthucho chitachotsedwa, ikani mankhwala opha tizilombo toyambitsa matenda ndipo tumizani wodwala kwa katswiri."
+      },
+      {
+        "id": "remove_foreign_body-24",
+        "start": 149.68,
+        "end": 154.76,
+        "text": "Dzimbiri lingakhale lovuta kuchotsa. Nthawi zina kulisiya n'kotetezeka kwambiri."
+      },
+      {
+        "id": "remove_foreign_body-25",
+        "start": 154.76,
+        "end": 161.52,
+        "text": "Ngati wodwala angabwerenso patatha masiku awiri kapena atatu, dzimbiri nthawi zambiri limafewa ndipo limachoka mosavuta."
+      },
+      {
+        "id": "remove_foreign_body-26",
+        "start": 161.52,
+        "end": 166,
+        "text": "Gwiritsani ntchito singano kukweza m'mphepete mwa dzimbirilo kuti lichoke pa cornea."
+      },
+      {
+        "id": "remove_foreign_body-27",
+        "start": 166,
+        "end": 171.44,
+        "text": "Chotsani zotsala ndi kathonje konyowa. Pangatsale kukandika pang'ono."
+      },
+      {
+        "id": "remove_foreign_body-28",
+        "start": 171.44,
+        "end": 177.12,
+        "text": "Sonyezani wodwala chinthu chimene mwachotsa kuti akhale wotsimikiza. Tayani zida zakuthwa motetezeka."
+      },
+      {
+        "id": "remove_foreign_body-29",
+        "start": 177.12,
+        "end": 182.32,
+        "text": "Muuzani kuti patatha pafupifupi mphindi makumi atatu, mankhwala akatha mphamvu, diso lingapweteke ndi kumva ngati muli mchenga."
+      },
+      {
+        "id": "remove_foreign_body-30",
+        "start": 182.32,
+        "end": 190.59,
+        "text": "Muuzeni kuti adzabwerenso ngati m'masiku otsatira ululu, kufiira kapena madzi otuluka zikuchuluka, kapena kuona kukuipiraipira."
+      }
+    ]
+  }
+}

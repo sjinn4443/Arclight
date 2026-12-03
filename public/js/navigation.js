@@ -6,6 +6,7 @@ import { ROUTES } from "./config.js";
 import { closeMenu } from "./menu.js";
 import { mountDesktopWorkspaceRoute } from "./desktopWorkspaceRoutes.js";
 import { EYE_CARE_PROCEDURES } from "./eyeCareProcedureData.js";
+import { procedureScrollLessons } from "./pecProcedureScroll.js";
 import { EAR_ROUTE_PARENTS } from "./earsRoutes.js";
 import {
   DIABETIC_CONDITION_PAGE,
@@ -1098,6 +1099,12 @@ const STRUCTURAL_BACK_TARGETS = {
 };
 
 const STRUCTURAL_BACK_SUBPAGES = {
+  ...Object.fromEntries(
+    procedureScrollLessons.map(({ pageId, route }) => [
+      pageId,
+      { routeName: route },
+    ]),
+  ),
   diabeticRetinopathyPage: { routeName: "eyes" },
   applyEyePadShieldScrollPage: { routeName: "eyePadShield" },
   extendedExaminationPage: { routeName: "eyes" },
@@ -1107,6 +1114,10 @@ const STRUCTURAL_BACK_SUBPAGES = {
   },
   visualAcuityPage: { routeName: "eyes" },
   pupilsPage: { routeName: "eyes" },
+  fullPupilAppPage: {
+    routeName: "videos",
+    subPageId: "interactiveLearningPage",
+  },
   pupilsAdvancedFullAnimationVideoPage: {
     routeName: "videos",
     subPageId: "pupilsPage",

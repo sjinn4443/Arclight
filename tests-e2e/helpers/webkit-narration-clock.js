@@ -1,9 +1,13 @@
 // Windows Playwright WebKit cannot decode AAC or even a PCM WAV on this host
 // (MEDIA_ERR_SRC_NOT_SUPPORTED). Mock only narration media, retaining the real
 // WebKit DOM, Lottie renderer and interactions. Chromium tests use real AAC.
-export async function useWebKitNarrationClock(page, browserName) {
+export async function useWebKitNarrationClock(
+  page,
+  browserName,
+  duration = 200,
+) {
   if (browserName !== "webkit") return;
-  await page.addInitScript(() => {
+  await page.addInitScript((trackDuration) => {
     const proto = HTMLMediaElement.prototype;
     const values = new WeakMap();
     const isNarration = (el) =>
@@ -29,7 +33,7 @@ export async function useWebKitNarrationClock(page, browserName) {
       readyState: () => 4,
       paused: (el) => state(el).paused,
       currentTime: time,
-      duration: () => 200,
+      duration: () => trackDuration,
       error: () => null,
     })) {
       const original = Object.getOwnPropertyDescriptor(proto, key);
@@ -73,5 +77,5 @@ export async function useWebKitNarrationClock(page, browserName) {
         }
       };
     }
-  });
+  }, duration);
 }

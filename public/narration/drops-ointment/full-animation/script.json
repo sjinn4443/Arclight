@@ -1,0 +1,674 @@
+{
+  "schemaVersion": 1,
+  "title": "Instil Eye Drops and Ointment",
+  "sourceVideo": "/videos/Workshop/PEC/6.InstileyedropsNointment_720p.mp4",
+  "sourceStart": 4.98,
+  "durationSeconds": 94.32,
+  "defaultLanguage": "en",
+  "languages": {
+    "en": {
+      "label": "English",
+      "voice": "Original PEC English narration"
+    },
+    "ko": {
+      "label": "한국어",
+      "voice": "Microsoft Heami Desktop"
+    },
+    "ur": {
+      "label": "اردو",
+      "voice": "Original PEC Urdu dub"
+    },
+    "ny": {
+      "label": "Chichewa",
+      "voice": "Original PEC Chichewa dub (MMS)"
+    }
+  },
+  "cues": [
+    {
+      "id": "instil_medication-1",
+      "start": 0,
+      "end": 3.96,
+      "en": "This video shows how to apply eye drops and ointment.",
+      "ko": "안약과 안연고를 넣는 방법입니다.",
+      "ur": "یہ ویڈیو آنکھ کے قطرے اور مرہم لگانے کا طریقہ دکھاتی ہے۔",
+      "ny": "Vidiyoyi ikusonyeza mmene mungayikire madontho ndi mafuta m'maso."
+    },
+    {
+      "id": "instil_medication-2",
+      "start": 3.96,
+      "end": 12.66,
+      "en": "Wash your hands and put on personal protective equipment.",
+      "ko": "손을 씻고 개인 보호 장비를 착용합니다.",
+      "ur": "ہاتھ دھوئیں اور ذاتی حفاظتی سامان پہنیں۔",
+      "ny": "Sambani m'manja ndi kuvala zipangizo zodzitetezera."
+    },
+    {
+      "id": "instil_medication-3",
+      "start": 12.66,
+      "end": 21.3,
+      "en": "Prepare the drops, ointment, tissue, pen and clinical record.",
+      "ko": "안약, 안연고, 휴지, 펜과 진료 기록을 준비합니다.",
+      "ur": "قطرے، مرہم، ٹشو، قلم اور طبی ریکارڈ تیار رکھیں۔",
+      "ny": "Konzani madontho, mafuta a m'maso, pepala lopukutira, cholembera ndi buku la wodwala."
+    },
+    {
+      "id": "instil_medication-4",
+      "start": 21.3,
+      "end": 26.42,
+      "en": "Seat the patient comfortably in good light. Explain the procedure and obtain consent.",
+      "ko": "환자를 밝은 곳에 편하게 앉히고 절차를 설명한 뒤 동의를 구합니다.",
+      "ur": "مریض کو اچھی روشنی میں آرام سے بٹھائیں۔ طریقہ سمجھا کر رضامندی لیں۔",
+      "ny": "Mukhazikitse wodwala m'malo owala bwino. Fotokozani zimene muchite ndipo pemphani chilolezo."
+    },
+    {
+      "id": "instil_medication-5",
+      "start": 26.42,
+      "end": 31.38,
+      "en": "Warn the patient that they may taste the medicine.",
+      "ko": "약 맛이 입안에서 느껴질 수 있다고 설명합니다.",
+      "ur": "بتائیں کہ آنکھ میں دوا ڈالنے کے بعد منہ میں اس کا ذائقہ آ سکتا ہے۔",
+      "ny": "Muuzani kuti akhoza kumva kukoma kwa mankhwalawo m'kamwa mutawayika m'diso."
+    },
+    {
+      "id": "instil_medication-6",
+      "start": 31.38,
+      "end": 37.26,
+      "en": "Ask the patient or carer to watch and listen so they can repeat the technique.",
+      "ko": "직접 할 수 있도록 환자나 보호자에게 주의 깊게 보고 들으라고 안내합니다.",
+      "ur": "مریض یا تیماردار سے کہیں کہ غور سے دیکھیں اور سنیں تاکہ خود بھی کر سکیں۔",
+      "ny": "Pemphani wodwala kapena womusamalira kuti amvetsere ndi kuyang'ana bwino kuti akhozenso kuchita yekha."
+    },
+    {
+      "id": "instil_medication-7",
+      "start": 37.26,
+      "end": 43.06,
+      "en": "Check the medicine and expiry date. Shake the bottle if needed.",
+      "ko": "약과 유효 기간을 확인합니다. 필요하면 병을 흔듭니다.",
+      "ur": "چیک کریں کہ دوا درست ہے اور اس کی میعاد باقی ہے۔ ضرورت ہو تو بوتل ہلائیں۔",
+      "ny": "Onetsetsani kuti mankhwalawo ndi oyenera ndipo sanathe nthawi yogwiritsidwa ntchito. Sansani botolo ngati pakufunika."
+    },
+    {
+      "id": "instil_medication-8",
+      "start": 43.06,
+      "end": 46.7,
+      "en": "Ask the patient to tilt their head back and look up.",
+      "ko": "머리를 뒤로 기울이고 위를 보도록 합니다.",
+      "ur": "مریض کو سر پیچھے جھکا کر اوپر دیکھنے کو کہیں۔",
+      "ny": "Pemphani wodwala kuti apendeketse mutu kumbuyo ndipo ayang'ane mmwamba."
+    },
+    {
+      "id": "instil_medication-9",
+      "start": 46.7,
+      "end": 51.14,
+      "en": "Gently draw down the lower lid to make a pocket.",
+      "ko": "아래 눈꺼풀을 살짝 내려 공간을 만듭니다.",
+      "ur": "نچلی پلک آہستہ سے نیچے کھینچیں تاکہ اندر ایک جگہ بن جائے۔",
+      "ny": "Kokani chikope chapansi mofatsa kuti pakhale thumba laling'ono mkati mwake."
+    },
+    {
+      "id": "instil_medication-10",
+      "start": 51.14,
+      "end": 56.7,
+      "en": "Hold the bottle or tube close without touching the eye, then squeeze gently.",
+      "ko": "병이나 튜브 끝이 눈에 닿지 않게 가까이 대고 살짝 누릅니다.",
+      "ur": "بوتل یا ٹیوب کو قریب سے دبائیں۔ اس کا سرا آنکھ سے نہ لگے۔",
+      "ny": "Finyani botolo kapena chubu pafupi ndi diso. Musakhudze disolo ndi nsonga yake."
+    },
+    {
+      "id": "instil_medication-11",
+      "start": 56.7,
+      "end": 60.1,
+      "en": "Place one or two drops in the lower fornix.",
+      "ko": "아래 결막낭에 한두 방울 넣습니다.",
+      "ur": "نچلی پلک کے اندر ایک یا دو قطرے ڈالیں۔",
+      "ny": "Ikani dontho limodzi kapena awiri m'thumba la chikope chapansi."
+    },
+    {
+      "id": "instil_medication-12",
+      "start": 60.1,
+      "end": 65.06,
+      "en": "For ointment, lay a line inside the lower lid.",
+      "ko": "안연고는 아래 눈꺼풀 안쪽에 한 줄로 넣습니다.",
+      "ur": "مرہم کی باریک لکیر نچلی پلک کے اندر لگائیں۔",
+      "ny": "Pa mafuta, ikani mzere wopyapyala wa mafuta mkati mwa chikope chapansi."
+    },
+    {
+      "id": "instil_medication-13",
+      "start": 65.06,
+      "end": 68.78,
+      "en": "After a second or two, ask the patient to close the eye.",
+      "ko": "일이 초 뒤 눈을 감도록 합니다.",
+      "ur": "ایک دو سیکنڈ بعد مریض سے آنکھ بند کرنے کو کہیں۔",
+      "ny": "Pakatha sekondi imodzi kapena ziwiri, pemphani wodwala kuti atseke diso."
+    },
+    {
+      "id": "instil_medication-14",
+      "start": 68.78,
+      "end": 74.02,
+      "en": "Press a finger at the inner corner to slow drainage into the nose.",
+      "ko": "눈 안쪽 모서리를 손가락으로 눌러 약이 코로 빨리 빠져나가지 않게 합니다.",
+      "ur": "آنکھ کے اندرونی کونے پر انگلی سے دباؤ دیں تاکہ قطرے جلد ناک میں نہ بہیں۔",
+      "ny": "Kanikizani pakona yamkati ya diso ndi chala kuti madontho asathamangire m'mphuno."
+    },
+    {
+      "id": "instil_medication-15",
+      "start": 74.02,
+      "end": 77.98,
+      "en": "Wipe away excess drops or ointment.",
+      "ko": "흘러나온 안약이나 연고를 닦습니다.",
+      "ur": "اضافی قطرے یا مرہم پونچھ دیں۔",
+      "ny": "Pukutani madontho kapena mafuta owonjezera."
+    },
+    {
+      "id": "instil_medication-16",
+      "start": 77.98,
+      "end": 84.82,
+      "en": "Ask the patient or carer to practise. Check their technique. A mirror can help.",
+      "ko": "환자나 보호자가 직접 해 보도록 하고 방법을 확인합니다. 거울이 도움이 됩니다.",
+      "ur": "مریض یا تیماردار سے خود کروا کر طریقہ چیک کریں۔ آئینہ مددگار ہو سکتا ہے۔",
+      "ny": "Pemphani wodwala kapena womusamalira kuti ayesere. Onani ngati akuchita bwino. Galasi loonera nkhope lingathandize."
+    },
+    {
+      "id": "instil_medication-17",
+      "start": 84.82,
+      "end": 88.42,
+      "en": "Give them a leaflet as a reminder.",
+      "ko": "집에서 참고할 수 있도록 안내문을 건넵니다.",
+      "ur": "طریقہ یاد رکھنے کے لیے معلوماتی پرچہ دیں۔",
+      "ny": "Mupatseni kapepala komukumbutsa mmene angachitire."
+    },
+    {
+      "id": "instil_medication-18",
+      "start": 88.42,
+      "end": 94.32,
+      "en": "Record the medicine, treated eye, date and time.",
+      "ko": "사용한 약, 투약한 눈, 날짜와 시각을 기록합니다.",
+      "ur": "ریکارڈ میں درج کریں کہ کس آنکھ میں کون سے قطرے ڈالے، اور تاریخ اور وقت لکھیں۔",
+      "ny": "Lembani madontho amene mwaika, diso limene mwawaika, tsiku ndi nthawi yake."
+    }
+  ],
+  "videoTitleCues": [
+    {
+      "sourceText": "Preparation",
+      "translations": {
+        "ko": "준비",
+        "ur": "تیاری",
+        "ny": "Kukonzekera"
+      }
+    },
+    {
+      "sourceText": "Check the medicine and position",
+      "translations": {
+        "ko": "약과 자세 확인",
+        "ur": "دوا اور پوزیشن کی جانچ",
+        "ny": "Kuona mankhwala ndi momwe wodwala alili"
+      }
+    },
+    {
+      "sourceText": "Apply drops or ointment",
+      "translations": {
+        "ko": "안약 또는 연고 넣기",
+        "ur": "قطرے یا مرہم لگانا",
+        "ny": "Kuika madontho kapena mafuta"
+      }
+    },
+    {
+      "sourceText": "After application",
+      "translations": {
+        "ko": "투약 후",
+        "ur": "دوا لگانے کے بعد",
+        "ny": "Pambuyo poika mankhwala"
+      }
+    },
+    {
+      "sourceText": "Practise and record",
+      "translations": {
+        "ko": "실습과 기록",
+        "ur": "مشق اور اندراج",
+        "ny": "Kuyesera ndi kulemba"
+      }
+    }
+  ],
+  "timedCues": {
+    "en": [
+      {
+        "id": "instil_medication-1",
+        "start": 0,
+        "end": 3.96,
+        "text": "This video shows how to apply eye drops and ointment."
+      },
+      {
+        "id": "instil_medication-2",
+        "start": 3.96,
+        "end": 12.66,
+        "text": "Wash your hands and put on personal protective equipment."
+      },
+      {
+        "id": "instil_medication-3",
+        "start": 12.66,
+        "end": 21.3,
+        "text": "Prepare the drops, ointment, tissue, pen and clinical record."
+      },
+      {
+        "id": "instil_medication-4",
+        "start": 21.3,
+        "end": 26.42,
+        "text": "Seat the patient comfortably in good light. Explain the procedure and obtain consent."
+      },
+      {
+        "id": "instil_medication-5",
+        "start": 26.42,
+        "end": 31.38,
+        "text": "Warn the patient that they may taste the medicine."
+      },
+      {
+        "id": "instil_medication-6",
+        "start": 31.38,
+        "end": 37.26,
+        "text": "Ask the patient or carer to watch and listen so they can repeat the technique."
+      },
+      {
+        "id": "instil_medication-7",
+        "start": 37.26,
+        "end": 43.06,
+        "text": "Check the medicine and expiry date. Shake the bottle if needed."
+      },
+      {
+        "id": "instil_medication-8",
+        "start": 43.06,
+        "end": 46.7,
+        "text": "Ask the patient to tilt their head back and look up."
+      },
+      {
+        "id": "instil_medication-9",
+        "start": 46.7,
+        "end": 51.14,
+        "text": "Gently draw down the lower lid to make a pocket."
+      },
+      {
+        "id": "instil_medication-10",
+        "start": 51.14,
+        "end": 56.7,
+        "text": "Hold the bottle or tube close without touching the eye, then squeeze gently."
+      },
+      {
+        "id": "instil_medication-11",
+        "start": 56.7,
+        "end": 60.1,
+        "text": "Place one or two drops in the lower fornix."
+      },
+      {
+        "id": "instil_medication-12",
+        "start": 60.1,
+        "end": 65.06,
+        "text": "For ointment, lay a line inside the lower lid."
+      },
+      {
+        "id": "instil_medication-13",
+        "start": 65.06,
+        "end": 68.78,
+        "text": "After a second or two, ask the patient to close the eye."
+      },
+      {
+        "id": "instil_medication-14",
+        "start": 68.78,
+        "end": 74.02,
+        "text": "Press a finger at the inner corner to slow drainage into the nose."
+      },
+      {
+        "id": "instil_medication-15",
+        "start": 74.02,
+        "end": 77.98,
+        "text": "Wipe away excess drops or ointment."
+      },
+      {
+        "id": "instil_medication-16",
+        "start": 77.98,
+        "end": 84.82,
+        "text": "Ask the patient or carer to practise. Check their technique. A mirror can help."
+      },
+      {
+        "id": "instil_medication-17",
+        "start": 84.82,
+        "end": 88.42,
+        "text": "Give them a leaflet as a reminder."
+      },
+      {
+        "id": "instil_medication-18",
+        "start": 88.42,
+        "end": 94.32,
+        "text": "Record the medicine, treated eye, date and time."
+      }
+    ],
+    "ko": [
+      {
+        "id": "instil_medication-1",
+        "start": 0,
+        "end": 3.96,
+        "text": "안약과 안연고를 넣는 방법입니다."
+      },
+      {
+        "id": "instil_medication-2",
+        "start": 3.96,
+        "end": 12.66,
+        "text": "손을 씻고 개인 보호 장비를 착용합니다."
+      },
+      {
+        "id": "instil_medication-3",
+        "start": 12.66,
+        "end": 21.3,
+        "text": "안약, 안연고, 휴지, 펜과 진료 기록을 준비합니다."
+      },
+      {
+        "id": "instil_medication-4",
+        "start": 21.3,
+        "end": 26.42,
+        "text": "환자를 밝은 곳에 편하게 앉히고 절차를 설명한 뒤 동의를 구합니다."
+      },
+      {
+        "id": "instil_medication-5",
+        "start": 26.42,
+        "end": 31.38,
+        "text": "약 맛이 입안에서 느껴질 수 있다고 설명합니다."
+      },
+      {
+        "id": "instil_medication-6",
+        "start": 31.38,
+        "end": 37.26,
+        "text": "직접 할 수 있도록 환자나 보호자에게 주의 깊게 보고 들으라고 안내합니다."
+      },
+      {
+        "id": "instil_medication-7",
+        "start": 37.26,
+        "end": 43.06,
+        "text": "약과 유효 기간을 확인합니다. 필요하면 병을 흔듭니다."
+      },
+      {
+        "id": "instil_medication-8",
+        "start": 43.06,
+        "end": 46.7,
+        "text": "머리를 뒤로 기울이고 위를 보도록 합니다."
+      },
+      {
+        "id": "instil_medication-9",
+        "start": 46.7,
+        "end": 51.14,
+        "text": "아래 눈꺼풀을 살짝 내려 공간을 만듭니다."
+      },
+      {
+        "id": "instil_medication-10",
+        "start": 51.14,
+        "end": 56.7,
+        "text": "병이나 튜브 끝이 눈에 닿지 않게 가까이 대고 살짝 누릅니다."
+      },
+      {
+        "id": "instil_medication-11",
+        "start": 56.7,
+        "end": 60.1,
+        "text": "아래 결막낭에 한두 방울 넣습니다."
+      },
+      {
+        "id": "instil_medication-12",
+        "start": 60.1,
+        "end": 65.06,
+        "text": "안연고는 아래 눈꺼풀 안쪽에 한 줄로 넣습니다."
+      },
+      {
+        "id": "instil_medication-13",
+        "start": 65.06,
+        "end": 68.78,
+        "text": "일이 초 뒤 눈을 감도록 합니다."
+      },
+      {
+        "id": "instil_medication-14",
+        "start": 68.78,
+        "end": 74.02,
+        "text": "눈 안쪽 모서리를 손가락으로 눌러 약이 코로 빨리 빠져나가지 않게 합니다."
+      },
+      {
+        "id": "instil_medication-15",
+        "start": 74.02,
+        "end": 77.98,
+        "text": "흘러나온 안약이나 연고를 닦습니다."
+      },
+      {
+        "id": "instil_medication-16",
+        "start": 77.98,
+        "end": 84.82,
+        "text": "환자나 보호자가 직접 해 보도록 하고 방법을 확인합니다. 거울이 도움이 됩니다."
+      },
+      {
+        "id": "instil_medication-17",
+        "start": 84.82,
+        "end": 88.42,
+        "text": "집에서 참고할 수 있도록 안내문을 건넵니다."
+      },
+      {
+        "id": "instil_medication-18",
+        "start": 88.42,
+        "end": 94.32,
+        "text": "사용한 약, 투약한 눈, 날짜와 시각을 기록합니다."
+      }
+    ],
+    "ur": [
+      {
+        "id": "instil_medication-1",
+        "start": 0,
+        "end": 3.96,
+        "text": "یہ ویڈیو آنکھ کے قطرے اور مرہم لگانے کا طریقہ دکھاتی ہے۔"
+      },
+      {
+        "id": "instil_medication-2",
+        "start": 3.96,
+        "end": 12.66,
+        "text": "ہاتھ دھوئیں اور ذاتی حفاظتی سامان پہنیں۔"
+      },
+      {
+        "id": "instil_medication-3",
+        "start": 12.66,
+        "end": 21.3,
+        "text": "قطرے، مرہم، ٹشو، قلم اور طبی ریکارڈ تیار رکھیں۔"
+      },
+      {
+        "id": "instil_medication-4",
+        "start": 21.3,
+        "end": 26.42,
+        "text": "مریض کو اچھی روشنی میں آرام سے بٹھائیں۔ طریقہ سمجھا کر رضامندی لیں۔"
+      },
+      {
+        "id": "instil_medication-5",
+        "start": 26.42,
+        "end": 31.38,
+        "text": "بتائیں کہ آنکھ میں دوا ڈالنے کے بعد منہ میں اس کا ذائقہ آ سکتا ہے۔"
+      },
+      {
+        "id": "instil_medication-6",
+        "start": 31.38,
+        "end": 37.26,
+        "text": "مریض یا تیماردار سے کہیں کہ غور سے دیکھیں اور سنیں تاکہ خود بھی کر سکیں۔"
+      },
+      {
+        "id": "instil_medication-7",
+        "start": 37.26,
+        "end": 43.06,
+        "text": "چیک کریں کہ دوا درست ہے اور اس کی میعاد باقی ہے۔ ضرورت ہو تو بوتل ہلائیں۔"
+      },
+      {
+        "id": "instil_medication-8",
+        "start": 43.06,
+        "end": 46.7,
+        "text": "مریض کو سر پیچھے جھکا کر اوپر دیکھنے کو کہیں۔"
+      },
+      {
+        "id": "instil_medication-9",
+        "start": 46.7,
+        "end": 51.14,
+        "text": "نچلی پلک آہستہ سے نیچے کھینچیں تاکہ اندر ایک جگہ بن جائے۔"
+      },
+      {
+        "id": "instil_medication-10",
+        "start": 51.14,
+        "end": 56.7,
+        "text": "بوتل یا ٹیوب کو قریب سے دبائیں۔ اس کا سرا آنکھ سے نہ لگے۔"
+      },
+      {
+        "id": "instil_medication-11",
+        "start": 56.7,
+        "end": 60.1,
+        "text": "نچلی پلک کے اندر ایک یا دو قطرے ڈالیں۔"
+      },
+      {
+        "id": "instil_medication-12",
+        "start": 60.1,
+        "end": 65.06,
+        "text": "مرہم کی باریک لکیر نچلی پلک کے اندر لگائیں۔"
+      },
+      {
+        "id": "instil_medication-13",
+        "start": 65.06,
+        "end": 68.78,
+        "text": "ایک دو سیکنڈ بعد مریض سے آنکھ بند کرنے کو کہیں۔"
+      },
+      {
+        "id": "instil_medication-14",
+        "start": 68.78,
+        "end": 74.02,
+        "text": "آنکھ کے اندرونی کونے پر انگلی سے دباؤ دیں تاکہ قطرے جلد ناک میں نہ بہیں۔"
+      },
+      {
+        "id": "instil_medication-15",
+        "start": 74.02,
+        "end": 77.98,
+        "text": "اضافی قطرے یا مرہم پونچھ دیں۔"
+      },
+      {
+        "id": "instil_medication-16",
+        "start": 77.98,
+        "end": 84.82,
+        "text": "مریض یا تیماردار سے خود کروا کر طریقہ چیک کریں۔ آئینہ مددگار ہو سکتا ہے۔"
+      },
+      {
+        "id": "instil_medication-17",
+        "start": 84.82,
+        "end": 88.42,
+        "text": "طریقہ یاد رکھنے کے لیے معلوماتی پرچہ دیں۔"
+      },
+      {
+        "id": "instil_medication-18",
+        "start": 88.42,
+        "end": 94.32,
+        "text": "ریکارڈ میں درج کریں کہ کس آنکھ میں کون سے قطرے ڈالے، اور تاریخ اور وقت لکھیں۔"
+      }
+    ],
+    "ny": [
+      {
+        "id": "instil_medication-1",
+        "start": 0,
+        "end": 3.96,
+        "text": "Vidiyoyi ikusonyeza mmene mungayikire madontho ndi mafuta m'maso."
+      },
+      {
+        "id": "instil_medication-2",
+        "start": 3.96,
+        "end": 12.66,
+        "text": "Sambani m'manja ndi kuvala zipangizo zodzitetezera."
+      },
+      {
+        "id": "instil_medication-3",
+        "start": 12.66,
+        "end": 21.3,
+        "text": "Konzani madontho, mafuta a m'maso, pepala lopukutira, cholembera ndi buku la wodwala."
+      },
+      {
+        "id": "instil_medication-4",
+        "start": 21.3,
+        "end": 26.42,
+        "text": "Mukhazikitse wodwala m'malo owala bwino. Fotokozani zimene muchite ndipo pemphani chilolezo."
+      },
+      {
+        "id": "instil_medication-5",
+        "start": 26.42,
+        "end": 31.38,
+        "text": "Muuzani kuti akhoza kumva kukoma kwa mankhwalawo m'kamwa mutawayika m'diso."
+      },
+      {
+        "id": "instil_medication-6",
+        "start": 31.38,
+        "end": 37.26,
+        "text": "Pemphani wodwala kapena womusamalira kuti amvetsere ndi kuyang'ana bwino kuti akhozenso kuchita yekha."
+      },
+      {
+        "id": "instil_medication-7",
+        "start": 37.26,
+        "end": 43.06,
+        "text": "Onetsetsani kuti mankhwalawo ndi oyenera ndipo sanathe nthawi yogwiritsidwa ntchito. Sansani botolo ngati pakufunika."
+      },
+      {
+        "id": "instil_medication-8",
+        "start": 43.06,
+        "end": 46.7,
+        "text": "Pemphani wodwala kuti apendeketse mutu kumbuyo ndipo ayang'ane mmwamba."
+      },
+      {
+        "id": "instil_medication-9",
+        "start": 46.7,
+        "end": 51.14,
+        "text": "Kokani chikope chapansi mofatsa kuti pakhale thumba laling'ono mkati mwake."
+      },
+      {
+        "id": "instil_medication-10",
+        "start": 51.14,
+        "end": 56.7,
+        "text": "Finyani botolo kapena chubu pafupi ndi diso. Musakhudze disolo ndi nsonga yake."
+      },
+      {
+        "id": "instil_medication-11",
+        "start": 56.7,
+        "end": 60.1,
+        "text": "Ikani dontho limodzi kapena awiri m'thumba la chikope chapansi."
+      },
+      {
+        "id": "instil_medication-12",
+        "start": 60.1,
+        "end": 65.06,
+        "text": "Pa mafuta, ikani mzere wopyapyala wa mafuta mkati mwa chikope chapansi."
+      },
+      {
+        "id": "instil_medication-13",
+        "start": 65.06,
+        "end": 68.78,
+        "text": "Pakatha sekondi imodzi kapena ziwiri, pemphani wodwala kuti atseke diso."
+      },
+      {
+        "id": "instil_medication-14",
+        "start": 68.78,
+        "end": 74.02,
+        "text": "Kanikizani pakona yamkati ya diso ndi chala kuti madontho asathamangire m'mphuno."
+      },
+      {
+        "id": "instil_medication-15",
+        "start": 74.02,
+        "end": 77.98,
+        "text": "Pukutani madontho kapena mafuta owonjezera."
+      },
+      {
+        "id": "instil_medication-16",
+        "start": 77.98,
+        "end": 84.82,
+        "text": "Pemphani wodwala kapena womusamalira kuti ayesere. Onani ngati akuchita bwino. Galasi loonera nkhope lingathandize."
+      },
+      {
+        "id": "instil_medication-17",
+        "start": 84.82,
+        "end": 88.42,
+        "text": "Mupatseni kapepala komukumbutsa mmene angachitire."
+      },
+      {
+        "id": "instil_medication-18",
+        "start": 88.42,
+        "end": 94.32,
+        "text": "Lembani madontho amene mwaika, diso limene mwawaika, tsiku ndi nthawi yake."
+      }
+    ]
+  }
+}

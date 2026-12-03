@@ -2,6 +2,11 @@
 
 Last refreshed on 2026-11-27
 
+When adding an illustrated scrolly below an existing real-life procedure video,
+follow the [video-to-scrolly authoring guide](./docs/real-life-video-to-scrolly.md).
+It traces the Apply lesson from source footage and original artwork through
+cue timing, narration, row placement and playback checks.
+
 ## Graphics and illustration: read before artwork work
 
 Standing user instruction, 19 November 2026:

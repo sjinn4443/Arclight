@@ -1,0 +1,850 @@
+{
+  "clean_eye": [
+    {
+      "sourceStart": 3.7,
+      "sourceEnd": 6.7,
+      "ur": "یہ ویڈیو آنکھ صاف کرنے کا طریقہ دکھاتی ہے۔",
+      "ny": "Vidiyoyi ikusonyeza mmene mungayeretsere diso."
+    },
+    {
+      "sourceStart": 6.7,
+      "sourceEnd": 14,
+      "ur": "ہاتھ دھوئیں اور ذاتی حفاظتی سامان پہنیں۔",
+      "ny": "Sambani m'manja ndi kuvala zipangizo zodzitetezera."
+    },
+    {
+      "sourceStart": 14,
+      "sourceEnd": 22.24,
+      "ur": "گوج، روئی والی تیلی، کپ، اور نمکین محلول یا صاف پانی تیار رکھیں۔",
+      "ny": "Konzani gauze, timitengo ta thonje, kapu ndi madzi amchere oyera kapena madzi oyera."
+    },
+    {
+      "sourceStart": 22.24,
+      "sourceEnd": 24.8,
+      "ur": "طریقہ سمجھائیں اور رضامندی لیں۔",
+      "ny": "Fotokozerani wodwala zimene muchite ndipo pemphani chilolezo."
+    },
+    {
+      "sourceStart": 24.8,
+      "sourceEnd": 27.24,
+      "ur": "تہ کیا ہوا گوج یا روئی والی تیلی نم کریں۔",
+      "ny": "Nyowetsani gauze yopindidwa kapena kathonje."
+    },
+    {
+      "sourceStart": 27.24,
+      "sourceEnd": 31.65,
+      "ur": "مریض سے دونوں آنکھیں بند کرنے کو کہیں۔",
+      "ny": "Pemphani wodwala kuti atseke maso onse awiri."
+    },
+    {
+      "sourceStart": 31.65,
+      "sourceEnd": 37.65,
+      "ur": "اوپری اور نچلی پلکوں کی جڑ پر ہلکا دباؤ دیں۔ اندرونی کونے سے بیرونی کونے تک صاف کریں۔",
+      "ny": "Kanikizani mofatsa pamizu ya tsitsi la zikope zonse. Yambani pakona yamkati n'kupita yakunja."
+    },
+    {
+      "sourceStart": 37.65,
+      "sourceEnd": 41.65,
+      "ur": "گوج پھینک دیں اور صاف گوج یا تیلی سے صفائی دہرائیں۔",
+      "ny": "Tayani gauze kapena kathonje kogwiritsidwako. Bwerezani ndi katsopano mpaka paukhondo."
+    },
+    {
+      "sourceStart": 41.65,
+      "sourceEnd": 45.65,
+      "ur": "پلک کے کنارے صاف کرتے وقت قرنیے کو نہ چھوئیں۔",
+      "ny": "Yeretsani m'mphepete mwa zikope. Musakhudze cornea, khungu lowonekera kutsogolo kwa diso."
+    },
+    {
+      "sourceStart": 45.65,
+      "sourceEnd": 50.65,
+      "ur": "نچلی پلک کے لیے مریض کو اوپر دیکھنے کو کہیں اور پلک آہستہ سے نیچے کھینچیں۔",
+      "ny": "Pa chikope chapansi, pemphani wodwala kuti ayang'ane mmwamba. Kokani chikopecho pansi mofatsa."
+    },
+    {
+      "sourceStart": 50.65,
+      "sourceEnd": 55.65,
+      "ur": "نچلی پلک کا کنارہ اندرونی کونے سے بیرونی کونے کی طرف آہستہ سے پونچھیں۔",
+      "ny": "Pukutani m'mphepete mwa chikope chapansi mofatsa, kuchokera pakona yamkati kupita yakunja."
+    },
+    {
+      "sourceStart": 55.65,
+      "sourceEnd": 59.65,
+      "ur": "صاف گوج یا تیلی سے دہرائیں، جب تک کنارہ صاف ہو جائے۔",
+      "ny": "Tayani zomwe mwagwiritsa ntchito ndipo bwerezani ndi zatsopano mpaka paukhondo."
+    },
+    {
+      "sourceStart": 59.65,
+      "sourceEnd": 68.65,
+      "ur": "اوپری پلک کے لیے مریض کو نیچے دیکھنے کو کہیں۔ انگوٹھے سے جلد کو آہستہ دبا کر اوپر اٹھائیں تاکہ کنارہ باہر ہو جائے۔",
+      "ny": "Pa chikope chakumtunda, pemphani wodwala kuti ayang'ane pansi. Kanikizani ndi kukweza khungu la chikope ndi chala chachikulu kuti m'mphepete mwake mutembenukire kunja."
+    },
+    {
+      "sourceStart": 68.65,
+      "sourceEnd": 76.65,
+      "ur": "اوپری پلک کا کنارہ اندر سے باہر کی طرف پونچھیں۔ صاف گوج یا تیلی سے دہرائیں۔",
+      "ny": "Pukutani m'mphepete mwa chikope chakumtunda kuchokera mkati kupita kunja. Bwerezani ndi gauze kapena kathonje katsopano mpaka paukhondo."
+    }
+  ],
+  "warm_compress": [
+    {
+      "sourceStart": 3.25,
+      "sourceEnd": 7.09,
+      "ur": "یہ ویڈیو گرم پٹی لگانے کا طریقہ دکھاتی ہے۔",
+      "ny": "Vidiyoyi ikusonyeza mmene mungayikire nsalu yofunda pa maso."
+    },
+    {
+      "sourceStart": 7.09,
+      "sourceEnd": 15.54,
+      "ur": "ہاتھ دھوئیں اور ذاتی حفاظتی سامان پہنیں۔",
+      "ny": "Sambani m'manja ndi kuvala zipangizo zodzitetezera."
+    },
+    {
+      "sourceStart": 15.54,
+      "sourceEnd": 18.94,
+      "ur": "صاف کپڑا اور گرم پانی کا پیالہ تیار رکھیں۔",
+      "ny": "Konzani nsalu yoyera ndi mbale ya madzi ofunda."
+    },
+    {
+      "sourceStart": 18.94,
+      "sourceEnd": 22.02,
+      "ur": "طریقہ سمجھائیں اور رضامندی لیں۔",
+      "ny": "Fotokozerani wodwala zimene muchite ndipo pemphani chilolezo."
+    },
+    {
+      "sourceStart": 22.02,
+      "sourceEnd": 27.22,
+      "ur": "کپڑا گرم پانی میں بھگو کر نچوڑیں اور بند آنکھوں پر رکھیں۔",
+      "ny": "Viikani nsaluyo m'madzi ofunda, ifinyeni, kenako iyikeni pa maso otsekedwa."
+    },
+    {
+      "sourceStart": 27.22,
+      "sourceEnd": 35.42,
+      "ur": "دو سے تین منٹ رکھیں۔ یہ عمل چار سے پانچ بار دہرائیں۔",
+      "ny": "Isiyeni kwa mphindi ziwiri kapena zitatu. Bwerezani kanayi kapena kasanu."
+    },
+    {
+      "sourceStart": 35.42,
+      "sourceEnd": 39.82,
+      "ur": "اب پلکوں کے کنارے صاف کریں۔ قرنیے کو چھونے سے بچیں۔",
+      "ny": "Kenako yeretsani m'mphepete mwa zikope. Musakhudze cornea."
+    },
+    {
+      "sourceStart": 39.82,
+      "sourceEnd": 44.78,
+      "ur": "مریض کو اوپر دیکھنے کو کہیں اور نچلی پلک آہستہ سے نیچے کھینچیں۔",
+      "ny": "Pemphani wodwala kuti ayang'ane mmwamba ndipo kokani chikope chapansi mofatsa."
+    },
+    {
+      "sourceStart": 44.78,
+      "sourceEnd": 53.38,
+      "ur": "نچلی پلک کا کنارہ اندر سے باہر کی طرف صاف کریں۔ نیا گوج لے کر صفائی دہرائیں۔",
+      "ny": "Pukutani m'mphepete mwa chikope chapansi kuchokera mkati kupita kunja. Bwerezani ndi gauze kapena kathonje katsopano mpaka paukhondo."
+    },
+    {
+      "sourceStart": 53.38,
+      "sourceEnd": 62.5,
+      "ur": "مریض کو نیچے دیکھنے کو کہیں۔ انگوٹھے سے اوپری پلک کی جلد کو آہستہ دبا کر اوپر اٹھائیں۔",
+      "ny": "Pemphani wodwala kuti ayang'ane pansi. Kanikizani ndi kukweza khungu la chikope chakumtunda mofatsa ndi chala chachikulu."
+    },
+    {
+      "sourceStart": 62.5,
+      "sourceEnd": 74.08,
+      "ur": "اوپری پلک کا کنارہ اندر سے باہر کی طرف صاف کریں۔ تازہ گوج یا تیلی سے دہرائیں۔",
+      "ny": "Pukutani m'mphepete mwa chikope chakumtunda kuchokera mkati kupita kunja. Bwerezani ndi gauze kapena kathonje katsopano mpaka paukhondo."
+    },
+    {
+      "sourceStart": 74.08,
+      "sourceEnd": 79.68,
+      "ur": "دونوں پلکوں اور کسی بھی گانٹھ کو پلک کے کنارے کی طرف ملیں۔",
+      "ny": "Kenako sisitani zikope zonse ndi malo alionse otupa, molunjika m'mphepete mwa zikope."
+    },
+    {
+      "sourceStart": 79.68,
+      "sourceEnd": 83.08,
+      "ur": "مالش تین سے چار بار دہرائیں۔",
+      "ny": "Bwerezani kusisita katatu kapena kanayi."
+    },
+    {
+      "sourceStart": 83.08,
+      "sourceEnd": 90,
+      "ur": "مریض اور دیکھ بھال کرنے والے سے خود کروا کر دیکھیں کہ وہ طریقہ درست کر رہے ہیں۔",
+      "ny": "Pemphani wodwala ndi womusamalira kuti ayesere. Onetsetsani kuti akuchita bwino."
+    }
+  ],
+  "irrigate_eye": [
+    {
+      "sourceStart": 5.1,
+      "sourceEnd": 10.22,
+      "ur": "یہ ویڈیو آنکھ دھونے کا طریقہ دکھاتی ہے۔",
+      "ny": "Vidiyoyi ikusonyeza mmene mungatsukire diso ndi madzi."
+    },
+    {
+      "sourceStart": 10.22,
+      "sourceEnd": 15.34,
+      "ur": "کیمیائی چوٹ میں جتنی جلد ہو سکے آنکھ دھوئیں۔ تیزی سے مگر احتیاط کے ساتھ کام کریں۔",
+      "ny": "Diso likavulala ndi mankhwala, litsukeni mwamsanga. Chitani mofulumira komanso mosamala."
+    },
+    {
+      "sourceStart": 15.34,
+      "sourceEnd": 19.06,
+      "ur": "مریض کا خیال رکھیں۔ ہاتھ دھوئیں اور ذاتی حفاظتی سامان پہنیں۔",
+      "ny": "Samalani wodwalayo. Sambani m'manja ndi kuvala zipangizo zodzitetezera."
+    },
+    {
+      "sourceStart": 19.06,
+      "sourceEnd": 26.94,
+      "ur": "مقامی بے حسی کے قطرے، پی ایچ کاغذ، پلک کھولنے کا آلہ، تولیہ، پیالہ، روئی کی تیلی اور جگ لیں۔",
+      "ny": "Konzani madontho ochotsa ululu m'diso, pepala loyezera pH, chotsegulira zikope, thaulo, mbale, kathonje ndi jugi."
+    },
+    {
+      "sourceStart": 26.94,
+      "sourceEnd": 33.1,
+      "ur": "سرنج، محلول پہنچانے کی نلکی اور دھونے کا صاف محلول بھی تیار کریں۔",
+      "ny": "Konzaninso sirinji, chubu choyendetsera madzi ndi madzi oyera otsukira diso."
+    },
+    {
+      "sourceStart": 33.1,
+      "sourceEnd": 37.26,
+      "ur": "طریقہ سمجھا کر رضامندی لیں۔ مریض کو لٹائیں یا کرسی پر پیچھے ٹکائیں۔",
+      "ny": "Fotokozani zimene muchite ndi kupempha chilolezo. Mugoneke wodwala kapena mumutsamiritsire pampando."
+    },
+    {
+      "sourceStart": 37.26,
+      "sourceEnd": 43.4,
+      "ur": "سر متاثرہ آنکھ کی طرف جھکائیں۔ بہنے والا پانی لینے کے لیے تولیہ اور پیالہ رکھیں۔",
+      "ny": "Pendeketsani mutu kumbali ya diso lovulala. Ikani thaulo ndi mbale yolandira madzi otuluka."
+    },
+    {
+      "sourceStart": 43.4,
+      "sourceEnd": 50.58,
+      "ur": "آنکھ میں بے حسی کے قطرے ڈالیں۔ کانٹیکٹ لینس نکال دیں۔",
+      "ny": "Ikani madontho ochotsa ululu m'diso. Chotsani magalasi ovala m'diso ngati alipo."
+    },
+    {
+      "sourceStart": 50.58,
+      "sourceEnd": 55.86,
+      "ur": "انگلیوں سے پلکیں کھولیں اور قریب سے جگ یا نلکی کے ذریعے محلول ڈالیں۔",
+      "ny": "Tsegulani zikope ndi zala. Thirani madzi kuchokera pafupi pogwiritsa ntchito jugi kapena chubu."
+    },
+    {
+      "sourceStart": 55.86,
+      "sourceEnd": 62.7,
+      "ur": "پلک کھولنے کے آلے سے بھی آنکھ کھلی رکھ سکتے ہیں۔ بڑی سرنج سے محلول ڈالیں۔",
+      "ny": "Mungagwiritsenso ntchito chotsegulira zikope kuti diso likhale lotseguka, kenako litsukeni ndi sirinji yaikulu."
+    },
+    {
+      "sourceStart": 62.7,
+      "sourceEnd": 67.92,
+      "ur": "مریض سے مختلف سمتوں میں دیکھنے کو کہیں۔ نچلی پلک کے اندرونی حصے کو خوب دھوئیں۔",
+      "ny": "Pemphani wodwala kuyang'ana mbali zosiyanasiyana. Tsukani bwino mkati mwa chikope chapansi."
+    },
+    {
+      "sourceStart": 67.92,
+      "sourceEnd": 74.54,
+      "ur": "اوپری پلک کے نیچے بھی دھوئیں تاکہ ذرات نکل جائیں۔ باقی ذرات روئی والی تیلی سے نکالیں۔",
+      "ny": "Tsukaninso mkati mwa chikope chakumtunda kuti muchotse tinthu. Chotsani zotsalazo ndi kathonje."
+    },
+    {
+      "sourceStart": 74.54,
+      "sourceEnd": 81.94,
+      "ur": "دھلائی کم از کم پندرہ سے تیس منٹ تک جاری رکھیں۔",
+      "ny": "Pitirizani kutsuka kwa mphindi zosachepera khumi ndi zisanu mpaka makumi atatu."
+    },
+    {
+      "sourceStart": 81.94,
+      "sourceEnd": 86.86,
+      "ur": "اگر پی ایچ کاغذ ہو تو پی ایچ غیر جانبدار ہونے پر رکیں۔",
+      "ny": "Ngati muli ndi pepala loyezera pH, imani pH ikafika pa mlingo wapakati."
+    },
+    {
+      "sourceStart": 86.86,
+      "sourceEnd": 93.06,
+      "ur": "دھلائی کے بعد آنکھ قریب سے دیکھیں۔ آرک لائٹ کا عدسہ استعمال کر سکتے ہیں۔",
+      "ny": "Mukamaliza, yang'anani diso pafupi. Mungagwiritse ntchito galasi lokulitsa la Arclight."
+    },
+    {
+      "sourceStart": 93.06,
+      "sourceEnd": 101.1,
+      "ur": "سنگین چوٹ کی علامات دیکھیں، مثلاً خون کی نالیوں کا سفید پڑنا یا قرنیے کی دھندلاہٹ۔",
+      "ny": "Yang'anani zizindikiro za kuvulala koopsa, monga mitsempha yoyera kapena cornea ya chifunga."
+    },
+    {
+      "sourceStart": 101.1,
+      "sourceEnd": 108.1,
+      "ur": "فلوریسین ڈال کر آرک لائٹ کی نیلی روشنی میں قرنیے کی سطح کا نقصان دیکھیں۔",
+      "ny": "Ikani fluorescein ndipo yang'anani ndi kuwala kwabuluu kwa Arclight kuti muone ngati pamwamba pa cornea pawonongeka."
+    },
+    {
+      "sourceStart": 108.1,
+      "sourceEnd": 116,
+      "ur": "ان میں سے کوئی علامت ہو تو مریض کو ماہر امراض چشم کے پاس بھیجیں۔",
+      "ny": "Mukaona chimodzi mwa zizindikirozi, tumizani wodwalayo kwa katswiri wa maso."
+    }
+  ],
+  "remove_eyelashes": [
+    {
+      "sourceStart": 4.37,
+      "sourceEnd": 8.57,
+      "ur": "یہ ویڈیو اندر کو مڑی ہوئی پلکوں کے بال نکالنے کا طریقہ دکھاتی ہے۔",
+      "ny": "Vidiyoyi ikusonyeza mmene mungachotsere tsitsi la chikope lomwe lapindikira m'diso."
+    },
+    {
+      "sourceStart": 8.57,
+      "sourceEnd": 14.21,
+      "ur": "بال نکالنے کی چمٹی اور ٹارچ یا سلٹ لیمپ تیار کریں۔",
+      "ny": "Konzani chogwirira tsitsi ndi tochi kapena slit lamp."
+    },
+    {
+      "sourceStart": 14.21,
+      "sourceEnd": 19.01,
+      "ur": "طریقہ سمجھائیں، رضامندی لیں، ہاتھ دھوئیں اور ذاتی حفاظتی سامان پہنیں۔",
+      "ny": "Fotokozani zimene muchite, pemphani chilolezo, sambani m'manja ndi kuvala zipangizo zodzitetezera."
+    },
+    {
+      "sourceStart": 19.01,
+      "sourceEnd": 29.05,
+      "ur": "سلٹ لیمپ پر مریض کو آرام سے بٹھائیں۔ آنکھیں درست اونچائی پر ہوں اور پیشانی سہارے سے لگی رہے۔ اسے دوران عمل چیک کرتے رہیں۔",
+      "ny": "Mukamagwiritsa ntchito slit lamp, mukhazikitse wodwala bwino. Maso akhale pamtunda woyenera ndipo chipumi chikhudze chotsamirapo. Yang'anirani zimenezi nthawi yonse."
+    },
+    {
+      "sourceStart": 29.05,
+      "sourceEnd": 33.93,
+      "ur": "سر پر پہنی جانے والی ٹارچ ہو تو مریض کو چہرہ اوپر کر کے سیدھا لٹائیں۔",
+      "ny": "Mukamagwiritsa ntchito tochi yapamutu, mugoneke wodwala chagada, nkhope ikuyang'ana mmwamba."
+    },
+    {
+      "sourceStart": 33.93,
+      "sourceEnd": 40.49,
+      "ur": "مریض سے کہیں کہ سر بستر سے لگا رہے اور اسے آگے یا پہلو کی طرف نہ موڑے۔",
+      "ny": "Muuzani kuti mutu ukhalebe pabedi. Asaukwetse kapena kuutembenuzira kumbali."
+    },
+    {
+      "sourceStart": 40.49,
+      "sourceEnd": 44.29,
+      "ur": "آنکھ کا معائنہ کریں اور اندر مڑے ہوئے بال تلاش کریں۔",
+      "ny": "Yang'anani diso kuti mupeze tsitsi la chikope lomwe likupindikira mkati."
+    },
+    {
+      "sourceStart": 44.29,
+      "sourceEnd": 49.29,
+      "ur": "اگر بال نچلی پلک پر ہوں تو مریض کو اوپر دیکھنے کو کہیں۔",
+      "ny": "Ngati tsitsilo lili pa chikope chapansi, pemphani wodwala kuti ayang'ane mmwamba."
+    },
+    {
+      "sourceStart": 49.29,
+      "sourceEnd": 54.09,
+      "ur": "نچلی پلک آہستہ سے نیچے کھینچیں تاکہ کنارہ باہر ہو جائے۔",
+      "ny": "Kokani chikope chapansi mofatsa kuti m'mphepete mwake mutembenukire kunja."
+    },
+    {
+      "sourceStart": 54.09,
+      "sourceEnd": 61.49,
+      "ur": "چمٹی پہلـے براہ راست دیکھتے ہوئے قریب لائیں، پھر عدسے سے بڑا منظر دیکھیں۔",
+      "ny": "Yandikitsani chogwirira tsitsi poyamba mukuyang'ana ndi maso anu, kenako onani mwatsatanetsatane ndi galasi lokulitsa."
+    },
+    {
+      "sourceStart": 61.49,
+      "sourceEnd": 69.13,
+      "ur": "چمٹی جگہ پر آ جائے تو بڑے منظر میں آہستگی اور احتیاط سے بالوں کے قریب جائیں۔",
+      "ny": "Chogwiriracho chikafika pafupi, yang'anani chithunzi chokulitsidwa ndipo yandikirani tsitsilo pang'onopang'ono."
+    },
+    {
+      "sourceStart": 69.13,
+      "sourceEnd": 75.57,
+      "ur": "بال جڑ کے قریب پکڑیں اور جس رخ میں اگا ہے اسی رخ میں آہستہ مگر مضبوطی سے کھینچیں۔",
+      "ny": "Gwirani tsitsilo pafupi ndi muzu. Likokeni mofatsa koma molimba kutsatira kumene likumerera."
+    },
+    {
+      "sourceStart": 75.57,
+      "sourceEnd": 82.21,
+      "ur": "بال جڑ سے نکالنے کی کوشش کریں تاکہ ٹوٹ کر چھوٹا سرا نہ رہ جائے۔",
+      "ny": "Yesani kuchotsa tsitsi ndi muzu wake. Musalithyole n'kusiya kachidutswa kakafupi."
+    },
+    {
+      "sourceStart": 82.21,
+      "sourceEnd": 85.73,
+      "ur": "اوپری پلک کے لیے مریض کو نیچے دیکھنے کو کہیں۔",
+      "ny": "Pa chikope chakumtunda, pemphani wodwala kuti ayang'ane pansi."
+    },
+    {
+      "sourceStart": 85.73,
+      "sourceEnd": 92.09,
+      "ur": "انگوٹھے سے جلد کو آہستہ دبا کر اٹھائیں تاکہ پلک کا کنارہ باہر ہو جائے۔",
+      "ny": "Kanikizani ndi kukweza khungu la chikope mofatsa ndi chala chachikulu kuti m'mphepete mutembenukire kunja."
+    },
+    {
+      "sourceStart": 92.09,
+      "sourceEnd": 100.77,
+      "ur": "نچلی پلک والا طریقہ دہرائیں، یہاں تک کہ اندر مڑے تمام بال نکل جائیں۔",
+      "ny": "Gwiritsani ntchito njira yomweyi ngati pa chikope chapansi. Bwerezani mpaka tsitsi lonse lopindikira mkati litachotsedwa."
+    },
+    {
+      "sourceStart": 100.77,
+      "sourceEnd": 111.01,
+      "ur": "اگر تمام بال نہ نکل سکیں یا مریض کے تعاون کی کمی سے عمل غیر محفوظ ہو، تو ماہر کے پاس بھیجیں۔",
+      "ny": "Ngati simungathe kuchotsa tsitsi lonse, kapena wodwala sangathe kugwirizana nanu ndipo pali ngozi, mutumizeni kwa katswiri."
+    },
+    {
+      "sourceStart": 111.01,
+      "sourceEnd": 116.61,
+      "ur": "بال ایک سے تین ماہ میں دوبارہ اگیں گے اور علامات لوٹ سکتی ہیں۔",
+      "ny": "Tsitsilo limameranso pakatha mwezi umodzi mpaka itatu. Zizindikiro zikhoza kubwereranso."
+    },
+    {
+      "sourceStart": 116.61,
+      "sourceEnd": 124.45,
+      "ur": "مریض یا تیماردار کو محفوظ طریقہ سکھائیں یا دوبارہ معائنے کے لیے بلائیں۔",
+      "ny": "Phunzitsani wodwala kapena womusamalira njira yotetezeka, kapena muuzeni kuti adzabwerenso kudzachotsedwa tsitsilo."
+    },
+    {
+      "sourceStart": 124.45,
+      "sourceEnd": 128.9,
+      "ur": "زیادہ دیرپا علاج کے لیے ماہر کے پاس بھیجنے پر بھی غور کریں۔",
+      "ny": "Ganiziraninso zotumiza wodwala kwa katswiri kuti alandire chithandizo chokhalitsa."
+    }
+  ],
+  "instil_medication": [
+    {
+      "sourceStart": 4.98,
+      "sourceEnd": 8.94,
+      "ur": "یہ ویڈیو آنکھ کے قطرے اور مرہم لگانے کا طریقہ دکھاتی ہے۔",
+      "ny": "Vidiyoyi ikusonyeza mmene mungayikire madontho ndi mafuta m'maso."
+    },
+    {
+      "sourceStart": 8.94,
+      "sourceEnd": 17.64,
+      "ur": "ہاتھ دھوئیں اور ذاتی حفاظتی سامان پہنیں۔",
+      "ny": "Sambani m'manja ndi kuvala zipangizo zodzitetezera."
+    },
+    {
+      "sourceStart": 17.64,
+      "sourceEnd": 26.28,
+      "ur": "قطرے، مرہم، ٹشو، قلم اور طبی ریکارڈ تیار رکھیں۔",
+      "ny": "Konzani madontho, mafuta a m'maso, pepala lopukutira, cholembera ndi buku la wodwala."
+    },
+    {
+      "sourceStart": 26.28,
+      "sourceEnd": 31.4,
+      "ur": "مریض کو اچھی روشنی میں آرام سے بٹھائیں۔ طریقہ سمجھا کر رضامندی لیں۔",
+      "ny": "Mukhazikitse wodwala m'malo owala bwino. Fotokozani zimene muchite ndipo pemphani chilolezo."
+    },
+    {
+      "sourceStart": 31.4,
+      "sourceEnd": 36.36,
+      "ur": "بتائیں کہ آنکھ میں دوا ڈالنے کے بعد منہ میں اس کا ذائقہ آ سکتا ہے۔",
+      "ny": "Muuzani kuti akhoza kumva kukoma kwa mankhwalawo m'kamwa mutawayika m'diso."
+    },
+    {
+      "sourceStart": 36.36,
+      "sourceEnd": 42.24,
+      "ur": "مریض یا تیماردار سے کہیں کہ غور سے دیکھیں اور سنیں تاکہ خود بھی کر سکیں۔",
+      "ny": "Pemphani wodwala kapena womusamalira kuti amvetsere ndi kuyang'ana bwino kuti akhozenso kuchita yekha."
+    },
+    {
+      "sourceStart": 42.24,
+      "sourceEnd": 48.04,
+      "ur": "چیک کریں کہ دوا درست ہے اور اس کی میعاد باقی ہے۔ ضرورت ہو تو بوتل ہلائیں۔",
+      "ny": "Onetsetsani kuti mankhwalawo ndi oyenera ndipo sanathe nthawi yogwiritsidwa ntchito. Sansani botolo ngati pakufunika."
+    },
+    {
+      "sourceStart": 48.04,
+      "sourceEnd": 51.68,
+      "ur": "مریض کو سر پیچھے جھکا کر اوپر دیکھنے کو کہیں۔",
+      "ny": "Pemphani wodwala kuti apendeketse mutu kumbuyo ndipo ayang'ane mmwamba."
+    },
+    {
+      "sourceStart": 51.68,
+      "sourceEnd": 56.12,
+      "ur": "نچلی پلک آہستہ سے نیچے کھینچیں تاکہ اندر ایک جگہ بن جائے۔",
+      "ny": "Kokani chikope chapansi mofatsa kuti pakhale thumba laling'ono mkati mwake."
+    },
+    {
+      "sourceStart": 56.12,
+      "sourceEnd": 61.68,
+      "ur": "بوتل یا ٹیوب کو قریب سے دبائیں۔ اس کا سرا آنکھ سے نہ لگے۔",
+      "ny": "Finyani botolo kapena chubu pafupi ndi diso. Musakhudze disolo ndi nsonga yake."
+    },
+    {
+      "sourceStart": 61.68,
+      "sourceEnd": 65.08,
+      "ur": "نچلی پلک کے اندر ایک یا دو قطرے ڈالیں۔",
+      "ny": "Ikani dontho limodzi kapena awiri m'thumba la chikope chapansi."
+    },
+    {
+      "sourceStart": 65.08,
+      "sourceEnd": 70.04,
+      "ur": "مرہم کی باریک لکیر نچلی پلک کے اندر لگائیں۔",
+      "ny": "Pa mafuta, ikani mzere wopyapyala wa mafuta mkati mwa chikope chapansi."
+    },
+    {
+      "sourceStart": 70.04,
+      "sourceEnd": 73.76,
+      "ur": "ایک دو سیکنڈ بعد مریض سے آنکھ بند کرنے کو کہیں۔",
+      "ny": "Pakatha sekondi imodzi kapena ziwiri, pemphani wodwala kuti atseke diso."
+    },
+    {
+      "sourceStart": 73.76,
+      "sourceEnd": 79,
+      "ur": "آنکھ کے اندرونی کونے پر انگلی سے دباؤ دیں تاکہ قطرے جلد ناک میں نہ بہیں۔",
+      "ny": "Kanikizani pakona yamkati ya diso ndi chala kuti madontho asathamangire m'mphuno."
+    },
+    {
+      "sourceStart": 79,
+      "sourceEnd": 82.96,
+      "ur": "اضافی قطرے یا مرہم پونچھ دیں۔",
+      "ny": "Pukutani madontho kapena mafuta owonjezera."
+    },
+    {
+      "sourceStart": 82.96,
+      "sourceEnd": 89.8,
+      "ur": "مریض یا تیماردار سے خود کروا کر طریقہ چیک کریں۔ آئینہ مددگار ہو سکتا ہے۔",
+      "ny": "Pemphani wodwala kapena womusamalira kuti ayesere. Onani ngati akuchita bwino. Galasi loonera nkhope lingathandize."
+    },
+    {
+      "sourceStart": 89.8,
+      "sourceEnd": 93.4,
+      "ur": "طریقہ یاد رکھنے کے لیے معلوماتی پرچہ دیں۔",
+      "ny": "Mupatseni kapepala komukumbutsa mmene angachitire."
+    },
+    {
+      "sourceStart": 93.4,
+      "sourceEnd": 99.3,
+      "ur": "ریکارڈ میں درج کریں کہ کس آنکھ میں کون سے قطرے ڈالے، اور تاریخ اور وقت لکھیں۔",
+      "ny": "Lembani madontho amene mwaika, diso limene mwawaika, tsiku ndi nthawi yake."
+    }
+  ],
+  "remove_foreign_body": [
+    {
+      "sourceStart": 6.51,
+      "sourceEnd": 10.61,
+      "ur": "یہ ویڈیو قرنیے سے بیرونی ذرہ نکالنے کا طریقہ دکھاتی ہے۔",
+      "ny": "Vidiyoyi ikusonyeza mmene mungachotsere chinthu cholowa mu cornea, khungu lowonekera kutsogolo kwa diso."
+    },
+    {
+      "sourceStart": 10.61,
+      "sourceEnd": 17.79,
+      "ur": "بے حسی کی دوا، نمکین محلول جیسا صاف سیال، کپ، روئی والی تیلی اور سوئی تیار کریں۔",
+      "ny": "Konzani mankhwala ochotsa ululu, madzi oyera ngati madzi amchere, kapu, kathonje ndi singano."
+    },
+    {
+      "sourceStart": 17.79,
+      "sourceEnd": 22.51,
+      "ur": "طریقہ سمجھائیں، رضامندی لیں، ہاتھ دھوئیں اور حفاظتی سامان پہنیں۔",
+      "ny": "Fotokozani zimene muchite, pemphani chilolezo, sambani m'manja ndi kuvala zipangizo zodzitetezera."
+    },
+    {
+      "sourceStart": 22.51,
+      "sourceEnd": 32.47,
+      "ur": "سلٹ لیمپ استعمال کریں تو مریض کو آرام سے بٹھائیں۔ آنکھیں درست سطح پر ہوں اور پیشانی سہارے سے لگی رہے۔ دوران عمل یہ چیک کرتے رہیں۔",
+      "ny": "Mukamagwiritsa ntchito slit lamp, wodwala akhale momasuka. Maso akhale pamtunda woyenera ndipo chipumi chikhudze chotsamirapo. Onetsetsani zimenezi panthawi yonseyi."
+    },
+    {
+      "sourceStart": 32.47,
+      "sourceEnd": 43.83,
+      "ur": "سر پر پہنی جانے والی ٹارچ ہو تو مریض کو چہرہ اوپر کر کے لٹائیں۔ کہیں کہ سر بستر سے لگا رہے اور آگے یا پہلو کو نہ ہلے۔",
+      "ny": "Mukamagwiritsa ntchito tochi yapamutu, mugoneke wodwala chagada. Muuzeni kuti mutu ukhalebe pabedi popanda kuusuntha kutsogolo kapena kumbali."
+    },
+    {
+      "sourceStart": 43.83,
+      "sourceEnd": 48.27,
+      "ur": "آنکھ میں بیرونی ذرہ، زنگ کا حلقہ یا خراش تلاش کریں۔",
+      "ny": "Yang'anani disolo kuti mupeze chinthu cholowacho, dzimbiri lozungulira kapena kukandika."
+    },
+    {
+      "sourceStart": 48.27,
+      "sourceEnd": 56.95,
+      "ur": "اگر آنکھ کے اگلے خانے میں خون یا پیپ، پتلی کی بگڑی شکل، یا عنبیہ باہر آنے کی علامت ہو تو ماہر کے پاس بھیجیں۔",
+      "ny": "Ngati pali magazi kapena mafinya m'chipinda chakutsogolo, ngati mwana wa diso wasintha kaonekedwe, kapena iris yatulukira, tumizani wodwalayo kwa katswiri."
+    },
+    {
+      "sourceStart": 56.95,
+      "sourceEnd": 60.19,
+      "ur": "سنگین چوٹ میں درد کی دوا اور اینٹی بایوٹک پر غور کریں۔",
+      "ny": "Pa kuvulala koopsa, ganizirani mankhwala ochepetsa ululu ndi opha tizilombo toyambitsa matenda."
+    },
+    {
+      "sourceStart": 60.19,
+      "sourceEnd": 64.99,
+      "ur": "اگر آنکھ میں گہری چوٹ کا شبہ ہو تو حفاظتی شیلڈ لگائیں۔",
+      "ny": "Ngati mukuganiza kuti chinthu chinaboola diso, ikani chotetezera cholimba cha diso."
+    },
+    {
+      "sourceStart": 64.99,
+      "sourceEnd": 71.51,
+      "ur": "ملتحمہ، آنکھ کی سفیدی اور نچلی پلک کے اندر دیکھیں۔ اوپری پلک پلٹ کر اس کے اندر کا معائنہ بھی کریں۔",
+      "ny": "Yang'anani nembanemba ya diso, mbali yoyera ndi mkati mwa chikope chapansi. Tembenuzaninso chikope chakumtunda kuti muone mkati mwake."
+    },
+    {
+      "sourceStart": 71.51,
+      "sourceEnd": 81.63,
+      "ur": "اگر ذرہ نظر آئے اور سنگین چوٹ کی علامت نہ ہو تو مریض کو دوبارہ طریقہ بتائیں اور سر کی پوزیشن یاد دلائیں۔",
+      "ny": "Mukaona chinthu cholowacho ndipo palibe zizindikiro za kuvulala koopsa, fotokozeraninso wodwalayo zimene muchite ndi kumukumbutsa mmene mutu ukhalire."
+    },
+    {
+      "sourceStart": 81.63,
+      "sourceEnd": 83.83,
+      "ur": "روئی والی تیلی کا سرا نم کریں۔",
+      "ny": "Nyowetsani nsonga ya kathonje."
+    },
+    {
+      "sourceStart": 83.83,
+      "sourceEnd": 90.31,
+      "ur": "شروع میں تیلی براہ راست دیکھتے ہوئے قریب لائیں۔ ابھی سلٹ لیمپ کے عدسوں سے نہ دیکھیں۔",
+      "ny": "Poyamba yandikitsani kathonje mukuyang'ana ndi maso anu. Musayang'anire m'magalasi a slit lamp panthawiyi."
+    },
+    {
+      "sourceStart": 90.31,
+      "sourceEnd": 97.95,
+      "ur": "جب قریب پہنچیں تو بڑا منظر دیکھ کر تیلی کو آہستہ اور احتیاط سے ذرے کی طرف لے جائیں۔",
+      "ny": "Mukayandikira, yang'anani chithunzi chokulitsidwa ndipo sunthani kathonje kupita ku chinthucho pang'onopang'ono."
+    },
+    {
+      "sourceStart": 97.95,
+      "sourceEnd": 103.03,
+      "ur": "ہلکی اوپر کی حرکت یا تیلی گھمانے سے اکثر ذرات نکل جاتے ہیں۔",
+      "ny": "Zinthu zambiri zimachoka mukakweza kapena kugudubuza kathonje mofatsa."
+    },
+    {
+      "sourceStart": 103.03,
+      "sourceEnd": 106.95,
+      "ur": "اگر کئی کوششوں کے بعد ذرہ باقی رہے تو سوئی استعمال کریں۔",
+      "ny": "Chinthucho chikatsala mutayesa kangapo ndi kathonje, gwiritsani ntchito singano."
+    },
+    {
+      "sourceStart": 106.95,
+      "sourceEnd": 119.75,
+      "ur": "اگر سوئی استعمال کرنے کا اعتماد نہ ہو، مریض کے تعاون کی کمی سے خطرہ ہو، ذرہ گہرا ہو یا سنگین چوٹ کی علامت ہو تو ماہر کے پاس بھیجیں۔",
+      "ny": "Ngati simukutsimikiza pogwiritsa ntchito singano, wodwala sakugwirizana nanu motetezeka, chinthucho chalowa kwambiri, kapena pali zizindikiro za kuvulala koopsa, mutumizeni kwa katswiri."
+    },
+    {
+      "sourceStart": 119.75,
+      "sourceEnd": 126.67,
+      "ur": "سوئی کو آنکھ کے پہلو اور ذرا پیچھے سے لائیں، قرنیے کی سطح کے متوازی رکھیں۔",
+      "ny": "Yandikitsani singano kuchokera m'mbali ndi kumbuyo pang'ono kwa diso. Singanoyo ikhale yofanana ndi pamwamba pa cornea."
+    },
+    {
+      "sourceStart": 126.67,
+      "sourceEnd": 130.63,
+      "ur": "سوئی کی نوک قرنیے کی طرف سیدھی نہ رکھیں۔",
+      "ny": "Musayandikitse singano yoloza molunjika ku cornea."
+    },
+    {
+      "sourceStart": 130.63,
+      "sourceEnd": 137.19,
+      "ur": "پہلے براہ راست دیکھتے ہوئے سوئی کو جگہ پر لائیں۔ ابھی سلٹ لیمپ کے عدسوں سے نہ دیکھیں۔",
+      "ny": "Poyamba ikani singano pamalo ake mukuyang'ana ndi maso anu. Musayang'anire m'magalasi a slit lamp panthawiyi."
+    },
+    {
+      "sourceStart": 137.19,
+      "sourceEnd": 143.15,
+      "ur": "قریب پہنچ کر بڑا منظر دیکھیں اور آہستگی اور احتیاط سے مزید قریب جائیں۔",
+      "ny": "Mukayandikira, yang'anani chithunzi chokulitsidwa ndipo yandikirani pang'onopang'ono komanso mosamala."
+    },
+    {
+      "sourceStart": 143.15,
+      "sourceEnd": 147.27,
+      "ur": "ذرے اور ممکن ہو تو زنگ کے حلقے کو مختصر حرکت سے ہٹا دیں۔",
+      "ny": "Chotsani chinthucho mwachidule, ndipo ngati n'kotheka chotsaninso dzimbiri lozungulira."
+    },
+    {
+      "sourceStart": 147.27,
+      "sourceEnd": 156.19,
+      "ur": "ذرہ نکالنے کے بعد بھی زیادہ سفید دھبہ باقی ہو تو اینٹی بایوٹک ڈالیں اور ماہر کے پاس بھیجیں۔",
+      "ny": "Ngati pakatsalabe malo oyera ambiri chinthucho chitachotsedwa, ikani mankhwala opha tizilombo toyambitsa matenda ndipo tumizani wodwala kwa katswiri."
+    },
+    {
+      "sourceStart": 156.19,
+      "sourceEnd": 161.27,
+      "ur": "زنگ ہٹانا مشکل ہو سکتا ہے۔ کبھی اسے چھوڑ دینا زیادہ محفوظ ہے۔",
+      "ny": "Dzimbiri lingakhale lovuta kuchotsa. Nthawi zina kulisiya n'kotetezeka kwambiri."
+    },
+    {
+      "sourceStart": 161.27,
+      "sourceEnd": 168.03,
+      "ur": "اگر مریض دو یا تین دن بعد واپس آ سکے تو زنگ اکثر نرم ہو جاتا ہے اور ہٹانا آسان ہوتا ہے۔",
+      "ny": "Ngati wodwala angabwerenso patatha masiku awiri kapena atatu, dzimbiri nthawi zambiri limafewa ndipo limachoka mosavuta."
+    },
+    {
+      "sourceStart": 168.03,
+      "sourceEnd": 172.51,
+      "ur": "سوئی سے زنگ کے حلقے کا کنارہ اٹھا کر اسے قرنیے سے الگ کریں۔",
+      "ny": "Gwiritsani ntchito singano kukweza m'mphepete mwa dzimbirilo kuti lichoke pa cornea."
+    },
+    {
+      "sourceStart": 172.51,
+      "sourceEnd": 177.95,
+      "ur": "باقی زنگ نم روئی والی تیلی سے ہٹائیں۔ معمولی خراش رہ سکتی ہے۔",
+      "ny": "Chotsani zotsala ndi kathonje konyowa. Pangatsale kukandika pang'ono."
+    },
+    {
+      "sourceStart": 177.95,
+      "sourceEnd": 183.63,
+      "ur": "مریض کو نکلا ہوا ذرہ دکھا کر مطمئن کریں۔ نوکیلا سامان محفوظ طریقے سے تلف کریں۔",
+      "ny": "Sonyezani wodwala chinthu chimene mwachotsa kuti akhale wotsimikiza. Tayani zida zakuthwa motetezeka."
+    },
+    {
+      "sourceStart": 183.63,
+      "sourceEnd": 188.83,
+      "ur": "بتائیں کہ بے حسی ختم ہونے پر تقریباً تیس منٹ میں درد اور ریت جیسا احساس ہو سکتا ہے۔",
+      "ny": "Muuzani kuti patatha pafupifupi mphindi makumi atatu, mankhwala akatha mphamvu, diso lingapweteke ndi kumva ngati muli mchenga."
+    },
+    {
+      "sourceStart": 188.83,
+      "sourceEnd": 197.1,
+      "ur": "کہیں کہ اگلے چند دنوں میں درد، لالی یا رطوبت بڑھے، یا نظر خراب ہو، تو واپس آئیں۔",
+      "ny": "Muuzeni kuti adzabwerenso ngati m'masiku otsatira ululu, kufiira kapena madzi otuluka zikuchuluka, kapena kuona kukuipiraipira."
+    }
+  ],
+  "guide_sight_loss": [
+    {
+      "sourceStart": 5.3,
+      "sourceEnd": 11.54,
+      "ur": "یہ ویڈیو کم بصارت والے افراد کی رہنمائی کے کئی طریقے دکھاتی ہے۔",
+      "ny": "Vidiyoyi ikusonyeza njira zingapo zotsogolera munthu amene saona bwino."
+    },
+    {
+      "sourceStart": 11.54,
+      "sourceEnd": 18.1,
+      "ur": "ہمیشہ پوچھیں کہ وہ کس طریقے کو ترجیح دیتے ہیں، اور بتائیں کہ آپ کیا کرنے والے ہیں۔",
+      "ny": "Nthawi zonse mufunseni njira imene akufuna ndipo mufotokozereni zimene mukufuna kuchita."
+    },
+    {
+      "sourceStart": 18.1,
+      "sourceEnd": 25.94,
+      "ur": "یاد رکھیں کہ انہیں غالباً پہلے بھی رہنمائی ملی ہے اور وہ جانتے ہیں کہ ان کے لیے کیا بہتر ہے۔",
+      "ny": "Kumbukirani kuti mwina anatsogoleredwapo kale ndipo amadziwa njira imene imawathandiza."
+    },
+    {
+      "sourceStart": 25.94,
+      "sourceEnd": 33.98,
+      "ur": "مدد کی پیشکش اکثر پسند کی جاتی ہے۔ اگر کوئی انکار کرے تو برا نہ مانیں۔",
+      "ny": "Anthu ambiri amasangalala mukapereka thandizo. Ngati munthu wakana, musakhumudwe."
+    },
+    {
+      "sourceStart": 33.98,
+      "sourceEnd": 46.86,
+      "ur": "سرخ پٹیوں والی سفید چھڑی، یا رہنما کتے کا سرخ اور سفید پٹا، سماعت کی کمی کا بھی اشارہ ہے۔ سامنے کھڑے ہو کر اپنا تعارف واضح آواز میں دیں۔",
+      "ny": "Ndodo yoyera yokhala ndi mizere yofiira, kapena galu wotsogolera wokhala ndi zingwe zofiira ndi zoyera, zingasonyeze kuti munthuyo samvanso bwino. Imani patsogolo pake ndipo mudziwitse nokha momveka bwino."
+    },
+    {
+      "sourceStart": 46.86,
+      "sourceEnd": 52.14,
+      "ur": "چلنے سے پہلے ان کے ساتھ کھڑے ہو کر اپنا بازو پیش کریں۔",
+      "ny": "Musanayambe kuyenda, imani pambali pake ndipo mutambasulireni mkono kuti agwire."
+    },
+    {
+      "sourceStart": 52.14,
+      "sourceEnd": 57.34,
+      "ur": "وہ آپ کی کہنی کو ہتھیلی سے سہارا دے کر یا ہلکے ہاتھ سے پکڑیں گے۔",
+      "ny": "Iwo angagwire chigongono chanu mopepuka kapena kuchichirikiza ndi chikhatho."
+    },
+    {
+      "sourceStart": 57.34,
+      "sourceEnd": 64.14,
+      "ur": "وہ آپ سے آدھا قدم پیچھے چلیں گے تاکہ مڑنے کا اندازہ ہو سکے۔",
+      "ny": "Aziyenda pafupifupi theka la sitepe kumbuyo kwanu kuti azindikire mukakhota."
+    },
+    {
+      "sourceStart": 64.14,
+      "sourceEnd": 70.78,
+      "ur": "دروازے کے قریب بتائیں کہ دروازہ ان کی طرف کھلے گا یا ان سے دور۔",
+      "ny": "Mukayandikira khomo, auzeni ngati lidzatsegukira kwa iwo kapena kutali ndi iwo."
+    },
+    {
+      "sourceStart": 70.78,
+      "sourceEnd": 80.22,
+      "ur": "بتائیں کہ دروازہ دو پٹ کا ہے یا نہیں اور قبضہ کس طرف ہے۔ کوشش کریں کہ وہ قبضے کی طرف ہوں۔",
+      "ny": "Auzeni ngati khomo lili ndi zitseko ziwiri ndiponso kumene kuli mahinji. Yesetsani kuwayika kumbali ya mahinji."
+    },
+    {
+      "sourceStart": 80.22,
+      "sourceEnd": 86.38,
+      "ur": "جس بازو سے رہنمائی کر رہے ہیں اسی سے دروازہ کھولیں۔ انہیں بتائیں تاکہ رخ معلوم ہو۔",
+      "ny": "Tsegulani chitseko ndi mkono umene agwira. Auzeni kuti adziwe kumene chitseko chikutsegukira."
+    },
+    {
+      "sourceStart": 86.38,
+      "sourceEnd": 94,
+      "ur": "وہ آپ کے بازو کے ساتھ ہاتھ بڑھا کر دروازے یا دستے کو تلاش کر سکتے ہیں۔",
+      "ny": "Munthuyo angatsatire mkono wanu ndi dzanja lake kuti apeze chitseko kapena chogwirira chake."
+    },
+    {
+      "sourceStart": 94,
+      "sourceEnd": 104.14,
+      "ur": "تنگ یا بھیڑ والی جگہ پر ایک قطار میں چلیں۔ پہلے بتائیں کہ ایسی جگہ آ رہی ہے۔",
+      "ny": "Malo akakhala opapatiza kapena odzaza anthu, yendani motsatana. Auzeni pasadakhale."
+    },
+    {
+      "sourceStart": 104.14,
+      "sourceEnd": 109.74,
+      "ur": "رہنمائی والا بازو سیدھا اپنے پیچھے لے جائیں اور رفتار کم کریں۔",
+      "ny": "Ikani mkono wowatsogolera kumbuyo kwanu uli wowongoka ndipo yendani pang'onopang'ono."
+    },
+    {
+      "sourceStart": 109.74,
+      "sourceEnd": 114.46,
+      "ur": "انہیں کہنی کے بجائے کلائی پکڑنا آسان لگ سکتا ہے۔",
+      "ny": "Zingakhale zosavuta kuti agwire dzanja lanu pafupi ndi chikhatho m'malo mogwira chigongono."
+    },
+    {
+      "sourceStart": 114.46,
+      "sourceEnd": 127.74,
+      "ur": "بٹھانے سے پہلے کرسی کی قسم، اونچائی، بازوؤں کے سہارے اور پہیوں کے بارے میں بتائیں۔ پھر بتائیں کہ آپ اپنا بازو کہاں رکھ رہے ہیں۔",
+      "ny": "Musanawakhazikitse, fotokozani mtundu ndi msinkhu wa mpando, ngati uli ndi zotambasulirapo manja, komanso ngati uli ndi mawilo. Auzeni pamene mukuyika mkono wanu."
+    },
+    {
+      "sourceStart": 127.74,
+      "sourceEnd": 146.25,
+      "ur": "اپنا بازو پشت، بازو کے سہارے یا نشست پر رکھیں۔ وہ ہاتھ سے آپ کے بازو کے ساتھ کرسی تلاش کریں گے۔ پہیوں والی کرسی کو تھامے رکھیں۔",
+      "ny": "Ikani mkono pa msana wa mpando, pa chotambasulira dzanja kapena pamalo okhalira. Munthuyo angatsatire mkonowo ndi dzanja. Ngati mpando uli ndi mawilo, ugwireni kuti usasunthike."
+    },
+    {
+      "sourceStart": 146.25,
+      "sourceEnd": 151.05,
+      "ur": "انہیں کرسی کے سامنے کی طرف لے جائیں۔ پیچھے کی طرف دھکیل کر نہ بٹھائیں۔",
+      "ny": "Mutsogolereni kutsogolo kwa mpando. Musamubwezeretse kumbuyo kuti akhale."
+    },
+    {
+      "sourceStart": 151.05,
+      "sourceEnd": 160.17,
+      "ur": "سیڑھی یا ڈھلوان سے پہلے بتائیں کہ اوپر جانا ہے یا نیچے۔ ممکن ہو تو انہیں ریلنگ کی طرف رکھیں۔",
+      "ny": "Musanakafike pa masitepe kapena pamalo otsetsereka, auzeni ngati akwera kapena atsika. Ngati n'kotheka ayende kumbali ya chogwirira."
+    },
+    {
+      "sourceStart": 160.17,
+      "sourceEnd": 169.53,
+      "ur": "سیڑھی پر آپ کے بازو کی حرکت انہیں شروع کرنے کا اشارہ دے گی۔ وہ ایک زینہ پیچھے رہیں گے۔",
+      "ny": "Pa masitepe, kuyenda kwa mkono wanu kudzawauza nthawi yoyamba. Iwo azikhala sitepe imodzi kumbuyo kwanu."
+    },
+    {
+      "sourceStart": 169.53,
+      "sourceEnd": 179.05,
+      "ur": "آخری زینے پر بتائیں اور رکیں تاکہ وہ پاؤں سے اسے تلاش کریں۔ بازو معمول پر آئے تو وہ سمجھیں گے کہ دونوں ایک سطح پر ہیں۔",
+      "ny": "Mukafika pa sitepe yomaliza, auzeni ndipo imani kuti aipeze ndi phazi. Mkono wanu ukabwerera pamalo ake, adzadziwa kuti nonse muli pamtunda umodzi."
+    },
+    {
+      "sourceStart": 179.05,
+      "sourceEnd": 186.41,
+      "ur": "سڑک یا فٹ پاتھ کے کنارے سے پہلے بتائیں کہ آگے کنارہ اونچا ہے یا نیچا۔",
+      "ny": "Mukayandikira m'mphepete mwa msewu, auzeni ngati pali pokwera kapena potsika."
+    },
+    {
+      "sourceStart": 186.41,
+      "sourceEnd": 190.97,
+      "ur": "کنارے پر رکیں تاکہ وہ بازو سے آپ کی حرکت میں تبدیلی محسوس کر سکیں۔",
+      "ny": "Imani m'mphepetemo kuti amve kusintha kwa kayendedwe kanu kudzera pa mkono."
+    },
+    {
+      "sourceStart": 190.97,
+      "sourceEnd": 197.69,
+      "ur": "سڑک سیدھی پار کریں، ترچھی نہیں۔",
+      "ny": "Dulani msewu molunjika, osadutsa mokhota."
+    },
+    {
+      "sourceStart": 197.69,
+      "sourceEnd": 206.3,
+      "ur": "جہاں ممکن ہو پیدل گزرگاہ استعمال کریں اور آرام کی رفتار سے پار کرنے کے لیے کافی وقت دیں۔",
+      "ny": "Ngati n'kotheka gwiritsani ntchito malo a anthu oyenda pansi ndipo perekani nthawi yokwanira yodutsa modekha."
+    }
+  ]
+}

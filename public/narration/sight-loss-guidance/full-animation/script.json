@@ -1,0 +1,921 @@
+{
+  "schemaVersion": 1,
+  "title": "Guide a Person with Sight Loss",
+  "sourceVideo": "/videos/Workshop/PEC/11.GuideBlindPerson_720p.mp4",
+  "sourceStart": 5.3,
+  "durationSeconds": 201,
+  "defaultLanguage": "en",
+  "languages": {
+    "en": {
+      "label": "English",
+      "voice": "Original PEC English narration"
+    },
+    "ko": {
+      "label": "한국어",
+      "voice": "Microsoft Heami Desktop"
+    },
+    "ur": {
+      "label": "اردو",
+      "voice": "Original PEC Urdu dub"
+    },
+    "ny": {
+      "label": "Chichewa",
+      "voice": "Original PEC Chichewa dub (MMS)"
+    }
+  },
+  "cues": [
+    {
+      "id": "guide_sight_loss-1",
+      "start": 0,
+      "end": 6.24,
+      "en": "This video shows ways to guide a person with sight loss.",
+      "ko": "시각장애가 있는 분의 보행을 안내하는 방법입니다.",
+      "ur": "یہ ویڈیو کم بصارت والے افراد کی رہنمائی کے کئی طریقے دکھاتی ہے۔",
+      "ny": "Vidiyoyi ikusonyeza njira zingapo zotsogolera munthu amene saona bwino."
+    },
+    {
+      "id": "guide_sight_loss-2",
+      "start": 6.24,
+      "end": 12.8,
+      "en": "Ask how the person prefers to be guided and explain what you plan to do.",
+      "ko": "어떤 방식의 안내를 원하는지 묻고 하려는 일을 설명합니다.",
+      "ur": "ہمیشہ پوچھیں کہ وہ کس طریقے کو ترجیح دیتے ہیں، اور بتائیں کہ آپ کیا کرنے والے ہیں۔",
+      "ny": "Nthawi zonse mufunseni njira imene akufuna ndipo mufotokozereni zimene mukufuna kuchita."
+    },
+    {
+      "id": "guide_sight_loss-3",
+      "start": 12.8,
+      "end": 20.64,
+      "en": "They may have been guided before and know what works for them.",
+      "ko": "안내를 받은 경험이 있어 자신에게 편한 방법을 알고 있을 수 있습니다.",
+      "ur": "یاد رکھیں کہ انہیں غالباً پہلے بھی رہنمائی ملی ہے اور وہ جانتے ہیں کہ ان کے لیے کیا بہتر ہے۔",
+      "ny": "Kumbukirani kuti mwina anatsogoleredwapo kale ndipo amadziwa njira imene imawathandiza."
+    },
+    {
+      "id": "guide_sight_loss-4",
+      "start": 20.64,
+      "end": 28.68,
+      "en": "Offer help and respect their choice if they decline.",
+      "ko": "도움을 제안하고 거절하면 그 선택을 존중합니다.",
+      "ur": "مدد کی پیشکش اکثر پسند کی جاتی ہے۔ اگر کوئی انکار کرے تو برا نہ مانیں۔",
+      "ny": "Anthu ambiri amasangalala mukapereka thandizo. Ngati munthu wakana, musakhumudwe."
+    },
+    {
+      "id": "guide_sight_loss-5",
+      "start": 28.68,
+      "end": 41.56,
+      "en": "A red-banded cane or red and white harness can indicate hearing loss too. Stand in front and introduce yourself clearly.",
+      "ko": "지팡이의 빨간 띠나 안내견의 빨강·흰색 하네스는 청각장애도 있음을 나타낼 수 있습니다. 앞에 서서 또렷하게 소개합니다.",
+      "ur": "سرخ پٹیوں والی سفید چھڑی، یا رہنما کتے کا سرخ اور سفید پٹا، سماعت کی کمی کا بھی اشارہ ہے۔ سامنے کھڑے ہو کر اپنا تعارف واضح آواز میں دیں۔",
+      "ny": "Ndodo yoyera yokhala ndi mizere yofiira, kapena galu wotsogolera wokhala ndi zingwe zofiira ndi zoyera, zingasonyeze kuti munthuyo samvanso bwino. Imani patsogolo pake ndipo mudziwitse nokha momveka bwino."
+    },
+    {
+      "id": "guide_sight_loss-6",
+      "start": 41.56,
+      "end": 46.84,
+      "en": "Stand alongside and offer your arm.",
+      "ko": "옆에 서서 팔을 내밉니다.",
+      "ur": "چلنے سے پہلے ان کے ساتھ کھڑے ہو کر اپنا بازو پیش کریں۔",
+      "ny": "Musanayambe kuyenda, imani pambali pake ndipo mutambasulireni mkono kuti agwire."
+    },
+    {
+      "id": "guide_sight_loss-7",
+      "start": 46.84,
+      "end": 52.04,
+      "en": "Let the person hold your elbow lightly or cup it with their hand.",
+      "ko": "팔꿈치를 가볍게 잡거나 손으로 감싸도록 합니다.",
+      "ur": "وہ آپ کی کہنی کو ہتھیلی سے سہارا دے کر یا ہلکے ہاتھ سے پکڑیں گے۔",
+      "ny": "Iwo angagwire chigongono chanu mopepuka kapena kuchichirikiza ndi chikhatho."
+    },
+    {
+      "id": "guide_sight_loss-8",
+      "start": 52.04,
+      "end": 58.84,
+      "en": "Walk about half a pace ahead so they can feel you turn.",
+      "ko": "반 발짝 앞서 걸어 방향 전환을 느낄 수 있게 합니다.",
+      "ur": "وہ آپ سے آدھا قدم پیچھے چلیں گے تاکہ مڑنے کا اندازہ ہو سکے۔",
+      "ny": "Aziyenda pafupifupi theka la sitepe kumbuyo kwanu kuti azindikire mukakhota."
+    },
+    {
+      "id": "guide_sight_loss-9",
+      "start": 58.84,
+      "end": 65.48,
+      "en": "Say whether the door opens towards or away from you.",
+      "ko": "문을 당겨 여는지 밀어서 여는지 알려 줍니다.",
+      "ur": "دروازے کے قریب بتائیں کہ دروازہ ان کی طرف کھلے گا یا ان سے دور۔",
+      "ny": "Mukayandikira khomo, auzeni ngati lidzatsegukira kwa iwo kapena kutali ndi iwo."
+    },
+    {
+      "id": "guide_sight_loss-10",
+      "start": 65.48,
+      "end": 74.92,
+      "en": "Describe double doors and the hinge side. Where possible, keep the person on the hinge side.",
+      "ko": "양쪽 문과 경첩 위치를 설명하고 가능하면 경첩 쪽에 서도록 합니다.",
+      "ur": "بتائیں کہ دروازہ دو پٹ کا ہے یا نہیں اور قبضہ کس طرف ہے۔ کوشش کریں کہ وہ قبضے کی طرف ہوں۔",
+      "ny": "Auzeni ngati khomo lili ndi zitseko ziwiri ndiponso kumene kuli mahinji. Yesetsani kuwayika kumbali ya mahinji."
+    },
+    {
+      "id": "guide_sight_loss-11",
+      "start": 74.92,
+      "end": 81.08,
+      "en": "Open the door with your guiding arm and say which way it opens.",
+      "ko": "안내하는 팔로 문을 열면서 어느 쪽으로 열리는지 말합니다.",
+      "ur": "جس بازو سے رہنمائی کر رہے ہیں اسی سے دروازہ کھولیں۔ انہیں بتائیں تاکہ رخ معلوم ہو۔",
+      "ny": "Tsegulani chitseko ndi mkono umene agwira. Auzeni kuti adziwe kumene chitseko chikutsegukira."
+    },
+    {
+      "id": "guide_sight_loss-12",
+      "start": 81.08,
+      "end": 88.7,
+      "en": "They can follow your arm to find the door or handle.",
+      "ko": "안내자의 팔을 따라가 문이나 손잡이를 찾을 수 있습니다.",
+      "ur": "وہ آپ کے بازو کے ساتھ ہاتھ بڑھا کر دروازے یا دستے کو تلاش کر سکتے ہیں۔",
+      "ny": "Munthuyo angatsatire mkono wanu ndi dzanja lake kuti apeze chitseko kapena chogwirira chake."
+    },
+    {
+      "id": "guide_sight_loss-13",
+      "start": 88.7,
+      "end": 98.84,
+      "en": "Warn them before a narrow or busy space where you need to walk in single file.",
+      "ko": "좁거나 붐비는 곳에서는 미리 알리고 한 줄로 걷습니다.",
+      "ur": "تنگ یا بھیڑ والی جگہ پر ایک قطار میں چلیں۔ پہلے بتائیں کہ ایسی جگہ آ رہی ہے۔",
+      "ny": "Malo akakhala opapatiza kapena odzaza anthu, yendani motsatana. Auzeni pasadakhale."
+    },
+    {
+      "id": "guide_sight_loss-14",
+      "start": 98.84,
+      "end": 104.44,
+      "en": "Move your guiding arm straight behind you and slow down.",
+      "ko": "안내하는 팔을 곧게 뒤로 보내고 속도를 줄입니다.",
+      "ur": "رہنمائی والا بازو سیدھا اپنے پیچھے لے جائیں اور رفتار کم کریں۔",
+      "ny": "Ikani mkono wowatsogolera kumbuyo kwanu uli wowongoka ndipo yendani pang'onopang'ono."
+    },
+    {
+      "id": "guide_sight_loss-15",
+      "start": 104.44,
+      "end": 109.16,
+      "en": "It may help them to move their hand to your wrist.",
+      "ko": "손을 안내자의 손목으로 옮겨 잡으면 편할 수 있습니다.",
+      "ur": "انہیں کہنی کے بجائے کلائی پکڑنا آسان لگ سکتا ہے۔",
+      "ny": "Zingakhale zosavuta kuti agwire dzanja lanu pafupi ndi chikhatho m'malo mogwira chigongono."
+    },
+    {
+      "id": "guide_sight_loss-16",
+      "start": 109.16,
+      "end": 122.44,
+      "en": "Describe the chair, armrests, height and wheels. Say where you are placing your arm.",
+      "ko": "의자와 팔걸이, 높이, 바퀴 유무를 설명하고 팔을 어디에 놓을지 알립니다.",
+      "ur": "بٹھانے سے پہلے کرسی کی قسم، اونچائی، بازوؤں کے سہارے اور پہیوں کے بارے میں بتائیں۔ پھر بتائیں کہ آپ اپنا بازو کہاں رکھ رہے ہیں۔",
+      "ny": "Musanawakhazikitse, fotokozani mtundu ndi msinkhu wa mpando, ngati uli ndi zotambasulirapo manja, komanso ngati uli ndi mawilo. Auzeni pamene mukuyika mkono wanu."
+    },
+    {
+      "id": "guide_sight_loss-17",
+      "start": 122.44,
+      "end": 140.95,
+      "en": "Let them follow your arm to locate the chair. Hold a wheeled chair steady.",
+      "ko": "팔을 따라 의자를 찾도록 합니다. 바퀴 의자는 움직이지 않게 잡습니다.",
+      "ur": "اپنا بازو پشت، بازو کے سہارے یا نشست پر رکھیں۔ وہ ہاتھ سے آپ کے بازو کے ساتھ کرسی تلاش کریں گے۔ پہیوں والی کرسی کو تھامے رکھیں۔",
+      "ny": "Ikani mkono pa msana wa mpando, pa chotambasulira dzanja kapena pamalo okhalira. Munthuyo angatsatire mkonowo ndi dzanja. Ngati mpando uli ndi mawilo, ugwireni kuti usasunthike."
+    },
+    {
+      "id": "guide_sight_loss-18",
+      "start": 140.95,
+      "end": 145.75,
+      "en": "Guide them into the seat facing it so they can orient themselves. Avoid backing them into it.",
+      "ko": "의자 쪽으로 안내해 위치를 확인하고 앉도록 합니다. 뒤로 밀어 앉히지 않습니다.",
+      "ur": "انہیں کرسی کے سامنے کی طرف لے جائیں۔ پیچھے کی طرف دھکیل کر نہ بٹھائیں۔",
+      "ny": "Mutsogolereni kutsogolo kwa mpando. Musamubwezeretse kumbuyo kuti akhale."
+    },
+    {
+      "id": "guide_sight_loss-19",
+      "start": 145.75,
+      "end": 154.87,
+      "en": "Say whether the steps or slope go up or down. Offer the handrail side if possible.",
+      "ko": "계단이나 경사로가 올라가는지 내려가는지 알립니다. 가능하면 난간 쪽을 안내합니다.",
+      "ur": "سیڑھی یا ڈھلوان سے پہلے بتائیں کہ اوپر جانا ہے یا نیچے۔ ممکن ہو تو انہیں ریلنگ کی طرف رکھیں۔",
+      "ny": "Musanakafike pa masitepe kapena pamalo otsetsereka, auzeni ngati akwera kapena atsika. Ngati n'kotheka ayende kumbali ya chogwirira."
+    },
+    {
+      "id": "guide_sight_loss-20",
+      "start": 154.87,
+      "end": 164.23,
+      "en": "Change sides if needed. Your arm movement cues them to start and they stay one step behind.",
+      "ko": "필요하면 자리를 바꿉니다. 안내자의 팔 움직임을 느끼며 한 계단 뒤에서 이동합니다.",
+      "ur": "سیڑھی پر آپ کے بازو کی حرکت انہیں شروع کرنے کا اشارہ دے گی۔ وہ ایک زینہ پیچھے رہیں گے۔",
+      "ny": "Pa masitepe, kuyenda kwa mkono wanu kudzawauza nthawi yoyamba. Iwo azikhala sitepe imodzi kumbuyo kwanu."
+    },
+    {
+      "id": "guide_sight_loss-21",
+      "start": 164.23,
+      "end": 173.75,
+      "en": "Announce the final step and pause while they find it. Your arm returns to normal on level ground.",
+      "ko": "마지막 계단을 알리고 발로 확인하도록 멈춥니다. 같은 높이에 서면 팔이 원래 위치로 돌아옵니다.",
+      "ur": "آخری زینے پر بتائیں اور رکیں تاکہ وہ پاؤں سے اسے تلاش کریں۔ بازو معمول پر آئے تو وہ سمجھیں گے کہ دونوں ایک سطح پر ہیں۔",
+      "ny": "Mukafika pa sitepe yomaliza, auzeni ndipo imani kuti aipeze ndi phazi. Mkono wanu ukabwerera pamalo ake, adzadziwa kuti nonse muli pamtunda umodzi."
+    },
+    {
+      "id": "guide_sight_loss-22",
+      "start": 173.75,
+      "end": 181.11,
+      "en": "Announce the kerb or road and say whether the kerb goes up or down.",
+      "ko": "도로 경계석이나 도로에 다가가면 턱이 올라가는지 내려가는지 알려 줍니다.",
+      "ur": "سڑک یا فٹ پاتھ کے کنارے سے پہلے بتائیں کہ آگے کنارہ اونچا ہے یا نیچا۔",
+      "ny": "Mukayandikira m'mphepete mwa msewu, auzeni ngati pali pokwera kapena potsika."
+    },
+    {
+      "id": "guide_sight_loss-23",
+      "start": 181.11,
+      "end": 185.67,
+      "en": "Pause at the kerb so they can feel the change through your arm.",
+      "ko": "경계석에서 멈춰 팔을 통해 움직임의 변화를 느끼도록 합니다.",
+      "ur": "کنارے پر رکیں تاکہ وہ بازو سے آپ کی حرکت میں تبدیلی محسوس کر سکیں۔",
+      "ny": "Imani m'mphepetemo kuti amve kusintha kwa kayendedwe kanu kudzera pa mkono."
+    },
+    {
+      "id": "guide_sight_loss-24",
+      "start": 185.67,
+      "end": 192.39,
+      "en": "Cross straight over the road.",
+      "ko": "도로는 직선으로 건넙니다.",
+      "ur": "سڑک سیدھی پار کریں، ترچھی نہیں۔",
+      "ny": "Dulani msewu molunjika, osadutsa mokhota."
+    },
+    {
+      "id": "guide_sight_loss-25",
+      "start": 192.39,
+      "end": 201,
+      "en": "Use pedestrian crossings where possible and allow time to cross at a comfortable pace.",
+      "ko": "가능하면 횡단보도를 이용하고 편안한 속도로 건널 시간을 충분히 둡니다.",
+      "ur": "جہاں ممکن ہو پیدل گزرگاہ استعمال کریں اور آرام کی رفتار سے پار کرنے کے لیے کافی وقت دیں۔",
+      "ny": "Ngati n'kotheka gwiritsani ntchito malo a anthu oyenda pansi ndipo perekani nthawi yokwanira yodutsa modekha."
+    }
+  ],
+  "videoTitleCues": [
+    {
+      "sourceText": "Offer assistance",
+      "translations": {
+        "ko": "도움 제안하기",
+        "ur": "مدد کی پیشکش",
+        "ny": "Kupereka thandizo"
+      }
+    },
+    {
+      "sourceText": "Set off together",
+      "translations": {
+        "ko": "함께 걷기 시작하기",
+        "ur": "ساتھ چلنا شروع کرنا",
+        "ny": "Kuyamba kuyenda limodzi"
+      }
+    },
+    {
+      "sourceText": "Doorways",
+      "translations": {
+        "ko": "문 통과하기",
+        "ur": "دروازوں سے گزرنا",
+        "ny": "Kudutsa pakhomo"
+      }
+    },
+    {
+      "sourceText": "Narrow spaces",
+      "translations": {
+        "ko": "좁은 공간",
+        "ur": "تنگ جگہیں",
+        "ny": "Malo opapatiza"
+      }
+    },
+    {
+      "sourceText": "Taking a seat",
+      "translations": {
+        "ko": "의자에 앉기",
+        "ur": "کرسی پر بیٹھنا",
+        "ny": "Kukhala pampando"
+      }
+    },
+    {
+      "sourceText": "Steps and slopes",
+      "translations": {
+        "ko": "계단과 경사로",
+        "ur": "سیڑھیاں اور ڈھلوانیں",
+        "ny": "Masitepe ndi malo otsetsereka"
+      }
+    },
+    {
+      "sourceText": "Kerbs and crossings",
+      "translations": {
+        "ko": "경계석과 횡단보도",
+        "ur": "فٹ پاتھ کا کنارہ اور سڑک عبور کرنا",
+        "ny": "M'mphepete mwa msewu ndi kuwoloka"
+      }
+    }
+  ],
+  "timedCues": {
+    "en": [
+      {
+        "id": "guide_sight_loss-1",
+        "start": 0,
+        "end": 6.24,
+        "text": "This video shows ways to guide a person with sight loss."
+      },
+      {
+        "id": "guide_sight_loss-2",
+        "start": 6.24,
+        "end": 12.8,
+        "text": "Ask how the person prefers to be guided and explain what you plan to do."
+      },
+      {
+        "id": "guide_sight_loss-3",
+        "start": 12.8,
+        "end": 20.64,
+        "text": "They may have been guided before and know what works for them."
+      },
+      {
+        "id": "guide_sight_loss-4",
+        "start": 20.64,
+        "end": 28.68,
+        "text": "Offer help and respect their choice if they decline."
+      },
+      {
+        "id": "guide_sight_loss-5",
+        "start": 28.68,
+        "end": 41.56,
+        "text": "A red-banded cane or red and white harness can indicate hearing loss too. Stand in front and introduce yourself clearly."
+      },
+      {
+        "id": "guide_sight_loss-6",
+        "start": 41.56,
+        "end": 46.84,
+        "text": "Stand alongside and offer your arm."
+      },
+      {
+        "id": "guide_sight_loss-7",
+        "start": 46.84,
+        "end": 52.04,
+        "text": "Let the person hold your elbow lightly or cup it with their hand."
+      },
+      {
+        "id": "guide_sight_loss-8",
+        "start": 52.04,
+        "end": 58.84,
+        "text": "Walk about half a pace ahead so they can feel you turn."
+      },
+      {
+        "id": "guide_sight_loss-9",
+        "start": 58.84,
+        "end": 65.48,
+        "text": "Say whether the door opens towards or away from you."
+      },
+      {
+        "id": "guide_sight_loss-10",
+        "start": 65.48,
+        "end": 74.92,
+        "text": "Describe double doors and the hinge side. Where possible, keep the person on the hinge side."
+      },
+      {
+        "id": "guide_sight_loss-11",
+        "start": 74.92,
+        "end": 81.08,
+        "text": "Open the door with your guiding arm and say which way it opens."
+      },
+      {
+        "id": "guide_sight_loss-12",
+        "start": 81.08,
+        "end": 88.7,
+        "text": "They can follow your arm to find the door or handle."
+      },
+      {
+        "id": "guide_sight_loss-13",
+        "start": 88.7,
+        "end": 98.84,
+        "text": "Warn them before a narrow or busy space where you need to walk in single file."
+      },
+      {
+        "id": "guide_sight_loss-14",
+        "start": 98.84,
+        "end": 104.44,
+        "text": "Move your guiding arm straight behind you and slow down."
+      },
+      {
+        "id": "guide_sight_loss-15",
+        "start": 104.44,
+        "end": 109.16,
+        "text": "It may help them to move their hand to your wrist."
+      },
+      {
+        "id": "guide_sight_loss-16",
+        "start": 109.16,
+        "end": 122.44,
+        "text": "Describe the chair, armrests, height and wheels. Say where you are placing your arm."
+      },
+      {
+        "id": "guide_sight_loss-17",
+        "start": 122.44,
+        "end": 140.95,
+        "text": "Let them follow your arm to locate the chair. Hold a wheeled chair steady."
+      },
+      {
+        "id": "guide_sight_loss-18",
+        "start": 140.95,
+        "end": 145.75,
+        "text": "Guide them into the seat facing it so they can orient themselves. Avoid backing them into it."
+      },
+      {
+        "id": "guide_sight_loss-19",
+        "start": 145.75,
+        "end": 154.87,
+        "text": "Say whether the steps or slope go up or down. Offer the handrail side if possible."
+      },
+      {
+        "id": "guide_sight_loss-20",
+        "start": 154.87,
+        "end": 164.23,
+        "text": "Change sides if needed. Your arm movement cues them to start and they stay one step behind."
+      },
+      {
+        "id": "guide_sight_loss-21",
+        "start": 164.23,
+        "end": 173.75,
+        "text": "Announce the final step and pause while they find it. Your arm returns to normal on level ground."
+      },
+      {
+        "id": "guide_sight_loss-22",
+        "start": 173.75,
+        "end": 181.11,
+        "text": "Announce the kerb or road and say whether the kerb goes up or down."
+      },
+      {
+        "id": "guide_sight_loss-23",
+        "start": 181.11,
+        "end": 185.67,
+        "text": "Pause at the kerb so they can feel the change through your arm."
+      },
+      {
+        "id": "guide_sight_loss-24",
+        "start": 185.67,
+        "end": 192.39,
+        "text": "Cross straight over the road."
+      },
+      {
+        "id": "guide_sight_loss-25",
+        "start": 192.39,
+        "end": 201,
+        "text": "Use pedestrian crossings where possible and allow time to cross at a comfortable pace."
+      }
+    ],
+    "ko": [
+      {
+        "id": "guide_sight_loss-1",
+        "start": 0,
+        "end": 6.24,
+        "text": "시각장애가 있는 분의 보행을 안내하는 방법입니다."
+      },
+      {
+        "id": "guide_sight_loss-2",
+        "start": 6.24,
+        "end": 12.8,
+        "text": "어떤 방식의 안내를 원하는지 묻고 하려는 일을 설명합니다."
+      },
+      {
+        "id": "guide_sight_loss-3",
+        "start": 12.8,
+        "end": 20.64,
+        "text": "안내를 받은 경험이 있어 자신에게 편한 방법을 알고 있을 수 있습니다."
+      },
+      {
+        "id": "guide_sight_loss-4",
+        "start": 20.64,
+        "end": 28.68,
+        "text": "도움을 제안하고 거절하면 그 선택을 존중합니다."
+      },
+      {
+        "id": "guide_sight_loss-5",
+        "start": 28.68,
+        "end": 41.56,
+        "text": "지팡이의 빨간 띠나 안내견의 빨강·흰색 하네스는 청각장애도 있음을 나타낼 수 있습니다. 앞에 서서 또렷하게 소개합니다."
+      },
+      {
+        "id": "guide_sight_loss-6",
+        "start": 41.56,
+        "end": 46.84,
+        "text": "옆에 서서 팔을 내밉니다."
+      },
+      {
+        "id": "guide_sight_loss-7",
+        "start": 46.84,
+        "end": 52.04,
+        "text": "팔꿈치를 가볍게 잡거나 손으로 감싸도록 합니다."
+      },
+      {
+        "id": "guide_sight_loss-8",
+        "start": 52.04,
+        "end": 58.84,
+        "text": "반 발짝 앞서 걸어 방향 전환을 느낄 수 있게 합니다."
+      },
+      {
+        "id": "guide_sight_loss-9",
+        "start": 58.84,
+        "end": 65.48,
+        "text": "문을 당겨 여는지 밀어서 여는지 알려 줍니다."
+      },
+      {
+        "id": "guide_sight_loss-10",
+        "start": 65.48,
+        "end": 74.92,
+        "text": "양쪽 문과 경첩 위치를 설명하고 가능하면 경첩 쪽에 서도록 합니다."
+      },
+      {
+        "id": "guide_sight_loss-11",
+        "start": 74.92,
+        "end": 81.08,
+        "text": "안내하는 팔로 문을 열면서 어느 쪽으로 열리는지 말합니다."
+      },
+      {
+        "id": "guide_sight_loss-12",
+        "start": 81.08,
+        "end": 88.7,
+        "text": "안내자의 팔을 따라가 문이나 손잡이를 찾을 수 있습니다."
+      },
+      {
+        "id": "guide_sight_loss-13",
+        "start": 88.7,
+        "end": 98.84,
+        "text": "좁거나 붐비는 곳에서는 미리 알리고 한 줄로 걷습니다."
+      },
+      {
+        "id": "guide_sight_loss-14",
+        "start": 98.84,
+        "end": 104.44,
+        "text": "안내하는 팔을 곧게 뒤로 보내고 속도를 줄입니다."
+      },
+      {
+        "id": "guide_sight_loss-15",
+        "start": 104.44,
+        "end": 109.16,
+        "text": "손을 안내자의 손목으로 옮겨 잡으면 편할 수 있습니다."
+      },
+      {
+        "id": "guide_sight_loss-16",
+        "start": 109.16,
+        "end": 122.44,
+        "text": "의자와 팔걸이, 높이, 바퀴 유무를 설명하고 팔을 어디에 놓을지 알립니다."
+      },
+      {
+        "id": "guide_sight_loss-17",
+        "start": 122.44,
+        "end": 140.95,
+        "text": "팔을 따라 의자를 찾도록 합니다. 바퀴 의자는 움직이지 않게 잡습니다."
+      },
+      {
+        "id": "guide_sight_loss-18",
+        "start": 140.95,
+        "end": 145.75,
+        "text": "의자 쪽으로 안내해 위치를 확인하고 앉도록 합니다. 뒤로 밀어 앉히지 않습니다."
+      },
+      {
+        "id": "guide_sight_loss-19",
+        "start": 145.75,
+        "end": 154.87,
+        "text": "계단이나 경사로가 올라가는지 내려가는지 알립니다. 가능하면 난간 쪽을 안내합니다."
+      },
+      {
+        "id": "guide_sight_loss-20",
+        "start": 154.87,
+        "end": 164.23,
+        "text": "필요하면 자리를 바꿉니다. 안내자의 팔 움직임을 느끼며 한 계단 뒤에서 이동합니다."
+      },
+      {
+        "id": "guide_sight_loss-21",
+        "start": 164.23,
+        "end": 173.75,
+        "text": "마지막 계단을 알리고 발로 확인하도록 멈춥니다. 같은 높이에 서면 팔이 원래 위치로 돌아옵니다."
+      },
+      {
+        "id": "guide_sight_loss-22",
+        "start": 173.75,
+        "end": 181.11,
+        "text": "도로 경계석이나 도로에 다가가면 턱이 올라가는지 내려가는지 알려 줍니다."
+      },
+      {
+        "id": "guide_sight_loss-23",
+        "start": 181.11,
+        "end": 185.67,
+        "text": "경계석에서 멈춰 팔을 통해 움직임의 변화를 느끼도록 합니다."
+      },
+      {
+        "id": "guide_sight_loss-24",
+        "start": 185.67,
+        "end": 192.39,
+        "text": "도로는 직선으로 건넙니다."
+      },
+      {
+        "id": "guide_sight_loss-25",
+        "start": 192.39,
+        "end": 201,
+        "text": "가능하면 횡단보도를 이용하고 편안한 속도로 건널 시간을 충분히 둡니다."
+      }
+    ],
+    "ur": [
+      {
+        "id": "guide_sight_loss-1",
+        "start": 0,
+        "end": 6.24,
+        "text": "یہ ویڈیو کم بصارت والے افراد کی رہنمائی کے کئی طریقے دکھاتی ہے۔"
+      },
+      {
+        "id": "guide_sight_loss-2",
+        "start": 6.24,
+        "end": 12.8,
+        "text": "ہمیشہ پوچھیں کہ وہ کس طریقے کو ترجیح دیتے ہیں، اور بتائیں کہ آپ کیا کرنے والے ہیں۔"
+      },
+      {
+        "id": "guide_sight_loss-3",
+        "start": 12.8,
+        "end": 20.64,
+        "text": "یاد رکھیں کہ انہیں غالباً پہلے بھی رہنمائی ملی ہے اور وہ جانتے ہیں کہ ان کے لیے کیا بہتر ہے۔"
+      },
+      {
+        "id": "guide_sight_loss-4",
+        "start": 20.64,
+        "end": 28.68,
+        "text": "مدد کی پیشکش اکثر پسند کی جاتی ہے۔ اگر کوئی انکار کرے تو برا نہ مانیں۔"
+      },
+      {
+        "id": "guide_sight_loss-5",
+        "start": 28.68,
+        "end": 41.56,
+        "text": "سرخ پٹیوں والی سفید چھڑی، یا رہنما کتے کا سرخ اور سفید پٹا، سماعت کی کمی کا بھی اشارہ ہے۔ سامنے کھڑے ہو کر اپنا تعارف واضح آواز میں دیں۔"
+      },
+      {
+        "id": "guide_sight_loss-6",
+        "start": 41.56,
+        "end": 46.84,
+        "text": "چلنے سے پہلے ان کے ساتھ کھڑے ہو کر اپنا بازو پیش کریں۔"
+      },
+      {
+        "id": "guide_sight_loss-7",
+        "start": 46.84,
+        "end": 52.04,
+        "text": "وہ آپ کی کہنی کو ہتھیلی سے سہارا دے کر یا ہلکے ہاتھ سے پکڑیں گے۔"
+      },
+      {
+        "id": "guide_sight_loss-8",
+        "start": 52.04,
+        "end": 58.84,
+        "text": "وہ آپ سے آدھا قدم پیچھے چلیں گے تاکہ مڑنے کا اندازہ ہو سکے۔"
+      },
+      {
+        "id": "guide_sight_loss-9",
+        "start": 58.84,
+        "end": 65.48,
+        "text": "دروازے کے قریب بتائیں کہ دروازہ ان کی طرف کھلے گا یا ان سے دور۔"
+      },
+      {
+        "id": "guide_sight_loss-10",
+        "start": 65.48,
+        "end": 74.92,
+        "text": "بتائیں کہ دروازہ دو پٹ کا ہے یا نہیں اور قبضہ کس طرف ہے۔ کوشش کریں کہ وہ قبضے کی طرف ہوں۔"
+      },
+      {
+        "id": "guide_sight_loss-11",
+        "start": 74.92,
+        "end": 81.08,
+        "text": "جس بازو سے رہنمائی کر رہے ہیں اسی سے دروازہ کھولیں۔ انہیں بتائیں تاکہ رخ معلوم ہو۔"
+      },
+      {
+        "id": "guide_sight_loss-12",
+        "start": 81.08,
+        "end": 88.7,
+        "text": "وہ آپ کے بازو کے ساتھ ہاتھ بڑھا کر دروازے یا دستے کو تلاش کر سکتے ہیں۔"
+      },
+      {
+        "id": "guide_sight_loss-13",
+        "start": 88.7,
+        "end": 98.84,
+        "text": "تنگ یا بھیڑ والی جگہ پر ایک قطار میں چلیں۔ پہلے بتائیں کہ ایسی جگہ آ رہی ہے۔"
+      },
+      {
+        "id": "guide_sight_loss-14",
+        "start": 98.84,
+        "end": 104.44,
+        "text": "رہنمائی والا بازو سیدھا اپنے پیچھے لے جائیں اور رفتار کم کریں۔"
+      },
+      {
+        "id": "guide_sight_loss-15",
+        "start": 104.44,
+        "end": 109.16,
+        "text": "انہیں کہنی کے بجائے کلائی پکڑنا آسان لگ سکتا ہے۔"
+      },
+      {
+        "id": "guide_sight_loss-16",
+        "start": 109.16,
+        "end": 122.44,
+        "text": "بٹھانے سے پہلے کرسی کی قسم، اونچائی، بازوؤں کے سہارے اور پہیوں کے بارے میں بتائیں۔ پھر بتائیں کہ آپ اپنا بازو کہاں رکھ رہے ہیں۔"
+      },
+      {
+        "id": "guide_sight_loss-17",
+        "start": 122.44,
+        "end": 140.95,
+        "text": "اپنا بازو پشت، بازو کے سہارے یا نشست پر رکھیں۔ وہ ہاتھ سے آپ کے بازو کے ساتھ کرسی تلاش کریں گے۔ پہیوں والی کرسی کو تھامے رکھیں۔"
+      },
+      {
+        "id": "guide_sight_loss-18",
+        "start": 140.95,
+        "end": 145.75,
+        "text": "انہیں کرسی کے سامنے کی طرف لے جائیں۔ پیچھے کی طرف دھکیل کر نہ بٹھائیں۔"
+      },
+      {
+        "id": "guide_sight_loss-19",
+        "start": 145.75,
+        "end": 154.87,
+        "text": "سیڑھی یا ڈھلوان سے پہلے بتائیں کہ اوپر جانا ہے یا نیچے۔ ممکن ہو تو انہیں ریلنگ کی طرف رکھیں۔"
+      },
+      {
+        "id": "guide_sight_loss-20",
+        "start": 154.87,
+        "end": 164.23,
+        "text": "سیڑھی پر آپ کے بازو کی حرکت انہیں شروع کرنے کا اشارہ دے گی۔ وہ ایک زینہ پیچھے رہیں گے۔"
+      },
+      {
+        "id": "guide_sight_loss-21",
+        "start": 164.23,
+        "end": 173.75,
+        "text": "آخری زینے پر بتائیں اور رکیں تاکہ وہ پاؤں سے اسے تلاش کریں۔ بازو معمول پر آئے تو وہ سمجھیں گے کہ دونوں ایک سطح پر ہیں۔"
+      },
+      {
+        "id": "guide_sight_loss-22",
+        "start": 173.75,
+        "end": 181.11,
+        "text": "سڑک یا فٹ پاتھ کے کنارے سے پہلے بتائیں کہ آگے کنارہ اونچا ہے یا نیچا۔"
+      },
+      {
+        "id": "guide_sight_loss-23",
+        "start": 181.11,
+        "end": 185.67,
+        "text": "کنارے پر رکیں تاکہ وہ بازو سے آپ کی حرکت میں تبدیلی محسوس کر سکیں۔"
+      },
+      {
+        "id": "guide_sight_loss-24",
+        "start": 185.67,
+        "end": 192.39,
+        "text": "سڑک سیدھی پار کریں، ترچھی نہیں۔"
+      },
+      {
+        "id": "guide_sight_loss-25",
+        "start": 192.39,
+        "end": 201,
+        "text": "جہاں ممکن ہو پیدل گزرگاہ استعمال کریں اور آرام کی رفتار سے پار کرنے کے لیے کافی وقت دیں۔"
+      }
+    ],
+    "ny": [
+      {
+        "id": "guide_sight_loss-1",
+        "start": 0,
+        "end": 6.24,
+        "text": "Vidiyoyi ikusonyeza njira zingapo zotsogolera munthu amene saona bwino."
+      },
+      {
+        "id": "guide_sight_loss-2",
+        "start": 6.24,
+        "end": 12.8,
+        "text": "Nthawi zonse mufunseni njira imene akufuna ndipo mufotokozereni zimene mukufuna kuchita."
+      },
+      {
+        "id": "guide_sight_loss-3",
+        "start": 12.8,
+        "end": 20.64,
+        "text": "Kumbukirani kuti mwina anatsogoleredwapo kale ndipo amadziwa njira imene imawathandiza."
+      },
+      {
+        "id": "guide_sight_loss-4",
+        "start": 20.64,
+        "end": 28.68,
+        "text": "Anthu ambiri amasangalala mukapereka thandizo. Ngati munthu wakana, musakhumudwe."
+      },
+      {
+        "id": "guide_sight_loss-5",
+        "start": 28.68,
+        "end": 41.56,
+        "text": "Ndodo yoyera yokhala ndi mizere yofiira, kapena galu wotsogolera wokhala ndi zingwe zofiira ndi zoyera, zingasonyeze kuti munthuyo samvanso bwino. Imani patsogolo pake ndipo mudziwitse nokha momveka bwino."
+      },
+      {
+        "id": "guide_sight_loss-6",
+        "start": 41.56,
+        "end": 46.84,
+        "text": "Musanayambe kuyenda, imani pambali pake ndipo mutambasulireni mkono kuti agwire."
+      },
+      {
+        "id": "guide_sight_loss-7",
+        "start": 46.84,
+        "end": 52.04,
+        "text": "Iwo angagwire chigongono chanu mopepuka kapena kuchichirikiza ndi chikhatho."
+      },
+      {
+        "id": "guide_sight_loss-8",
+        "start": 52.04,
+        "end": 58.84,
+        "text": "Aziyenda pafupifupi theka la sitepe kumbuyo kwanu kuti azindikire mukakhota."
+      },
+      {
+        "id": "guide_sight_loss-9",
+        "start": 58.84,
+        "end": 65.48,
+        "text": "Mukayandikira khomo, auzeni ngati lidzatsegukira kwa iwo kapena kutali ndi iwo."
+      },
+      {
+        "id": "guide_sight_loss-10",
+        "start": 65.48,
+        "end": 74.92,
+        "text": "Auzeni ngati khomo lili ndi zitseko ziwiri ndiponso kumene kuli mahinji. Yesetsani kuwayika kumbali ya mahinji."
+      },
+      {
+        "id": "guide_sight_loss-11",
+        "start": 74.92,
+        "end": 81.08,
+        "text": "Tsegulani chitseko ndi mkono umene agwira. Auzeni kuti adziwe kumene chitseko chikutsegukira."
+      },
+      {
+        "id": "guide_sight_loss-12",
+        "start": 81.08,
+        "end": 88.7,
+        "text": "Munthuyo angatsatire mkono wanu ndi dzanja lake kuti apeze chitseko kapena chogwirira chake."
+      },
+      {
+        "id": "guide_sight_loss-13",
+        "start": 88.7,
+        "end": 98.84,
+        "text": "Malo akakhala opapatiza kapena odzaza anthu, yendani motsatana. Auzeni pasadakhale."
+      },
+      {
+        "id": "guide_sight_loss-14",
+        "start": 98.84,
+        "end": 104.44,
+        "text": "Ikani mkono wowatsogolera kumbuyo kwanu uli wowongoka ndipo yendani pang'onopang'ono."
+      },
+      {
+        "id": "guide_sight_loss-15",
+        "start": 104.44,
+        "end": 109.16,
+        "text": "Zingakhale zosavuta kuti agwire dzanja lanu pafupi ndi chikhatho m'malo mogwira chigongono."
+      },
+      {
+        "id": "guide_sight_loss-16",
+        "start": 109.16,
+        "end": 122.44,
+        "text": "Musanawakhazikitse, fotokozani mtundu ndi msinkhu wa mpando, ngati uli ndi zotambasulirapo manja, komanso ngati uli ndi mawilo. Auzeni pamene mukuyika mkono wanu."
+      },
+      {
+        "id": "guide_sight_loss-17",
+        "start": 122.44,
+        "end": 140.95,
+        "text": "Ikani mkono pa msana wa mpando, pa chotambasulira dzanja kapena pamalo okhalira. Munthuyo angatsatire mkonowo ndi dzanja. Ngati mpando uli ndi mawilo, ugwireni kuti usasunthike."
+      },
+      {
+        "id": "guide_sight_loss-18",
+        "start": 140.95,
+        "end": 145.75,
+        "text": "Mutsogolereni kutsogolo kwa mpando. Musamubwezeretse kumbuyo kuti akhale."
+      },
+      {
+        "id": "guide_sight_loss-19",
+        "start": 145.75,
+        "end": 154.87,
+        "text": "Musanakafike pa masitepe kapena pamalo otsetsereka, auzeni ngati akwera kapena atsika. Ngati n'kotheka ayende kumbali ya chogwirira."
+      },
+      {
+        "id": "guide_sight_loss-20",
+        "start": 154.87,
+        "end": 164.23,
+        "text": "Pa masitepe, kuyenda kwa mkono wanu kudzawauza nthawi yoyamba. Iwo azikhala sitepe imodzi kumbuyo kwanu."
+      },
+      {
+        "id": "guide_sight_loss-21",
+        "start": 164.23,
+        "end": 173.75,
+        "text": "Mukafika pa sitepe yomaliza, auzeni ndipo imani kuti aipeze ndi phazi. Mkono wanu ukabwerera pamalo ake, adzadziwa kuti nonse muli pamtunda umodzi."
+      },
+      {
+        "id": "guide_sight_loss-22",
+        "start": 173.75,
+        "end": 181.11,
+        "text": "Mukayandikira m'mphepete mwa msewu, auzeni ngati pali pokwera kapena potsika."
+      },
+      {
+        "id": "guide_sight_loss-23",
+        "start": 181.11,
+        "end": 185.67,
+        "text": "Imani m'mphepetemo kuti amve kusintha kwa kayendedwe kanu kudzera pa mkono."
+      },
+      {
+        "id": "guide_sight_loss-24",
+        "start": 185.67,
+        "end": 192.39,
+        "text": "Dulani msewu molunjika, osadutsa mokhota."
+      },
+      {
+        "id": "guide_sight_loss-25",
+        "start": 192.39,
+        "end": 201,
+        "text": "Ngati n'kotheka gwiritsani ntchito malo a anthu oyenda pansi ndipo perekani nthawi yokwanira yodutsa modekha."
+      }
+    ]
+  }
+}

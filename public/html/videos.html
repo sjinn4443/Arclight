@@ -4112,6 +4112,34 @@
             </h3>
             <div
               class="lesson-row lesson-row--interactive"
+              data-target="fullPupilAppPage"
+              role="button"
+              tabindex="0"
+            >
+              <div class="thumb" aria-hidden="true"></div>
+              <div class="lesson-main">
+                <div class="lesson-top">
+                  <span class="lesson-type" id="full-pupil-lesson-title"
+                    >Full Pupil App</span
+                  >
+                </div>
+                <div
+                  class="lesson-progress"
+                  role="progressbar"
+                  aria-labelledby="full-pupil-lesson-title"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="0"
+                >
+                  <div class="lesson-progress__fill"></div>
+                </div>
+              </div>
+              <span class="lesson-cta" data-i18n="auto.videos.start"
+                >Start &gt;</span
+              >
+            </div>
+            <div
+              class="lesson-row lesson-row--interactive"
               data-target="glaucomaRAPDFullSwingInteractive"
               data-rapd-launch-mode="practice"
               role="button"
@@ -9115,6 +9143,287 @@
         </section>
       </div>
     </div>
+  </section>
+
+  <section
+    id="fullPupilAppPage"
+    class="page has-eyes-topbar"
+    aria-labelledby="full-pupil-heading"
+    style="display: none"
+  >
+    <div class="container pupils-container">
+      <div class="eyes-topbar">
+        <div class="eyes-topbar__title" id="full-pupil-heading">
+          Full Pupil App
+        </div>
+        <div class="eyes-topbar__icons">
+          <span
+            class="icon menuBtn"
+            aria-label="Menu"
+            data-i18n="i18nExtra.menu_aria_label:aria-label"
+            >☰</span
+          >
+        </div>
+      </div>
+      <div class="full-pupil-lesson">
+        <nav
+          class="full-pupil-case-tabs"
+          data-pupil-case-nav
+          aria-label="Cases"
+          hidden
+        >
+          <div class="full-pupil-case-stack" data-pupil-case-list></div>
+        </nav>
+        <div class="full-pupil-room" data-pupil-room aria-busy="true">
+          <canvas
+            width="1191"
+            height="1684"
+            role="img"
+            aria-label="Patient seated in an eye examination room"
+          ></canvas>
+          <div data-pupil-loading class="full-pupil-loading">
+            <span role="status">Loading examination room…</span>
+            <button type="button" data-pupil-retry hidden>Try again</button>
+          </div>
+          <div data-pupil-hotspots hidden>
+            <button
+              type="button"
+              class="full-pupil-hotspot"
+              data-pupil-switch
+              aria-label="Turn room lights off"
+              title="Turn room lights off"
+            ></button>
+            <button
+              type="button"
+              class="full-pupil-hotspot"
+              data-pupil-zoom
+              aria-label="Zoom in on pupils"
+              title="Zoom in on pupils"
+            ></button>
+            <button
+              type="button"
+              class="full-pupil-hotspot"
+              data-pupil-glasses
+              aria-label="Remove glasses"
+              title="Remove glasses"
+              hidden
+            ></button>
+            <button
+              type="button"
+              class="full-pupil-hotspot"
+              data-pupil-device
+              aria-label="Pick up Arclight"
+              title="Pick up Arclight"
+            ></button>
+            <button
+              type="button"
+              class="full-pupil-hotspot"
+              data-pupil-clipboard
+              aria-label="Open observation clipboard"
+              title="Open observation clipboard"
+              aria-haspopup="dialog"
+            ></button>
+            <div
+              data-pupil-aim
+              hidden
+              role="group"
+              aria-label="Aim Arclight with the keyboard"
+            >
+              <button
+                type="button"
+                class="full-pupil-hotspot full-pupil-keyboard-aim"
+                data-pupil-aim-at="0"
+                aria-label="Aim at the patient’s right eye"
+                aria-pressed="false"
+              ></button>
+              <button
+                type="button"
+                class="full-pupil-hotspot full-pupil-keyboard-aim"
+                data-pupil-aim-at="1"
+                aria-label="Aim at the patient’s left eye"
+                aria-pressed="false"
+              ></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <dialog
+      class="full-pupil-intro"
+      data-pupil-intro
+      aria-labelledby="full-pupil-intro-step-title"
+      aria-describedby="full-pupil-intro-step-hint"
+    >
+      <p class="full-pupil-intro-name">Full Pupil App</p>
+      <div class="full-pupil-intro-dots" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span
+        ><span></span>
+      </div>
+      <div
+        class="full-pupil-intro-visual"
+        data-pupil-demo
+        data-step="controls"
+        aria-hidden="true"
+      >
+        <div class="full-pupil-demo-light-room">
+          <div class="full-pupil-demo-light-scene">
+            <i class="full-pupil-demo-light-pupil"></i>
+            <i
+              class="full-pupil-demo-light-pupil full-pupil-demo-light-pupil-right"
+            ></i>
+            <div class="full-pupil-demo-light-tool">
+              <img src="images/full-pupil/arclight-held.webp" alt="" />
+              <i class="full-pupil-demo-pointer"></i>
+            </div>
+          </div>
+        </div>
+        <ol class="full-pupil-demo-overview">
+          <li>1. Observe</li>
+          <li>2. Direct light response</li>
+          <li>3. Swinging light test</li>
+        </ol>
+        <div class="full-pupil-demo-observation">
+          <i class="full-pupil-demo-pointer"></i>
+        </div>
+        <div class="full-pupil-demo-controls">
+          <div class="full-pupil-control-frames">
+            <i class="full-pupil-demo-pointer"></i>
+          </div>
+          <div class="full-pupil-control-captions">
+            <span>You can... zoom in</span>
+            <span>You can... remove glasses</span>
+            <span>You can... change the room lights</span>
+            <span>You can... pick up Arclight</span>
+            <span>You can... submit your answer</span>
+          </div>
+        </div>
+        <div class="full-pupil-demo-answers">
+          <span class="full-pupil-demo-tick"
+            >Both pupils are the same size</span
+          >
+          <span>Both pupils react to light</span>
+          <span>Both stay small as the light moves</span>
+          <span class="full-pupil-demo-tick">Normal pupils</span>
+          <span>Reassure</span>
+          <strong>Submit answer</strong>
+          <i class="full-pupil-demo-pointer"></i>
+        </div>
+      </div>
+      <div class="full-pupil-intro-copy" aria-live="polite">
+        <p class="full-pupil-intro-step" data-pupil-intro-step>Step 1 of 6</p>
+        <h2 id="full-pupil-intro-step-title" data-pupil-intro-title>
+          Click on the circles
+        </h2>
+        <p id="full-pupil-intro-step-hint" data-pupil-intro-hint></p>
+      </div>
+      <div class="full-pupil-intro-actions">
+        <button type="button" data-pupil-intro-back>Back</button>
+        <button type="button" data-pupil-start autofocus>Next</button>
+      </div>
+    </dialog>
+    <dialog
+      class="full-pupil-dialog"
+      data-pupil-dialog
+      aria-labelledby="full-pupil-dialog-title"
+    >
+      <form class="full-pupil-clipboard">
+        <div class="full-pupil-clipboard-heading">
+          <h2 id="full-pupil-dialog-title" tabindex="-1">Pupil examination</h2>
+          <button
+            type="button"
+            class="full-pupil-close"
+            data-pupil-close
+            aria-label="Close clipboard"
+          >
+            ×
+          </button>
+        </div>
+        <div class="full-pupil-paper" data-pupil-paper>
+          <p
+            class="full-pupil-feedback"
+            data-pupil-feedback
+            role="status"
+            tabindex="-1"
+            hidden
+          ></p>
+          <div class="full-pupil-questions" data-pupil-questions>
+            <fieldset class="full-pupil-question-card">
+              <legend>Signs</legend>
+              <p class="full-pupil-question-context">
+                Tick all the signs you saw.
+              </p>
+              <div class="full-pupil-sign-card">
+                <fieldset data-pupil-question="observation">
+                  <legend>1. Observation</legend>
+                  <div class="full-pupil-choices"></div>
+                  <p class="full-pupil-feedback" hidden></p>
+                </fieldset>
+              </div>
+              <div class="full-pupil-sign-card">
+                <fieldset data-pupil-question="direct">
+                  <legend>2. Direct light response</legend>
+                  <div class="full-pupil-choices"></div>
+                  <p class="full-pupil-feedback" hidden></p>
+                </fieldset>
+              </div>
+              <div class="full-pupil-sign-card">
+                <fieldset data-pupil-question="swing">
+                  <legend>3. Swinging light test</legend>
+                  <div class="full-pupil-choices"></div>
+                  <p class="full-pupil-feedback" hidden></p>
+                </fieldset>
+              </div>
+            </fieldset>
+            <fieldset
+              class="full-pupil-question-card"
+              data-pupil-question="diagnosis"
+            >
+              <legend>Diagnosis</legend>
+              <div class="full-pupil-choices"></div>
+              <p class="full-pupil-feedback" hidden></p>
+            </fieldset>
+            <fieldset
+              class="full-pupil-question-card"
+              data-pupil-question="action"
+              aria-describedby="full-pupil-action-context"
+            >
+              <legend>Action</legend>
+              <p
+                class="full-pupil-action-context"
+                id="full-pupil-action-context"
+              >
+                Assume any abnormal finding is new and unexplained.
+              </p>
+              <div class="full-pupil-choices"></div>
+              <p class="full-pupil-feedback" hidden></p>
+            </fieldset>
+          </div>
+        </div>
+        <div class="full-pupil-dialog-actions">
+          <button type="submit" data-pupil-submit>Submit answer</button>
+          <button type="button" data-pupil-next hidden>Next case</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog
+      class="full-pupil-confirm"
+      data-pupil-confirm
+      aria-labelledby="full-pupil-confirm-title"
+      aria-describedby="full-pupil-confirm-copy"
+    >
+      <form method="dialog">
+        <h2 id="full-pupil-confirm-title">Submit your answers?</h2>
+        <p id="full-pupil-confirm-copy">
+          You have unanswered questions. Do you want to submit anyway?
+        </p>
+        <div class="full-pupil-dialog-actions">
+          <button type="submit" value="review" autofocus>Keep answering</button>
+          <button type="submit" value="submit" class="full-pupil-primary">
+            Submit anyway
+          </button>
+        </div>
+      </form>
+    </dialog>
   </section>
 
   <div

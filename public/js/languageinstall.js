@@ -648,6 +648,39 @@ const OFFLINE_SECTION_PATTERNS = {
   "condition-optic-nerve":
     /optic.?nerve|\/subapp\/(?:discs|swollen discs|fields)\//,
 };
+
+// New procedure scenes reference the original artwork at its existing URL.
+// Include these small dependencies when the learner chooses a single procedure.
+const PROCEDURE_FIGURES = [
+  "patient-base",
+  "patient-left-eye",
+  "patient-right-eye",
+  "patient-nose",
+  "patient-seated",
+  "examiner",
+  "examiner-arm",
+];
+const PROCEDURE_SHARED_IMAGES = {
+  "procedure-lid-hygiene": [
+    ...PROCEDURE_FIGURES,
+    "patient-closed-lid",
+    "03and04foldedgauze",
+  ],
+  "procedure-irrigation": [...PROCEDURE_FIGURES, "03and04foldedgauze"],
+  "procedure-eyelash-removal": PROCEDURE_FIGURES,
+  "procedure-foreign-body": [
+    ...PROCEDURE_FIGURES,
+    "applied-shield",
+    "03and04foldedgauze",
+  ],
+  "procedure-drops": [
+    ...PROCEDURE_FIGURES,
+    "patient-closed-lid",
+    "02lefthand",
+    "03and04foldedgauze",
+  ],
+  "procedure-sight-loss": PROCEDURE_FIGURES,
+};
 const VIDEO_QUALITY_OPTIONS = [
   {
     id: "both",
@@ -938,6 +971,14 @@ export function matchesOfflineCatalog(url, catalogId, includeAliases = true) {
       assetPath.startsWith("/narration/binocular-indirect-ophthalmoscopy/")
     );
   }
+  const sharedProcedureImage = assetPath.match(
+    /^\/scrolly\/eyeprocedures\/(?:apply|make)-eye-pad-shield\/images\/([^/]+)\.webp$/,
+  );
+  if (
+    sharedProcedureImage &&
+    PROCEDURE_SHARED_IMAGES[catalogId]?.includes(sharedProcedureImage[1])
+  )
+    return true;
   if (OFFLINE_SECTION_PATTERNS[catalogId])
     return OFFLINE_SECTION_PATTERNS[catalogId].test(assetPath);
   if (catalogId.startsWith("workshop-")) {
@@ -1054,6 +1095,7 @@ export function matchesOfflineCatalog(url, catalogId, includeAliases = true) {
   if (catalogId === "core-interactive-learning") {
     return (
       assetPath.startsWith("/anteriorsegmentquiz/") ||
+      assetPath.startsWith("/images/full-pupil/") ||
       assetPath.startsWith("/images/atoms/") ||
       assetPath.startsWith("/subapp/") ||
       assetPath.startsWith("/images/quiz/connect/") ||

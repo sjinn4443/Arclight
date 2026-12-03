@@ -1,7 +1,7 @@
 // Procedure catalog entries reuse the video keys from PEC Workshop section 3.
 export const EYE_CARE_PROCEDURES = Object.freeze({
   lidHygiene: {
-    label: "Lid Hygeine",
+    label: "Lid Hygiene",
     titleKey: "eyes.card_label.lid_hygiene",
     folder: "lid_hygiene",
     videos: ["clean_eye", "warm_compress"],

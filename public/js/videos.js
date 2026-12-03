@@ -24,6 +24,7 @@ import {
 } from "./videoSubtitles.js";
 import { createVideoDubAudio } from "./videoDubAudio.js";
 import { initializeEyeExaminationConnectGame } from "./eyeExaminationConnect.js";
+import { FULL_PUPIL_PAGE_ID, syncFullPupilLesson } from "./fullPupilLesson.js";
 import {
   initializeCataractCaseQuiz,
   syncCataractCaseQuiz,
@@ -48,6 +49,7 @@ const GLAUCOMA_WORKSHOP_PROGRESS_PREFIX = "glaucomaWorkshop:progress:";
 const LESSON_PROGRESS_PREFIX = "lessonProgress:";
 const INTERACTIVE_LEARNING_RETURN_KEY = "interactiveLearning:returnTarget";
 const INTERACTIVE_TEST_FOLDER_KEY = "interactiveLearning:testFolderOpen";
+const FULL_PUPIL_FOLDER_RETURN_KEY = "interactiveLearning:fullPupilReturn";
 const CHILDHOOD_WORKSHOP_PROGRESS_EVENT = "childhoodWorkshop:progress-changed";
 const DIABETIC_WORKSHOP_PROGRESS_EVENT = "diabeticWorkshop:progress-changed";
 const LESSON_PROGRESS_EVENT = "arclight:lesson-progress-changed";
@@ -834,13 +836,18 @@ function setupInteractiveLearningFolders() {
     });
   });
   try {
-    const testFolder = sessionStorage.getItem(INTERACTIVE_TEST_FOLDER_KEY);
-    if (testFolder === "testCataract" || testFolder === "testPupilApp") {
-      showSectionByKey(testFolder);
-    } else if (
-      sessionStorage.getItem("interactiveLearning:cataractFolderOpen") === "1"
-    ) {
-      showSectionByKey("cataract");
+    if (sessionStorage.getItem(FULL_PUPIL_FOLDER_RETURN_KEY) === "1") {
+      sessionStorage.removeItem(FULL_PUPIL_FOLDER_RETURN_KEY);
+      showSectionByKey("pupilApp");
+    } else {
+      const testFolder = sessionStorage.getItem(INTERACTIVE_TEST_FOLDER_KEY);
+      if (testFolder === "testCataract" || testFolder === "testPupilApp") {
+        showSectionByKey(testFolder);
+      } else if (
+        sessionStorage.getItem("interactiveLearning:cataractFolderOpen") === "1"
+      ) {
+        showSectionByKey("cataract");
+      }
     }
   } catch {}
 }
@@ -4944,6 +4951,12 @@ function show(id) {
   wireVideoFeedback(newPageElement);
   currentPageElement = newPageElement;
   syncCataractCaseQuiz(id);
+  syncFullPupilLesson(id, () => showVideosPageById("interactiveLearningPage"));
+  if (id === FULL_PUPIL_PAGE_ID) {
+    try {
+      sessionStorage.setItem(FULL_PUPIL_FOLDER_RETURN_KEY, "1");
+    } catch {}
+  }
   syncRouteHash("videos", { replace: true, subPageId: id });
   showExperimentalMiniAppNoticeForPage(id);
   document.dispatchEvent(new CustomEvent("page:shown", { detail: { id } }));

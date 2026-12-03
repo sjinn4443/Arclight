@@ -5,6 +5,7 @@
 import { loadPage, syncRouteHash } from "./navigation.js";
 import { openMenu } from "./menu.js";
 import { readLikes as getLikes, toggleLike } from "./likes.js";
+import { EYE_CARE_PROCEDURES } from "./eyeCareProcedureData.js";
 import { EYES_INDEX } from "./catalog-index.js";
 import { ROUTES } from "./config.js";
 import { addEyesCardMotion } from "./eyesCardMotion.js";
@@ -90,7 +91,7 @@ const EYES_LABEL_I18N_KEYS = Object.freeze({
   "Holo Overview": "eyes.card_label.holo_overview",
   "Tools and Kits": "eyes.card_label.tools_and_kits",
   Extended: "eyes.card_label.extended",
-  "Lid Hygeine": "eyes.card_label.lid_hygiene",
+  "Lid Hygiene": "eyes.card_label.lid_hygiene",
   "Eye Irrigation": "eyes.card_label.eye_irrigation",
   "Eyelash Removal": "eyes.card_label.eyelash_removal",
   "Foreign Body Removal": "eyes.card_label.foreign_body_removal",
@@ -587,20 +588,14 @@ export function initializeEyesCatalog() {
         blank: true,
       },
     ],
-    procedureCarousel: [
-      "Lid Hygeine",
-      "Eye Irrigation",
-      "Eyelash Removal",
-      "Foreign Body Removal",
-      "Drops & Ointment",
-      "Eye Pad / Shield",
-      "Sight Loss Guidance",
-    ].map((label) => ({
-      label,
-      target: EYES_INDEX[label],
-      tags: ["Video"],
-      blank: true,
-    })),
+    procedureCarousel: Object.entries(EYE_CARE_PROCEDURES).map(
+      ([target, procedure]) => ({
+        label: procedure.label,
+        target,
+        tags: ["Video"],
+        blank: true,
+      }),
+    ),
     diseaseCarousel: [
       {
         label: "Uncorrected Refractive Error",

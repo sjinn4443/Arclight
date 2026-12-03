@@ -1,5 +1,8 @@
 # Apply an Eye Pad and Eye Shield
 
+To repeat this process for another part, follow the
+[real-life video to scrolly authoring guide](./real-life-video-to-scrolly.md).
+
 The scrolly at `#/eyePadShield/applyEyePadShieldScrollPage` follows the linked PEC demonstration at `#/eyePadShield/eyeCareVideo-apply_eye_pad`. Six scenes share eleven caption and speech cues. English follows the original spoken wording. English, Korean and Urdu use the Pupils PEC voices Sonia, SunHi and Uzma. Chichewa uses the same MMS voice as the corresponding real-life video dub.
 
 | Scene                    | Demonstration                                                                                                                                                                          |

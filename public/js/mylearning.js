@@ -3,6 +3,8 @@
  */
 
 import { ROUTES } from "./config.js";
+import { procedureScrollLessons } from "./pecProcedureScroll.js";
+import { EYE_CARE_PROCEDURES } from "./eyeCareProcedureData.js";
 import { translateLiteral } from "./i18n.js";
 import { loadPage } from "./navigation.js";
 import { EYES_INDEX } from "./catalog-index.js";
@@ -67,6 +69,7 @@ const MY_LEARNING_LABEL_I18N_OVERRIDES = Object.freeze({
   PEC: "eyes.card_label.pec",
   "Tools and Kits": "eyes.card_label.tools_and_kits",
   Extended: "eyes.card_label.extended",
+  "Lid Hygiene": "eyes.card_label.lid_hygiene",
   "Lid Hygeine": "eyes.card_label.lid_hygiene",
   "Eye Irrigation": "eyes.card_label.eye_irrigation",
   "Eyelash Removal": "eyes.card_label.eyelash_removal",
@@ -112,6 +115,14 @@ const MY_LEARNING_EYES_IMAGE_MAP = Object.freeze({
 });
 
 const MY_LEARNING_PROGRESS_SOURCES = Object.freeze([
+  ...Object.entries(EYE_CARE_PROCEDURES)
+    .filter(([key]) => key !== "eyePadShield")
+    .map(([route, procedure]) => ({
+      route,
+      title: procedure.label,
+      titleI18n: procedure.titleKey,
+      image: "",
+    })),
   {
     route: "ears",
     title: "Ears",
@@ -316,6 +327,12 @@ const GLAUCOMA_TARGET_ROUTES = Object.freeze({
 });
 
 const PROGRESS_TARGET_ROUTES = Object.freeze({
+  ...Object.fromEntries(
+    procedureScrollLessons.map(({ pageId, route }) => [
+      pageId,
+      { route, subPageId: pageId },
+    ]),
+  ),
   pupilsAdvancedFullAnimationVideoPage: {
     route: "videos",
     subPageId: "pupilsAdvancedFullAnimationVideoPage",
@@ -1218,6 +1235,14 @@ async function getInProgressGroups(searchDictionaries) {
     source: getProgressSourceByRoute("eyePadShield"),
     ...PROGRESS_TARGET_ROUTES.makeEyePadShieldScrollPage,
   });
+  for (const { pageId, route, title } of procedureScrollLessons) {
+    targetCatalog.set(pageId, {
+      title,
+      kind: "Scrolly",
+      source: getProgressSourceByRoute(route),
+      ...PROGRESS_TARGET_ROUTES[pageId],
+    });
+  }
   targetCatalog.set("applyEyePadShieldScrollPage", {
     title: "Apply an Eye Pad and Eye Shield",
     kind: "Scrolly",

@@ -1,0 +1,164 @@
+{
+  "sourceVideo": "/videos/Workshop/PEC/11.GuideBlindPerson_720p.mp4",
+  "sourceStart": 5.3,
+  "sourceHashes": {
+    "videos/Workshop/PEC/11.GuideBlindPerson_720p.mp4": "2fdbcc68e907475b85b9593322df32eab303052b5d3eb71c4e8fcb33eff7ed30",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/examiner.webp": "f0a7c6cd834a5bf9ce2f55189105534695e495533b0a50781fbffb6b27ccec74",
+    "images/pdf/Workshop/CoreExamination/FrontofEye.pdf": "098acc58b90a131fadf11edf1253c23672e442b05968f4c2008cf5073128bef2",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-seated.webp": "67f57900eb62f8010113059c3f4a837ada62382ef1aed5a81efb24bba9f202da",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-left-eye.webp": "bb785fee605cd284dbae4a7b4d582a2fe6250f4ba3b08c676d25633f1d51553a",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-right-eye.webp": "7dd4a0409f6f2a47021af3c75e51ee761a0efb2034d9087aa24c76ac4d0a7ecc"
+  },
+  "stages": [
+    {
+      "title": "Offer assistance",
+      "sourceStart": 5.3,
+      "sourceEnd": 11.54,
+      "art": ["walk"]
+    },
+    {
+      "title": "Offer assistance",
+      "sourceStart": 11.54,
+      "sourceEnd": 18.1,
+      "art": ["askGuide"]
+    },
+    {
+      "title": "Offer assistance",
+      "sourceStart": 18.1,
+      "sourceEnd": 25.94,
+      "art": ["askGuide"]
+    },
+    {
+      "title": "Offer assistance",
+      "sourceStart": 25.94,
+      "sourceEnd": 33.98,
+      "art": ["offerHelp"]
+    },
+    {
+      "title": "Offer assistance",
+      "sourceStart": 33.98,
+      "sourceEnd": 46.86,
+      "art": ["cane"]
+    },
+    {
+      "title": "Set off together",
+      "sourceStart": 46.86,
+      "sourceEnd": 52.14,
+      "art": ["offerArm"]
+    },
+    {
+      "title": "Set off together",
+      "sourceStart": 52.14,
+      "sourceEnd": 57.34,
+      "art": ["elbow"]
+    },
+    {
+      "title": "Set off together",
+      "sourceStart": 57.34,
+      "sourceEnd": 64.14,
+      "art": ["walk"]
+    },
+    {
+      "title": "Doorways",
+      "sourceStart": 64.14,
+      "sourceEnd": 70.78,
+      "art": ["doorDirection"]
+    },
+    {
+      "title": "Doorways",
+      "sourceStart": 70.78,
+      "sourceEnd": 80.22,
+      "art": ["door"]
+    },
+    {
+      "title": "Doorways",
+      "sourceStart": 80.22,
+      "sourceEnd": 86.38,
+      "art": ["doorOpen"]
+    },
+    {
+      "title": "Doorways",
+      "sourceStart": 86.38,
+      "sourceEnd": 94,
+      "art": ["doorHandle"]
+    },
+    {
+      "title": "Narrow spaces",
+      "sourceStart": 94,
+      "sourceEnd": 104.14,
+      "art": ["narrow"]
+    },
+    {
+      "title": "Narrow spaces",
+      "sourceStart": 104.14,
+      "sourceEnd": 109.74,
+      "art": ["armBehind"]
+    },
+    {
+      "title": "Narrow spaces",
+      "sourceStart": 109.74,
+      "sourceEnd": 114.46,
+      "art": ["narrow"]
+    },
+    {
+      "title": "Taking a seat",
+      "sourceStart": 114.46,
+      "sourceEnd": 127.74,
+      "art": ["chairFeatures"]
+    },
+    {
+      "title": "Taking a seat",
+      "sourceStart": 127.74,
+      "sourceEnd": 146.25,
+      "art": ["findChair"]
+    },
+    {
+      "title": "Taking a seat",
+      "sourceStart": 146.25,
+      "sourceEnd": 151.05,
+      "art": ["seatPatient"]
+    },
+    {
+      "title": "Steps and slopes",
+      "sourceStart": 151.05,
+      "sourceEnd": 160.17,
+      "art": ["stairRail"]
+    },
+    {
+      "title": "Steps and slopes",
+      "sourceStart": 160.17,
+      "sourceEnd": 169.53,
+      "art": ["steps"]
+    },
+    {
+      "title": "Steps and slopes",
+      "sourceStart": 169.53,
+      "sourceEnd": 179.05,
+      "art": ["lastStep"]
+    },
+    {
+      "title": "Kerbs and crossings",
+      "sourceStart": 179.05,
+      "sourceEnd": 186.41,
+      "art": ["kerb"]
+    },
+    {
+      "title": "Kerbs and crossings",
+      "sourceStart": 186.41,
+      "sourceEnd": 190.97,
+      "art": ["pauseKerb"]
+    },
+    {
+      "title": "Kerbs and crossings",
+      "sourceStart": 190.97,
+      "sourceEnd": 197.69,
+      "art": ["cross"]
+    },
+    {
+      "title": "Kerbs and crossings",
+      "sourceStart": 197.69,
+      "sourceEnd": 206.3,
+      "art": ["cross"]
+    }
+  ]
+}

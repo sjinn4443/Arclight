@@ -4,6 +4,7 @@
 
 import { beforeEach, describe, expect, it, jest } from "@jest/globals";
 import fs from "node:fs";
+import path from "node:path";
 
 describe("language-specific offline narration", () => {
   let languageInstall;
@@ -20,6 +21,45 @@ describe("language-specific offline narration", () => {
     await jest.isolateModulesAsync(async () => {
       languageInstall = await import("../public/js/languageinstall.js");
     });
+  });
+
+  it("includes every scene image and the selected narration in each procedure pack", async () => {
+    const { procedureScrollLessons } =
+      await import("../public/js/pecProcedureScroll.js");
+    const sections = {
+      lidHygiene: "lid-hygiene",
+      eyeIrrigation: "irrigation",
+      eyelashRemoval: "eyelash-removal",
+      foreignBodyRemoval: "foreign-body",
+      dropsOintment: "drops",
+      sightLossGuidance: "sight-loss",
+    };
+    for (const lesson of procedureScrollLessons) {
+      const base = "/narration/" + lesson.slug + "/full-animation/";
+      const required = new Set([
+        base + "script.json",
+        base + "ny.m4a",
+        base + "ny.vtt",
+      ]);
+      for (const url of lesson.config.paths) {
+        required.add(url);
+        const data = JSON.parse(fs.readFileSync("public" + url, "utf8"));
+        for (const image of data.assets.filter((a) => a.p))
+          required.add(
+            path.posix.join(path.posix.dirname(url), image.u, image.p),
+          );
+      }
+      const urls = [...required, base + "en.m4a", base + "en.vtt"];
+      const selected = languageInstall.resolveOfflineDownloadSelection(
+        { assets: urls.map((url) => ({ url, bytes: 100 })) },
+        {
+          mode: "select",
+          catalogId: "procedure-" + sections[lesson.route],
+          language: "ny",
+        },
+      );
+      expect(new Set(selected.urls)).toEqual(required);
+    }
   });
 
   const manifest = {

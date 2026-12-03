@@ -1,0 +1,194 @@
+# Brackets group stages by topic. Each row is one learner-controlled illustration. Each row follows one timed cue in the source dub.
+# artwork | English caption | Korean caption and narration
+@ clean_eye
+[Preparation]
+wipeClosed | This video shows how to clean an eye. | 눈을 청결하게 닦는 방법입니다.
+hygiene | Wash your hands and put on personal protective equipment. | 손을 씻고 개인 보호 장비를 착용합니다.
+cleanKit | Prepare gauze, cotton buds, a cup and saline or clean water. | 거즈, 면봉, 컵과 식염수 또는 깨끗한 물을 준비합니다.
+consent | Explain the procedure and obtain consent. | 절차를 설명하고 동의를 구합니다.
+[Clean the lash line]
+moisten | Moisten folded gauze or a cotton bud. | 접은 거즈나 면봉을 적십니다.
+close | Ask the patient to close both eyes. | 양쪽 눈을 감도록 합니다.
+wipeClosed | Gently wipe the upper and lower lash lines from the inner corner outwards. | 위아래 속눈썹 뿌리를 눈 안쪽에서 바깥쪽으로 부드럽게 닦습니다.
+freshBud | Discard the used swab and repeat with a fresh one until clean. | 사용한 거즈나 면봉은 버리고 새것으로 깨끗해질 때까지 반복합니다.
+[Lower lid margin]
+lower | Clean the lid margins carefully, avoiding the cornea. | 각막에 닿지 않게 눈꺼풀 가장자리를 닦습니다.
+lower | Ask the patient to look up and gently pull the lower lid down. | 위를 보도록 하고 아래 눈꺼풀을 살짝 내립니다.
+wipeLower | Gently wipe the lower lid margin from the inner corner outwards. | 아래 눈꺼풀 가장자리를 안쪽에서 바깥쪽으로 닦습니다.
+freshBud | Discard the swab and repeat with a fresh one until clean. | 사용한 면봉은 버리고 새 면봉으로 반복합니다.
+[Upper lid margin]
+upper | Ask the patient to look down. Gently lift the upper lid skin with your thumb to turn the margin out. | 아래를 보도록 하고 엄지로 위 눈꺼풀 피부를 부드럽게 들어 가장자리가 밖을 향하게 합니다.
+wipeUpper | Wipe the upper lid margin from the inner corner outwards. Repeat with fresh gauze or a fresh bud until clean. | 위 눈꺼풀 가장자리를 안쪽에서 바깥쪽으로 닦습니다. 새 거즈나 면봉으로 깨끗해질 때까지 반복합니다.
+
+@ warm_compress
+[Preparation]
+compress | This video shows how to apply a warm compress. | 온찜질하는 방법입니다.
+hygiene | Wash your hands and put on personal protective equipment. | 손을 씻고 개인 보호 장비를 착용합니다.
+clothKit | Prepare a clean cloth and a bowl of warm water. | 깨끗한 천과 따뜻한 물이 담긴 그릇을 준비합니다.
+consent | Explain the procedure and obtain consent. | 절차를 설명하고 동의를 구합니다.
+[Apply the compress]
+soakCloth | Soak the cloth, wring it out and place it over the closed eyes. | 천을 물에 적셔 짠 뒤 감은 눈 위에 올립니다.
+compress | Leave it for two to three minutes. Repeat four to five times. | 이삼 분 동안 그대로 둡니다. 네다섯 번 반복합니다.
+[Clean the lower lid]
+lower | Clean the lid margins carefully, avoiding the cornea. | 각막에 닿지 않게 눈꺼풀 가장자리를 닦습니다.
+lower | Ask the patient to look up and gently pull the lower lid down. | 위를 보도록 하고 아래 눈꺼풀을 살짝 내립니다.
+wipeLower | Wipe the lower lid margin from the inner corner outwards. Repeat with fresh gauze or a fresh bud until clean. | 아래 눈꺼풀 가장자리를 안쪽에서 바깥쪽으로 닦습니다. 새 거즈나 면봉으로 반복합니다.
+[Clean the upper lid]
+upper | Ask the patient to look down. Gently lift the upper lid skin with your thumb to turn the margin out. | 아래를 보도록 하고 엄지로 위 눈꺼풀 피부를 살짝 들어 가장자리가 밖을 향하게 합니다.
+wipeUpper | Wipe the upper lid margin from the inner corner outwards. Repeat with a fresh swab until clean. | 위 눈꺼풀 가장자리를 안쪽에서 바깥쪽으로 닦습니다. 새 면봉으로 반복합니다.
+[Massage and practise]
+massage | Massage the upper and lower lids and any lumps towards the lid margins. | 위아래 눈꺼풀과 멍울을 눈꺼풀 가장자리 방향으로 마사지합니다.
+massage | Repeat the massage three to four times. | 마사지를 서너 번 반복합니다.
+practise | Ask the patient and carer to practise and check their technique. | 환자와 보호자가 직접 해 보도록 하고 방법을 확인합니다.
+
+@ irrigate_eye
+[Preparation]
+pour | This video shows how to irrigate an eye after chemical injury. | 화학 물질에 노출된 눈을 세척하는 방법입니다.
+urgentFlush | Irrigate a chemical injury as soon as possible. Work quickly and carefully. | 화학 손상을 입으면 즉시 세척합니다. 신속하고 주의 깊게 진행합니다.
+hygiene | Respect the patient, wash your hands and put on protective equipment. | 환자를 배려하고 손을 씻은 뒤 보호 장비를 착용합니다.
+irrigationKit | Prepare local anaesthetic drops, pH paper, a speculum, towel, bowl, cotton buds and a jug. | 점안 마취제, 산도 시험지, 개검기, 수건, 그릇, 면봉과 물통을 준비합니다.
+fluidKit | Prepare a syringe, giving set and clean irrigating fluid. | 주사기와 수액 세트, 깨끗한 세척액을 준비합니다.
+[Position the patient]
+recline | Explain the procedure and obtain consent. Lie the patient down or help them lean back. | 설명하고 동의를 구한 뒤 환자를 눕히거나 뒤로 기대게 합니다.
+collectFluid | Tilt the head towards the affected eye and place a towel and bowl to collect the fluid. | 머리를 다친 눈 쪽으로 기울이고 수건과 그릇으로 세척액을 받습니다.
+lensAndDrops | Instil local anaesthetic drops and remove any contact lenses. | 점안 마취제를 넣고 착용한 콘택트렌즈를 제거합니다.
+[Irrigate the eye]
+pour | Hold the lids open and pour fluid from close range with a jug or giving set. | 눈꺼풀을 벌리고 가까운 거리에서 물통이나 수액 세트로 세척액을 흘립니다.
+flushSyringe | A speculum can hold the lids open while you irrigate with a large syringe. | 개검기로 눈꺼풀을 벌린 채 큰 주사기로 세척할 수도 있습니다.
+gazeFlush | Ask the patient to look in different directions and irrigate the lower fornix. | 여러 방향을 보게 하면서 아래 결막낭을 세척합니다.
+upperFlush | Irrigate beneath the upper lid too. Remove any remaining particles with a cotton bud. | 위 눈꺼풀 안쪽도 세척하고 남은 이물질은 면봉으로 제거합니다.
+[Check the endpoint]
+timedFlush | Continue irrigation for at least 15 to 30 minutes as demonstrated. | 영상에서처럼 적어도 십오 분에서 삼십 분 동안 세척합니다.
+phTest | If pH paper is available, check that the pH is neutral before stopping. | 산도 시험지가 있으면 중성이 되었는지 확인한 후 세척을 마칩니다.
+[Examine and refer]
+illumination | Examine the eye closely after irrigation. The Arclight anterior segment loupe can help. | 세척 후 눈을 자세히 검사합니다. 아크라이트 전안부 확대경을 사용할 수 있습니다.
+chemicalSigns | Look for serious injury, including blanched vessels or a hazy cornea. | 혈관이 하얗게 보이거나 각막이 혼탁해지는 등 심한 손상 징후를 확인합니다.
+fluorescein | Apply fluorescein and examine with blue light for corneal epithelial loss. | 플루오레세인을 넣고 청색광으로 각막 상피 결손을 확인합니다.
+refer | Refer to an eye specialist if any of these signs are present. | 이런 소견이 있으면 안과 전문의에게 의뢰합니다.
+
+@ remove_eyelashes
+[Preparation]
+lashApproach | This video shows how to remove in-turning eyelashes. | 눈 안쪽으로 자라는 속눈썹을 제거하는 방법입니다.
+lashKit | Prepare epilation forceps and a torch or slit lamp. | 속눈썹 제거용 핀셋과 조명 또는 세극등을 준비합니다.
+consent | Explain the procedure, obtain consent, wash your hands and put on protective equipment. | 절차를 설명하고 동의를 구합니다. 손을 씻고 보호 장비를 착용합니다.
+[Position and examine]
+slitLamp | At a slit lamp, seat the patient comfortably at the correct eye level with their forehead against the bar. Check throughout. | 세극등에서는 눈높이를 맞추고 이마를 받침대에 붙여 편하게 앉도록 합니다. 자세를 계속 확인합니다.
+supine | For a head torch, lie the patient flat on their back, facing up. | 헤드라이트를 쓸 때는 환자를 반듯이 눕힙니다.
+stillHead | Ask them to keep their head against the bed without lifting or turning it. | 머리를 들거나 돌리지 말고 침대에 기대도록 합니다.
+inspectLash | Examine the eye and identify the in-turning lashes. | 눈을 검사해 안쪽으로 자라는 속눈썹을 찾습니다.
+[Lower lid and approach]
+lower | For lower lid lashes, ask the patient to look up. | 아래 눈꺼풀의 속눈썹은 환자가 위를 보도록 합니다.
+lower | Gently pull the lower lid down to turn its margin out. | 아래 눈꺼풀을 살짝 내려 가장자리가 밖을 향하게 합니다.
+lashApproach | Approach with the forceps under direct vision before using magnification. | 먼저 맨눈으로 보면서 핀셋을 가까이 가져갑니다.
+magnifiedLash | Once close, use the magnified view and advance cautiously towards the lashes. | 가까이 오면 확대해서 보며 속눈썹 쪽으로 조심스럽게 접근합니다.
+[Remove the lash]
+pluck | Grasp the lash close to its base and pull slowly but firmly in the direction of growth. | 속눈썹 뿌리 가까이를 잡고 자라는 방향으로 천천히 단단히 당깁니다.
+pluck | Remove the lash from the follicle, avoiding breakage and a short stump. | 속눈썹이 중간에서 끊어지지 않게 뿌리까지 제거합니다.
+[Upper lid]
+upper | For upper lid lashes, ask the patient to look down. | 위 눈꺼풀의 속눈썹은 환자가 아래를 보도록 합니다.
+upper | Gently lift the skin with your thumb to turn the upper lid margin out. | 엄지로 피부를 살짝 들어 위 눈꺼풀 가장자리가 밖을 향하게 합니다.
+upperPluck | Use the same technique and repeat until all the in-turning lashes are removed. | 같은 방법으로 안쪽으로 자란 속눈썹을 모두 제거합니다.
+[Follow-up]
+refer | Refer if you cannot remove all the lashes or the procedure cannot be completed safely. | 속눈썹을 다 제거할 수 없거나 안전하게 진행하기 어려우면 전문의에게 의뢰합니다.
+regrowth | Lashes regrow in one to three months and symptoms may return. | 속눈썹은 한 달에서 세 달 뒤 다시 자라며 증상이 재발할 수 있습니다.
+practise | Teach the patient or carer the safe technique or arrange a return visit for repeat treatment. | 환자나 보호자에게 안전한 방법을 알려 주거나 다시 방문하도록 안내합니다.
+refer | Consider specialist referral for more definitive treatment. | 근본적인 치료를 위해 전문의 의뢰도 고려합니다.
+
+@ instil_medication
+[Preparation]
+drops | This video shows how to apply eye drops and ointment. | 안약과 안연고를 넣는 방법입니다.
+hygiene | Wash your hands and put on personal protective equipment. | 손을 씻고 개인 보호 장비를 착용합니다.
+medKit | Prepare the drops, ointment, tissue, pen and clinical record. | 안약, 안연고, 휴지, 펜과 진료 기록을 준비합니다.
+consent | Seat the patient comfortably in good light. Explain the procedure and obtain consent. | 환자를 밝은 곳에 편하게 앉히고 절차를 설명한 뒤 동의를 구합니다.
+consent | Warn the patient that they may taste the medicine. | 약 맛이 입안에서 느껴질 수 있다고 설명합니다.
+practise | Ask the patient or carer to watch and listen so they can repeat the technique. | 직접 할 수 있도록 환자나 보호자에게 주의 깊게 보고 들으라고 안내합니다.
+[Check the medicine and position]
+checkBottle | Check the medicine and expiry date. Shake the bottle if needed. | 약과 유효 기간을 확인합니다. 필요하면 병을 흔듭니다.
+tiltBack | Ask the patient to tilt their head back and look up. | 머리를 뒤로 기울이고 위를 보도록 합니다.
+lower | Gently draw down the lower lid to make a pocket. | 아래 눈꺼풀을 살짝 내려 공간을 만듭니다.
+[Apply drops or ointment]
+drops | Hold the bottle or tube close without touching the eye, then squeeze gently. | 병이나 튜브 끝이 눈에 닿지 않게 가까이 대고 살짝 누릅니다.
+drops | Place one or two drops in the lower fornix. | 아래 결막낭에 한두 방울 넣습니다.
+ointment | For ointment, lay a line inside the lower lid. | 안연고는 아래 눈꺼풀 안쪽에 한 줄로 넣습니다.
+[After application]
+close | After a second or two, ask the patient to close the eye. | 일이 초 뒤 눈을 감도록 합니다.
+pressCorner | Press a finger at the inner corner to slow drainage into the nose. | 눈 안쪽 모서리를 손가락으로 눌러 약이 코로 빨리 빠져나가지 않게 합니다.
+wipeExcess | Wipe away excess drops or ointment. | 흘러나온 안약이나 연고를 닦습니다.
+[Practise and record]
+mirror | Ask the patient or carer to practise. Check their technique. A mirror can help. | 환자나 보호자가 직접 해 보도록 하고 방법을 확인합니다. 거울이 도움이 됩니다.
+leaflet | Give them a leaflet as a reminder. | 집에서 참고할 수 있도록 안내문을 건넵니다.
+record | Record the medicine, treated eye, date and time. | 사용한 약, 투약한 눈, 날짜와 시각을 기록합니다.
+
+@ remove_foreign_body
+[Preparation]
+budLift | This video demonstrates removal of a corneal foreign body. | 각막 이물질 제거 과정을 보여 줍니다.
+foreignKit | Prepare local anaesthetic, saline or other clean fluid, a cup, cotton bud and needle. | 점안 마취제, 식염수 등 깨끗한 액체, 컵, 면봉과 바늘을 준비합니다.
+consent | Explain the procedure, obtain consent, wash your hands and put on protective equipment. | 설명하고 동의를 구한 뒤 손을 씻고 보호 장비를 착용합니다.
+[Position the patient]
+slitLamp | At a slit lamp, check the eye level and keep the forehead against the bar throughout. | 세극등에서는 눈높이를 맞추고 이마가 받침대에 닿아 있는지 계속 확인합니다.
+supine | With a head torch, lie the patient flat, facing up. Ask them to keep their head still against the bed. | 헤드라이트를 쓸 때는 반듯이 눕히고 머리를 들거나 돌리지 않도록 합니다.
+[Examine for serious injury]
+findSpeck | Look for a foreign body, rust ring or abrasion. | 이물질, 녹 고리 또는 찰과상이 있는지 확인합니다.
+seriousSigns | Refer for concerning signs such as hyphaema, hypopyon, an irregular pupil or iris prolapse. | 전방 출혈, 전방 축농, 불규칙한 동공, 홍채 탈출 등 위험 소견이 있으면 전문의에게 의뢰합니다.
+medication | Consider pain relief and antibiotics for serious injuries. | 심한 손상에는 통증 조절과 항생제를 고려합니다.
+shield | If a penetrating injury is suspected, place an eye shield. | 관통상이 의심되면 눈 보호대를 댑니다.
+evert | Examine the conjunctiva, sclera, lower fornix and upper tarsal plate by everting the lid. | 결막, 공막, 아래 결막낭을 살피고 눈꺼풀을 뒤집어 위 눈꺼풀판도 검사합니다.
+[Remove with a cotton bud]
+consent | If a foreign body is visible without serious signs, explain the next step and remind the patient to keep still. | 위험 소견 없이 이물질이 보이면 다음 단계를 설명하고 머리를 움직이지 않도록 합니다.
+wetBud | Moisten the tip of a cotton bud. | 면봉 끝을 적십니다.
+approachBud | Approach under direct vision first. | 먼저 맨눈으로 보면서 접근합니다.
+magnifiedBud | Once close, use magnification to move the bud cautiously towards the foreign body. | 가까이 오면 확대해서 보며 이물질 쪽으로 면봉을 조심스럽게 움직입니다.
+budLift | A gentle upward or rolling movement usually lifts the foreign body away. | 면봉을 부드럽게 들어 올리거나 굴려 이물질을 떼어냅니다.
+[Reassess and decide whether to refer]
+needleKit | If the bud fails after several attempts, the demonstration considers a needle. | 면봉으로 몇 차례 시도해도 남으면 영상에서는 바늘 사용을 고려합니다.
+refer | Refer if confidence or cooperation is insufficient, the object is deep or there are signs of serious injury. | 숙련도나 환자의 협조가 충분하지 않거나 이물질이 깊거나 심한 손상 소견이 있으면 전문의에게 의뢰합니다.
+[Needle approach under magnification]
+parallelNeedle | Approach from the side and slightly behind, keeping the needle parallel to the corneal surface. | 각막 표면과 평행을 유지하며 눈의 옆쪽에서 약간 뒤를 향한 위치로 접근합니다.
+needleTip | Keep the point directed away from the cornea. | 바늘 끝이 각막을 향하지 않도록 합니다.
+approachNeedle | Position the needle under direct vision first. | 먼저 맨눈으로 보면서 바늘 위치를 잡습니다.
+magnifiedNeedle | Once close, use magnification and advance cautiously. | 가까이 오면 확대해서 보며 천천히 조심스럽게 접근합니다.
+liftSpeck | Dislodge the foreign body and, if possible, the rust ring. | 이물질과 가능한 경우 녹 고리도 떼어냅니다.
+[Residual infiltrate or rust]
+infiltrate | If a substantial white infiltrate remains, instil antibiotics and refer to a specialist. | 흰 침윤이 많이 남아 있으면 항생제를 점안하고 전문의에게 의뢰합니다.
+rust | Rust can be difficult to remove. Sometimes it is safer to leave it. | 녹은 제거하기 어려워 그대로 두는 편이 안전할 때도 있습니다.
+reviewRust | If the patient can return in two or three days, the rust may soften and be easier to remove. | 이삼 일 뒤 다시 볼 수 있다면 녹이 부드러워져 제거하기 쉬워질 수 있습니다.
+liftRust | The demonstration lifts the edge of the rust ring from the cornea. | 영상에서는 녹 고리 가장자리를 각막에서 들어 올립니다.
+clearRust | A moist cotton bud removes the remainder, leaving a small abrasion. | 젖은 면봉으로 나머지를 제거하면 작은 찰과상이 남습니다.
+[Aftercare]
+dispose | Show the patient the removed object and dispose of sharps safely. | 제거된 이물질을 환자에게 보여 주고 날카로운 기구를 안전하게 폐기합니다.
+consent | Explain that the eye may feel sore and gritty as the anaesthetic wears off in about 30 minutes. | 약 삼십 분 뒤 마취가 풀리면서 통증이나 이물감이 생길 수 있다고 설명합니다.
+refer | Ask them to return if pain, redness or discharge increases or vision worsens in the next few days. | 며칠 사이 통증, 충혈, 분비물이 늘거나 시력이 나빠지면 다시 방문하도록 안내합니다.
+
+@ guide_sight_loss
+[Offer assistance]
+walk | This video shows ways to guide a person with sight loss. | 시각장애가 있는 분의 보행을 안내하는 방법입니다.
+askGuide | Ask how the person prefers to be guided and explain what you plan to do. | 어떤 방식의 안내를 원하는지 묻고 하려는 일을 설명합니다.
+askGuide | They may have been guided before and know what works for them. | 안내를 받은 경험이 있어 자신에게 편한 방법을 알고 있을 수 있습니다.
+offerHelp | Offer help and respect their choice if they decline. | 도움을 제안하고 거절하면 그 선택을 존중합니다.
+cane | A red-banded cane or red and white harness can indicate hearing loss too. Stand in front and introduce yourself clearly. | 지팡이의 빨간 띠나 안내견의 빨강·흰색 하네스는 청각장애도 있음을 나타낼 수 있습니다. 앞에 서서 또렷하게 소개합니다.
+[Set off together]
+offerArm | Stand alongside and offer your arm. | 옆에 서서 팔을 내밉니다.
+elbow | Let the person hold your elbow lightly or cup it with their hand. | 팔꿈치를 가볍게 잡거나 손으로 감싸도록 합니다.
+walk | Walk about half a pace ahead so they can feel you turn. | 반 발짝 앞서 걸어 방향 전환을 느낄 수 있게 합니다.
+[Doorways]
+doorDirection | Say whether the door opens towards or away from you. | 문을 당겨 여는지 밀어서 여는지 알려 줍니다.
+door | Describe double doors and the hinge side. Where possible, keep the person on the hinge side. | 양쪽 문과 경첩 위치를 설명하고 가능하면 경첩 쪽에 서도록 합니다.
+doorOpen | Open the door with your guiding arm and say which way it opens. | 안내하는 팔로 문을 열면서 어느 쪽으로 열리는지 말합니다.
+doorHandle | They can follow your arm to find the door or handle. | 안내자의 팔을 따라가 문이나 손잡이를 찾을 수 있습니다.
+[Narrow spaces]
+narrow | Warn them before a narrow or busy space where you need to walk in single file. | 좁거나 붐비는 곳에서는 미리 알리고 한 줄로 걷습니다.
+armBehind | Move your guiding arm straight behind you and slow down. | 안내하는 팔을 곧게 뒤로 보내고 속도를 줄입니다.
+narrow | It may help them to move their hand to your wrist. | 손을 안내자의 손목으로 옮겨 잡으면 편할 수 있습니다.
+[Taking a seat]
+chairFeatures | Describe the chair, armrests, height and wheels. Say where you are placing your arm. | 의자와 팔걸이, 높이, 바퀴 유무를 설명하고 팔을 어디에 놓을지 알립니다.
+findChair | Let them follow your arm to locate the chair. Hold a wheeled chair steady. | 팔을 따라 의자를 찾도록 합니다. 바퀴 의자는 움직이지 않게 잡습니다.
+seatPatient | Guide them into the seat facing it so they can orient themselves. Avoid backing them into it. | 의자 쪽으로 안내해 위치를 확인하고 앉도록 합니다. 뒤로 밀어 앉히지 않습니다.
+[Steps and slopes]
+stairRail | Say whether the steps or slope go up or down. Offer the handrail side if possible. | 계단이나 경사로가 올라가는지 내려가는지 알립니다. 가능하면 난간 쪽을 안내합니다.
+steps | Change sides if needed. Your arm movement cues them to start and they stay one step behind. | 필요하면 자리를 바꿉니다. 안내자의 팔 움직임을 느끼며 한 계단 뒤에서 이동합니다.
+lastStep | Announce the final step and pause while they find it. Your arm returns to normal on level ground. | 마지막 계단을 알리고 발로 확인하도록 멈춥니다. 같은 높이에 서면 팔이 원래 위치로 돌아옵니다.
+[Kerbs and crossings]
+kerb | Announce the kerb or road and say whether the kerb goes up or down. | 도로 경계석이나 도로에 다가가면 턱이 올라가는지 내려가는지 알려 줍니다.
+pauseKerb | Pause at the kerb so they can feel the change through your arm. | 경계석에서 멈춰 팔을 통해 움직임의 변화를 느끼도록 합니다.
+cross | Cross straight over the road. | 도로는 직선으로 건넙니다.
+cross | Use pedestrian crossings where possible and allow time to cross at a comfortable pace. | 가능하면 횡단보도를 이용하고 편안한 속도로 건널 시간을 충분히 둡니다.
