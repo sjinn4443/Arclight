@@ -36,7 +36,6 @@ export const ROUTES = {
   quizzes: "html/quizzes.html",
   menu: "html/menu.html",
   offline: "html/offline.html",
-  reports: "html/reports.html",
   casestudy: "html/casestudy.html",
   childhoodEyeScreeningWorkshop: "html/childhoodEyeScreeningWorkshop.html",
   medicalStudentsWorkshop: "html/medicalStudentsWorkshop.html",
