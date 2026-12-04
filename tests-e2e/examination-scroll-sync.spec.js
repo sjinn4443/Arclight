@@ -59,11 +59,12 @@ for (const [pageId, timing] of Object.entries(EXAMINATION_SCROLL_TIMING)) {
         () => document.getElementById("videos")?.style.visibility === "visible",
       );
     const folder =
-      pageId === "makeEyePadShieldScrollPage"
-        ? "make"
-        : pageId === "applyEyePadShieldScrollPage"
-          ? "apply"
-          : null;
+      timing.route === "lidHygiene"
+        ? "lidHygiene"
+        : {
+            makeEyePadShieldScrollPage: "make",
+            applyEyePadShieldScrollPage: "apply",
+          }[pageId];
     if (folder) {
       const folderLauncher = page.locator(
         `#${launcherPage} [data-nested-folder="${folder}"]`,
@@ -179,13 +180,12 @@ for (const [pageId, timing] of Object.entries(EXAMINATION_SCROLL_TIMING)) {
       await page.screenshot({
         path: testInfo.outputPath(`scene-${index + 1}.png`),
       });
-      await audio.evaluate(
-        (el, time) => {
-          el.currentTime = time;
-          el.dispatchEvent(new Event("timeupdate"));
-        },
-        pageId === "makeEyePadShieldScrollPage" ? speechEnd + 0.05 : speechEnd,
-      );
+      // Seek past the cue boundary so decoder rounding cannot leave the
+      // paused clock just short of completion.
+      await audio.evaluate((el, time) => {
+        el.currentTime = time;
+        el.dispatchEvent(new Event("timeupdate"));
+      }, speechEnd + 0.05);
       if (end > speechEnd) {
         await expect(audio).toHaveJSProperty("paused", true);
         await expect(replay).toBeHidden();
