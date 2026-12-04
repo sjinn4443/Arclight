@@ -309,9 +309,9 @@
         </section>
 
         <section id="phonePreviewControl" class="button-group phone-preview-control" hidden>
-          <span class="phone-preview-label">Phone-size preview</span>
-          <label class="switch" aria-label="Toggle phone-size preview">
-            <input type="checkbox" id="phoneViewToggle" />
+          <span id="phonePreviewLabel" class="phone-preview-label">Phone-size preview</span>
+          <label class="switch">
+            <input type="checkbox" id="phoneViewToggle" aria-labelledby="phonePreviewLabel" />
             <span class="slider"></span>
           </label>
         </section>
@@ -319,8 +319,8 @@
         <div class="canvas-container">
           <div class="eye-canvas-toggle" aria-label="Eye selection">
             <span id="eyeLabelRight" class="toggle-label canvas-eye-label active">RE</span>
-            <label class="switch eye-stage-switch" aria-label="Switch eye">
-              <input type="checkbox" id="eyeToggle" />
+            <label class="switch eye-stage-switch">
+              <input type="checkbox" id="eyeToggle" aria-label="Switch eye" />
               <span class="slider"></span>
             </label>
             <span id="eyeLabelLeft" class="toggle-label canvas-eye-label">LE</span>

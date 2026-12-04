@@ -2750,7 +2750,22 @@
       "yo": "/narration/fundal-reflex/full-animation/yo.vtt",
       "ig": "/narration/fundal-reflex/full-animation/ig.vtt",
       "ur": "/narration/fundal-reflex/full-animation/ur.vtt",
-      "ny": "/narration/fundal-reflex/full-animation/ny.vtt"
+      "ny": "/narration/fundal-reflex/full-animation/ny.vtt",
+      "am": "/narration/fundal-reflex/full-animation/am.vtt",
+      "ar": "/narration/fundal-reflex/full-animation/ar.vtt",
+      "bn": "/narration/fundal-reflex/full-animation/bn.vtt",
+      "zh": "/narration/fundal-reflex/full-animation/zh.vtt",
+      "hi": "/narration/fundal-reflex/full-animation/hi.vtt",
+      "id": "/narration/fundal-reflex/full-animation/id.vtt",
+      "rw": "/narration/fundal-reflex/full-animation/rw.vtt",
+      "lo": "/narration/fundal-reflex/full-animation/lo.vtt",
+      "te": "/narration/fundal-reflex/full-animation/te.vtt",
+      "ln": "/narration/fundal-reflex/full-animation/ln.vtt",
+      "fa": "/narration/fundal-reflex/full-animation/fa.vtt",
+      "pt": "/narration/fundal-reflex/full-animation/pt.vtt",
+      "sn": "/narration/fundal-reflex/full-animation/sn.vtt",
+      "sw": "/narration/fundal-reflex/full-animation/sw.vtt",
+      "zu": "/narration/fundal-reflex/full-animation/zu.vtt"
     },
     "audioVariants": {
       "en": {
@@ -2815,7 +2830,22 @@
         "yo",
         "ig",
         "ur",
-        "ny"
+        "ny",
+        "am",
+        "ar",
+        "bn",
+        "zh",
+        "hi",
+        "id",
+        "rw",
+        "lo",
+        "te",
+        "ln",
+        "fa",
+        "pt",
+        "sn",
+        "sw",
+        "zu"
       ]
     },
     "localSources": {
@@ -2835,7 +2865,22 @@
       "yo": "/narration/direct-ophthalmoscopy/full-animation/yo.vtt",
       "ig": "/narration/direct-ophthalmoscopy/full-animation/ig.vtt",
       "ur": "/narration/direct-ophthalmoscopy/full-animation/ur.vtt",
-      "ny": "/narration/direct-ophthalmoscopy/full-animation/ny.vtt"
+      "ny": "/narration/direct-ophthalmoscopy/full-animation/ny.vtt",
+      "am": "/narration/direct-ophthalmoscopy/full-animation/am.vtt",
+      "ar": "/narration/direct-ophthalmoscopy/full-animation/ar.vtt",
+      "bn": "/narration/direct-ophthalmoscopy/full-animation/bn.vtt",
+      "zh": "/narration/direct-ophthalmoscopy/full-animation/zh.vtt",
+      "hi": "/narration/direct-ophthalmoscopy/full-animation/hi.vtt",
+      "id": "/narration/direct-ophthalmoscopy/full-animation/id.vtt",
+      "rw": "/narration/direct-ophthalmoscopy/full-animation/rw.vtt",
+      "lo": "/narration/direct-ophthalmoscopy/full-animation/lo.vtt",
+      "te": "/narration/direct-ophthalmoscopy/full-animation/te.vtt",
+      "ln": "/narration/direct-ophthalmoscopy/full-animation/ln.vtt",
+      "fa": "/narration/direct-ophthalmoscopy/full-animation/fa.vtt",
+      "pt": "/narration/direct-ophthalmoscopy/full-animation/pt.vtt",
+      "sn": "/narration/direct-ophthalmoscopy/full-animation/sn.vtt",
+      "sw": "/narration/direct-ophthalmoscopy/full-animation/sw.vtt",
+      "zu": "/narration/direct-ophthalmoscopy/full-animation/zu.vtt"
     },
     "audioVariants": {
       "en": {
@@ -2900,7 +2945,22 @@
         "yo",
         "ig",
         "ur",
-        "ny"
+        "ny",
+        "am",
+        "ar",
+        "bn",
+        "zh",
+        "hi",
+        "id",
+        "rw",
+        "lo",
+        "te",
+        "ln",
+        "fa",
+        "pt",
+        "sn",
+        "sw",
+        "zu"
       ]
     },
     "localSources": {
@@ -2920,7 +2980,22 @@
       "yo": "/narration/binocular-indirect-ophthalmoscopy/full-animation/yo.vtt",
       "ig": "/narration/binocular-indirect-ophthalmoscopy/full-animation/ig.vtt",
       "ur": "/narration/binocular-indirect-ophthalmoscopy/full-animation/ur.vtt",
-      "ny": "/narration/binocular-indirect-ophthalmoscopy/full-animation/ny.vtt"
+      "ny": "/narration/binocular-indirect-ophthalmoscopy/full-animation/ny.vtt",
+      "am": "/narration/binocular-indirect-ophthalmoscopy/full-animation/am.vtt",
+      "ar": "/narration/binocular-indirect-ophthalmoscopy/full-animation/ar.vtt",
+      "bn": "/narration/binocular-indirect-ophthalmoscopy/full-animation/bn.vtt",
+      "zh": "/narration/binocular-indirect-ophthalmoscopy/full-animation/zh.vtt",
+      "hi": "/narration/binocular-indirect-ophthalmoscopy/full-animation/hi.vtt",
+      "id": "/narration/binocular-indirect-ophthalmoscopy/full-animation/id.vtt",
+      "rw": "/narration/binocular-indirect-ophthalmoscopy/full-animation/rw.vtt",
+      "lo": "/narration/binocular-indirect-ophthalmoscopy/full-animation/lo.vtt",
+      "te": "/narration/binocular-indirect-ophthalmoscopy/full-animation/te.vtt",
+      "ln": "/narration/binocular-indirect-ophthalmoscopy/full-animation/ln.vtt",
+      "fa": "/narration/binocular-indirect-ophthalmoscopy/full-animation/fa.vtt",
+      "pt": "/narration/binocular-indirect-ophthalmoscopy/full-animation/pt.vtt",
+      "sn": "/narration/binocular-indirect-ophthalmoscopy/full-animation/sn.vtt",
+      "sw": "/narration/binocular-indirect-ophthalmoscopy/full-animation/sw.vtt",
+      "zu": "/narration/binocular-indirect-ophthalmoscopy/full-animation/zu.vtt"
     },
     "audioVariants": {
       "en": {
@@ -2985,7 +3060,22 @@
         "yo",
         "ig",
         "ur",
-        "ny"
+        "ny",
+        "am",
+        "ar",
+        "bn",
+        "zh",
+        "hi",
+        "id",
+        "rw",
+        "lo",
+        "te",
+        "ln",
+        "fa",
+        "pt",
+        "sn",
+        "sw",
+        "zu"
       ]
     },
     "localSources": {
@@ -3005,7 +3095,22 @@
       "yo": "/narration/front-of-eye/full-animation/yo.vtt",
       "ig": "/narration/front-of-eye/full-animation/ig.vtt",
       "ur": "/narration/front-of-eye/full-animation/ur.vtt",
-      "ny": "/narration/front-of-eye/full-animation/ny.vtt"
+      "ny": "/narration/front-of-eye/full-animation/ny.vtt",
+      "am": "/narration/front-of-eye/full-animation/am.vtt",
+      "ar": "/narration/front-of-eye/full-animation/ar.vtt",
+      "bn": "/narration/front-of-eye/full-animation/bn.vtt",
+      "zh": "/narration/front-of-eye/full-animation/zh.vtt",
+      "hi": "/narration/front-of-eye/full-animation/hi.vtt",
+      "id": "/narration/front-of-eye/full-animation/id.vtt",
+      "rw": "/narration/front-of-eye/full-animation/rw.vtt",
+      "lo": "/narration/front-of-eye/full-animation/lo.vtt",
+      "te": "/narration/front-of-eye/full-animation/te.vtt",
+      "ln": "/narration/front-of-eye/full-animation/ln.vtt",
+      "fa": "/narration/front-of-eye/full-animation/fa.vtt",
+      "pt": "/narration/front-of-eye/full-animation/pt.vtt",
+      "sn": "/narration/front-of-eye/full-animation/sn.vtt",
+      "sw": "/narration/front-of-eye/full-animation/sw.vtt",
+      "zu": "/narration/front-of-eye/full-animation/zu.vtt"
     },
     "audioVariants": {
       "en": {
@@ -3070,7 +3175,22 @@
         "yo",
         "ig",
         "ur",
-        "ny"
+        "ny",
+        "am",
+        "ar",
+        "bn",
+        "zh",
+        "hi",
+        "id",
+        "rw",
+        "lo",
+        "te",
+        "ln",
+        "fa",
+        "pt",
+        "sn",
+        "sw",
+        "zu"
       ]
     },
     "localSources": {
@@ -3090,7 +3210,22 @@
       "yo": "/narration/visual-acuity/full-animation/yo.vtt",
       "ig": "/narration/visual-acuity/full-animation/ig.vtt",
       "ur": "/narration/visual-acuity/full-animation/ur.vtt",
-      "ny": "/narration/visual-acuity/full-animation/ny.vtt"
+      "ny": "/narration/visual-acuity/full-animation/ny.vtt",
+      "am": "/narration/visual-acuity/full-animation/am.vtt",
+      "ar": "/narration/visual-acuity/full-animation/ar.vtt",
+      "bn": "/narration/visual-acuity/full-animation/bn.vtt",
+      "zh": "/narration/visual-acuity/full-animation/zh.vtt",
+      "hi": "/narration/visual-acuity/full-animation/hi.vtt",
+      "id": "/narration/visual-acuity/full-animation/id.vtt",
+      "rw": "/narration/visual-acuity/full-animation/rw.vtt",
+      "lo": "/narration/visual-acuity/full-animation/lo.vtt",
+      "te": "/narration/visual-acuity/full-animation/te.vtt",
+      "ln": "/narration/visual-acuity/full-animation/ln.vtt",
+      "fa": "/narration/visual-acuity/full-animation/fa.vtt",
+      "pt": "/narration/visual-acuity/full-animation/pt.vtt",
+      "sn": "/narration/visual-acuity/full-animation/sn.vtt",
+      "sw": "/narration/visual-acuity/full-animation/sw.vtt",
+      "zu": "/narration/visual-acuity/full-animation/zu.vtt"
     },
     "audioVariants": {
       "en": {
@@ -3155,7 +3290,22 @@
         "yo",
         "ig",
         "ur",
-        "ny"
+        "ny",
+        "am",
+        "ar",
+        "bn",
+        "zh",
+        "hi",
+        "id",
+        "rw",
+        "lo",
+        "te",
+        "ln",
+        "fa",
+        "pt",
+        "sn",
+        "sw",
+        "zu"
       ]
     },
     "localSources": {
@@ -3175,7 +3325,22 @@
       "yo": "/narration/make-eye-pad-shield/full-animation/video/yo.vtt",
       "ig": "/narration/make-eye-pad-shield/full-animation/video/ig.vtt",
       "ur": "/narration/make-eye-pad-shield/full-animation/video/ur.vtt",
-      "ny": "/narration/make-eye-pad-shield/full-animation/video/ny.vtt"
+      "ny": "/narration/make-eye-pad-shield/full-animation/video/ny.vtt",
+      "am": "/narration/make-eye-pad-shield/full-animation/video/am.vtt",
+      "ar": "/narration/make-eye-pad-shield/full-animation/video/ar.vtt",
+      "bn": "/narration/make-eye-pad-shield/full-animation/video/bn.vtt",
+      "zh": "/narration/make-eye-pad-shield/full-animation/video/zh.vtt",
+      "hi": "/narration/make-eye-pad-shield/full-animation/video/hi.vtt",
+      "id": "/narration/make-eye-pad-shield/full-animation/video/id.vtt",
+      "rw": "/narration/make-eye-pad-shield/full-animation/video/rw.vtt",
+      "lo": "/narration/make-eye-pad-shield/full-animation/video/lo.vtt",
+      "te": "/narration/make-eye-pad-shield/full-animation/video/te.vtt",
+      "ln": "/narration/make-eye-pad-shield/full-animation/video/ln.vtt",
+      "fa": "/narration/make-eye-pad-shield/full-animation/video/fa.vtt",
+      "pt": "/narration/make-eye-pad-shield/full-animation/video/pt.vtt",
+      "sn": "/narration/make-eye-pad-shield/full-animation/video/sn.vtt",
+      "sw": "/narration/make-eye-pad-shield/full-animation/video/sw.vtt",
+      "zu": "/narration/make-eye-pad-shield/full-animation/video/zu.vtt"
     },
     "audioVariants": {
       "en": {
@@ -3242,7 +3407,22 @@
       "yo": "/narration/pupils-pec/full-animation/video/yo.vtt",
       "ig": "/narration/pupils-pec/full-animation/video/ig.vtt",
       "ur": "/narration/pupils-pec/full-animation/video/ur.vtt",
-      "ny": "/narration/pupils-pec/full-animation/video/ny.vtt"
+      "ny": "/narration/pupils-pec/full-animation/video/ny.vtt",
+      "am": "/narration/pupils-pec/full-animation/video/am.vtt",
+      "ar": "/narration/pupils-pec/full-animation/video/ar.vtt",
+      "bn": "/narration/pupils-pec/full-animation/video/bn.vtt",
+      "zh": "/narration/pupils-pec/full-animation/video/zh.vtt",
+      "hi": "/narration/pupils-pec/full-animation/video/hi.vtt",
+      "id": "/narration/pupils-pec/full-animation/video/id.vtt",
+      "rw": "/narration/pupils-pec/full-animation/video/rw.vtt",
+      "lo": "/narration/pupils-pec/full-animation/video/lo.vtt",
+      "te": "/narration/pupils-pec/full-animation/video/te.vtt",
+      "ln": "/narration/pupils-pec/full-animation/video/ln.vtt",
+      "fa": "/narration/pupils-pec/full-animation/video/fa.vtt",
+      "pt": "/narration/pupils-pec/full-animation/video/pt.vtt",
+      "sn": "/narration/pupils-pec/full-animation/video/sn.vtt",
+      "sw": "/narration/pupils-pec/full-animation/video/sw.vtt",
+      "zu": "/narration/pupils-pec/full-animation/video/zu.vtt"
     },
     "audioVariants": {
       "en": {
@@ -3302,7 +3482,29 @@
       "en": "/narration/pupils-advanced/full-animation/video/en.vtt",
       "ko": "/narration/pupils-advanced/full-animation/video/ko.vtt",
       "ur": "/narration/pupils-advanced/full-animation/video/ur.vtt",
-      "ny": "/narration/pupils-advanced/full-animation/video/ny.vtt"
+      "ny": "/narration/pupils-advanced/full-animation/video/ny.vtt",
+      "am": "/narration/pupils-advanced/full-animation/video/am.vtt",
+      "ar": "/narration/pupils-advanced/full-animation/video/ar.vtt",
+      "bn": "/narration/pupils-advanced/full-animation/video/bn.vtt",
+      "zh": "/narration/pupils-advanced/full-animation/video/zh.vtt",
+      "fr": "/narration/pupils-advanced/full-animation/video/fr.vtt",
+      "ha": "/narration/pupils-advanced/full-animation/video/ha.vtt",
+      "hi": "/narration/pupils-advanced/full-animation/video/hi.vtt",
+      "ne": "/narration/pupils-advanced/full-animation/video/ne.vtt",
+      "ig": "/narration/pupils-advanced/full-animation/video/ig.vtt",
+      "id": "/narration/pupils-advanced/full-animation/video/id.vtt",
+      "rw": "/narration/pupils-advanced/full-animation/video/rw.vtt",
+      "lo": "/narration/pupils-advanced/full-animation/video/lo.vtt",
+      "te": "/narration/pupils-advanced/full-animation/video/te.vtt",
+      "ln": "/narration/pupils-advanced/full-animation/video/ln.vtt",
+      "lg": "/narration/pupils-advanced/full-animation/video/lg.vtt",
+      "fa": "/narration/pupils-advanced/full-animation/video/fa.vtt",
+      "pt": "/narration/pupils-advanced/full-animation/video/pt.vtt",
+      "sn": "/narration/pupils-advanced/full-animation/video/sn.vtt",
+      "es": "/narration/pupils-advanced/full-animation/video/es-419.vtt",
+      "sw": "/narration/pupils-advanced/full-animation/video/sw.vtt",
+      "yo": "/narration/pupils-advanced/full-animation/video/yo.vtt",
+      "zu": "/narration/pupils-advanced/full-animation/video/zu.vtt"
     },
     "audioVariants": {
       "en": {

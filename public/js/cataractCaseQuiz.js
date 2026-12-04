@@ -190,6 +190,7 @@ function createQuiz(page, config, showPage) {
 
   function closeModal({ restoreFocus = true } = {}) {
     modal.hidden = true;
+    modal.removeAttribute("aria-labelledby");
     modalMode = "";
     if (restoreFocus && returnFocus?.isConnected) returnFocus.focus();
     resume();
@@ -204,14 +205,15 @@ function createQuiz(page, config, showPage) {
     const top = element("div", "casechat-modal__top");
     const heading = element("h2", "casechat-modal__title", title);
     heading.id = `${page.id}DialogTitle`;
-    modal.setAttribute("aria-labelledby", heading.id);
     top.append(heading);
     if (dismissible) {
       const close = button("✕", "casechat-modal__close", () => closeModal());
       close.setAttribute("aria-label", "Close");
+      close.dataset.i18n = "languageInstall.closeButton:aria-label";
       top.append(close);
     }
     modalCard.append(top);
+    modal.setAttribute("aria-labelledby", heading.id);
     modal.hidden = false;
     return modalCard;
   }
@@ -481,7 +483,8 @@ function createQuiz(page, config, showPage) {
     const state = current();
     const choices = element("div", "casechat-dxlist");
     choices.setAttribute("role", "radiogroup");
-    choices.setAttribute("aria-label", "Choose your answer");
+    choices.setAttribute("aria-label", "Case quiz answer choices");
+    choices.dataset.i18n = "i18nLiteral.Case quiz answer choices:aria-label";
     if (inline)
       choices.addEventListener("keydown", (event) => {
         if (

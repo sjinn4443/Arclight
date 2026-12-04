@@ -22,14 +22,55 @@ function normalizeText(value) {
     .trim();
 }
 
-function hasButtonName(button) {
-  if (button.getAttribute("aria-label") || button.getAttribute("title"))
-    return true;
-  if (normalizeText(button.textContent)) return true;
-  const imageWithAlt = [...button.querySelectorAll("img")].some((img) =>
-    normalizeText(img.getAttribute("alt")),
+const contentNamedControls =
+  'button, a[href], summary, [role="button"], [role="link"], [role="switch"], [role="tab"], [role="radio"], [role="checkbox"]';
+const namedControls = [
+  contentNamedControls,
+  'input:not([type="hidden"]), select, textarea, [contenteditable="true"]',
+  '[role="combobox"], [role="searchbox"], [role="slider"]',
+  'dialog, [role="dialog"], [role="alertdialog"], [role="progressbar"]',
+].join(", ");
+
+function labelIds(element) {
+  return normalizeText(element.getAttribute("aria-labelledby"))
+    .split(" ")
+    .filter(Boolean);
+}
+
+function labelText(node, referenced = false) {
+  if (node.nodeType === 3) return node.textContent;
+  if (
+    node.nodeType !== 1 ||
+    node.matches("script, style") ||
+    (!referenced && node.matches('[hidden], [aria-hidden="true"]'))
+  ) {
+    return "";
+  }
+  return (
+    node.getAttribute("aria-label") ||
+    node.getAttribute("alt") ||
+    [...node.childNodes].map((child) => labelText(child)).join(" ")
   );
-  return imageWithAlt;
+}
+
+function hasControlName(element, doc) {
+  return [
+    labelIds(element)
+      .map((id) => doc.getElementById(id))
+      .filter(Boolean)
+      .map((label) => labelText(label, true))
+      .join(" "),
+    element.getAttribute("aria-label"),
+    [...(element.labels || [])].map((label) => labelText(label)).join(" "),
+    element.matches(contentNamedControls) ? labelText(element, true) : "",
+    element.matches(
+      'input[type="button"], input[type="submit"], input[type="reset"]',
+    )
+      ? element.value
+      : "",
+    element.matches('input[type="image"]') ? element.alt : "",
+    element.getAttribute("title"),
+  ].some((name) => /[\p{L}\p{N}]/u.test(normalizeText(name)));
 }
 
 function isDecorativeImage(img) {
@@ -95,32 +136,34 @@ for (const file of htmlFiles) {
     });
   });
 
-  doc.querySelectorAll("button").forEach((button) => {
-    if (hasButtonName(button)) return;
+  doc.querySelectorAll("[aria-labelledby]").forEach((element) => {
+    const missing = labelIds(element).filter((id) => !doc.getElementById(id));
+    if (missing.length === 0) return;
     findings.push({
       file,
-      type: "button-missing-name",
-      snippet: button.outerHTML.slice(0, 160),
+      type: `missing-labelledby-target (${missing.join(", ")})`,
+      snippet: element.outerHTML.slice(0, 160),
     });
   });
 
-  doc.querySelectorAll('[role="progressbar"]').forEach((bar) => {
-    const label = normalizeText(bar.getAttribute("aria-label"));
-    const ids = normalizeText(bar.getAttribute("aria-labelledby"))
-      .split(/\s+/)
-      .filter(Boolean);
+  doc.querySelectorAll(namedControls).forEach((element) => {
     if (
-      label ||
-      (ids.length &&
-        ids.every((id) => normalizeText(doc.getElementById(id)?.textContent)))
-    )
+      element.matches('[aria-hidden="true"], input[type="file"][hidden]') ||
+      (element.matches('dialog, [role="dialog"][hidden]') &&
+        !normalizeText(element.textContent) &&
+        !element.hasAttribute("open") &&
+        !element.hasAttribute("aria-labelledby")) ||
+      hasControlName(element, doc)
+    ) {
       return;
+    }
     findings.push({
       file,
-      type: "progressbar-missing-name",
-      snippet: bar.outerHTML.slice(0, 160),
+      type: `${element.getAttribute("role") || element.localName}-missing-name`,
+      snippet: element.outerHTML.slice(0, 160),
     });
   });
+  dom.window.close();
 }
 
 if (findings.length) {

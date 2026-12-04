@@ -1,5 +1,13 @@
 # Progress
 
+## Accessibility and translation audit — 4 December 2026
+
+- Expanded the static audit to 177 tracked HTML files. Fixed names on the RAPD and Cataract dialogs, the flashcard tour, and mini-app switches and referral note fields. Long-form lesson and workshop regions can inherit their names from visible headings.
+- Filled 6,889 missing locale values covering the 352 remaining English dictionary keys. The final report found zero dictionary, runtime lookup or template variable gaps.
+- Added 127 caption tracks containing 3,377 speech and title cues across the eight Full Animations. The general and Childhood video catalogues now list all 26 subtitle languages for each entry.
+- Offline downloads retain the chosen captions independently of narration. The production build serves caption-only tracks on demand with cache revisions. See the [README coverage audit](../README.md#coverage-audit-on-4-december-2026) for scope and review status.
+- Re-rendered the corrected Urdu Front of Eye pupil cue in the original Microsoft Uzma voice. Automated transcription recognised **پتلی** in the delivered audio. The rebuilt PCM master matches the original outside the cue window, and the track remains 171.460 s. The production build passed, and Chrome verified the revised audio, subtitle timing and cache revision.
+
 ## Learning updates — 23–27 November 2026
 
 - Added Interactive Learning test launchers for Cataract, RAPD and shared

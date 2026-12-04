@@ -104,6 +104,7 @@
   const fallbackTranslations = isLao ? laoFallbackTranslations : {};
 
   const translations = new Map(Object.entries(fallbackTranslations));
+  let stepTemplate;
   const translatedAttributes = ["aria-label", "title", "placeholder", "alt"];
   const laoEmbeddedClinicalTerms = [
     ["Pain/Redness:", "ອາການເຈັບ/ແດງ:"],
@@ -178,6 +179,14 @@
     const normalized = original.replace(/\s+/g, " ").trim();
     if (!normalized) return original;
     let translated = translations.get(normalized);
+    if (!translated && stepTemplate) {
+      const step = normalized.match(/^Step (\d+) of (\d+)$/);
+      if (step) {
+        translated = stepTemplate
+          .replaceAll("{{step}}", step[1])
+          .replaceAll("{{total}}", step[2]);
+      }
+    }
     if (!translated) {
       const numbered = normalized.match(/^(\d+\.\s*)(.+)$/);
       const translatedQuestion = numbered
@@ -294,6 +303,7 @@
       return response.json();
     })
     .then((locale) => {
+      stepTemplate = locale?.cataractQuiz?.stepOf;
       Object.entries(locale?.i18nLiteral || {}).forEach(
         ([english, translated]) => {
           if (typeof translated === "string" && translated.trim())

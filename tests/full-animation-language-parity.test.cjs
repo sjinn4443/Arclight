@@ -86,7 +86,7 @@ describe.each(lessons)(
             expect(cue[language]).toBe(translations[lesson][language][index]);
           }
           expect(vtt).toContain(
-            `${cue.id}\n${stamp(cue.start)} --> ${stamp(cue.end)}\n${cue[language]}`,
+            `${cue.id}\n${stamp(cue.start)} --> ${stamp(cue.end)}\n${cue.caption?.[language] ?? cue[language]}`,
           );
         });
         const subtitleLanguage = language === "es-419" ? "es" : language;

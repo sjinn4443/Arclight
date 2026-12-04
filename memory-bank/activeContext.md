@@ -1,5 +1,13 @@
 # Active Context
 
+## Accessible names and locale coverage — 4 December 2026
+
+- Name controls with visible text or native labels where available. Link dialogs and named regions to their rendered headings, and bind icon-only action labels to locale keys. Route menu buttons also support Enter and Space.
+- Mobile PDF reader and narration control labels, Cataract quiz templates, Ears reader page and download labels, and the PEC guide to Arclight controls have entries in all 26 app locales.
+- The 26 locale dictionaries now cover every nonblank English key. Both video catalogues list subtitles in all 26 languages. The eight Full Animations gained 127 caption tracks and retain their existing narration choices.
+- Use `npm run check-translations -- --strict-english --coverage` before claiming dictionary or video catalogue parity. The coverage check fails on missing keys, scanned runtime lookups, template variables or media references. Static ARIA findings and untranslated strings outside these sources require separate review.
+- Urdu Front of Eye uses **پتلی** in the script, soundtrack and subtitle for cue `structures-06`. The corrected cue uses the original `ur-PK-UzmaNeural` voice. Keep its 81.5–85.7 s window and retain the other cue recordings.
+
 ## Current working tree — 27 November 2026
 
 - Interactive Learning's For Test section exposes the Cataract simulator and

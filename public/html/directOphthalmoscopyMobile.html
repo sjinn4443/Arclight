@@ -19,7 +19,11 @@
     </div>
 
     <div class="foe-book">
-      <nav class="foe-book__sections" aria-label="Sections"></nav>
+      <nav
+        class="foe-book__sections"
+        aria-label="Sections"
+        data-i18n="accessibility.sections:aria-label"
+      ></nav>
       <div class="foe-book__section fundal-reflex-section-divider">
         <h2
           id="directBookSection"
@@ -36,7 +40,11 @@
         <p class="foe-book__hint">Tap an image to enlarge.</p>
         <div class="foe-book__panels foe-book__panels--square"></div>
       </article>
-      <nav class="foe-book__navigation" aria-label="PDF pages">
+      <nav
+        class="foe-book__navigation"
+        aria-label="PDF pages"
+        data-i18n="accessibility.pdfPages:aria-label"
+      >
         <button type="button" class="childhood-prev-btn" data-book-previous>
           &lt; Previous
         </button>
@@ -51,18 +59,30 @@
       </nav>
     </div>
   </div>
-  <dialog class="foe-book__zoom" aria-label="Enlarged PDF illustration">
+  <dialog
+    class="foe-book__zoom"
+    aria-label="Enlarged PDF illustration"
+    data-i18n="accessibility.enlargedIllustration:aria-label"
+  >
     <form method="dialog">
       <button type="button" data-book-magnify aria-pressed="false">
         Zoom in
       </button>
-      <button type="submit" aria-label="Close" autofocus>×</button>
+      <button
+        type="submit"
+        aria-label="Close"
+        data-i18n="languageInstall.closeButton:aria-label"
+        autofocus
+      >
+        ×
+      </button>
     </form>
     <div
       class="direct-book-detail"
       tabindex="0"
       role="region"
       aria-label="Illustration detail"
+      data-i18n="accessibility.illustrationDetail:aria-label"
     >
       <img alt="" />
     </div>

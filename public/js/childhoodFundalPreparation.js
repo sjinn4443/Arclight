@@ -1876,15 +1876,21 @@ export function initializeFundalStageNarration(
 
     toggleButton.textContent = enabled ? "🔊" : "🔇";
     toggleButton.title = toggleLabel;
-    toggleButton.setAttribute("aria-label", toggleLabel);
+    toggleButton.setAttribute(
+      "aria-label",
+      window.I18N?.t?.("videoControls.narration", "Narration") || "Narration",
+    );
     toggleButton.setAttribute("aria-pressed", enabled ? "true" : "false");
     toggleButton.classList.toggle("is-off", !enabled);
     toggleButton.classList.toggle("is-playback-blocked", playbackBlocked);
     controls.dataset.narrationLanguage = resolvedLanguage;
     controls.dataset.narrationEnabled = enabled ? "true" : "false";
 
-    languageSelect.setAttribute("aria-label", copy.language);
-    languageSelect.title = `${copy.language}: ${resolvedLabel}`;
+    const languageLabel =
+      window.I18N?.t?.("videoControls.narrationLanguage", copy.language) ||
+      copy.language;
+    languageSelect.setAttribute("aria-label", languageLabel);
+    languageSelect.title = `${languageLabel}: ${resolvedLabel}`;
     languageSelect.replaceChildren();
     const autoOption = document.createElement("option");
     autoOption.value = "auto";

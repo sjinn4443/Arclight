@@ -1,6 +1,6 @@
 # Agent Notes
 
-Last refreshed on 2026-11-27
+Last refreshed on 2026-12-04
 
 When adding an illustrated scrolly below an existing real-life procedure video,
 follow the [video-to-scrolly authoring guide](./docs/real-life-video-to-scrolly.md).
@@ -67,7 +67,7 @@ This applies to app graphics generally, as well as scrolly pages.
 - Pinned Lottie, Leaflet, html2canvas, and Font Awesome assets are self-hosted and synchronized by `scripts/sync-vendor-assets.cjs` before builds.
 - App-video subtitles are synchronized by `public/js/videoSubtitles.js` from `public/video-localization/app-video-subtitles.json`; Childhood Eye Screening video pages also use `public/video-localization/childhood-eye-screening.json` and VTT files under `public/video-subtitles/`.
 - Lao (`lo`) is a first-class locale across the main dictionary, shared subapps, Fundal Reflex, and supported app/Childhood video subtitles. The runtime also translates dynamically created labels/cards/dialogs and applies targeted Lao clinical-term cleanup for legacy literal strings.
-- Full-animation MP4 lessons use hidden pages in `public/html/videos.html`, `VIDEO_PAGE_SOURCES` in `public/js/videos.js` and media under `public/videos/FullAnim/`. All four lessons have narration and captions in nine languages. Full Animation pages use `_220p.mp4` for low and `_720p.mp4` for high. Front of Eye uses the `FrontofEyeFullAnim_timed` pair with ten encoded holds; BIO and Direct Ophthalmoscopy use runtime holds. The combined `fundalReflexExaminationScrollPage` reuses the nine Fundal Reflex tracks as 22 stage clips. See [Narration and caption maintenance](#narration-and-caption-maintenance).
+- Eight Full Animation MP4 lessons use hidden pages in `public/html/videos.html`, `VIDEO_PAGE_SOURCES` in `public/js/videos.js` and media under `public/videos/FullAnim/`. All eight have captions in 26 languages. Narration has 11 variants per lesson except Pupils Advanced, which has four. Front of Eye uses the `FrontofEyeFullAnim_timed` pair with ten encoded holds. BIO and Direct Ophthalmoscopy use runtime holds. The combined `fundalReflexExaminationScrollPage` reuses the 11 Fundal Reflex tracks as 22 stage clips. See [Narration and caption maintenance](#narration-and-caption-maintenance).
 - Shared lesson progress lives in `public/js/lessonProgress.js` and `public/js/lessonCompletionTick.js`; rows with progress bars are updated from compatible `lessonProgress:`, `videoProgress:`, `childhoodWorkshop:progress:`, `diabeticWorkshop:progress:`, and `glaucomaWorkshop:progress:` storage keys and receive completion ticks at completion.
 - The Eyes route includes a Diabetic Retinopathy workshop at `public/html/diabeticRetinopathyWorkshop.html`.
 - For Eyes lesson folders, use the expanded `Eye Movements/Squint` panel on `extendedExaminationPage` as the layout and interaction reference. Keep its title on one line, the `Close ^` button within the heading, centred inset lesson rows, and in-place open/close with focus restored to the launcher. See [Eyes expanded folder layout](./README.md#eyes-expanded-folder-layout) for selectors, dimensions and the regression test.
@@ -396,20 +396,12 @@ aligned with the [README overview](./README.md#narration-and-captions-for-examin
 
 ### Scope and sources
 
-- `frontOfEyeFullAnimationVideoPage`: nine narration and caption languages from
-  `public/narration/front-of-eye/full-animation/`.
-- `directOphthalmoscopyFullAnimationVideoPage`: nine languages from
-  `public/narration/direct-ophthalmoscopy/full-animation/`.
-- `binocularIndirectOphthalmoscopyFullAnimationVideoPage`: nine languages from
-  `public/narration/binocular-indirect-ophthalmoscopy/full-animation/`.
-- `fundalReflexFullAnimationVideoPage`: nine languages from
-  `public/narration/fundal-reflex/full-animation/`.
-- `fundalReflexExaminationScrollPage`: the same nine Fundal Reflex M4A files,
-  selected by `FUNDAL_REFLEX_EXAMINATION_SCROLL_NARRATION_TRACKS` and cut into
-  playback intervals by `FUNDAL_REFLEX_EXAMINATION_SCROLL_NARRATION_CLIPS` in
-  `public/js/childhoodFundalPreparation.js`.
-- The nine language tags are `en`, `es-419`, `ko`, `ne`, `fr`, `lg`, `ha`, `yo`
-  and `ig`. The subtitle catalogue uses `es` for the `es-419.vtt` file.
+- See the [eight Full Animation routes and media folders](./README.md#pages-and-languages).
+  `childhood-eye-screening.json` maps all 26 subtitle languages. It uses `es`
+  for the `es-419.vtt` file.
+- `fundalReflexExaminationScrollPage` uses the 11 Fundal Reflex M4A files from
+  `FUNDAL_REFLEX_EXAMINATION_SCROLL_NARRATION_TRACKS` and the stage intervals
+  in `FUNDAL_REFLEX_EXAMINATION_SCROLL_NARRATION_CLIPS`.
 
 ### Production rules
 
@@ -417,6 +409,12 @@ aligned with the [README overview](./README.md#narration-and-captions-for-examin
   with `scripts/generate-fundal-narration.py`, then update their manifest and
   the `childhood-eye-screening.json` catalogue together. Audio and translations
   are prepared ahead of time; the browser does not generate them.
+- Maintain caption-only locales in their checked-in VTT files. Copy the English
+  speech cue IDs and times and the authored title-card cue IDs and times.
+  Preserve caption-only URLs when reconnecting narration tracks. Offline packs
+  include the requested caption language even when audio falls back to English.
+  The production packager serves these captions on demand and includes their
+  revisions in the manifest.
 - Preserve cue IDs and scene boundaries. Fundal Reflex captions use
   `timedCues`; its speech uses `timedAudioCues`. Their counts can differ.
   Keep translated title cards in captions only. Use `ttsText` for pronunciation
@@ -427,6 +425,10 @@ aligned with the [README overview](./README.md#narration-and-captions-for-examin
 - BIO and Front of Eye use `scripts/full-animation-translations.json` and
   `scripts/localize-full-animation-narration.cjs`. Update their maintained
   translations together with `script.json`, then regenerate only changed voices.
+- Urdu Front of Eye cue `structures-06` uses **پتلی** in both speech and
+  captions. The full Urdu track uses `ur-PK-UzmaNeural`, including the corrected
+  cue. Preserve its `81.5–85.7 s` window, retain the other cue recordings and
+  verify the rebuilt Urdu M4A against its manifest.
 - The three lessons' non-English title cards use `videoTitleCues`, maintained in
   `scripts/full-animation-title-captions.json`. The localisers copy these into
   `script.json`. Generate title changes with `--captions-only`; never add them
@@ -602,6 +604,8 @@ Historical record: these three embeds now load local content under
 - Keep language names in selectors/popups in their native script where applicable.
 - Prefer explicit scoped i18n keys for new work, but keep required legacy root alias keys aligned when existing pages/tests still depend on them.
 - Check JS-rendered captions, toggles, menus, and aria labels for hardcoded English; translation QA is not limited to static HTML.
+- Give each interactive control a meaningful name. Use native text or a form label, `aria-labelledby` for visible headings, and a localized `aria-label` for icon-only actions. Put a checkbox label on the focusable input or connect it to visible text. Keep toggle names stable and expose the state through `aria-pressed` or the native checked state.
+- Assign a dynamic dialog’s heading ID before opening it. Keep hidden template shells free of dangling references and check rendered dialogs and keyboard focus in a browser.
 - For `aria-label`, `title`, `placeholder`, and non-decorative `alt` text, use an explicit `data-i18n` attribute target when a scoped key exists; otherwise use a literal already covered by `i18nLiteral`.
 - After creating dynamic DOM with translated accessible labels, call `window.I18N?.applyTranslations?.(node)` after insertion.
 - Save locale JSON, VTT subtitle sources, and generated subtitle outputs as UTF-8; do not ship replacement-character damage, `???`, or mojibake.
@@ -609,10 +613,10 @@ Historical record: these three embeds now load local content under
 
 ## QA Baseline
 
-- `scripts/check-translations.cjs` is the canonical audit entry point for used-key coverage, damaged-string detection, and fallback-English review.
+- Run `npm run check-translations -- --strict-english --coverage` to require dictionary and catalogue completeness, including runtime lookup coverage and template variables. Review static ARIA findings and check lesson-owned JS and mini-app data through their own runtime paths. Use `tests/video-localization-assets.test.cjs` to check caption timing and `tests/languageinstall-offline-narration.test.cjs` for offline selection.
 - `scripts/i18n-qa-rules.cjs` stores the standing medical homonym guidance; use those meanings first when a source term is ambiguous.
 - Media elements must either be explicitly decorative or have an accessible name via `alt`, `aria-label`, `aria-labelledby`, or `title`. Runtime support now lives in `public/js/mediaA11y.js`, and the static audit is `scripts/test-a11y.mjs`.
-- Accessibility baseline (`2026-09-25`): `npm run test:a11y` passes on `167` HTML files, including progress-bar name checks. The translation QA figures recorded on `2026-08-28` were `0` missing used keys, `0` missing literal keys, `0` damaged strings, `0` exact-English carry-overs, `0` medical homonym violations, and `0` subtitle medical homonym violations.
+- Accessibility baseline on 4 December 2026 covers 177 tracked HTML files, including link, form, dialog, and progress-bar naming and `aria-labelledby` references. The [README coverage audit](./README.md#coverage-audit-on-4-december-2026) records complete dictionary and subtitle catalogue coverage and the remaining ARIA review.
 
 ## Issue Summary
 

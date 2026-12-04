@@ -443,8 +443,8 @@
               class="toggle-label canvas-eye-label active"
               >R</span
             >
-            <label class="switch eye-stage-switch" aria-label="Switch eye">
-              <input type="checkbox" id="eyeToggle" />
+            <label class="switch eye-stage-switch">
+              <input type="checkbox" id="eyeToggle" aria-label="Switch eye" />
               <span class="slider"></span>
             </label>
             <span id="eyeLabelLeft" class="toggle-label canvas-eye-label"
@@ -660,7 +660,12 @@
             &times;
           </button>
         </div>
-        <textarea id="referralText" class="referral-text" readonly></textarea>
+        <textarea
+          id="referralText"
+          class="referral-text"
+          aria-labelledby="referralTitle"
+          readonly
+        ></textarea>
         <div class="referral-actions" aria-label="Referral note actions">
           <button
             id="copyReferralButton"

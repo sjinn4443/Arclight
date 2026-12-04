@@ -42,6 +42,7 @@ const LOCALE_SPECIFIC_ALLOWED_EXACT_ENGLISH_KEYS = {
     /^languageInstall\.(chichewa|kinyarwanda|lao|shona)$/,
   ],
   french: [
+    /^ears\.viewer\.page$/,
     /^auto\.videos\.patient_b$/,
     /^medicalStudentsWorkshop\.content\.(allergies|associations|population|simulation_osce|site)$/,
   ],

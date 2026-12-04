@@ -8980,7 +8980,10 @@
     "intro_title": "کوئز",
     "intro_copy": "مریض کے کیس کا معائنہ کرنے کے لیے بصری سوراخ کو گھسیٹیں، پھر سوالوں کے جواب دیں۔",
     "start_quiz": "کوئز شروع کریں۔",
-    "close_instructions": "ہدایات بند کریں۔"
+    "close_instructions": "ہدایات بند کریں۔",
+    "intro_history": "مریض کی تاریخ کو غور سے پڑھیں۔",
+    "intro_scope": "آنکھ کے پچھلے حصے کی جانچ کرنے کے لیے دائرہ کار کو منتقل کریں۔",
+    "intro_questions": "نشانی، تشخیص اور عمل سے متعلق تین سوالوں کے جواب دیں۔"
   },
   "i18nSubtitle": {
     "app_videos": {
@@ -11599,13 +11602,15 @@
     "viewingWindow": "{{eye}} — شبکیہ دیکھنے کے لیے کھڑکی کھینچیں یا تیر والے بٹن استعمال کریں۔",
     "correctAnswer": "درست جواب: {{answer}}۔",
     "nextStep": "اگلا قدم: {{action}}",
-    "caseHeading": "کیس {{number}} ({{total}} میں سے {{number}})",
+    "caseHeading": "کیس {{number}} از {{total}}",
     "reviewHeading": "کیس {{number}} · {{result}}",
     "score": "{{total}} میں سے {{score}} درست۔",
     "stepOf": "{{total}} میں سے مرحلہ {{step}}",
     "step": "مرحلہ {{step}}"
   },
   "videoControls": {
+    "narrationLanguage": "صوتی بیان کی زبان",
+    "originalAudio": "اصل آواز",
     "controls": "ویڈیو کنٹرولز",
     "enter": "پوری اسکرین",
     "exit": "پوری اسکرین سے باہر نکلیں",
@@ -11617,5 +11622,11 @@
     "narration": "صوتی بیان",
     "use_app_language": "ایپ کی زبان استعمال کریں",
     "narration_off": "صوتی بیان بند ہے"
+  },
+  "accessibility": {
+    "sections": "حصے",
+    "pdfPages": "پی ڈی ایف کے صفحات",
+    "enlargedIllustration": "پی ڈی ایف کی بڑی کی گئی تصویر",
+    "illustrationDetail": "تصویر کی تفصیل"
   }
 }

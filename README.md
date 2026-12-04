@@ -557,8 +557,9 @@ Build output notes:
 - Run Jest tests: `npm test`
 - CI-style tests: `npm run test:ci`
 - Accessibility checks: `npm run test:a11y`
-  - Audits static HTML for unnamed `img`, `video`, `iframe`, and icon-only buttons.
-  - Reuses the runtime helper in `public/js/mediaA11y.js` so the QA rule matches live behavior.
+  - Audits HTML for unnamed media, links, native and custom controls, dialogs, and progress bars. It also checks `aria-labelledby` targets.
+  - Use the visible text of a control or a native form label when available. Use `aria-labelledby` for an existing heading and a localized `aria-label` for an icon-only action.
+  - Give an unnamed video or frame a meaningful nearby heading for `public/js/mediaA11y.js` to reference. Check JS-created dialogs, labels, and keyboard interactions in a browser.
 - E2E tests (Playwright): `npm run test:e2e`
 - Fundal route E2E regression suite: `npm run test:fundal`
 - Performance E2E (Playwright): `npm run perf:e2e`
@@ -572,9 +573,9 @@ Build output notes:
 ### Content / i18n
 
 - Check translations: `npm run check-translations`
-  - Audits keys currently referenced from `public/**/*.html` and `public/**/*.js`.
-  - Flags missing locale keys, damaged strings (`???` and replacement characters), and exact-English carry-overs.
-  - Use `node scripts/check-translations.cjs --strict-english` to fail on exact-English carry-overs as well.
+  - Checks explicit HTML and JS `data-i18n` bindings plus the English literal dictionary against the 26 app locale dictionaries.
+  - Flags missing or blank entries, damaged strings, and configured clinical homonym errors. Use `npm run check-translations -- --strict-english` to also fail on flagged English carry-overs.
+  - Add `--coverage` to require complete English dictionary and subtitle catalog coverage. The report also checks scanned runtime lookups, template variables and catalog files, and lists static ARIA text for review.
 - Translation QA rules:
   - Correct medical mistranslations caused by homonyms and keep terminology clinically accurate.
   - Keep tone consistent and formal where the content is instructional or clinical.
@@ -587,11 +588,14 @@ Build output notes:
 - Rule source: `scripts/i18n-qa-rules.cjs` stores the standing homonym guidance and the small allowlist of acceptable English-only brand/acronym values.
 - Symbol preservation rule: button/icon symbols such as `☰`, `<`, `×` must not be translated in locale JSON files. Keep these values identical across all languages.
 
-Current QA baseline as of `2026-08-28`:
+### Coverage audit on 4 December 2026
 
-- `npm run test:a11y` passes against `146` HTML files.
-- `npm run check-translations` reports `0` missing used keys, `0` damaged strings, `0` exact-English carry-overs, `0` medical homonym violations, and `0` subtitle medical homonym violations.
-- Keep new HTML/JS copy, locale JSON, VTT subtitles, and generated subtitle catalogs in sync so this baseline stays clean.
+- The static accessibility check covers 177 tracked HTML files. All 26 dictionaries cover the mobile PDF reader labels, the updated narration controls, the Cataract quiz templates, the Ears reader’s page and download labels, and the PEC guide to Arclight controls.
+- The broader audit now finds zero missing entries across the English dictionary, zero missing scanned runtime keys and zero template variable mismatches. The 352 former gaps across locales required 6,889 dictionary values. Machine-assisted translations received automated checks and targeted terminology corrections. Native-language clinical review is pending.
+- The audit still flags 30 distinct main app labels and 284 mini-app labels for review against their runtime translation sources. Some lesson copy lives in JS data or media assets and requires its own coverage check.
+- The shared mini-app literal translation script reads French, Hausa, Igbo, Lao, Luganda, Nepali, Spanish, Urdu, and Yoruba. Individual mini-apps can have their own language support.
+- All 120 entries in the general video subtitle catalog and all 41 entries in the Childhood catalog include 26 languages. The eight Full Animations gained 127 caption tracks, including their translated section titles. Existing audio variants remain available by lesson.
+- Production Chrome checks opened all eight Full Animations with a newly added caption language and verified the loaded cues and English audio fallback. The production manifest contains all 127 additional tracks with cache revisions.
 
 ## Environment variables
 
@@ -755,23 +759,32 @@ accessible names aligned with translated titles. Narration controls retain
 their language label and on/off pressed state. Static cache v70 delivers the
 updated launcher markup to installed clients.
 
-The ten-language set is English (`en`), Latin American Spanish (`es-419`),
+The eleven-voice set is English (`en`), Latin American Spanish (`es-419`),
 Korean (`ko`), Nepali (`ne`), French (`fr`), Luganda (`lg`), Hausa (`ha`),
-Yoruba (`yo`), Igbo (`ig`) and Urdu (`ur`). Urdu uses the Pakistani
-`ur-PK-UzmaNeural` voice.
+Yoruba (`yo`), Igbo (`ig`), Urdu (`ur`) and Chichewa (`ny`). The standard Urdu
+voice is `ur-PK-UzmaNeural`.
 
-| Page ID                                                 | Narration                                  | Captions or stage text                                     | Media folder under `public/narration/`              |
-| ------------------------------------------------------- | ------------------------------------------ | ---------------------------------------------------------- | --------------------------------------------------- |
-| `frontOfEyeFullAnimationVideoPage`                      | Ten languages                              | Matching WebVTT in all ten                                 | `front-of-eye/full-animation/`                      |
-| `directOphthalmoscopyFullAnimationVideoPage`            | Ten languages                              | Matching WebVTT in all ten                                 | `direct-ophthalmoscopy/full-animation/`             |
-| `binocularIndirectOphthalmoscopyFullAnimationVideoPage` | Ten languages                              | Matching WebVTT in all ten                                 | `binocular-indirect-ophthalmoscopy/full-animation/` |
-| `fundalReflexExaminationScrollPage`                     | Ten languages, reusing Fundal Reflex audio | Short stage guidance translated through the app dictionary | Reuses `fundal-reflex/full-animation/`              |
-| `fundalReflexFullAnimationVideoPage`                    | Ten languages                              | Matching WebVTT in all ten                                 | `fundal-reflex/full-animation/`                     |
+| Full Animation                    | Narration                          | WebVTT       | Media folder under `public/narration/`              |
+| --------------------------------- | ---------------------------------- | ------------ | --------------------------------------------------- |
+| Front of Eye                      | 11 voices                          | 26 languages | `front-of-eye/full-animation/`                      |
+| Direct Ophthalmoscopy             | 11 voices                          | 26 languages | `direct-ophthalmoscopy/full-animation/`             |
+| Binocular Indirect Ophthalmoscopy | 11 voices                          | 26 languages | `binocular-indirect-ophthalmoscopy/full-animation/` |
+| Fundal Reflex                     | 11 voices                          | 26 languages | `fundal-reflex/full-animation/`                     |
+| Visual Acuity                     | 11 voices                          | 26 languages | `visual-acuity/full-animation/`                     |
+| Make Eye Pad / Shield             | 11 voices                          | 26 languages | `make-eye-pad-shield/full-animation/video/`         |
+| Pupils PEC                        | 11 voices                          | 26 languages | `pupils-pec/full-animation/video/`                  |
+| Pupils Advanced                   | English, Korean, Urdu and Chichewa | 26 languages | `pupils-advanced/full-animation/video/`             |
 
-The scroll page plays 22 selected intervals from the Fundal Reflex tracks.
+The Fundal Reflex examination scroll page plays 22 selected intervals from the Fundal Reflex tracks.
 Its on-screen guidance remains separate from the full spoken transcript and
 follows the resolved narration language through the app dictionary. Changing its
 narration selector changes the voice and guidance without changing app language.
+
+The Urdu Front of Eye cue at 01:21.500–01:25.700 says **پتلی** for the pupil,
+matching the subtitle. The corrected sentence uses Microsoft's original Uzma
+voice. Its timing and the other 21 cues were verified against the original audio
+master. Refresh an existing offline Front of Eye download to pick up the updated
+track.
 
 ### How the work was produced
 
@@ -793,9 +806,9 @@ narration selector changes the voice and guidance without changing app language.
    produces mono AAC audio in an M4A file at 48 kHz and 48 kbps. The generator
    writes UTF-8 WebVTT captions and a manifest with audio sizes and SHA-256 hashes.
 5. Register completed tracks in
-   `public/video-localization/childhood-eye-screening.json`. The four video
-   pages use `public/js/videos.js` for language selection, audio synchronisation
-   and the caption panel. The scroll page uses
+   `public/video-localization/childhood-eye-screening.json`. All eight Full Animations
+   use `public/js/videos.js` for language selection, audio synchronisation and
+   the caption panel. The Fundal Reflex scroll page uses
    `public/js/childhoodFundalPreparation.js` for its stage clips.
 6. Check cue order, timing, file integrity, playback and offline selection.
    Keep WAV masters, review MP4s and `qa-report.json` in `.codex-artifacts/`.
@@ -815,12 +828,13 @@ audio tracks, then rerun the helper with `--connect` to register delivery files.
 
 ### Playback and timing rules
 
-The four full animations are local MP4 pages in `public/html/videos.html`.
-Their low and high modes currently point to the same file per lesson.
+The eight Full Animations are local MP4 pages in `public/html/videos.html`.
+Their low and high modes have separate resolutions.
 The shared player provides play/pause, seeking, mute and full screen with a
 caption panel. The narration menu provides Auto, Off and available languages.
-Auto follows the app language with an English fallback. A manual language
-choice changes both speech and captions. Off stops narration while captions
+Auto keeps subtitles in the app language and uses English audio when the app
+language has no recorded narration. A manual voice choice changes both speech
+and captions. Off stops narration while captions
 continue in the app language.
 
 | Lesson                | Current video and timing rule                                                                                                                                             |
@@ -840,8 +854,9 @@ holds, the Direct Ophthalmoscopy catch-up settings and the scroll clip map.
 preferences separately for each page. Spanish uses the `es` subtitle catalogue
 key but the audio tag and delivery filenames use `es-419`.
 Offline downloads use the chosen download language or the app language.
-They include that language's audio and captions where available, with English
-fallback per lesson. A manual player selection does not download another track.
+They include the selected captions independently of audio. A lesson with
+subtitle-only support downloads the requested captions along with its English
+narration and fallback captions. Selecting another voice in the player changes playback only.
 
 ### Rebuild and review references
 

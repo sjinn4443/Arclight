@@ -57,6 +57,25 @@ describe("Front of Eye narration assets", () => {
     expect(manifest.tracks.en.captions).toBe("en.vtt");
   });
 
+  it("uses the anatomical Urdu term for pupil in speech and captions", () => {
+    const cueIndex = script.cues.findIndex(({ id }) => id === "structures-06");
+    const cue = script.cues[cueIndex];
+    const sentence = "اور پتلی کو بھی، جس کے گرد عنبیہ ہوتا ہے۔";
+    const translations = JSON.parse(
+      fs.readFileSync("scripts/full-animation-translations.json", "utf8"),
+    );
+    const captions = fs
+      .readFileSync(path.join(root, "ur.vtt"), "utf8")
+      .replaceAll("\r\n", "\n");
+
+    expect(translations["front-of-eye"].ur[cueIndex]).toBe(sentence);
+    expect(cue.ur).toBe(sentence);
+    expect(cue.ttsText?.ur ?? cue.ur).toBe(sentence);
+    expect(captions).toContain(
+      `structures-06\n00:01:21.500 --> 00:01:25.700\n${sentence}`,
+    );
+  });
+
   it("finishes the held explanations before advancing to the matching scenes", () => {
     const cue = (id) => script.cues.find((entry) => entry.id === id);
     // At video 16s, the earlier 4s hold puts narration at 20s.

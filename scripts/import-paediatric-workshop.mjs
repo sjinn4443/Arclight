@@ -5,7 +5,6 @@ import path from "node:path";
 import sharp from "sharp";
 import {
   PAEDIATRIC_PAGE,
-  PAEDIATRIC_TITLE,
   PAEDIATRIC_COPY as copy,
   PAEDIATRIC_FOLDERS,
   PAEDIATRIC_LOCAL_PAGES,
@@ -47,8 +46,8 @@ const folderMarkup = PAEDIATRIC_FOLDERS.map(
 let html = `<!-- Source-derived Kids OR workshop. Regenerate with scripts/import-paediatric-workshop.mjs. -->
 <div id="${PAEDIATRIC_PAGE}" class="page pupils-like has-eyes-topbar pec-workshop-page paediatric-workshop-page">
   <div class="container pupils-container">${topbar()}
-    <div class="pupils-levels"><section class="pupil-level pupil-level--intermediate" aria-label="${escape(PAEDIATRIC_TITLE)}">
-      ${text("div", "title", 'class="pupil-level__cap pupil-level__cap--pec-workshop"')}
+    <div class="pupils-levels"><section class="pupil-level pupil-level--intermediate" aria-labelledby="paediatricWorkshopHeading">
+      ${text("div", "title", 'id="paediatricWorkshopHeading" class="pupil-level__cap pupil-level__cap--pec-workshop"')}
       <div class="pec-workshop-folders">${folderMarkup}</div>
     </section></div>
   </div>
@@ -84,7 +83,7 @@ for (const [id, lesson] of Object.entries(PAEDIATRIC_LOCAL_PAGES)) {
   const reference = lesson.gallery
     ? `<article class="diabetic-screening-panel diabetic-screening-panel--content-fit" data-diabetic-scroll-step><figure class="workshop-source-figure"><img src="/images/learning/PaediatricSurgicalEyeEar/source-comparison.webp" alt="${escape(copy.reference)}" data-paediatric-alt="reference" loading="lazy" width="1173" height="337">${text("figcaption", "reference")}</figure></article>`
     : "";
-  html += `\n<div id="${id}" class="page pupils-like has-eyes-topbar paediatric-scrolly-page${id.endsWith("ObjectivesPage") ? " paediatric-objectives-page" : ""}" style="display: none"><div class="container pupils-container diabetic-screening-page">${topbar(lesson.title)}<div class="pupils-subtitle"></div><main><section class="diabetic-screening-lesson diabetic-screening-lesson--tight-hero" data-diabetic-scroll-lesson aria-label="${escape(copy[lesson.title])}"><div class="diabetic-screening-scroll-cue" data-diabetic-scroll-cue aria-hidden="true"></div><header class="diabetic-screening-hero" data-diabetic-scroll-step>${text("p", "title", 'class="diabetic-screening-eyebrow"')}${text("h2", lesson.title)}</header><div class="diabetic-screening-stack">${panels}${images}${reference}</div></section></main></div></div>`;
+  html += `\n<div id="${id}" class="page pupils-like has-eyes-topbar paediatric-scrolly-page${id.endsWith("ObjectivesPage") ? " paediatric-objectives-page" : ""}" style="display: none"><div class="container pupils-container diabetic-screening-page">${topbar(lesson.title)}<div class="pupils-subtitle"></div><main><section class="diabetic-screening-lesson diabetic-screening-lesson--tight-hero" data-diabetic-scroll-lesson aria-labelledby="${id}Heading"><div class="diabetic-screening-scroll-cue" data-diabetic-scroll-cue aria-hidden="true"></div><header class="diabetic-screening-hero" data-diabetic-scroll-step>${text("p", "title", 'class="diabetic-screening-eyebrow"')}${text("h2", lesson.title, `id="${id}Heading"`)}</header><div class="diabetic-screening-stack">${panels}${images}${reference}</div></section></main></div></div>`;
 }
 await fs.writeFile(
   "public/html/paediatricSurgicalEyeEarWorkshop.html",

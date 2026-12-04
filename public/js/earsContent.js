@@ -289,6 +289,7 @@ function renderDocument(route, root, lesson, manifest, signal) {
   status.setAttribute("role", "status");
   const select = create("select");
   select.setAttribute("aria-label", text("ears.viewer.page", "Page"));
+  select.dataset.i18n = "ears.viewer.page:aria-label";
   pages.forEach((number) => {
     const option = create(
       "option",

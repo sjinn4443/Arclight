@@ -6,6 +6,7 @@ import { loadPage } from "./navigation.js";
 import "../video-localization/video-quality.js";
 import { initializePWA, canInstall, promptInstall } from "./pwa.js";
 import { setLanguage, getLanguage, translateLiteral } from "./i18n.js";
+import { NATIVE_LANGUAGE_NAMES } from "./language-names.js";
 import { saveProfile, bumpRefresh } from "./telemetry.js"; // Import bumpRefresh
 import {
   getOfflineInventory,
@@ -831,26 +832,36 @@ function getNarrationAssetLanguage(url) {
   return match ? match[1].toLowerCase() : "";
 }
 
-function resolveNarrationDownloadLanguage(language) {
+function resolveMediaDownloadLanguage(language) {
   const normalized = String(language || "en")
     .trim()
     .toLowerCase()
     .replaceAll("_", "-");
   const base = normalized.split("-")[0];
   if (base === "es") return "es-419";
-  if (base === "ko") return "ko";
-  if (["ne", "fr", "lg", "ha", "yo", "ig", "ur", "ny"].includes(base))
-    return base;
-  return "en";
+  return Object.hasOwn(NATIVE_LANGUAGE_NAMES, base) ? base : "en";
 }
 
-function shouldIncludeNarrationLanguage(url, narrationLanguage, availableUrls) {
-  const dub = getAssetPath(url).match(
+function shouldIncludeNarrationLanguage(
+  url,
+  narrationLanguage,
+  subtitleLanguage,
+  availableUrls,
+) {
+  const assetPath = getAssetPath(url);
+  const dub = assetPath.match(
     /^\/video-subtitles\/.*\/(ny|ur)-[a-f0-9]+\.m4a$/i,
   );
   if (dub) return dub[1] === narrationLanguage;
   const assetLanguage = getNarrationAssetLanguage(url);
   if (!assetLanguage) return true;
+  if (
+    assetPath.includes("/full-animation/") &&
+    assetPath.endsWith(".vtt") &&
+    assetLanguage === subtitleLanguage
+  ) {
+    return true;
+  }
   const directory = String(url).slice(0, String(url).lastIndexOf("/") + 1);
   const hasSelectedAudio = ["m4a", "mp3", "aac"].some((extension) =>
     availableUrls.has(`${directory}${narrationLanguage}.${extension}`),
@@ -1320,15 +1331,15 @@ export function resolveOfflineDownloadSelection(manifest, choice = {}) {
   const catalogIds = getSelectedCatalogIds(choice);
   const catalogId = catalogIds[0];
   const videoQuality = choice.videoQuality || VIDEO_QUALITY_OPTIONS[0].id;
-  const preferredNarrationLanguage = resolveNarrationDownloadLanguage(
+  const preferredMediaLanguage = resolveMediaDownloadLanguage(
     choice.language || getLanguage() || "en",
   );
   const narrationLanguage = allAssets.some(
     (asset) =>
-      getNarrationAssetLanguage(asset.url) === preferredNarrationLanguage &&
+      getNarrationAssetLanguage(asset.url) === preferredMediaLanguage &&
       /\.(m4a|mp3|aac)$/i.test(asset.url),
   )
-    ? preferredNarrationLanguage
+    ? preferredMediaLanguage
     : "en";
   let assets;
 
@@ -1371,6 +1382,7 @@ export function resolveOfflineDownloadSelection(manifest, choice = {}) {
       shouldIncludeNarrationLanguage(
         asset.url,
         narrationLanguage,
+        preferredMediaLanguage,
         availableUrls,
       ),
     );

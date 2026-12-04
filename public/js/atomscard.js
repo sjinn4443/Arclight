@@ -256,12 +256,14 @@ function updateAtomsNavigation() {
 
   const prevTopic = getAdjacentAtomsTopic(-1);
   const nextTopic = getAdjacentAtomsTopic(1);
+  const previous = translateAtomsLabel("Previous");
+  const next = translateAtomsLabel("Next");
   const prevLabel = prevTopic
-    ? `Previous: ${translateAtomsLabel(prevTopic)}`
-    : "Previous Atoms card";
+    ? `${previous}: ${translateAtomsLabel(prevTopic)}`
+    : previous;
   const nextLabel = nextTopic
-    ? `Next: ${translateAtomsLabel(nextTopic)}`
-    : "Next Atoms card";
+    ? `${next}: ${translateAtomsLabel(nextTopic)}`
+    : next;
 
   prevBtn.disabled = !prevTopic;
   prevBtn.setAttribute("aria-label", prevLabel);

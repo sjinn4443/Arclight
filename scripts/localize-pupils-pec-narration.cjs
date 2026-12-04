@@ -41,7 +41,7 @@ async function main() {
     );
     const catalog = JSON.parse(fs.readFileSync(catalogFile));
     const entry = catalog.pupilsPecFullAnimationVideoPage;
-    entry.subtitles = {};
+    entry.subtitles ??= {};
     entry.audioVariants = {};
     for (const [language, voice] of Object.entries(languages)) {
       for (const relative of ["", "video/"]) {

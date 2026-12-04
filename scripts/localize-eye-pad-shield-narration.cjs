@@ -80,7 +80,7 @@ async function main() {
     );
     const catalog = read(catalogFile);
     const entry = catalog.makeEyePadShieldFullAnimationVideoPage;
-    entry.subtitles = {};
+    entry.subtitles ??= {};
     entry.audioVariants = {};
     for (const [language, voice] of Object.entries(script.languages)) {
       for (const subfolder of ["", "video/"]) {

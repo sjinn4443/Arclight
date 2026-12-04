@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 const fs = require("fs");
 const path = require("path");
+const { JSDOM } = require("jsdom");
 const {
   IGNORED_DATA_I18N_KEYS,
   ALLOWED_EXACT_ENGLISH_KEYS,
@@ -15,6 +16,7 @@ const PUBLIC_DIR = path.join(ROOT, "public");
 const TRANSLATION_DIR = path.join(PUBLIC_DIR, "translation");
 const VIDEO_SUBTITLE_DIR = path.join(PUBLIC_DIR, "video-subtitles");
 const STRICT_ENGLISH = process.argv.includes("--strict-english");
+const REPORT_COVERAGE = process.argv.includes("--coverage");
 
 function walk(dir, exts, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -88,8 +90,8 @@ function collectUsedI18nKeys() {
   for (const file of files) {
     const src = fs.readFileSync(file, "utf8");
 
-    for (const match of src.matchAll(/data-i18n\s*=\s*["']([^"']+)["']/g)) {
-      addI18nSpecKeys(match[1], used);
+    for (const match of src.matchAll(/data-i18n\s*=\s*(["'])(.*?)\1/gs)) {
+      addI18nSpecKeys(match[2], used);
     }
 
     for (const match of src.matchAll(
@@ -97,10 +99,198 @@ function collectUsedI18nKeys() {
     )) {
       addI18nSpecKeys(match[1], used);
     }
+    for (const match of src.matchAll(
+      /\.dataset\.i18n\s*=\s*["']([^"']+)["'](?!\s*\+)/g,
+    )) {
+      addI18nSpecKeys(match[1], used);
+    }
   }
 
   IGNORED_DATA_I18N_KEYS.forEach((key) => used.delete(key));
   return [...used].sort();
+}
+
+function collectRuntimeKeys() {
+  const used = new Set();
+  const scopedHelpers = {
+    "cataractCaseQuiz.js": { quizText: "cataractQuiz." },
+    "earsContent.js": { text: "" },
+    "experimentalMiniAppNotice.js": { noticeText: "i18nExtra." },
+    "primaryEarCareWorkshop.js": { t: "primaryEarCareWorkshop." },
+  };
+  const runtimeFiles = walk(path.join(PUBLIC_DIR, "js"), [".js"]);
+  const miniappIntro = path.join(PUBLIC_DIR, "subapp", "miniapp-intro.js");
+  if (fs.existsSync(miniappIntro)) runtimeFiles.push(miniappIntro);
+  for (const file of runtimeFiles) {
+    const source = fs.readFileSync(file, "utf8");
+    for (const [, key] of source.matchAll(
+      /\bI18N(?:\?\.|\.)t(?:\?\.)?\(\s*["']([\w.]+)["']/g,
+    )) {
+      used.add(key);
+    }
+    for (const [helper, prefix] of Object.entries(
+      scopedHelpers[path.basename(file)] || {},
+    )) {
+      const calls = new RegExp(`\\b${helper}\\(\\s*["']([\\w.]+)["']`, "g");
+      for (const [, key] of source.matchAll(calls)) used.add(prefix + key);
+    }
+  }
+  return [...used].sort();
+}
+
+function collectUnboundLabels(englishDict) {
+  const counts = { app: new Map(), miniapp: new Map() };
+  for (const file of walk(PUBLIC_DIR, [".html"])) {
+    const route = path.relative(PUBLIC_DIR, file);
+    if (route !== "index.html" && !/^(html|subapp)[\\/]/.test(route)) continue;
+    const labels = route.startsWith("subapp") ? counts.miniapp : counts.app;
+    const { window } = new JSDOM(fs.readFileSync(file, "utf8"));
+    for (const element of window.document.querySelectorAll("[aria-label]")) {
+      if (element.closest('[aria-hidden="true"], [data-i18n-skip]')) continue;
+      const label = element
+        .getAttribute("aria-label")
+        .replace(/\s+/g, " ")
+        .trim();
+      if (!label || Object.hasOwn(englishDict.i18nLiteral || {}, label))
+        continue;
+      const specs = element.getAttribute("data-i18n")?.split(";") || [];
+      if (
+        specs.some(
+          (spec) =>
+            spec.trim().endsWith(":aria-label") &&
+            get(englishDict, spec.trim().slice(0, -":aria-label".length)),
+        )
+      ) {
+        continue;
+      }
+      if (!labels.has(label)) labels.set(label, new Set());
+      labels.get(label).add(route.replaceAll(path.sep, "/"));
+    }
+    window.close();
+  }
+  return counts;
+}
+
+async function printCoverage(englishDict, localeFiles) {
+  const runtimeKeys = collectRuntimeKeys();
+  const runtimeSourceGaps = runtimeKeys.filter(
+    (key) => typeof get(englishDict, key) !== "string",
+  );
+  const sourceEntries = collectEnglishStringEntries(englishDict);
+  const missingByKey = new Map();
+  const placeholderIssues = [];
+  let missingRuntimeCount = 0;
+  const placeholders = (value) =>
+    [...value.matchAll(/(?<!{)\{\{?\s*([\w.-]+)\s*\}\}?/g)]
+      .map((match) => match[1])
+      .sort()
+      .join(",");
+
+  console.log("\n## Dictionary coverage by locale");
+  console.log(
+    "Locale | Missing or blank English leaves | Missing runtime keys",
+  );
+  for (const file of localeFiles) {
+    const locale = path.basename(file, ".json");
+    const dict = loadJson(path.join(TRANSLATION_DIR, file));
+    let missing = 0;
+    for (const { key, pathParts, source } of sourceEntries) {
+      const value = getByParts(dict, pathParts);
+      if (source.trim() && (typeof value !== "string" || !value.trim())) {
+        missing += 1;
+        if (!missingByKey.has(key)) missingByKey.set(key, []);
+        missingByKey.get(key).push(locale);
+      } else if (
+        typeof value === "string" &&
+        placeholders(source) !== placeholders(value)
+      ) {
+        placeholderIssues.push(`${locale}: ${key}`);
+      }
+    }
+    const missingRuntime = runtimeKeys.filter((key) => {
+      const value = get(dict, key);
+      return typeof value !== "string" || !value.trim();
+    }).length;
+    missingRuntimeCount += missingRuntime;
+    console.log(`${locale} | ${missing} | ${missingRuntime}`);
+  }
+
+  console.log(
+    `\n## English dictionary gaps (${missingByKey.size} distinct keys)`,
+  );
+  for (const [key, locales] of missingByKey) {
+    console.log(`- ${key}: ${locales.join(", ")}`);
+  }
+  console.log(
+    `\n## Runtime lookups without an English key (${runtimeSourceGaps.length})`,
+  );
+  runtimeSourceGaps.forEach((key) => console.log(`- ${key}`));
+  console.log(`\n## Placeholder mismatches (${placeholderIssues.length})`);
+  placeholderIssues.forEach((issue) => console.log(`- ${issue}`));
+
+  for (const [scope, labels] of Object.entries(
+    collectUnboundLabels(englishDict),
+  )) {
+    console.log(
+      `\n## Static aria-label text to review in ${scope} (${labels.size})`,
+    );
+    for (const [label, routes] of labels) {
+      console.log(`- ${label}: ${[...routes].join(", ")}`);
+    }
+  }
+
+  const { NATIVE_LANGUAGE_NAMES } =
+    await import("../public/js/language-names.js");
+  const localeCodes = Object.keys(NATIVE_LANGUAGE_NAMES);
+  let catalogIssues = 0;
+  for (const file of [
+    "app-video-subtitles.json",
+    "childhood-eye-screening.json",
+  ]) {
+    const catalog = loadJson(path.join(PUBLIC_DIR, "video-localization", file));
+    const unavailable = [];
+    const missingFiles = new Set();
+    const audioLocales = new Set();
+    for (const [name, entry] of Object.entries(catalog)) {
+      const missing = localeCodes.filter(
+        (locale) => !entry.subtitles?.[locale],
+      );
+      if (missing.length) unavailable.push(`${name}: ${missing.join(", ")}`);
+      const variants = Object.entries(entry.audioVariants || {});
+      variants.forEach(([locale]) => audioLocales.add(locale));
+      for (const url of [
+        ...Object.values(entry.subtitles || {}),
+        ...variants.map(([, audio]) => audio.src),
+      ]) {
+        if (
+          url?.startsWith("/") &&
+          !fs.existsSync(path.join(PUBLIC_DIR, url))
+        ) {
+          missingFiles.add(url);
+        }
+      }
+    }
+    console.log(
+      `\n## Video catalog ${file} (${Object.keys(catalog).length} entries)`,
+    );
+    console.log(
+      `- Entries with unavailable subtitle languages: ${unavailable.length}`,
+    );
+    unavailable.forEach((issue) => console.log(`  - ${issue}`));
+    console.log(`- Missing referenced files: ${missingFiles.size}`);
+    missingFiles.forEach((url) => console.log(`  - ${url}`));
+    console.log(
+      `- Audio variant locales: ${[...audioLocales].sort().join(", ")}`,
+    );
+    catalogIssues += unavailable.length + missingFiles.size;
+  }
+  return (
+    missingByKey.size +
+    missingRuntimeCount +
+    runtimeSourceGaps.length +
+    placeholderIssues.length +
+    catalogIssues
+  );
 }
 
 function isDamagedString(value) {
@@ -215,13 +405,17 @@ function parseVttCues(vttText) {
   return String(vttText || "")
     .replace(/^\uFEFF/, "")
     .split(/\r?\n\r?\n/)
-    .map((block) => block.split(/\r?\n/).filter(Boolean))
-    .filter((lines) => lines.some((line) => line.includes("-->")))
-    .map((lines) =>
-      lines
-        .filter((line) => !/^\d+$/.test(line) && !line.includes("-->"))
-        .join(" "),
-    );
+    .flatMap((block) => {
+      const lines = block.split(/\r?\n/).filter(Boolean);
+      const timingIndex = lines.findIndex((line) => line.includes("-->"));
+      if (timingIndex < 0) return [];
+      return [
+        {
+          id: timingIndex > 0 ? lines[timingIndex - 1] : "",
+          text: lines.slice(timingIndex + 1).join(" "),
+        },
+      ];
+    });
 }
 
 function collectSubtitleMedicalHomonymViolations() {
@@ -232,15 +426,35 @@ function collectSubtitleMedicalHomonymViolations() {
   const englishSubtitleFiles = subtitleFiles.filter(
     (filePath) => path.basename(filePath) === "en.vtt",
   );
+  const catalog = loadJson(
+    path.join(PUBLIC_DIR, "video-localization", "childhood-eye-screening.json"),
+  );
+  const fullAnimationDirectories = new Set(
+    Object.entries(catalog)
+      .filter(([id]) => id.endsWith("FullAnimationVideoPage"))
+      .map(([, entry]) =>
+        path.dirname(path.join(PUBLIC_DIR, entry.subtitles.en)),
+      ),
+  );
+  englishSubtitleFiles.push(
+    ...[...fullAnimationDirectories].map((directory) =>
+      path.join(directory, "en.vtt"),
+    ),
+  );
 
   for (const englishSubtitlePath of englishSubtitleFiles) {
+    if (!fs.existsSync(englishSubtitlePath)) continue;
     const subtitleDir = path.dirname(englishSubtitlePath);
-    const relDir = path.relative(VIDEO_SUBTITLE_DIR, subtitleDir);
+    const relDir = path.relative(PUBLIC_DIR, subtitleDir);
     const sourceCues = parseVttCues(
       fs.readFileSync(englishSubtitlePath, "utf8"),
     );
+    const isFullAnimation = fullAnimationDirectories.has(subtitleDir);
+    const sourceById = isFullAnimation
+      ? new Map(sourceCues.map(({ id, text }) => [id, text]))
+      : null;
 
-    sourceCues.forEach((cueText, cueIndex) => {
+    sourceCues.forEach(({ text: cueText }, cueIndex) => {
       if (/student-duce/i.test(cueText)) {
         violations.push({
           file: path.relative(ROOT, englishSubtitlePath),
@@ -259,12 +473,14 @@ function collectSubtitleMedicalHomonymViolations() {
       .filter((fileName) => fileName.endsWith(".vtt") && fileName !== "en.vtt");
 
     for (const fileName of localeSubtitleFiles) {
-      const locale = fileName.replace(/\.vtt$/i, "");
+      const locale = fileName.replace(/\.vtt$/i, "").split("-")[0];
       const filePath = path.join(subtitleDir, fileName);
       const targetCues = parseVttCues(fs.readFileSync(filePath, "utf8"));
 
-      targetCues.forEach((targetCue, cueIndex) => {
-        const sourceCue = sourceCues[cueIndex] || "";
+      targetCues.forEach(({ id, text: targetCue }, cueIndex) => {
+        const sourceCue = sourceById
+          ? sourceById.get(id) || ""
+          : sourceCues[cueIndex]?.text || "";
         const findings = findForbiddenMedicalHomonyms(
           locale,
           sourceCue,
@@ -290,10 +506,13 @@ function collectSubtitleMedicalHomonymViolations() {
   return violations;
 }
 
-function main() {
+async function main() {
   const englishPath = path.join(TRANSLATION_DIR, "english.json");
   const englishDict = loadJson(englishPath);
   const usedKeys = collectUsedI18nKeys();
+  const missingEnglish = usedKeys.filter(
+    (key) => typeof get(englishDict, key) !== "string",
+  );
   const englishLiteralKeys = Object.keys(englishDict.i18nLiteral || {}).sort();
   const localeFiles = fs
     .readdirSync(TRANSLATION_DIR)
@@ -321,7 +540,10 @@ function main() {
       const englishValue = get(englishDict, key);
       const localeValue = get(dict, key);
 
-      if (localeValue === undefined) {
+      if (
+        localeValue == null ||
+        (typeof localeValue === "string" && !localeValue.trim())
+      ) {
         missing.push(key);
         continue;
       }
@@ -345,7 +567,8 @@ function main() {
     }
 
     for (const key of englishLiteralKeys) {
-      if (!Object.prototype.hasOwnProperty.call(dict.i18nLiteral || {}, key)) {
+      const value = dict.i18nLiteral?.[key];
+      if (typeof value !== "string" || !value.trim()) {
         missingLiteral.push(key);
       }
     }
@@ -385,6 +608,8 @@ function main() {
 
   console.log("Translation QA summary");
   console.log(`Used i18n keys scanned: ${usedKeys.length}`);
+  console.log(`Missing English source keys: ${missingEnglish.length}`);
+  missingEnglish.forEach((key) => console.log(`- ${key}`));
   console.log(`Missing keys: ${missingCount}`);
   console.log(`Missing literal keys: ${missingLiteralCount}`);
   console.log(`Damaged strings: ${damagedCount}`);
@@ -467,7 +692,13 @@ function main() {
     });
   }
 
+  const coverageIssues = REPORT_COVERAGE
+    ? await printCoverage(englishDict, localeFiles)
+    : 0;
+
   if (
+    coverageIssues > 0 ||
+    missingEnglish.length > 0 ||
     missingCount > 0 ||
     missingLiteralCount > 0 ||
     damagedCount > 0 ||

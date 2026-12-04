@@ -667,18 +667,19 @@
               >
                 Simple
               </button>
-              <label
-                class="mode-switch"
-                for="result-mode-toggle"
-                aria-label="Toggle simple or advanced language"
-              >
-                <input type="checkbox" id="result-mode-toggle" />
+              <label class="mode-switch" for="result-mode-toggle">
+                <input
+                  type="checkbox"
+                  id="result-mode-toggle"
+                  aria-labelledby="advanced-result-language"
+                />
                 <span class="mode-slider" aria-hidden="true"></span>
               </label>
               <button
                 type="button"
                 class="mode-toggle-label"
                 data-mode="advanced"
+                id="advanced-result-language"
               >
                 Advanced
               </button>

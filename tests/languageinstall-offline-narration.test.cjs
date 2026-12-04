@@ -84,6 +84,32 @@ describe("language-specific offline narration", () => {
     ],
   };
 
+  it.each(["ar", "sw", "es-419"])(
+    "includes %s captions with English audio for caption-only Full Animations",
+    (language) => {
+      const base = "/narration/pupils-advanced/full-animation/video/";
+      const assets = [
+        "en.m4a",
+        "en.vtt",
+        "ko.m4a",
+        "ko.vtt",
+        language + ".vtt",
+        "pt.vtt",
+      ].map((file) => ({ url: base + file, bytes: 100 }));
+      const selection = languageInstall.resolveOfflineDownloadSelection(
+        { assets },
+        { language, mode: "select", catalogId: "core-pupils" },
+      );
+
+      expect(selection.narrationLanguage).toBe("en");
+      expect(selection.urls).toEqual([
+        base + "en.m4a",
+        base + "en.vtt",
+        base + language + ".vtt",
+      ]);
+    },
+  );
+
   it.each(["low", "high"])(
     "downloads the eye pad animation with English fallback at %s quality",
     (videoQuality) => {

@@ -1878,6 +1878,7 @@
     "download_selected_button": "Download Selected"
   },
   "i18nLiteral": {
+    "Switch eye": "Switch eye",
     "Downloaded contents": "Downloaded contents",
     "Other content": "Other content",
     "Download content for offline use?": "Download content for offline use?",
@@ -6709,6 +6710,8 @@
     "other": "Other"
   },
   "videoControls": {
+    "narrationLanguage": "Narration language",
+    "originalAudio": "Original audio",
     "controls": "Video controls",
     "enter": "Full screen",
     "exit": "Exit full screen",
@@ -6720,5 +6723,24 @@
     "narration": "Narration",
     "use_app_language": "Use app language",
     "narration_off": "Narration off"
+  },
+  "accessibility": {
+    "sections": "Sections",
+    "pdfPages": "PDF pages",
+    "enlargedIllustration": "Enlarged PDF illustration",
+    "illustrationDetail": "Illustration detail"
+  },
+  "cataractQuiz": {
+    "timer": "Case timer: {{seconds}} seconds remaining",
+    "image": "{{eye}}: {{examination}} examination image",
+    "obscured": "{{eye}}: retinal view is obscured",
+    "viewingWindow": "{{eye}}: drag the window or use the arrow keys to view the retina.",
+    "correctAnswer": "Correct answer: {{answer}}.",
+    "nextStep": "Next step: {{action}}",
+    "caseHeading": "Case {{number}} of {{total}}",
+    "reviewHeading": "Case {{number}} · {{result}}",
+    "score": "{{score}} out of {{total}} correct.",
+    "stepOf": "Step {{step}} of {{total}}",
+    "step": "STEP {{step}}"
   }
 }

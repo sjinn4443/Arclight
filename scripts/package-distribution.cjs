@@ -26,6 +26,26 @@ function isPackAsset(url) {
 async function packageDistribution(root) {
   const mediaRoot = `${root}-media`;
   const mapsRoot = `${root}-sourcemaps`;
+  const videoCatalog = JSON.parse(
+    await fs.readFile(
+      path.join(root, "video-localization", "childhood-eye-screening.json"),
+      "utf8",
+    ),
+  );
+  // Keep the additional text tracks within the smaller upload while they
+  // remain on-demand lesson assets with the same URLs and cache revisions.
+  const lazyCaptions = new Set(
+    Object.entries(videoCatalog)
+      .filter(([id]) => id.endsWith("FullAnimationVideoPage"))
+      .flatMap(([, entry]) =>
+        Object.entries(entry.subtitles)
+          .filter(([language]) => {
+            const audioLanguage = language === "es" ? "es-419" : language;
+            return !entry.audioVariants?.[audioLanguage];
+          })
+          .map(([, url]) => url),
+      ),
+  );
   // The build owns these sibling output directories; never accept a source path.
   for (const target of [mediaRoot, mapsRoot]) {
     const resolved = path.resolve(target);
@@ -50,25 +70,32 @@ async function packageDistribution(root) {
         const url =
           "/" + relative.split(path.sep).map(encodeURIComponent).join("/");
         if (entry.name.endsWith(".map")) await move(relative, mapsRoot);
-        else if (isPackAsset(url)) await move(relative, mediaRoot);
+        else if (isPackAsset(url) && !lazyCaptions.has(url))
+          await move(relative, mediaRoot);
       }
     }
   }
   await walk(root);
   const shell = await collectOfflineAssetManifest(root);
   const media = await collectOfflineAssetManifest(mediaRoot);
+  const deferredCaptions = shell.assets.filter((asset) =>
+    lazyCaptions.has(asset.url),
+  );
   /** @type {Record<string, string>} */
   const revisions = {};
-  for (const asset of media.assets) {
+  for (const asset of [...media.assets, ...deferredCaptions]) {
     const hash = createHash("sha256");
+    const assetRoot = lazyCaptions.has(asset.url) ? root : mediaRoot;
     for await (const chunk of createReadStream(
-      path.join(mediaRoot, decodeURIComponent(asset.url)),
+      path.join(assetRoot, decodeURIComponent(asset.url)),
     ))
       hash.update(chunk);
     revisions[asset.url] = hash.digest("hex");
   }
   const precache = shell.assets.filter(
-    (a) => !/\/sw\.js$|version\.json$/.test(a.url),
+    (asset) =>
+      !lazyCaptions.has(asset.url) &&
+      !/\/sw\.js$|version\.json$/.test(asset.url),
   );
   const manifest = {
     assets: [...shell.assets, ...media.assets],

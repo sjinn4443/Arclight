@@ -129,6 +129,38 @@ document.addEventListener("DOMContentLoaded", () => {
   initializeLessonCompletionTickObserver();
   initializeLocalizedVideoSubtitles();
 
+  function nameMenuButtons(root) {
+    root.querySelectorAll(".menuBtn").forEach((button) => {
+      if (!button.matches('button, a[href], input[type="button"]')) {
+        button.setAttribute("role", "button");
+        if (!button.hasAttribute("tabindex")) button.tabIndex = 0;
+      }
+      if (
+        button.hasAttribute("aria-label") ||
+        button.hasAttribute("aria-labelledby")
+      ) {
+        return;
+      }
+      const existing = button.dataset.i18n;
+      const spec = "i18nExtra.menu_aria_label:aria-label";
+      button.dataset.i18n = existing ? `${existing};${spec}` : spec;
+      button.setAttribute("aria-label", "Menu");
+      window.I18N?.applyTranslations?.(button);
+    });
+  }
+
+  nameMenuButtons(document);
+  window.addEventListener("page:loaded", () => nameMenuButtons(document));
+  document.addEventListener("keydown", (event) => {
+    if (event.defaultPrevented || !["Enter", " "].includes(event.key)) return;
+    const button = event.target.closest?.('.menuBtn[role="button"]');
+    if (!button || button.matches('button, a[href], input[type="button"]')) {
+      return;
+    }
+    event.preventDefault();
+    if (!event.repeat) button.click();
+  });
+
   document.addEventListener("click", (e) => {
     const btn = e.target.closest(".menuBtn");
     if (!btn) return;

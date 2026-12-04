@@ -5,7 +5,7 @@ the [video-to-scrolly authoring guide](../docs/real-life-video-to-scrolly.md).
 It links the storyboard, spoken cues and local scene frames to the delivered
 audio, captions and lesson row.
 
-Last checked: 17 September 2026.
+Last checked on 4 December 2026.
 
 ## Scrolly-to-Full-Animation workflow — 24 October 2026
 
@@ -636,10 +636,28 @@ the separate scroll track map still matter; the generator does not wire UI.
 
 The server's static asset manifest discovers public media. `languageinstall.js`
 filters full or selected downloads using `choice.language` or the app language.
-It maps Spanish to `es-419`, checks available audio per narration folder and
-selects the matching audio and VTT pair. A lesson with no audio in that
-language falls back to English. All four full animations now have the same
-ten-language coverage. App-only downloads omit media.
+It maps Spanish to `es-419` and resolves audio availability per narration
+folder. All eight Full Animations have WebVTT files in 26 languages. A
+subtitle-only locale includes its selected VTT alongside the available English
+M4A and English fallback captions. App-only downloads omit media.
+
+The 127 additional VTTs preserve English speech-cue times and the authored
+translated title-card timings. Maintain these caption-only translations in
+the VTT files and `childhood-eye-screening.json`, including the subtitle
+language lists for pages with iOS metadata. Do not add them to audio
+manifests or voice selectors. The production shell hosts the additional VTTs
+with revision hashes and keeps them outside the shell precache.
+
+Urdu Front of Eye cue `structures-06` uses **پتلی** for the pupil in the
+maintained translation, cue script, soundtrack and VTT. The 81.5–85.7 s window
+is unchanged. The corrected sentence was rendered with the original Microsoft
+`ur-PK-UzmaNeural` voice using edge-tts 7.4.1 at the existing `-8%` rate. The
+text sent for synthesis was the exact Urdu subtitle sentence.
+
+The 3.700 s cue ends at 85.20 s, with 0.50 s left in its window. The rest of the
+PCM master matches the existing Uzma recordings, and the delivered M4A remains
+171.460 s. Previously downloaded copies receive the new revision when the
+content is refreshed.
 
 Downloading one language does not include every other track. A manual voice
 selection is a playback preference, so another language may need a fresh

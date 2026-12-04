@@ -4303,8 +4303,13 @@
         </div>
 
         <div id="rapdAnswerDialog" class="rapd-answerDialog" hidden>
-          <div class="rapd-answerDialog__card" role="dialog" aria-modal="true">
-            <h2 data-i18n="i18nLiteral.Result">Result</h2>
+          <div
+            class="rapd-answerDialog__card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="rapdAnswerTitle"
+          >
+            <h2 id="rapdAnswerTitle" data-i18n="i18nLiteral.Result">Result</h2>
             <div
               id="rapdAnswerFeedback"
               class="rapd-answerFeedback"
@@ -4322,10 +4327,20 @@
         </div>
 
         <div id="rapdScoreDialog" class="rapd-answerDialog" hidden>
-          <div class="rapd-answerDialog__card" role="dialog" aria-modal="true">
-            <h2>Test complete</h2>
+          <div
+            class="rapd-answerDialog__card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="rapdScoreTitle"
+          >
+            <h2 id="rapdScoreTitle">Test complete</h2>
             <p id="rapdScoreResult"></p>
-            <button id="rapdScoreClose" class="rapd-answerClose" type="button">
+            <button
+              id="rapdScoreClose"
+              class="rapd-answerClose"
+              type="button"
+              data-i18n="reviewAnswersTitle"
+            >
               Review answers
             </button>
           </div>

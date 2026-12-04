@@ -146,7 +146,10 @@
     "recommended_subtitle_video": "비디오",
     "recommended_subtitle_video_quiz": "비디오 | 퀴즈",
     "recommended_subtitle_video_case_study": "비디오 | 사례 연구",
-    "recommended_subtitle_mini_apps": "미니 앱"
+    "recommended_subtitle_mini_apps": "미니 앱",
+    "menu_button": "☰",
+    "coming_soon_title": "스킨 모듈",
+    "coming_soon_note": "곧 출시됩니다."
   },
   "ears": {
     "examTitle": "검사: 외이 및 이경 검사",
@@ -209,7 +212,57 @@
       "earsDrops": "귀 점이법",
       "earsWhoTraining": "WHO 교육 자료",
       "earsTeachingResources": "Arclight 교육 자료",
-      "earsHearingOverview": "청력 손실과 예방"
+      "earsHearingOverview": "청력 손실과 예방",
+      "earsHowWeHear": "우리가 듣는 방법",
+      "earsArclightIntroduction": "Arclight 검이경",
+      "earsHealthPoster": "귀 건강 및 청각 장애",
+      "earsAnatomyReference": "청각 및 해부학의 메커니즘",
+      "earsAssessmentSequence": "역사, 청력 및 시험",
+      "earsHistoryGuide": "환자의 병력 수집",
+      "earsExaminationGuide": "양쪽 귀 검사",
+      "earsOtoscopyVideo": "Arclight 검이경을 사용한 귀 검사",
+      "earsOtoscopySignsVideo": "검이경 및 임상 징후",
+      "earsOtoscopyOsceVideo": "검이경 OSCE — 전통적 & Arclight",
+      "earsOtoscopeHandout": "Arclight 검이경 사용 방법",
+      "earsOtoscopyReference": "검이경 기술 및 주의사항",
+      "earsTympanicBasics": "고막 - 주요 랜드마크",
+      "earsTympanicDetailed": "고막 - 세부 랜드마크",
+      "earsNormalAbnormal": "정상 및 비정상 고막",
+      "earsExternalPoster": "외이도 및 외이도 소견",
+      "earsOtoscopyPoster": "검이경 교육 포스터",
+      "earsOuterEarReference": "외이 - 진단, 치료, 의뢰",
+      "earsMiddleEarReference": "중이 — 진단, 치료, 의뢰",
+      "earsVideoOtoscopy": "비디오 검이경 검사",
+      "earsSimulation": "시뮬레이션 귀 연습",
+      "earsSafeListening": "안전한 청취 및 안전하지 않은 소음",
+      "earsHealthyEars": "건강한 귀를 위한 팁",
+      "earsHearingLossReference": "청력 상실 — 등급, 원인 및 예방",
+      "earsChildHearing": "어린이의 청력 발달",
+      "earsChildFlyer": "어린이의 청력 상실",
+      "earsChildMilestones": "청각 및 언어 이정표",
+      "earsDistractionTest": "주의 산만 테스트 — 어린 아이들",
+      "earsChildVoiceTest": "음성 테스트 — 3~7세 어린이",
+      "earsAdultFlyer": "성인의 청력 손실",
+      "earsWhisperTest": "속삭이는 음성 테스트 - 성인 및 청소년",
+      "earsAdultAssessment": "성인의 청력 손실 확인",
+      "earsHearingAidCare": "보청기 사용자를 위한 팁",
+      "earsRehabilitation": "청각 재활 및 지원",
+      "earsWashout": "귀 세척 — WHO Practical C",
+      "earsDryMopping": "외이도 드라이클리닝 — WHO 실용 D",
+      "earsEarDrops": "귀약 주입 — WHO Practical E",
+      "earsDischargeCare": "방전된 귀 관리",
+      "earsHealthWorkers": "귀 및 청력 관리 - 의료 종사자의 역할",
+      "earsWhoManual": "WHO 교육 매뉴얼",
+      "earsWhoTrainer": "WHO 트레이너 핸드북",
+      "earsWhoResources": "WHO 트레이너 리소스 및 부록",
+      "earsWhoAnnex": "WHO 매뉴얼 — 소스 및 개발",
+      "earsWhoResolution": "WHO 조립 — 청각 장애 및 청력 손실 예방",
+      "earsFieldFront": "마다가스카르 Arclight 유인물 — 전면",
+      "earsFieldBack": "마다가스카르 Arclight 유인물 — 뒷면",
+      "earsTeachingSlides": "귀 교육 슬라이드",
+      "earsSimplifiedSlides": "고막 - 단순화된 슬라이드",
+      "earsDetailedSlides": "고막 - 상세 슬라이드",
+      "earsWebsiteDocument": "Arclight 검이경 — 원본 리소스 문서"
     }
   },
   "eyes": {
@@ -459,7 +512,13 @@
     "squint_palsy_checkbox": "사시 / 마비",
     "case_based_learning_checkbox": "사례 기반 학습",
     "anterior_segment_video_checkbox": "전방 세그먼트 비디오",
-    "download_selected_button": "선택 항목 다운로드"
+    "download_selected_button": "선택 항목 다운로드",
+    "menu.alan_section_title": "ALAN",
+    "closeButton": "×",
+    "location_info_aria": "위치 정보",
+    "cybersight_link": "cybersight 링크",
+    "retinopathy_of_prematurity_link": "미숙아망막병증 링크",
+    "cvi_scotland_link": "cvi scotland 링크"
   },
   "quizzes": {
     "front_of_eye_title": "눈 앞부분",
@@ -470,7 +529,9 @@
     "anteriorSegmentQuizTitle": "전방 세그먼트 퀴즈",
     "searchCoursesPlaceholder": "코스 검색",
     "installPrompt": "더 나은 경험을 위해 이 앱을 설치하세요!",
-    "maybeLaterButton": "나중에"
+    "maybeLaterButton": "나중에",
+    "frontOfEyeTitle": "눈 앞부분",
+    "installButton": "설치"
   },
   "splashscreen_mid": {
     "logo_one_alt": "로고 원",
@@ -479,7 +540,9 @@
   "splashscreen": {
     "logo_one_alt": "로고 원",
     "logo_two_alt": "로고 투",
-    "ariaLabel": "스플래시 화면"
+    "ariaLabel": "스플래시 화면",
+    "logoOneAlt": "로고 원",
+    "logoTwoAlt": "로고 투"
   },
   "mylearning": {
     "title": "내 학습",
@@ -1247,7 +1310,11 @@
     "languageinstall": {
       "add_to_home_screen": "홈 화면에 추가",
       "on_android": "Android에서:",
-      "install_app": "앱 설치"
+      "install_app": "앱 설치",
+      "text": "×",
+      "on_ios": "iOS의 경우:",
+      "x22ee": "(⋮)",
+      "to_install": "설치하려면:"
     },
     "quizzes": {
       "quiz": "퀴즈",
@@ -1258,7 +1325,19 @@
       "aims": "목표",
       "contact": "연락처",
       "country": "국가",
-      "area": "지역"
+      "area": "지역",
+      "interest": "이자",
+      "experience": "경험",
+      "country_and_area": "국가 및 지역",
+      "language": "언어",
+      "refresh_count": "새로 고침 횟수",
+      "refresh_data": "데이터 새로 고침",
+      "loaded_0_rows": "0개 행 로드됨",
+      "no": "아니요.",
+      "name": "이름",
+      "when": "언제",
+      "delete": "삭제",
+      "user_locations": "사용자 위치"
     },
     "diabeticbiofundoscopyindentation": {
       "fundoscopy_with_indentation": "들여쓰기가 있는 안저검사"
@@ -1567,12 +1646,23 @@
     "menu": {
       "cybersight_orbis": "Cybersight: Orbis",
       "orbis": "Orbis",
-      "raab": "RAAB"
+      "raab": "RAAB",
+      "text": "×"
     },
     "myprofile": {
       "account": "계정",
       "settings": "설정",
-      "your_name": "당신의 이름"
+      "your_name": "당신의 이름",
+      "my_profile": "내 프로필",
+      "sujin_kang": "강수진",
+      "medical_student": "의대생",
+      "interest": "이자",
+      "eyes": "눈",
+      "ears": "귀",
+      "background": "배경",
+      "i_own_an_arclight_device": "나는 Arclight 장치를 소유하고 있습니다",
+      "achievements": "업적",
+      "edit_profile": "프로필 편집"
     },
     "settings": {
       "account": "계정",
@@ -1587,9 +1677,28 @@
       "settings": "설정",
       "ver": "버전 -.---.----",
       "view": "보기"
+    },
+    "onboarding": {
+      "text": "×",
+      "privacy_terms": "개인정보 보호 및 약관",
+      "information_we_collect": "우리가 수집하는 정보",
+      "we_collect_a_small_amount_of_personal_data": "우리는 소량의 개인 데이터를 수집합니다:",
+      "name": "이름",
+      "email_address": "이메일 주소",
+      "learning_goals": "학습 목표",
+      "ip_address_or_an_approximate_location_based_on_it": "IP 주소 또는 이를 기반으로 한 대략적인 위치",
+      "how_we_use_it": "우리가 그것을 사용하는 방법",
+      "where_it_is_stored": "저장 위치",
+      "third_party_services": "제3자 서비스",
+      "seeing_or_deleting_data": "데이터 보기 또는 삭제",
+      "your_account": "귀하의 계정",
+      "education_only": "교육 전용",
+      "responsibility_and_limits": "책임과 한계",
+      "using_the_app_means_accepting_these_privacy_terms": "앱을 사용한다는 것은 이러한 개인정보 보호 및 약관에 동의한다는 것을 의미합니다."
     }
   },
   "i18nLiteral": {
+    "Switch eye": "눈 전환",
     "Downloaded contents": "다운로드된 콘텐츠",
     "Other content": "기타 콘텐츠",
     "Download content for offline use?": "오프라인에서도 사용할 수 있도록 콘텐츠를 다운로드할까요?",
@@ -3810,7 +3919,8 @@
       "offer_thanks": "보호자에게 감사 인사를 전하세요,",
       "explain_findings_make_plan": "소견을 설명하고 다음 계획을 세우세요",
       "repeat_hand_wash": "손 씻기를 다시 하세요",
-      "replay": "다시 보기"
+      "replay": "다시 보기",
+      "next_page": "다음 페이지"
     },
     "fundal_exam_loading": "Fundal_Exam.json 불러오는 중...",
     "fundal_exam_title": "안저 검사",
@@ -3946,7 +4056,8 @@
     "interactive_notice_right": "오른쪽",
     "interactive_notice_mild": "경미",
     "interactive_notice_severe": "심각",
-    "interactive_notice_submit_answer": "답변 제출"
+    "interactive_notice_submit_answer": "답변 제출",
+    "glaucomascroll_apply_random": "무작위로 적용"
   },
   "videos": {
     "visualAcuityTitle": "시력",
@@ -4076,10 +4187,48 @@
     "rapd_test_checkbox": "RAPD 검사",
     "squint_palsy_checkbox": "사시 / 마비",
     "visual_acuity_checkbox": "시력",
-    "manage_offline_contents_title": "오프라인 콘텐츠 관리"
+    "manage_offline_contents_title": "오프라인 콘텐츠 관리",
+    "modal_title": "오프라인 콘텐츠 관리",
+    "checkbox_cataract": "백내장",
+    "checkbox_visual_acuity": "시력",
+    "checkbox_direct_ophthalmoscopy": "직접검안경검사",
+    "checkbox_front_of_eye": "눈 앞부분",
+    "checkbox_interactive_learning": "대화형 학습",
+    "checkbox_atoms_card": "Atoms 카드",
+    "checkbox_fundal_reflex": "눈 뒤쪽의 빛 반사",
+    "checkbox_rapd_test": "RAPD 검사",
+    "checkbox_childhood_eye_screening": "소아 눈 검진",
+    "checkbox_how_to_use_arclight": "Arclight 사용법",
+    "checkbox_mobile_phone_attachment": "휴대폰 부착물",
+    "checkbox_mires": "미레스",
+    "checkbox_morph": "형태",
+    "checkbox_squint_palsy": "눈의 정렬 불량 / 마비",
+    "checkbox_case_based_learning": "사례 기반 학습",
+    "checkbox_anterior_segment_video": "전방 세그먼트 비디오",
+    "download_selected_assets_btn": "선택 항목 다운로드",
+    "close_modal_btn": "×"
   },
   "offline": {
-    "pupils_checkbox": "동공"
+    "pupils_checkbox": "동공",
+    "manage_offline_contents_title": "오프라인 콘텐츠 관리",
+    "closeButton": "×",
+    "cataract_checkbox": "백내장 확인란",
+    "visual_acuity_checkbox": "시력 직접 검안경 검사 눈 전면 대화형 학습 원자 카드",
+    "direct_ophthalmoscopy_checkbox": "직접 검안경 검사 확인란",
+    "front_of_eye_checkbox": "눈 앞 체크박스",
+    "interactive_learning_checkbox": "대화형 학습 체크박스",
+    "atoms_card_checkbox": "원자 카드 체크박스",
+    "fundal_reflex_checkbox": "눈 뒤쪽의 빛 반사 RAPD 테스트",
+    "rapd_test_checkbox": "rapd 테스트 체크박스",
+    "childhood_eye_screening_checkbox": "소아 시력검사 Arclight 휴대폰 부착 미레스 사용법",
+    "how_to_use_arclight_checkbox": "arclight 확인란을 사용하는 방법",
+    "mobile_phone_attachment_checkbox": "휴대폰 첨부 확인란",
+    "mires_checkbox": "수렁 확인란",
+    "morph_checkbox": "형태",
+    "squint_palsy_checkbox": "눈 정렬 불량 체크박스",
+    "case_based_learning_checkbox": "사례 기반 학습 확인란",
+    "anterior_segment_video_checkbox": "전안부 비디오 체크박스",
+    "download_selected_button": "선택 항목 다운로드"
   },
   "anteriorSegmentQuizAppTitle": "전안부 퀴즈 앱",
   "closeReviewButton": "검토 닫기",
@@ -4106,7 +4255,10 @@
     "intro_title": "퀴즈",
     "intro_copy": "관찰 구멍을 드래그해 환자 사례를 살펴본 다음 질문에 답하세요.",
     "start_quiz": "퀴즈 시작",
-    "close_instructions": "지침 닫기"
+    "close_instructions": "지침 닫기",
+    "intro_history": "환자의 병력을 주의 깊게 읽으십시오.",
+    "intro_scope": "내시경을 움직여 눈 뒤쪽을 검사합니다.",
+    "intro_questions": "서명, 진단, 조치에 대한 세 가지 질문에 답하십시오."
   },
   "i18nSubtitle": {
     "app_videos": {
@@ -5822,7 +5974,20 @@
     "animation_error": "애니메이션을 불러올 수 없습니다. 이 레슨을 다시 열어주세요.",
     "reflex_normal_title": "정상",
     "reflex_cataract_title": "백내장",
-    "reflex_retinoblastoma_title": "망막모세포종"
+    "reflex_retinoblastoma_title": "망막모세포종",
+    "reflex_replay": "애니메이션을 다시 재생해 보세요",
+    "reflex_pause": "애니메이션 재생 일시 중지",
+    "reflex_play": "애니메이션 재생 시작",
+    "reflex_load_error": "애니메이션을 로드할 수 없습니다. 다시 시도하려면 이 강의를 다시 열어주세요.",
+    "reflex_normal_description_1": "정상적인 눈은 망막에서 빛을 반사하여 눈 뒤쪽에서 가시광선 반사를 생성합니다.",
+    "reflex_cataract_description_1": "백내장은 눈의 수정체를 흐리게 하여 망막을 오가는 빛을 차단하고 눈 뒤쪽에서 반사되는 빛을 줄이거나 가리게 됩니다.",
+    "reflex_retinoblastoma_description_1": "망막모세포종은 미성숙 망막 세포에서 발생하는 악성 종양입니다. 성장함에 따라 창백한 덩어리가 정상적인 빨간색 망막 배경을 덮습니다.",
+    "reflex_retinoblastoma_description_2": "빛은 정상적인 망막 대신 종양에서 반사되어 홍채 반사의 중심에 흰색 또는 노란색 구멍을 생성합니다.",
+    "reflex_colours_title": "정상적인 반사 색상",
+    "reflex_colours_intro": "눈 뒤쪽의 정상적인 빛 반사는 색소 침착에 따라 다릅니다.",
+    "reflex_colours_1": "블랙: 노란색/흰색/파란 반사",
+    "reflex_colours_2": "흰색: 주황색/빨간색 반사",
+    "reflex_colours_3": "아시아인: 주황색/노란색 반사"
   },
   "medicalStudentsWorkshop": {
     "content": {
@@ -6546,6 +6711,8 @@
     "reminder_time": "알림 시간"
   },
   "videoControls": {
+    "narrationLanguage": "내레이션 언어",
+    "originalAudio": "원본 오디오",
     "controls": "동영상 재생 컨트롤",
     "enter": "전체 화면",
     "exit": "전체 화면 종료",
@@ -6557,5 +6724,44 @@
     "narration": "내레이션",
     "use_app_language": "앱 언어 사용",
     "narration_off": "내레이션 끄기"
+  },
+  "accessibility": {
+    "sections": "섹션",
+    "pdfPages": "PDF 페이지",
+    "enlargedIllustration": "확대한 PDF 삽화",
+    "illustrationDetail": "삽화 세부 보기"
+  },
+  "cataractQuiz": {
+    "timer": "증례 타이머: {{seconds}}초 남음",
+    "image": "{{eye}}: {{examination}} 검사 이미지",
+    "obscured": "{{eye}}: 망막이 가려져 보이지 않습니다",
+    "viewingWindow": "{{eye}}: 관찰 창을 끌거나 방향키를 사용해 망막을 확인하세요.",
+    "correctAnswer": "정답: {{answer}}.",
+    "nextStep": "다음 조치: {{action}}",
+    "caseHeading": "증례 {{number}} (총 {{total}}개)",
+    "reviewHeading": "증례 {{number}} · {{result}}",
+    "score": "{{total}}개 중 {{score}}개 정답.",
+    "stepOf": "{{total}}단계 중 {{step}}단계",
+    "step": "{{step}}단계"
+  },
+  "menuButton": "☰",
+  "earsCatalogTitle": "귀",
+  "learningModulesTitle": "학습 모듈",
+  "otoscopyModuleTitle": "이경 검사",
+  "videoLearningPdf": "비디오 학습 | PDF",
+  "startStatus": "시작!",
+  "earHealthModuleTitle": "귀 건강 및 청력 손실",
+  "visualContent": "시각 자료",
+  "otoscopyPageTitle": "이경 검사",
+  "howToExamineEarTitle": "귀 검사 방법",
+  "videoLearning": "비디오 학습",
+  "otoscopyPosterTitle": "이경 검사 포스터",
+  "commonEarConditionsTitle": "흔한 귀 질환: 순서도",
+  "backButton": "←",
+  "earHealthAndHearingLossTitle": "귀 건강 및 청력 손실",
+  "videoNotSupported": "귀하의 브라우저는 video 태그를 지원하지 않습니다.",
+  "splashscreenMid": {
+    "ariaLabel": "중간 스플래시 화면",
+    "logoOneAlt": "로고 원"
   }
 }

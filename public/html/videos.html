@@ -295,12 +295,14 @@
               class="fundal-scroll-narration-controls__language"
               data-fundal-scroll-narration-language
               aria-label="Narration language"
+              data-i18n="videoControls.narrationLanguage:aria-label"
             ></select>
             <button
               type="button"
               class="fundal-scroll-narration-controls__toggle"
               data-fundal-scroll-narration-toggle
-              aria-label="Turn narration off"
+              aria-label="Narration"
+              data-i18n="videoControls.narration:aria-label"
               aria-pressed="true"
             >
               🔊
@@ -322,6 +324,7 @@
       <div
         class="childhood-fundal-prep-list"
         aria-label="Visual acuity examination guide"
+        data-i18n="medicalStudentsWorkshop.content.visual_acuity_examination_guide:aria-label"
       ></div>
 
       <div
@@ -1338,12 +1341,14 @@
               class="fundal-scroll-narration-controls__language"
               data-fundal-scroll-narration-language
               aria-label="Narration language"
+              data-i18n="videoControls.narrationLanguage:aria-label"
             ></select>
             <button
               type="button"
               class="fundal-scroll-narration-controls__toggle"
               data-fundal-scroll-narration-toggle
-              aria-label="Turn narration off"
+              aria-label="Narration"
+              data-i18n="videoControls.narration:aria-label"
               aria-pressed="true"
             >
               🔊
@@ -1410,12 +1415,14 @@
               class="fundal-scroll-narration-controls__language"
               data-fundal-scroll-narration-language
               aria-label="Narration language"
+              data-i18n="videoControls.narrationLanguage:aria-label"
             ></select>
             <button
               type="button"
               class="fundal-scroll-narration-controls__toggle"
               data-fundal-scroll-narration-toggle
-              aria-label="Turn narration off"
+              aria-label="Narration"
+              data-i18n="videoControls.narration:aria-label"
               aria-pressed="true"
             >
               🔊
@@ -2119,12 +2126,14 @@
               class="fundal-scroll-narration-controls__language"
               data-fundal-scroll-narration-language
               aria-label="Narration language"
+              data-i18n="videoControls.narrationLanguage:aria-label"
             ></select>
             <button
               type="button"
               class="fundal-scroll-narration-controls__toggle"
               data-fundal-scroll-narration-toggle
-              aria-label="Turn narration off"
+              aria-label="Narration"
+              data-i18n="videoControls.narration:aria-label"
               aria-pressed="true"
             >
               🔊
@@ -2166,12 +2175,14 @@
               class="fundal-scroll-narration-controls__language"
               data-fundal-scroll-narration-language
               aria-label="Narration language"
+              data-i18n="videoControls.narrationLanguage:aria-label"
             ></select>
             <button
               type="button"
               class="fundal-scroll-narration-controls__toggle"
               data-fundal-scroll-narration-toggle
-              aria-label="Turn narration off"
+              aria-label="Narration"
+              data-i18n="videoControls.narration:aria-label"
               aria-pressed="true"
             >
               🔊
@@ -8549,8 +8560,15 @@
         Extended
       </h2>
       <div class="pupils-levels">
-        <section class="pupil-level pupil-level--primary" aria-label="Extended">
-          <div class="pupil-level__cap" data-i18n="eyes.card_label.extended">
+        <section
+          class="pupil-level pupil-level--primary"
+          aria-labelledby="squintExtendedHeading"
+        >
+          <div
+            id="squintExtendedHeading"
+            class="pupil-level__cap"
+            data-i18n="eyes.card_label.extended"
+          >
             Extended
           </div>
           <div id="extendedExaminationFolders" class="extended-folders">
@@ -8884,12 +8902,14 @@
               class="fundal-scroll-narration-controls__language"
               data-fundal-scroll-narration-language
               aria-label="Narration language"
+              data-i18n="videoControls.narrationLanguage:aria-label"
             ></select>
             <button
               type="button"
               class="fundal-scroll-narration-controls__toggle"
               data-fundal-scroll-narration-toggle
-              aria-label="Turn narration off"
+              aria-label="Narration"
+              data-i18n="videoControls.narration:aria-label"
               aria-pressed="true"
             >
               🔊
@@ -9170,6 +9190,7 @@
           class="full-pupil-case-tabs"
           data-pupil-case-nav
           aria-label="Cases"
+          data-i18n="auto.childhoodeyescreeningworkshop.cases:aria-label"
           hidden
         >
           <div class="full-pupil-case-stack" data-pupil-case-list></div>
@@ -9479,13 +9500,7 @@
 
       <!-- Primary log -->
       <div id="cataractQuizChatLogPrimary" class="casechat-log"></div>
-      <div
-        class="casechat-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="cataractQuizDialogTitlePrimary"
-        hidden
-      >
+      <div class="casechat-modal" role="dialog" aria-modal="true" hidden>
         <div class="casechat-modalCard"></div>
       </div>
     </div>
@@ -9544,13 +9559,7 @@
 
       <!-- Primary log -->
       <div id="cataractQuizChatLog" class="casechat-log"></div>
-      <div
-        class="casechat-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="cataractQuizDialogTitle"
-        hidden
-      >
+      <div class="casechat-modal" role="dialog" aria-modal="true" hidden>
         <div class="casechat-modalCard"></div>
       </div>
     </div>
@@ -9609,13 +9618,7 @@
 
       <!-- Primary log -->
       <div id="cataractQuizChatLogAdvanced" class="casechat-log"></div>
-      <div
-        class="casechat-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="cataractQuizDialogTitleAdvanced"
-        hidden
-      >
+      <div class="casechat-modal" role="dialog" aria-modal="true" hidden>
         <div class="casechat-modalCard"></div>
       </div>
     </div>
@@ -9899,12 +9902,14 @@
               class="fundal-scroll-narration-controls__language"
               data-fundal-scroll-narration-language
               aria-label="Narration language"
+              data-i18n="videoControls.narrationLanguage:aria-label"
             ></select>
             <button
               type="button"
               class="fundal-scroll-narration-controls__toggle"
               data-fundal-scroll-narration-toggle
-              aria-label="Turn narration off"
+              aria-label="Narration"
+              data-i18n="videoControls.narration:aria-label"
               aria-pressed="true"
             >
               🔊
@@ -10127,12 +10132,14 @@
               class="fundal-scroll-narration-controls__language"
               data-fundal-scroll-narration-language
               aria-label="Narration language"
+              data-i18n="videoControls.narrationLanguage:aria-label"
             ></select>
             <button
               type="button"
               class="fundal-scroll-narration-controls__toggle"
               data-fundal-scroll-narration-toggle
-              aria-label="Turn narration off"
+              aria-label="Narration"
+              data-i18n="videoControls.narration:aria-label"
               aria-pressed="true"
             >
               🔊

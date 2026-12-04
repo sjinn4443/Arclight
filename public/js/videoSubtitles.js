@@ -289,13 +289,18 @@ function applyAppVideoNarration(video, entry, preferredLang) {
   state.preferredLang = preferredLang;
   state.select.hidden = !Object.keys(entry.audioVariants).length;
   const copy = NARRATION_SELECT_COPY[preferredLang] || NARRATION_SELECT_COPY.en;
-  state.select.setAttribute("aria-label", copy.language);
+  const translate = (key, fallback) =>
+    window.I18N?.t?.(key, fallback) || fallback;
+  state.select.setAttribute(
+    "aria-label",
+    translate("videoControls.narrationLanguage", copy.language),
+  );
   state.select.replaceChildren(
-    new Option(copy.auto, "auto"),
+    new Option(translate("videoControls.use_app_language", copy.auto), "auto"),
     ...Object.entries(entry.audioVariants).map(
       ([lang, variant]) => new Option(variant.label || lang, lang),
     ),
-    new Option(copy.original, "off"),
+    new Option(translate("videoControls.originalAudio", copy.original), "off"),
   );
   if (
     !Array.from(state.select.options).some(
