@@ -22,8 +22,8 @@ test("self-hosted executable assets match pinned npm dependency versions", () =>
 
   const sourceFiles = [
     "public/html/fundal_exam.html",
-    "public/html/reports.html",
-    "public/reports.html",
+    "reports/pages/legacy-reports.html",
+    "reports/pages/reports.html",
     "public/subapp/Allan/index.html",
     "public/subapp/Amsler/index.html",
     "public/subapp/Glaucoma/index.html",

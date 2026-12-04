@@ -69,7 +69,7 @@ describe("runtime security config", () => {
     });
 
     expect(result.errors).toContain(
-      "DASHBOARD_PASSWORD is required and must be at least 24 characters",
+      "DASHBOARD_PASSWORD must be at least 24 characters when configured",
     );
   });
 

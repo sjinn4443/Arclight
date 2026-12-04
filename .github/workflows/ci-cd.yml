@@ -53,7 +53,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v5
         with:
-          node-version: "22.x"
+          node-version: "24.22.3"
           cache: "npm"
 
       - name: Install dependencies
@@ -85,13 +85,19 @@ jobs:
           set -euo pipefail
           docker build --tag arclight-security-check .
           test "$(docker run --rm --entrypoint id arclight-security-check -u)" != "0"
+          test "$(docker run --rm --entrypoint node arclight-security-check --version)" = "$(node --version)"
+          docker run --rm --entrypoint sh arclight-security-check -c '
+            test -f /app/reports/pages/reports.html &&
+            test -f /app/reports/pages/legacy-reports.html &&
+            test ! -e /app/dist/reports.html &&
+            test ! -e /app/dist/html/reports.html
+          '
 
           container_name="arclight-runtime-check"
           trap 'docker rm --force "$container_name" >/dev/null 2>&1 || true' EXIT
           docker run --detach \
             --name "$container_name" \
             --publish 127.0.0.1:8080:8080 \
-            --env DASHBOARD_PASSWORD=ci-runtime-dashboard-password-2026 \
             --env TELEMETRY_TOKEN_SECRET=ci-runtime-telemetry-secret-2026-value \
             arclight-security-check
 

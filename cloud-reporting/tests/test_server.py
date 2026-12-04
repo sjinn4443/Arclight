@@ -1,8 +1,30 @@
 import json
 
 import pytest
+from starlette.testclient import TestClient
 
-from arclight_reporting.server import mcp
+from arclight_reporting.server import app, mcp
+
+
+def test_reporting_http_requires_separate_service_credential(monkeypatch):
+    monkeypatch.delenv("REPORTS_READ_DATABASE_URL", raising=False)
+    monkeypatch.delenv("REPORTS_MCP_TOKEN", raising=False)
+    with TestClient(app) as client:
+        assert client.get("/healthz").status_code == 200
+        assert client.get("/mcp").status_code == 503
+        monkeypatch.setenv("REPORTS_MCP_TOKEN", "test-token-" * 5)
+        assert client.get("/mcp").status_code == 401
+        assert client.get(
+            "/readyz", headers={"X-Arclight-Reporting-Token": "wrong"}
+        ).status_code == 401
+        result = client.get(
+            "/readyz", headers={"X-Arclight-Reporting-Token": "test-token-" * 5}
+        )
+        assert result.json() == {
+            "status": "not_ready",
+            "error_code": "database_not_configured",
+        }
+        assert result.headers["Cache-Control"] == "private, no-store"
 
 
 @pytest.mark.asyncio

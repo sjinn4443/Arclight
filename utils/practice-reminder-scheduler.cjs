@@ -1,4 +1,5 @@
 const { getReminderStore } = require("../storage/reminder-store.cjs");
+const { writesAllowed } = require("../security/emergency-mode.cjs");
 const { resolvePushConfig } = require("./web-push-config.cjs");
 const {
   deliverNotification,
@@ -16,10 +17,12 @@ async function dispatchPracticeReminders({
   now = Date.now(),
   campaign = null,
 }) {
+  if (!writesAllowed()) return 0;
   let sent = 0;
   for (const id of await store.ids({ campaign })) {
+    if (!writesAllowed()) break;
     await store.mutate(id, async (record) => {
-      if (!record?.subscription) return record;
+      if (!writesAllowed() || !record?.subscription) return record;
       if (record.pendingActivationId || !record.welcomeSentAt) {
         const next = await deliverNotification(record, { send, now });
         if (
@@ -58,7 +61,7 @@ function startPracticeReminderScheduler() {
   let running = false;
   let startupLogged = false;
   const tick = async () => {
-    if (running) return;
+    if (running || !writesAllowed()) return;
     running = true;
     try {
       const store = getReminderStore();

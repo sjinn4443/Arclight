@@ -241,7 +241,8 @@ async function init() {
   await pruneExpiredTelemetry(initPool);
 }
 
-async function pruneExpiredTelemetry(pool) {
+async function pruneExpiredTelemetry(pool = writePool || adminPool) {
+  if (!pool) return;
   const telemetryRetentionDays = resolveTelemetryRetentionDays();
   if (telemetryRetentionDays != null) {
     await pool.query(
@@ -410,6 +411,7 @@ module.exports = {
   getIpLocationsForDashboard,
   getUsersForDashboard,
   init,
+  prune: pruneExpiredTelemetry,
   pruneExpiredTelemetry,
   saveIp,
   saveProfile,

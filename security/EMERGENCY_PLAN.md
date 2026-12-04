@@ -5,8 +5,8 @@
 - `off`
   - Normal operation.
 - `readonly`
-  - Blocks `POST /api/app/profile`, `POST /api/app/refresh`, `POST /track`, and `DELETE /api/dev/users/:anonId`.
-  - Keeps public GET routes available.
+  - Blocks writes on all routes and pauses the reminder API, including reads that touch storage.
+  - Keeps ordinary public GET routes and authenticated administrator reads available.
 - `emergency`
   - Returns a server-side `503` maintenance page for public HTML requests.
   - Returns `503` JSON for public app APIs and `/track`.
@@ -22,7 +22,7 @@
 - Use `emergency` when users may be exposed to unsafe or compromised public content.
   - Typical signals: suspected HTML or JS tampering, suspected XSS, suspicious script injection, or any case where public browsing should stop but admin investigation still needs controlled access.
 - Use `lockdown` when the scope is unknown or admin, secrets, or infrastructure may be compromised.
-  - Typical signals: suspected `DASHBOARD_PASSWORD` leakage, DB credential leakage, deploy-token leakage, suspicious admin access, or signs the attacker may still have active control.
+  - Typical signals: suspected administrator credential leakage, DB credential leakage, deploy-token leakage, suspicious admin access, or signs the attacker may still have active control.
 - If unsure, choose the stronger mode.
   - Default escalation path: `readonly` -> `emergency` -> `lockdown`.
 
@@ -32,7 +32,7 @@
 2. Set `EMERGENCY_MODE` to the lowest mode that safely contains the incident.
 3. Restrict `ADMIN_ALLOWED_IPS` to office, VPN, or investigator IPs before using reports/admin routes in production.
 4. Confirm expected behavior on `/`, `/api/app/profile`, `/track`, `/reports.html`, `/api/dev/users`, and `/healthz`.
-5. Immediately rotate `DASHBOARD_PASSWORD`, DB credentials, deploy-platform credentials, and third-party API tokens.
+5. Immediately rotate affected administrator credentials, DB credentials, deploy-platform credentials, and third-party API tokens.
 6. Export platform logs first, then snapshot database evidence such as `app_users`, `ip_logs`, and `reports_audit_log`.
 7. Review suspicious access against `/api/dev/*`, `/track`, `/api/app/profile`, and `/api/app/refresh`.
 
@@ -49,3 +49,8 @@
   - the public app no longer serves the maintenance page
 
 Legacy note: `EMERGENCY_MODE=maintenance` is still accepted and is normalized to `emergency`.
+
+All active emergency modes skip storage initialization and scheduled retention
+cleanup and pause scheduled push delivery. Unrecognized mode values use
+`lockdown`. Requests or deliveries already in progress may finish, so restart
+all application instances when changing the deployment mode during an incident.

@@ -6,7 +6,7 @@ This folder contains report-facing assets and the optional encrypted NDJSON fall
 
 - Runtime telemetry storage is Postgres-backed when a DB URL is configured. In production, missing DB URLs select no-op storage unless `ENABLE_NDJSON_STORAGE=true` is explicitly set.
 - Local/dev/test requests do not persist new telemetry events.
-- The reports UI is served from the static app (`public/reports.html` and `public/html/reports.html`) and is protected by Basic Auth.
+- The server serves the two reports pages from the private `reports/pages/` directory after authentication.
 - The server exposes a small admin API used by the reports UI:
   - `GET /api/dev/users` - returns aggregated telemetry rows from the selected runtime store
   - `GET /api/dev/ip-locations` - returns only masked `ip`, `country`, and `ts`
@@ -26,8 +26,9 @@ These routes are implemented directly in [`server.cjs`](../server.cjs).
 
 ### Reports access
 
-- `DASHBOARD_PASSWORD` - independent password of at least 24 characters, required to access reports pages
-- `ADMIN_ALLOWED_IPS` - exact non-loopback client addresses allowed to reach reports/admin routes
+- `REPORTS_ADMIN_PASSWORDS` - secret JSON mapping of individual administrator IDs to distinct random passwords of at least 24 characters
+- `ADMIN_ALLOWED_IPS` - exact client addresses required for production reports access
+- `DASHBOARD_PASSWORD` - optional local development fallback of at least 24 characters, accepted only over loopback
 
 ### Runtime storage
 
@@ -42,7 +43,7 @@ These routes are implemented directly in [`server.cjs`](../server.cjs).
 
 ### Delete controls
 
-- `REPORTS_ALLOW_LOCAL_DELETE=true` - enables deletes from localhost/local reports
+- `REPORTS_ALLOW_LOCAL_DELETE=true` - enables deletes over loopback in development
 - `REPORTS_ALLOW_DELETE=true` - enables deletes regardless of host
 
 ## Run locally
@@ -60,7 +61,7 @@ npm start
 # open http://localhost:3000/reports.html
 ```
 
-Any username is accepted; the password is `DASHBOARD_PASSWORD`.
+With the development fallback, sign in with a username such as `local` and your `DASHBOARD_PASSWORD`. Audit records use the fixed `local-dashboard` identity.
 
 By default, local reports are read-only. Set `REPORTS_ALLOW_LOCAL_DELETE=true` only when you intentionally need delete access.
 
@@ -69,7 +70,8 @@ By default, local reports are read-only. Set `REPORTS_ALLOW_LOCAL_DELETE=true` o
 - Access to `/reports.html`, `/html/reports.html`, `/api/dev/users`, and `/api/dev/ip-locations` is protected with Basic Auth.
 - Repeated auth failures against the reports API are rate limited.
 - Reports routes use a stricter anti-framing CSP than the main app.
-- Delete actions are audit logged in Postgres when admin storage is configured.
+- Authenticated reports requests emit a structured audit event with the account ID and response status. A successful delete records the target and actor together with the storage change.
+- Storage applies retention at startup and once an hour during normal service operation.
 - Postgres intentionally keeps raw runtime IP, resolved `country_name`, and `ts` only; the reports API masks IPs. The NDJSON fallback masks IPs at rest.
 - Browser GPS is never sent to this server. After explicit disclosure it is sent directly to BigDataCloud for local reverse-geocoded display only.
 - Client identity and location fields are ignored; stored profile IDs are derived from a signed HttpOnly cookie.

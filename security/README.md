@@ -44,7 +44,9 @@ Security policy is split between reusable helpers here and route wiring in `serv
 
 ## Recommended production hardening
 
-- Use distinct randomly generated values for `DASHBOARD_PASSWORD` and `TELEMETRY_TOKEN_SECRET`; never reuse application or encryption secrets.
+- Configure `REPORTS_ADMIN_PASSWORDS` as a secret JSON object mapping a stable lowercase administrator ID to a unique random password of at least 24 characters. Set `ADMIN_ALLOWED_IPS` to the administrators' approved addresses. Without both, production reports access is closed.
+- Treat `DASHBOARD_PASSWORD` as a loopback-only development credential. Production uses the individual administrator credentials. Generate `TELEMETRY_TOKEN_SECRET` separately.
+- Keep the structured `admin_access` logs in an access-controlled log sink. They record the authenticated account ID, route pattern, method and status. Successful deletion details are also recorded by the storage backend.
 - Keep telemetry writes restricted to production plus the configured host allowlist.
 - Keep `TRUST_PROXY` disabled unless the exact trusted hop count is known. The current Railway topology uses `TRUST_PROXY=1`.
 - Keep development bound to loopback; add non-loopback administrator clients explicitly to `ADMIN_ALLOWED_IPS`.

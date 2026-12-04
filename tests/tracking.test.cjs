@@ -498,7 +498,7 @@ describe("server security hardening", () => {
     expect(deleteSpy).toHaveBeenCalledWith(
       "anon-1",
       expect.objectContaining({
-        user: "dev",
+        user: "local-dashboard",
         host: "localhost",
         environment: "development",
       }),
@@ -521,7 +521,7 @@ describe("server security hardening", () => {
   test("blocks write routes in readonly mode and keeps reports delete disabled", async () => {
     const deleteSpy = jest.fn().mockResolvedValue(true);
     const getUsersSpy = jest.fn().mockResolvedValue([{ anon_id: "anon-1" }]);
-    const { app } = await loadServer(
+    const { app, mockStorage } = await loadServer(
       {
         NODE_ENV: "development",
         DASHBOARD_PASSWORD: "test-dashboard-password-12345",
@@ -549,6 +549,11 @@ describe("server security hardening", () => {
       error: "security_maintenance",
       emergencyMode: "readonly",
     });
+    expect((await request(app).get("/api/reminders/config")).status).toBe(503);
+    expect((await request(app).put("/api/reminders/subscription")).status).toBe(
+      503,
+    );
+    expect(mockStorage.init).not.toHaveBeenCalled();
 
     const usersResponse = await request(app)
       .get("/api/dev/users")
@@ -651,30 +656,73 @@ describe("server security hardening", () => {
 
   test("requires an allowlisted IP for admin routes in production", async () => {
     const getUsersSpy = jest.fn().mockResolvedValue([]);
+    const deleteSpy = jest.fn().mockResolvedValue(true);
+    const logger = jest.spyOn(console, "log").mockImplementation(() => {});
+    const adminPassword = "distinct-test-admin-password-12345";
     const { app } = await loadServer(
       {
         NODE_ENV: "production",
         DASHBOARD_PASSWORD: "test-dashboard-password-12345",
+        REPORTS_ADMIN_PASSWORDS: JSON.stringify({
+          "test-admin": adminPassword,
+        }),
+        REPORTS_ALLOW_DELETE: "true",
         ADMIN_ALLOWED_IPS: "203.0.113.10",
         TRUST_PROXY: "1",
       },
       {
         getUsersForDashboard: getUsersSpy,
+        deleteUserForDashboard: deleteSpy,
       },
     );
 
     const blockedResponse = await request(app)
       .get("/api/dev/users")
-      .set("Authorization", authHeader("test-dashboard-password-12345"))
+      .set("Authorization", authHeader(adminPassword, "test-admin"))
       .set("X-Forwarded-For", "198.51.100.25");
     expect(blockedResponse.status).toBe(403);
 
+    const sharedPasswordResponse = await request(app)
+      .get("/api/dev/users")
+      .set(
+        "Authorization",
+        authHeader("test-dashboard-password-12345", "test-admin"),
+      )
+      .set("X-Forwarded-For", "203.0.113.10");
+    expect(sharedPasswordResponse.status).toBe(401);
+
     const allowedResponse = await request(app)
       .get("/api/dev/users")
-      .set("Authorization", authHeader("test-dashboard-password-12345"))
+      .set("Authorization", authHeader(adminPassword, "test-admin"))
       .set("X-Forwarded-For", "203.0.113.10");
     expect(allowedResponse.status).toBe(200);
     expect(getUsersSpy).toHaveBeenCalledTimes(1);
+
+    const deletion = await request(app)
+      .delete("/api/dev/users/test-target")
+      .set("Authorization", authHeader(adminPassword, "test-admin"))
+      .set("X-Forwarded-For", "203.0.113.10");
+    expect(deletion.status).toBe(204);
+    expect(deleteSpy).toHaveBeenCalledWith(
+      "test-target",
+      expect.objectContaining({ user: "test-admin" }),
+    );
+    expect(parseStructuredLogs(logger)).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          event: "admin_access",
+          actor: "test-admin",
+          path: "/api/dev/users",
+          status: 200,
+        }),
+        expect.objectContaining({
+          event: "admin_access",
+          actor: "test-admin",
+          path: "/api/dev/users/:anonId",
+          status: 204,
+        }),
+      ]),
+    );
   });
 
   test("blocks all admin access in production when no admin IP allowlist is configured", async () => {

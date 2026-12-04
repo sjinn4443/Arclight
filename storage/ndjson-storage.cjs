@@ -35,6 +35,20 @@ function writeLine(obj) {
   }
 }
 
+function replaceTelemetryLines(lines) {
+  const temporary = `${file}.${crypto.randomUUID()}.tmp`;
+  try {
+    fs.writeFileSync(temporary, lines.length ? `${lines.join("\n")}\n` : "", {
+      encoding: "utf8",
+      mode: 0o600,
+      flag: "wx",
+    });
+    fs.renameSync(temporary, file);
+  } finally {
+    fs.rmSync(temporary, { force: true });
+  }
+}
+
 function telemetrySecret() {
   const secret = String(process.env.TELEMETRY_TOKEN_SECRET || "").trim();
   if (secret.length < 32) {
@@ -172,13 +186,7 @@ function scrubTelemetryFile() {
 
   if (!changed) return { kept: sanitized.length, removed: 0 };
 
-  const tempFile = `${file}.${process.pid}.tmp`;
-  fs.writeFileSync(
-    tempFile,
-    sanitized.length ? `${sanitized.join("\n")}\n` : "",
-    "utf8",
-  );
-  fs.renameSync(tempFile, file);
+  replaceTelemetryLines(sanitized);
   return { kept: sanitized.length, removed: lines.length - sanitized.length };
 }
 
@@ -229,9 +237,7 @@ async function scrubTelemetryFileAsync({ concurrency = 16 } = {}) {
   const kept = sanitized.filter(Boolean);
   if (!changed) return { kept: kept.length, removed: 0 };
 
-  const tempFile = `${file}.${process.pid}.tmp`;
-  fs.writeFileSync(tempFile, kept.length ? `${kept.join("\n")}\n` : "", "utf8");
-  fs.renameSync(tempFile, file);
+  replaceTelemetryLines(kept);
   return { kept: kept.length, removed: lines.length - kept.length };
 }
 
@@ -298,9 +304,7 @@ function pruneTelemetryFile(now = new Date()) {
     kept.push(line);
   }
 
-  if (changed) {
-    fs.writeFileSync(file, kept.length ? `${kept.join("\n")}\n` : "", "utf8");
-  }
+  if (changed) replaceTelemetryLines(kept);
 }
 
 async function getUsersForDashboard() {
@@ -401,8 +405,7 @@ async function deleteUserForDashboard(anonId, actor = {}) {
   }
   if (!deleted) return false;
 
-  fs.writeFileSync(file, kept.length ? `${kept.join("\n")}\n` : "", "utf8");
-  writeLine({
+  const auditEntry = {
     type: "audit",
     ts: new Date().toISOString(),
     action: "delete_user",
@@ -410,7 +413,9 @@ async function deleteUserForDashboard(anonId, actor = {}) {
     actor_user: actor.user || null,
     actor_host: actor.host || null,
     environment: actor.environment || null,
-  });
+  };
+  kept.push(encrypt(JSON.stringify(auditEntry)));
+  replaceTelemetryLines(kept);
   return true;
 }
 
@@ -420,6 +425,7 @@ module.exports = {
   getIpLocationsForDashboard,
   getUsersForDashboard,
   init,
+  prune: pruneTelemetryFile,
   pruneTelemetryFile,
   saveIp,
   saveProfile,

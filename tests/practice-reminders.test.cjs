@@ -45,6 +45,23 @@ const base = () => ({
 });
 
 describe("Practice reminder delivery", () => {
+  test.each(["readonly", "emergency", "lockdown", "unknown"])(
+    "does not open reminder storage while mode is %s",
+    async (mode) => {
+      const savedMode = process.env.EMERGENCY_MODE;
+      process.env.EMERGENCY_MODE = mode;
+      try {
+        const store = { ids: jest.fn() };
+        const send = jest.fn();
+        expect(await dispatchPracticeReminders({ store, send })).toBe(0);
+        expect(store.ids).not.toHaveBeenCalled();
+        expect(send).not.toHaveBeenCalled();
+      } finally {
+        if (savedMode === undefined) delete process.env.EMERGENCY_MODE;
+        else process.env.EMERGENCY_MODE = savedMode;
+      }
+    },
+  );
   test("only the latest reached milestone is sent, then pauses at day 30", async () => {
     const store = createMemoryReminderStore();
     const send = jest.fn(async () => {});

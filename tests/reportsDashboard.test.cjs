@@ -8,17 +8,17 @@ const path = require("node:path");
 const ROOT = path.resolve(__dirname, "..");
 
 describe("reports dashboard assets", () => {
-  test.each(["public/reports.html", "public/html/reports.html"])(
-    "%s exposes the map and real profile metric charts",
-    (relativePath) => {
-      const html = fs.readFileSync(path.join(ROOT, relativePath), "utf8");
+  test.each([
+    "reports/pages/reports.html",
+    "reports/pages/legacy-reports.html",
+  ])("%s exposes the map and real profile metric charts", (relativePath) => {
+    const html = fs.readFileSync(path.join(ROOT, relativePath), "utf8");
 
-      expect(html).toContain('id="worldMap"');
-      expect(html).toContain('id="statsAims"');
-      expect(html).toContain('id="statsInterest"');
-      expect(html).toContain('id="statsExperience"');
-    },
-  );
+    expect(html).toContain('id="worldMap"');
+    expect(html).toContain('id="statsAims"');
+    expect(html).toContain('id="statsInterest"');
+    expect(html).toContain('id="statsExperience"');
+  });
 
   test("dashboard loads protected IP locations and does not inject demo users", () => {
     const script = fs.readFileSync(

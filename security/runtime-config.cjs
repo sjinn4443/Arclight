@@ -1,4 +1,5 @@
 const { URL } = require("url");
+const { readAdminPasswords } = require("./report-admin-auth.cjs");
 
 const LOCAL_DB_HOSTS = new Set(["localhost", "127.0.0.1", "::1"]);
 const SECRET_KEYS = [
@@ -119,9 +120,12 @@ function validateRuntimeConfig(env = process.env) {
   }
 
   const dashboardPassword = String(env.DASHBOARD_PASSWORD || "").trim();
-  if (dashboardPassword.length < MIN_DASHBOARD_PASSWORD_LENGTH) {
+  if (
+    dashboardPassword &&
+    dashboardPassword.length < MIN_DASHBOARD_PASSWORD_LENGTH
+  ) {
     errors.push(
-      `DASHBOARD_PASSWORD is required and must be at least ${MIN_DASHBOARD_PASSWORD_LENGTH} characters`,
+      `DASHBOARD_PASSWORD must be at least ${MIN_DASHBOARD_PASSWORD_LENGTH} characters when configured`,
     );
   }
 
@@ -169,11 +173,25 @@ function validateRuntimeConfig(env = process.env) {
     errors.push("ENABLE_NDJSON_STORAGE=true requires ENCRYPTION_SECRET");
   }
 
-  if (
-    splitCsv(env.ADMIN_ALLOWED_IPS).length &&
-    !hasValue(env, "DASHBOARD_PASSWORD")
-  ) {
-    errors.push("ADMIN_ALLOWED_IPS requires DASHBOARD_PASSWORD");
+  try {
+    const admins = readAdminPasswords(env);
+    for (const password of admins.values()) {
+      if (
+        isPlaceholderSecret(password) ||
+        configuredSecrets.some(([, secret]) => secret === password)
+      ) {
+        errors.push(
+          "Reports administrator passwords must be unique strong secrets",
+        );
+        break;
+      }
+    }
+    if (production && (!admins.size || !splitCsv(env.ADMIN_ALLOWED_IPS).length))
+      warnings.push(
+        "production reports access requires REPORTS_ADMIN_PASSWORDS and ADMIN_ALLOWED_IPS",
+      );
+  } catch (error) {
+    errors.push(error.message);
   }
 
   if (production && env.DB_SSL === "disable") {

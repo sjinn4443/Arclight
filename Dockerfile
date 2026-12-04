@@ -1,7 +1,8 @@
 # Multi-stage Dockerfile for reliable Railway builds
 
 # ---------- Build stage ----------
-FROM node:20-alpine AS build
+ARG NODE_VERSION=24.22.3
+FROM node:${NODE_VERSION}-alpine AS build
 
 WORKDIR /app
 
@@ -25,7 +26,7 @@ RUN npm run build
 RUN echo "[version-debug] dist/version.json" && cat dist/version.json || true
 
 # ---------- Runtime stage ----------
-FROM node:20-alpine AS runtime
+FROM node:${NODE_VERSION}-alpine AS runtime
 
 # Keep npm cache out of node_modules to prevent EBUSY on cleanups
 ENV npm_config_cache=/tmp/.npm

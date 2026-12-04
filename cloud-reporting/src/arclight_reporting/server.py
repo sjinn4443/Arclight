@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from contextlib import asynccontextmanager
 from typing import Any
 
 import anyio
@@ -11,10 +12,12 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse
 
 from . import __version__
+from .auth import ReportingAuthentication
 from .config import Settings
 from .database import DatabaseClient, ReportingDatabaseError
 from .railway_api import RailwayStatusClient
 from .reporting import (
+    cleanup_expired_reports,
     find_report,
     generate_error_report,
     generate_report,
@@ -175,7 +178,9 @@ async def generate_postgres_docx() -> CallToolResult:
 )
 def postgres_report_resource(report_id: str) -> bytes:
     settings = Settings.from_env()
-    path = find_report(settings.report_output_dir, report_id)
+    path = find_report(
+        settings.report_output_dir, report_id, settings.report_retention_hours
+    )
     if path is None:
         raise FileNotFoundError("report_not_found")
     return path.read_bytes()
@@ -217,3 +222,28 @@ app = mcp.streamable_http_app(
         allowed_origins=[],
     ),
 )
+app.add_middleware(ReportingAuthentication)
+_mcp_lifespan = app.router.lifespan_context
+
+
+async def _prune_reports_periodically() -> None:
+    while True:
+        await anyio.to_thread.run_sync(
+            cleanup_expired_reports,
+            _settings.report_output_dir,
+            _settings.report_retention_hours,
+        )
+        await anyio.sleep(3600)
+
+
+@asynccontextmanager
+async def _lifespan(application):
+    async with _mcp_lifespan(application), anyio.create_task_group() as tasks:
+        tasks.start_soon(_prune_reports_periodically)
+        try:
+            yield
+        finally:
+            tasks.cancel_scope.cancel()
+
+
+app.router.lifespan_context = _lifespan

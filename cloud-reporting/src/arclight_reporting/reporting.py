@@ -515,7 +515,7 @@ def _render_and_inspect(docx_path: Path, soffice_binary: str) -> int:
         shutil.rmtree(staging, ignore_errors=True)
 
 
-def _cleanup_expired_reports(output_dir: Path, retention_hours: int) -> None:
+def cleanup_expired_reports(output_dir: Path, retention_hours: int) -> None:
     cutoff = datetime.now(UTC) - timedelta(hours=retention_hours)
     for path in output_dir.glob("Arclight_Postgres_Report_*.docx"):
         try:
@@ -552,7 +552,7 @@ def _finalise_document(
         os.chmod(final_path, 0o600)
     finally:
         shutil.rmtree(staging, ignore_errors=True)
-    _cleanup_expired_reports(output_dir, retention_hours)
+    cleanup_expired_reports(output_dir, retention_hours)
     digest = hashlib.sha256(final_path.read_bytes()).hexdigest()
     return ReportArtifact(
         report_id=report_id,
@@ -577,7 +577,7 @@ def generate_report(
 ) -> ReportArtifact:
     timezone = ZoneInfo(timezone_name)
     report_date = snapshot.as_of.astimezone(timezone).strftime("%Y-%m-%d")
-    _cleanup_expired_reports(output_dir, retention_hours)
+    cleanup_expired_reports(output_dir, retention_hours)
     document = build_report_document(
         snapshot,
         timezone_name=timezone_name,
@@ -614,7 +614,7 @@ def generate_error_report(
         "included in this report."
     )
     document.add_paragraph(f"Error code: {safe_text(error_code, limit=80)}")
-    _cleanup_expired_reports(output_dir, retention_hours)
+    cleanup_expired_reports(output_dir, retention_hours)
     return _finalise_document(
         document,
         output_dir=output_dir,
@@ -626,7 +626,7 @@ def generate_error_report(
     )
 
 
-def find_report(output_dir: Path, report_id: str) -> Path | None:
+def find_report(output_dir: Path, report_id: str, retention_hours: int) -> Path | None:
     try:
         canonical = str(uuid.UUID(report_id))
     except ValueError:
@@ -639,4 +639,10 @@ def find_report(output_dir: Path, report_id: str) -> Path | None:
         path.relative_to(output_dir.resolve())
     except ValueError:
         return None
-    return path if path.is_file() else None
+    try:
+        cutoff = datetime.now(UTC) - timedelta(hours=retention_hours)
+        if path.is_file() and datetime.fromtimestamp(path.stat().st_mtime, UTC) >= cutoff:
+            return path
+    except OSError:
+        pass
+    return None

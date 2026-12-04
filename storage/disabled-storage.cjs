@@ -24,6 +24,7 @@ async function deleteUserForDashboard() {
 
 module.exports = {
   init,
+  prune: async () => {},
   saveProfile,
   bumpRefresh,
   saveIp,

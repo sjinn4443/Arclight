@@ -1,4 +1,6 @@
-from datetime import UTC, datetime
+import os
+import uuid
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -14,6 +16,7 @@ from arclight_reporting.database import (
 from arclight_reporting.reporting import (
     _scrub_docx_metadata,
     build_report_document,
+    cleanup_expired_reports,
     find_report,
     generate_report,
 )
@@ -91,7 +94,19 @@ def test_failed_validation_omits_linked_personal_rows(tmp_path: Path):
 
 
 def test_find_report_rejects_bad_identifier(tmp_path: Path):
-    assert find_report(tmp_path, "../../secret") is None
+    assert find_report(tmp_path, "../../secret", 168) is None
+
+
+def test_expired_report_is_inaccessible_before_cleanup(tmp_path: Path):
+    report_id = str(uuid.uuid4())
+    report = tmp_path / f"Arclight_Postgres_Report_test_{report_id}.docx"
+    report.write_bytes(b"test report")
+    assert find_report(tmp_path, report_id, 168) == report
+    expired_at = (datetime.now(UTC) - timedelta(days=8)).timestamp()
+    os.utime(report, (expired_at, expired_at))
+    assert find_report(tmp_path, report_id, 168) is None
+    cleanup_expired_reports(tmp_path, 168)
+    assert not report.exists()
 
 
 @pytest.mark.skipif(
@@ -111,6 +126,6 @@ def test_full_report_is_rendered_and_every_page_checked(tmp_path: Path, monkeypa
     assert artifact.path.is_file()
     assert artifact.page_count >= 3
     assert artifact.path.stat().st_mode & 0o777 == 0o600
-    assert find_report(tmp_path, artifact.report_id) == artifact.path
+    assert find_report(tmp_path, artifact.report_id, 168) == artifact.path
     assert not list(tmp_path.glob("*.pdf"))
     assert not list(tmp_path.glob("*.png"))

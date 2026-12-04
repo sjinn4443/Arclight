@@ -50,6 +50,33 @@ afterEach(() => {
 });
 
 describe("NDJSON telemetry minimization", () => {
+  test("commits deletion and its audit record together", async () => {
+    const { decrypt, storage } = loadStorage();
+    const profileId = `session_${"d".repeat(43)}`;
+    await storage.saveProfile({
+      profile_id: profileId,
+      name: "Example learner",
+    });
+    const actor = { user: "test-admin", environment: "test" };
+    const renaming = jest.spyOn(fs, "renameSync").mockImplementationOnce(() => {
+      throw new Error("simulated write failure");
+    });
+    await expect(
+      storage.deleteUserForDashboard(profileId, actor),
+    ).rejects.toThrow("simulated write failure");
+    renaming.mockRestore();
+    expect(readRows(decrypt)).toEqual([
+      expect.objectContaining({ type: "profile", profile_id: profileId }),
+    ]);
+    expect(await storage.deleteUserForDashboard(profileId, actor)).toBe(true);
+    expect(readRows(decrypt)).toEqual([
+      expect.objectContaining({
+        type: "audit",
+        target_anon_id: profileId,
+        actor_user: "test-admin",
+      }),
+    ]);
+  });
   test("stores server-derived profiles and country-only masked IP records", async () => {
     const { decrypt, storage } = loadStorage();
     const profileId = `session_${"a".repeat(43)}`;

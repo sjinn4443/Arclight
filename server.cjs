@@ -21,6 +21,16 @@ const fs = require("fs");
 const crypto = require("crypto");
 const { execSync } = require("child_process");
 const { isSubappDevelopmentAsset } = require("./utils/subapp-assets.cjs");
+const {
+  createAdminAuthenticator,
+} = require("./security/report-admin-auth.cjs");
+const {
+  EMERGENCY_MODE_OFF,
+  EMERGENCY_MODE_READONLY,
+  EMERGENCY_MODE_LOCKDOWN,
+  getEmergencyMode,
+  writesAllowed,
+} = require("./security/emergency-mode.cjs");
 const { applyMainAppCsp, applyReportsCsp } = require("./security/csp.cjs");
 const {
   appVersionRateLimiter,
@@ -316,29 +326,8 @@ function isEnabled(value) {
   );
 }
 
-const EMERGENCY_MODE_OFF = "off";
-const EMERGENCY_MODE_READONLY = "readonly";
-const EMERGENCY_MODE_EMERGENCY = "emergency";
-const EMERGENCY_MODE_MAINTENANCE_ALIAS = "maintenance";
-const EMERGENCY_MODE_LOCKDOWN = "lockdown";
-const VALID_EMERGENCY_MODES = new Set([
-  EMERGENCY_MODE_OFF,
-  EMERGENCY_MODE_READONLY,
-  EMERGENCY_MODE_EMERGENCY,
-  EMERGENCY_MODE_MAINTENANCE_ALIAS,
-  EMERGENCY_MODE_LOCKDOWN,
-]);
 const DEFAULT_EMERGENCY_MESSAGE =
   "We\u2019re currently performing maintenance. Some features may be unavailable.";
-
-function getEmergencyMode() {
-  const raw = String(process.env.EMERGENCY_MODE || "")
-    .trim()
-    .toLowerCase();
-  if (!VALID_EMERGENCY_MODES.has(raw)) return EMERGENCY_MODE_OFF;
-  if (raw === EMERGENCY_MODE_MAINTENANCE_ALIAS) return EMERGENCY_MODE_EMERGENCY;
-  return raw;
-}
 
 function getEmergencyMessage(mode = getEmergencyMode()) {
   const trimmed = String(process.env.EMERGENCY_MESSAGE || "").trim();
@@ -381,18 +370,10 @@ function getAdminAllowedIps() {
 }
 
 function isAdminRoute(req) {
-  return (
-    req.path === "/reports.html" ||
-    req.path === "/html/reports.html" ||
-    req.path.startsWith("/api/dev")
-  );
-}
-
-function isPublicApiOrTrackRoute(req) {
-  return (
-    req.path === "/track" ||
-    (req.path.startsWith("/api/") && !req.path.startsWith("/api/dev"))
-  );
+  return [
+    /^\/(?:html\/)?reports\.html\/?$/i,
+    /^\/api\/dev\/(?:users|ip-locations)\/?$/i,
+  ].some((route) => route.test(req.path));
 }
 
 function isEmergencyWriteRoute(req) {
@@ -401,7 +382,9 @@ function isEmergencyWriteRoute(req) {
       (req.path === "/api/app/profile" ||
         req.path === "/api/app/refresh" ||
         req.path === "/track")) ||
-    (req.method === "DELETE" && req.path.startsWith("/api/dev/users/"))
+    (req.method === "DELETE" && req.path.startsWith("/api/dev/users/")) ||
+    !["GET", "HEAD", "OPTIONS"].includes(req.method) ||
+    /^\/api\/reminders(?:\/|$)/i.test(req.path)
   );
 }
 
@@ -608,7 +591,7 @@ function sendEmergencyText(req, res, mode = getEmergencyMode()) {
 
 function isAdminIpAllowed(req) {
   const clientIp = getClientIp(req);
-  if (isLoopbackClientIp(clientIp)) return true;
+  if (!prod && isLoopbackClientIp(clientIp)) return true;
   const allowedIps = getAdminAllowedIps();
   return allowedIps.includes(clientIp);
 }
@@ -621,7 +604,12 @@ function requireAdminIp(req, res, next) {
 
 function emergencyGate(req, res, next) {
   const mode = getEmergencyMode();
-  if (mode === EMERGENCY_MODE_OFF || req.path === "/healthz") return next();
+  const isRead = req.method === "GET" || req.method === "HEAD";
+  if (
+    mode === EMERGENCY_MODE_OFF ||
+    (isRead && /^\/healthz\/?$/i.test(req.path))
+  )
+    return next();
 
   logStructuredEvent("emergency_mode_active", req);
 
@@ -636,9 +624,9 @@ function emergencyGate(req, res, next) {
     return next();
   }
 
-  if (isAdminRoute(req)) return next();
+  if (isRead && isAdminRoute(req)) return next();
 
-  if (isPublicApiOrTrackRoute(req)) {
+  if (/^\/(?:api(?:\/|$)|track\/?$)/i.test(req.path)) {
     logStructuredEvent("emergency_block", req, {
       reason: `${mode}_api_block`,
       responseType: "json",
@@ -662,10 +650,10 @@ function emergencyGate(req, res, next) {
 }
 
 function canDeleteReports(req) {
-  if (getEmergencyMode() !== EMERGENCY_MODE_OFF) return false;
+  if (!writesAllowed()) return false;
   if (isEnabled(process.env.REPORTS_ALLOW_DELETE)) return true;
 
-  if (isLoopbackClientIp(getClientIp(req))) {
+  if (!prod && isLoopbackClientIp(getClientIp(req))) {
     return isEnabled(process.env.REPORTS_ALLOW_LOCAL_DELETE);
   }
 
@@ -774,6 +762,7 @@ async function initStorageWithRetry() {
   let lastError = null;
 
   for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    if (!writesAllowed()) return;
     try {
       await storage.init();
       console.log(`[storage] init ok (attempt ${attempt})`);
@@ -904,6 +893,7 @@ app.get("/api/location/ip", locationLookupRateLimiter, async (req, res) => {
 
 const devDashboardAuthAttempts = new Map();
 const MAX_TRACKED_ADMIN_AUTH_IPS = 10000;
+const authenticateAdmin = createAdminAuthenticator();
 
 function pruneAdminAuthAttempts(now, windowMs) {
   if (devDashboardAuthAttempts.size < MAX_TRACKED_ADMIN_AUTH_IPS) return;
@@ -919,27 +909,8 @@ function pruneAdminAuthAttempts(now, windowMs) {
   }
 }
 
-function safeSecretEquals(input, expected) {
-  const left = Buffer.from(String(input || ""));
-  const right = Buffer.from(String(expected || ""));
-  if (!left.length || !right.length || left.length !== right.length) {
-    return false;
-  }
-  return crypto.timingSafeEqual(left, right);
-}
-
 function basicAuth(req, res, next) {
   const header = req.headers.authorization || "";
-  const token = header.startsWith("Basic ") ? header.slice(6) : "";
-  let user = "";
-  let pass = "";
-
-  try {
-    [user, pass] = Buffer.from(token, "base64").toString("utf8").split(":");
-  } catch {
-    user = "";
-    pass = "";
-  }
 
   try {
     const ip = getClientIp(req);
@@ -964,15 +935,24 @@ function basicAuth(req, res, next) {
     logServerError("[dev] rate limiter error", error);
   }
 
-  if (safeSecretEquals(pass, process.env.DASHBOARD_PASSWORD)) {
-    const ip = getClientIp(req);
+  const ip = getClientIp(req);
+  const actor = authenticateAdmin(header, isLoopbackClientIp(ip));
+  if (actor) {
     devDashboardAuthAttempts.delete(ip);
-    req.auth = { user: user || "dashboard" };
+    req.auth = { user: actor };
+    const route = req.route.path;
+    res.once("finish", () => {
+      logStructuredEvent("admin_access", req, {
+        path: route,
+        actor,
+        status: res.statusCode,
+      });
+    });
     return next();
   }
 
   logStructuredEvent("admin_auth_failed", req, {
-    reason: pass ? "invalid_password" : "missing_credentials",
+    reason: header ? "invalid_password" : "missing_credentials",
   });
   res.set("WWW-Authenticate", 'Basic realm="Arclight Dev Dashboard"');
   return res.status(401).send("Authentication required.");
@@ -982,7 +962,11 @@ const adminAccess = [requireAdminIp, basicAuth];
 
 app.get("/reports.html", adminAccess, (req, res) => {
   res.set("Cache-Control", "no-store");
-  return sendHtmlFileWithNonce(req, res, path.join(staticRoot, "reports.html"));
+  return sendHtmlFileWithNonce(
+    req,
+    res,
+    path.join(__dirname, "reports", "pages", "reports.html"),
+  );
 });
 
 app.get("/html/reports.html", adminAccess, (req, res) => {
@@ -990,7 +974,7 @@ app.get("/html/reports.html", adminAccess, (req, res) => {
   return sendHtmlFileWithNonce(
     req,
     res,
-    path.join(staticRoot, "html", "reports.html"),
+    path.join(__dirname, "reports", "pages", "legacy-reports.html"),
   );
 });
 
@@ -1027,7 +1011,7 @@ app.delete("/api/dev/users/:anonId", adminAccess, async (req, res) => {
     if (!anonId) return res.status(400).json({ error: "Missing anon_id" });
 
     const deleted = await storage.deleteUserForDashboard(anonId, {
-      user: req.auth?.user || "dashboard",
+      user: req.auth.user,
       ip: getClientIp(req),
       host: getRequestHost(req),
       environment: process.env.NODE_ENV || "development",
@@ -1109,11 +1093,28 @@ app.use((req, res) => {
 
 let server;
 let stopReminders = () => {};
+let telemetryCleanup;
 if (require.main === module) {
   server = app.listen(PORT, HOST, () => {
     console.log(`Arclight app listening on http://${HOST}:${PORT}`);
     stopReminders =
       require("./utils/practice-reminder-scheduler.cjs").startPracticeReminderScheduler();
+    let pruning = false;
+    telemetryCleanup = setInterval(
+      async () => {
+        if (pruning || !writesAllowed()) return;
+        pruning = true;
+        try {
+          await storage.prune();
+        } catch (error) {
+          logServerError("[storage] scheduled retention cleanup failed", error);
+        } finally {
+          pruning = false;
+        }
+      },
+      60 * 60 * 1000,
+    );
+    telemetryCleanup.unref();
   });
 }
 
@@ -1121,6 +1122,7 @@ module.exports = {
   app,
   closeServer: () => {
     stopReminders();
+    clearInterval(telemetryCleanup);
     return server?.close();
   },
 };

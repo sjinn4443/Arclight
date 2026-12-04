@@ -611,7 +611,8 @@ Arclight runs in multiple modes (dev/test/prod). A local `.env` is optional for 
 
 ### Reports / admin access
 
-- `DASHBOARD_PASSWORD`: independent Basic Auth password of at least 24 characters for `/reports.html` and `/html/reports.html`.
+- `REPORTS_ADMIN_PASSWORDS`: secret JSON mapping of administrator IDs to distinct random passwords of at least 24 characters for the reports pages and APIs.
+- `DASHBOARD_PASSWORD`: optional loopback-only development password for reports.
 - `ADMIN_ALLOWED_IPS`: comma-separated exact client IPs allowed to reach reports/admin routes from non-loopback clients in every environment.
 - `REPORTS_ALLOW_LOCAL_DELETE`: enables report-row deletion only for local development.
 - `REPORTS_ALLOW_DELETE`: enables report-row deletion in deployed environments. Use only with intentional admin access controls.
@@ -868,7 +869,7 @@ A multi-stage `Dockerfile` is included for reliable Railway builds:
 Runtime expectations:
 
 - Railway sets `PORT` at runtime (Dockerfile defaults to `8080`)
-- set independent strong `DASHBOARD_PASSWORD` and `TELEMETRY_TOKEN_SECRET` values
+- set a dedicated strong `TELEMETRY_TOKEN_SECRET` and individual `REPORTS_ADMIN_PASSWORDS` for production reports
 - set `ADMIN_ALLOWED_IPS` if you intend to access reports/admin routes in production
 - set `DATABASE_URL` to use Postgres storage; production does not use NDJSON fallback unless `ENABLE_NDJSON_STORAGE=true`
 - set `TRUST_PROXY=1` for the current one-proxy Railway topology
@@ -876,7 +877,7 @@ Runtime expectations:
 
 ## Emergency controls
 
-- `readonly`: blocks `POST /api/app/profile`, `POST /api/app/refresh`, `POST /track`, and reports delete while keeping normal public GET routes available.
+- `readonly`: blocks writes, pauses the reminder API, and keeps ordinary public GET routes and authenticated reports reads available.
 - `emergency`: returns a server-side `503` maintenance page for public HTML requests and `503` JSON for app APIs.
 - `lockdown`: blocks all public traffic except `/healthz`, while reports/admin routes remain available only from allowlisted IPs plus valid Basic Auth.
 - `GET /healthz` always returns `{ ok: true, emergencyMode }` and can be used by uptime checks during an incident.
