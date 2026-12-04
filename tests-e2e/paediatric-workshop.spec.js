@@ -654,8 +654,15 @@ test("single fundal and direct tests open the requested shared quizzes and retur
   await expect(home.locator('[data-section="fundal"]')).toBeVisible();
   const direct = await openEntry(page, home, "paediatricDirectTest");
   await expect(direct).toHaveAttribute("id", "diabeticCaseQuizPage");
-  await direct
-    .locator("#diabeticCaseQuizIntroModal .casechat-confirm__btn")
+  const diabeticGuide = direct.locator("#diabeticCaseQuizIntroModal");
+  await diabeticGuide
+    .getByRole("button", { name: "Next", exact: true })
+    .click();
+  await diabeticGuide
+    .getByRole("button", { name: "Next", exact: true })
+    .click();
+  await diabeticGuide
+    .getByRole("button", { name: "Start", exact: true })
     .click();
   await expect(direct.locator("#diabeticCaseQuizSubmit")).toHaveCSS(
     "background-color",

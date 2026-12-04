@@ -411,15 +411,18 @@ function injectInteractiveSubappChrome(iframe) {
 
       .arclight-embedded-actions [data-arclight-embedded-menu-button="true"] {
         appearance: none !important;
-        border: 0 !important;
-        background: transparent !important;
-        color: var(--arclight-embedded-control-color, currentColor) !important;
         font-size: 0 !important;
         line-height: 0 !important;
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
         overflow: hidden !important;
+      }
+
+      .arclight-embedded-actions [data-arclight-embedded-menu-button="true"]:not([data-embedded-icon-surface]) {
+        border: 0 !important;
+        background: transparent !important;
+        color: var(--arclight-embedded-control-color, currentColor) !important;
       }
 
       .arclight-embedded-actions [data-arclight-embedded-menu-button="true"] > :not(.arclight-embedded-menu-icon) {
@@ -665,9 +668,9 @@ function injectInteractiveSubappChrome(iframe) {
     margin: "0",
     transform: "none",
     appearance: "none",
-    border: "0",
-    background: "transparent",
-    color: controlColor,
+    ...(burgerIcon?.hasAttribute("data-embedded-icon-surface")
+      ? {}
+      : { border: "0", background: "transparent", color: controlColor }),
     "font-size": "0",
     "line-height": "0",
     overflow: "hidden",
@@ -1404,6 +1407,27 @@ export function syncRouteHash(routeName, options = {}) {
  * @param {string} routeName - The name of the route to load (key in ROUTES object).
  * @param {Object} [options={}] - Options for page loading, e.g., `{ replace: true }` for history replacement.
  */
+export function returnToInteractiveLearning() {
+  const subPageId = "interactiveLearningPage";
+  if (currentRoute === "videos") {
+    const wasGoingBack = isApplyingBackNavigation;
+    isApplyingBackNavigation = true;
+    try {
+      if (showSubPageIfPresent(subPageId)) {
+        syncRouteHash("videos", { replace: true, subPageId });
+        return;
+      }
+    } finally {
+      isApplyingBackNavigation = wasGoingBack;
+    }
+  }
+  return loadPage("videos", {
+    replace: true,
+    recordHistory: false,
+    subPageId,
+  });
+}
+
 export async function loadPage(routeName, options = {}) {
   const replace = options?.replace === true;
   const force = options?.force === true;

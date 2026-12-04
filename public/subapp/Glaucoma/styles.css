@@ -29,3 +29,118 @@
   top: 4px;
   right: 8px;
 }
+
+.top-content {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  min-width: 0;
+  padding: 10px;
+}
+
+.top-content .iop-control-group {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid #dae4ef;
+  border-radius: 12px;
+  background: #f5f8fc;
+  transform: none;
+}
+
+.top-content .palpation-options,
+.top-content .iop-options {
+  display: grid;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.top-content .palpation-options {
+  grid-template-columns: 38px minmax(0, 1fr);
+}
+
+.top-content .iop-options {
+  grid-template-columns: 38px repeat(4, minmax(0, 1fr));
+}
+
+.top-content :is(.palpation-options, .iop-options) > label {
+  margin: 0;
+  text-align: start;
+  font-size: 12px;
+}
+
+.top-content .palpation-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0;
+}
+
+.top-content .palpation-button,
+.top-content .iop-radio label {
+  min-height: 36px;
+  font-size: clamp(10px, 3vw, 13px);
+}
+
+.top-content .iop-radio label {
+  justify-content: center;
+  gap: 2px;
+  padding: 2px;
+  white-space: nowrap;
+}
+
+.top-content .iop-radio input {
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+}
+
+.optic-disc-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 8px 10px;
+  border-top: 1px solid #dfe7f0;
+}
+
+.optic-disc-heading {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #1c2d43;
+  font-size: 13px;
+}
+
+.top-content .selection-area,
+.top-content .disc-size-selection {
+  min-width: 0;
+  transform: none;
+}
+
+.top-content .ratio-grid {
+  grid-template-columns: repeat(2, minmax(0, 78px));
+  justify-content: center;
+}
+
+.top-content .ratio-button {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.top-content .disc-size-selection {
+  flex-direction: column;
+  gap: 5px;
+}
+
+.disc-size-label {
+  margin: 0;
+  color: #43536b;
+  font-size: 11px;
+  font-weight: 700;
+}

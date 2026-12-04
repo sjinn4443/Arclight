@@ -15,11 +15,15 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="manifest.webmanifest" />
     <!-- Local CSS -->
-    <link rel="stylesheet" href="styles.css?v=20260929-logic1" />
+    <link rel="stylesheet" href="styles.css?v=20261204-guide" />
     <link rel="stylesheet" href="cup-achievement.css" />
     <link rel="stylesheet" href="fleet-ui-refinements.css?v=20260930-ui2" />
+    <link
+      rel="stylesheet"
+      href="../miniapp-intro.css?v=20261204-guide-motion"
+    />
   </head>
-  <body>
+  <body data-miniapp-intro="glaucoma">
     <div class="container">
       <header class="app-bar">
         <button
@@ -250,7 +254,7 @@
             </button>
           </div>
 
-          <!-- Left Column: Digital palpation + IOP -->
+          <!-- Pressure findings -->
           <div class="iop-control-group">
             <div
               class="palpation-options"
@@ -316,106 +320,121 @@
             </div>
           </div>
 
-          <!-- Middle Column: C/D Ratio -->
-          <div class="selection-area">
-            <div class="ratio-grid" id="ratio-grid">
-              <button
-                type="button"
-                class="ratio-button"
-                data-ratio="0-0.2"
-                aria-label="Cup disc ratio 0 to 0.2"
-                aria-pressed="false"
-              >
-                <img
-                  src="assets/images/01.webp"
-                  alt="0-0.2"
-                  class="ratio-image"
-                />
-              </button>
-              <button
-                type="button"
-                class="ratio-button"
-                data-ratio="0.3-0.5"
-                aria-label="Cup disc ratio 0.3 to 0.5"
-                aria-pressed="false"
-              >
-                <img
-                  src="assets/images/04.webp"
-                  alt="0.3-0.5"
-                  class="ratio-image"
-                />
-              </button>
-              <button
-                type="button"
-                class="ratio-button"
-                data-ratio="0.6-0.8"
-                aria-label="Cup disc ratio 0.6 to 0.8"
-                aria-pressed="false"
-              >
-                <img
-                  src="assets/images/07.webp"
-                  alt="0.6-0.8"
-                  class="ratio-image"
-                />
-              </button>
-              <button
-                type="button"
-                class="ratio-button"
-                data-ratio="0.9-1"
-                aria-label="Cup disc ratio 0.9 to 1"
-                aria-pressed="false"
-              >
-                <img
-                  src="assets/images/09.webp"
-                  alt="0.9-1"
-                  class="ratio-image"
-                />
-              </button>
-            </div>
-          </div>
-
-          <!-- Right Column: Disc Size -->
-          <div class="disc-size-selection">
-            <div class="disc-size-buttons">
-              <div class="disc-button-stack">
+          <div
+            class="optic-disc-controls"
+            role="group"
+            aria-label="Optic disc assessment"
+          >
+            <h2 class="optic-disc-heading">Optic disc</h2>
+            <div
+              class="selection-area"
+              role="group"
+              aria-label="Cup-to-disc ratio"
+            >
+              <div class="ratio-grid" id="ratio-grid">
                 <button
                   type="button"
-                  class="disc-button"
-                  data-size="Small"
-                  aria-label="Small disc"
+                  class="ratio-button"
+                  data-ratio="0-0.2"
+                  aria-label="Cup disc ratio 0 to 0.2"
                   aria-pressed="false"
                 >
-                  S
+                  <img
+                    src="assets/images/01.webp"
+                    alt="0-0.2"
+                    class="ratio-image"
+                  />
                 </button>
                 <button
                   type="button"
-                  class="disc-button selected"
-                  data-size="Medium"
-                  aria-label="Medium disc"
-                  aria-pressed="true"
+                  class="ratio-button"
+                  data-ratio="0.3-0.5"
+                  aria-label="Cup disc ratio 0.3 to 0.5"
+                  aria-pressed="false"
                 >
-                  M
+                  <img
+                    src="assets/images/04.webp"
+                    alt="0.3-0.5"
+                    class="ratio-image"
+                  />
                 </button>
                 <button
                   type="button"
-                  class="disc-button"
-                  data-size="Large"
-                  aria-label="Large disc"
+                  class="ratio-button"
+                  data-ratio="0.6-0.8"
+                  aria-label="Cup disc ratio 0.6 to 0.8"
                   aria-pressed="false"
                 >
-                  L
+                  <img
+                    src="assets/images/07.webp"
+                    alt="0.6-0.8"
+                    class="ratio-image"
+                  />
+                </button>
+                <button
+                  type="button"
+                  class="ratio-button"
+                  data-ratio="0.9-1"
+                  aria-label="Cup disc ratio 0.9 to 1"
+                  aria-pressed="false"
+                >
+                  <img
+                    src="assets/images/09.webp"
+                    alt="0.9-1"
+                    class="ratio-image"
+                  />
                 </button>
               </div>
-              <button
-                type="button"
-                class="info-icon"
-                data-popup-target="sizes-popup"
-                aria-label="Disc size guide"
-                aria-controls="sizes-popup"
-                aria-expanded="false"
-              >
-                i
-              </button>
+            </div>
+
+            <!-- Disc size -->
+            <div
+              class="disc-size-selection"
+              role="group"
+              aria-label="Disc size"
+            >
+              <p class="disc-size-label">Disc size</p>
+              <div class="disc-size-buttons">
+                <div class="disc-button-stack">
+                  <button
+                    type="button"
+                    class="disc-button"
+                    data-size="Small"
+                    aria-label="Small disc"
+                    aria-pressed="false"
+                  >
+                    S
+                  </button>
+                  <button
+                    type="button"
+                    class="disc-button selected"
+                    data-size="Medium"
+                    aria-label="Medium disc"
+                    aria-pressed="true"
+                  >
+                    M
+                  </button>
+                  <button
+                    type="button"
+                    class="disc-button"
+                    data-size="Large"
+                    aria-label="Large disc"
+                    aria-pressed="false"
+                  >
+                    L
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  class="info-icon"
+                  data-popup-target="sizes-popup"
+                  aria-label="Disc size guide"
+                  aria-controls="sizes-popup"
+                  aria-expanded="false"
+                >
+                  i
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -791,5 +810,6 @@
     <script src="app.bundle.js?v=20260930-clinical2-perf1"></script>
     <script src="cup-achievement.js?v=20260723-round1"></script>
     <script src="../i18n-lo.js?v=20260901-2" defer></script>
+    <script src="../miniapp-intro.js?v=20261204-guide-motion" defer></script>
   </body>
 </html>

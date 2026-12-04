@@ -6891,6 +6891,10 @@ html[dir="rtl"]
   align-self: end;
 }
 
+#interactiveLearningPage .pupil-level--for-test {
+  scroll-margin-top: 72px;
+}
+
 /* Keep the Cataract launcher aligned with its sibling lesson cards. */
 #interactiveLearningPage #interactiveCataractFolders {
   box-sizing: border-box;
@@ -6986,6 +6990,84 @@ html[dir="rtl"]
 :is(#cataractCaseQuizPage, .cataract-case-quiz) .cataract-quiz-answer-feedback {
   flex: 0 0 auto;
 }
+
+.cataract-quiz-distractors {
+  margin-block: 12px;
+  font-size: 14px;
+}
+
+.cataract-quiz-distractors summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cataract-quiz-distractor {
+  margin-block: 8px;
+  padding: 8px 10px;
+  border-inline-start: 3px solid #b6c2d3;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.cataract-quiz-distractor .casechat-resultWhy {
+  margin: 4px 0;
+}
+
+.cataract-quiz-reasoning {
+  min-inline-size: 0;
+  margin: 4px 0 24px;
+  padding: 0;
+  border: 0;
+  text-align: start;
+}
+
+.cataract-quiz-reasoning legend {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.cataract-quiz-reasoning-title {
+  margin: 0 0 6px;
+  font-size: 14px;
+  text-align: start;
+}
+
+#cataractCaseQuizAdvancedPage
+  .casechat-confirm__btn.cataract-quiz-final-submit {
+  margin-top: 32px !important;
+}
+
+.cataract-quiz-reasoning .casechat-dxitem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  text-align: start;
+}
+
+.cataract-quiz-reasoning input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.cataract-quiz-reasoning .casechat-dxitem:has(input:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.cataract-quiz-submit-count {
+  min-height: 1.4em;
+  margin: 6px 0 0;
+  color: #475569;
+  font-size: 13px;
+  text-align: center;
+}
+
 :is(#cataractCaseQuizPage, .cataract-case-quiz)
   .cataract-quiz-answer-feedback:empty {
   display: none;
@@ -7470,11 +7552,11 @@ html[dir="rtl"]
   .cataract-quiz-intro-actions
   .is-ok {
   background: var(--cataract-primary) !important;
-  color: #111 !important;
+  color: #fff !important;
 }
 :is(#cataractCaseQuizPage, .cataract-case-quiz) .cataract-quiz-intro-back {
-  background: #f0f2f5;
-  color: #56616f;
+  background: #64748b;
+  color: #fff;
 }
 :is(#cataractCaseQuizPage, .cataract-case-quiz)
   .cataract-quiz-intro-back:disabled {

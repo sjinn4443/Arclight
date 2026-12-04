@@ -156,7 +156,7 @@ test("case quiz reveals symptoms, grades answers, reviews and restarts", async (
     .locator(".cataract-quiz-intro-bubble")
     .all()) {
     await expect(bubble).toHaveCSS("background-color", "rgb(255, 255, 255)");
-    await expect(bubble).toHaveCSS("align-self", "flex-start");
+    await expect(bubble).toHaveCSS("align-self", /^(?:flex|flow)-start$/);
   }
   await quiz.getByRole("button", { name: "Back", exact: true }).click();
   await expect(quiz.locator(".cataract-quiz-onboarding")).toHaveAttribute(
@@ -223,7 +223,8 @@ test("case quiz reveals symptoms, grades answers, reviews and restarts", async (
     ),
   ).toBe(true);
   const seen = new Set();
-  for (let i = 0; i < CATARACT_QUIZ_CASES.length; i++) {
+  const intermediateCases = CATARACT_QUIZ_CASES;
+  for (let i = 0; i < intermediateCases.length; i++) {
     if (i > 0) await page.clock.runFor(9000);
     const currentCaseId = await quiz.getAttribute("data-case-id");
     seen.add(currentCaseId);
@@ -339,10 +340,12 @@ test("case quiz reveals symptoms, grades answers, reviews and restarts", async (
       })
       .click();
   }
-  expect(seen.size).toBe(8);
+  expect(seen).toEqual(new Set(intermediateCases.map((item) => item.id)));
   await expect(quiz.locator(".casechat-modalCard")).toContainText("8 out of 8");
   await quiz.getByRole("button", { name: "Review", exact: true }).click();
-  await expect(quiz.locator(".cataract-quiz-review")).toHaveCount(8);
+  await expect(quiz.locator(".cataract-quiz-review")).toHaveCount(
+    intermediateCases.length,
+  );
   expect(
     await page.evaluate(
       () =>
@@ -450,12 +453,12 @@ test("Primary shows choices below the history and waits for submission", async (
   await page.clock.install();
   await quiz.getByRole("button", { name: "Next", exact: true }).click();
   await quiz.getByRole("button", { name: "Next", exact: true }).click();
-  await expect(quiz.locator(".cataract-quiz-intro-hint")).toContainText(
-    "No time limit",
+  await expect(quiz.locator(".cataract-quiz-intro-hint")).not.toContainText(
+    /no time limit/i,
   );
   await quiz.getByRole("button", { name: "Start", exact: true }).click();
   await expect(quiz.locator(".caseTimer")).toBeHidden();
-  await expect(quiz.locator(".cataract-quiz-eye-note")).toHaveText("Poor view");
+  await expect(quiz).toHaveAttribute("data-case-id", CATARACT_QUIZ_CASES[0].id);
   await expect(quiz.getByRole("radio")).toHaveCount(0);
   const submit = quiz.getByRole("button", {
     name: "Submit Answer",
@@ -501,7 +504,7 @@ test("Primary shows choices below the history and waits for submission", async (
           localStorage.getItem("lessonProgress:cataractCaseQuizPrimaryPage"),
         ).percent,
     ),
-  ).toBe(12.5);
+  ).toBeCloseTo(100 / CATARACT_QUIZ_CASES.length);
 });
 
 test("Advanced has a draggable retinal window and a 30 second timer", async ({
@@ -531,10 +534,10 @@ test("Advanced has a draggable retinal window and a 30 second timer", async ({
   await expect(quiz.locator(".caseTimer text")).toHaveText("30");
   await expect(quiz.locator(".casechat-bubble--pending")).toHaveCount(0);
   await expect(quiz.locator(".cataract-quiz-eye-label")).toHaveText([
-    "R.E.",
-    "L.E.",
-    "R.E.",
-    "L.E.",
+    "RE",
+    "LE",
+    "RE",
+    "LE",
   ]);
   await expect(quiz.locator(".cataract-quiz-eye-label").first()).toHaveCSS(
     "background-color",
@@ -594,8 +597,8 @@ for (const [level, id, markerColour] of [
     await page.clock.install();
     for (const name of ["Next", "Next", "Start"])
       await quiz.getByRole("button", { name, exact: true }).click();
-    for (let i = 0; i < CATARACT_QUIZ_CASES.length; i++) {
-      const item = CATARACT_QUIZ_CASES[i];
+    const cases = CATARACT_QUIZ_CASES;
+    for (const item of cases) {
       if (level === "Primary") {
         await page.clock.runFor(9000);
         await quiz
@@ -608,9 +611,39 @@ for (const [level, id, markerColour] of [
         await quiz
           .getByRole("button", { name: "Submit Answer", exact: true })
           .click();
-        await quiz
-          .getByRole("radio", { name: item.answer, exact: true })
-          .click();
+        const diagnosis = quiz.getByRole("radio", {
+          name: item.answer,
+          exact: true,
+        });
+        if (level === "Advanced") {
+          const dialog = quiz.getByRole("dialog", {
+            name: "Clinical reasoning and answer",
+          });
+          await expect(
+            dialog.getByRole("radio", { name: item.answer, exact: true }),
+          ).toBeVisible();
+          const clues = quiz.locator(".cataract-quiz-reasoning");
+          await clues
+            .nth(0)
+            .locator("input")
+            .nth(item.reasoning.historyAnswer)
+            .check();
+          await clues
+            .nth(1)
+            .locator("input")
+            .nth(item.reasoning.examAnswer)
+            .check();
+          const submit = dialog.getByRole("button", {
+            name: "Submit answer",
+            exact: true,
+          });
+          await expect(submit).toHaveCSS("margin-top", "32px");
+          await expect(submit).toBeDisabled();
+          await diagnosis.click();
+          await submit.click();
+        } else {
+          await diagnosis.click();
+        }
       }
       expect(
         await quiz
@@ -620,7 +653,7 @@ for (const [level, id, markerColour] of [
       await quiz.getByRole("button", { name: "Next >", exact: true }).click();
     }
     await expect(quiz.locator(".cataract-quiz-score-correct")).toHaveText(
-      "8 out of 8 correct.",
+      cases.length + " out of " + cases.length + " correct.",
     );
     await expect(quiz.locator(".cataract-quiz-score-correct")).toHaveCSS(
       "color",
@@ -649,8 +682,10 @@ for (const [level, id, markerColour] of [
     await quiz.getByRole("button", { name: "Review", exact: true }).click();
     await expect(
       quiz.locator(".cataract-quiz-review-history .casechat-bubble--bot"),
-    ).toHaveCount(40);
-    await expect(quiz.locator(".cataract-quiz-review-response")).toHaveCount(8);
+    ).toHaveCount(cases.length * 5);
+    await expect(quiz.locator(".cataract-quiz-review-response")).toHaveCount(
+      cases.length,
+    );
     const first = quiz.locator(".cataract-quiz-review").first();
     await expect(
       first.getByRole("heading", { name: "Patient history", exact: true }),

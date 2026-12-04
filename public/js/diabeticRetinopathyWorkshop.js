@@ -1,4 +1,4 @@
-import { loadPage } from "./navigation.js";
+import { loadPage, returnToInteractiveLearning } from "./navigation.js";
 import { translateLiteral } from "./i18n.js";
 import {
   initializeDiabeticWorkshopProgressInfra,
@@ -213,6 +213,8 @@ const DIABETIC_CASE_QUIZ_CASES = Object.freeze([
   {
     id: "case-1",
     image: "1.png",
+    rationale:
+      "New vessels on the disc with dot-and-blot haemorrhages point to proliferative disease and need specialist assessment.",
     disc: "Ldisc",
     patientInfo: [
       "Age: 47",
@@ -262,6 +264,8 @@ const DIABETIC_CASE_QUIZ_CASES = Object.freeze([
   {
     id: "case-2",
     image: "2.png",
+    rationale:
+      "New vessels on and away from the disc indicate proliferative disease and warrant referral even with 6/6 vision.",
     disc: "Rdisc",
     patientInfo: [
       "Age: 52",
@@ -311,6 +315,8 @@ const DIABETIC_CASE_QUIZ_CASES = Object.freeze([
   {
     id: "case-3",
     image: "3.png",
+    rationale:
+      "New vessels on and away from the disc make this proliferative disease, so refer even though visual acuity is preserved.",
     disc: "Rdisc",
     patientInfo: [
       "Age: 31",
@@ -363,6 +369,8 @@ const DIABETIC_CASE_QUIZ_CASES = Object.freeze([
   {
     id: "case-4",
     image: "4.png",
+    rationale:
+      "New vessels confirm proliferative disease, and vitreous bleeding adds to the reason for referral.",
     disc: "Ldisc",
     patientInfo: [
       "Age: 41",
@@ -416,6 +424,8 @@ const DIABETIC_CASE_QUIZ_CASES = Object.freeze([
   {
     id: "case-5",
     image: "5.png",
+    rationale:
+      "The dark inferior patch suggests pre-retinal bleeding, a possible complication of proliferative disease that needs specialist assessment.",
     disc: "Ldisc",
     patientInfo: [
       "Age: 57",
@@ -465,6 +475,8 @@ const DIABETIC_CASE_QUIZ_CASES = Object.freeze([
   {
     id: "case-6",
     image: "6.png",
+    rationale:
+      "Dark red patches with sudden painless missing areas of vision suggest pre-retinal bleeding and warrant referral.",
     disc: "Rdisc",
     patientInfo: [
       "Age: 43",
@@ -514,6 +526,8 @@ const DIABETIC_CASE_QUIZ_CASES = Object.freeze([
   {
     id: "case-7",
     image: "7.png",
+    rationale:
+      "The obscured fundus and sudden painless vision loss suggest vitreous bleeding and need specialist assessment.",
     disc: "Rdisc",
     patientInfo: [
       "Age: 38",
@@ -563,6 +577,8 @@ const DIABETIC_CASE_QUIZ_CASES = Object.freeze([
   {
     id: "case-8",
     image: "8.png",
+    rationale:
+      "The mild hard exudate spares the fovea and acuity is preserved, so the case calls for routine review.",
     disc: "Rdisc",
     patientInfo: [
       "Age: 44",
@@ -612,6 +628,8 @@ const DIABETIC_CASE_QUIZ_CASES = Object.freeze([
   {
     id: "case-9",
     image: "9.png",
+    rationale:
+      "Hard exudates near the fovea with reduced acuity suggest sight-threatening maculopathy and warrant referral.",
     disc: "Ldisc",
     patientInfo: [
       "Age: 54",
@@ -3018,6 +3036,7 @@ function createDiabeticCaseQuizSightViewer({ page, stage, canvas }) {
   const state = {
     imageSrc: "",
     isRightEye: true,
+    widerWindow: false,
     isSubmitted: false,
     isActive: false,
     isDragging: false,
@@ -3083,7 +3102,9 @@ function createDiabeticCaseQuizSightViewer({ page, stage, canvas }) {
       (minDimension / DIABETIC_CASE_QUIZ_SIGHT_REFERENCE_HEIGHT);
 
     return clampValue(
-      baseRadius,
+      state.widerWindow
+        ? Math.max(baseRadius, minDimension * 0.19)
+        : baseRadius,
       DIABETIC_CASE_QUIZ_SIGHT_MIN_RADIUS,
       DIABETIC_CASE_QUIZ_SIGHT_MAX_RADIUS,
     );
@@ -3440,8 +3461,9 @@ function createDiabeticCaseQuizSightViewer({ page, stage, canvas }) {
   });
 
   return {
-    setCase({ src, isRightEye }) {
+    setCase({ src, isRightEye, widerWindow }) {
       state.isRightEye = Boolean(isRightEye);
+      state.widerWindow = Boolean(widerWindow);
       canvas.dataset.eye = state.isRightEye ? "right" : "left";
 
       if (src && state.imageSrc !== src) {
@@ -3490,9 +3512,6 @@ function initializeDiabeticCaseQuizPage() {
   const resultsModal = page.querySelector("#diabeticCaseQuizResultsModal");
   const resultsSummary = page.querySelector("#diabeticCaseQuizResultsSummary");
   const resultsList = page.querySelector("#diabeticCaseQuizResultsList");
-  const introCloseButtons = page.querySelectorAll(
-    "[data-diabetic-case-intro-close]",
-  );
   const resultsCloseButtons = page.querySelectorAll(
     "[data-diabetic-case-results-close]",
   );
@@ -3527,6 +3546,7 @@ function initializeDiabeticCaseQuizPage() {
     submitted: false,
     isComplete: false,
     renderedCaseIndex: -1,
+    optionOffset: 0,
   };
 
   const sightViewer = createDiabeticCaseQuizSightViewer({
@@ -3556,14 +3576,15 @@ function initializeDiabeticCaseQuizPage() {
   const openResultsModal = () => setModalState(resultsModal, true);
   const closeResultsModal = () => setModalState(resultsModal, false);
   const openIntroModal = () => {
-    if (!introModal.hidden) return;
-    setModalState(introModal, true);
-    introModal.querySelector(".casechat-confirm__btn")?.focus();
+    window.ArclightMiniappIntro?.open("diabetic", {
+      dialog: introModal,
+      onBack: returnToInteractiveLearning,
+      exampleQuestions: DIABETIC_CASE_QUIZ_CASES[0].questions,
+      onClose: () => title.focus({ preventScroll: true }),
+    });
   };
   const closeIntroModal = () => {
-    if (introModal.hidden) return;
-    setModalState(introModal, false);
-    title.focus({ preventScroll: true });
+    if (introModal.open) introModal.close();
   };
 
   const isSelectionCorrect = (quizQuestion, selectedValues) => {
@@ -3658,6 +3679,7 @@ function initializeDiabeticCaseQuizPage() {
       sightViewer.setCase({
         src: caseImageSrc,
         isRightEye: caseItem.disc === "Rdisc",
+        widerWindow: caseItem.id === "case-4",
       });
       state.renderedCaseIndex = state.caseIndex;
     }
@@ -3668,7 +3690,14 @@ function initializeDiabeticCaseQuizPage() {
   const renderOptions = (quizQuestion, questionIndex, options) => {
     const selection = state.selections[questionIndex];
 
-    quizQuestion.options.forEach((optionText, index) => {
+    const offset =
+      (state.optionOffset + state.caseIndex + questionIndex) %
+      quizQuestion.options.length;
+    const orderedOptions = [
+      ...quizQuestion.options.slice(offset),
+      ...quizQuestion.options.slice(0, offset),
+    ];
+    orderedOptions.forEach((optionText, index) => {
       const optionId = `diabeticCaseQuiz-${getCurrentCase().id}-${questionIndex}-${index}`;
       const label = document.createElement("label");
       label.className = "diabetic-case-quiz__option";
@@ -3761,9 +3790,13 @@ function initializeDiabeticCaseQuizPage() {
     const total = result.answers.length || getCurrentCase().questions.length;
     const isPerfect = result.correctCount === total;
     caseSummary.classList.add(isPerfect ? "is-correct" : "is-wrong");
-    caseSummary.textContent = `${t("Case score:")} ${result.correctCount} ${t(
+    const score = document.createElement("strong");
+    score.textContent = `${t("Case score:")} ${result.correctCount} ${t(
       "of",
     )} ${total} ${t("correct.")}`;
+    const rationale = document.createElement("span");
+    rationale.textContent = t(getCurrentCase().rationale);
+    caseSummary.replaceChildren(score, rationale);
   };
 
   const render = () => {
@@ -3838,6 +3871,7 @@ function initializeDiabeticCaseQuizPage() {
     state.caseResults = [];
     state.isComplete = false;
     state.renderedCaseIndex = -1;
+    state.optionOffset = Math.floor(Math.random() * 4);
     resetQuestionState();
     closeIntroModal();
     closeResultsModal();
@@ -3896,37 +3930,10 @@ function initializeDiabeticCaseQuizPage() {
     submitCurrentCase();
   });
 
-  introCloseButtons.forEach((button) => {
-    if (button.dataset.wired === "1") return;
-    button.dataset.wired = "1";
-    button.addEventListener("click", closeIntroModal);
-  });
-
   resultsCloseButtons.forEach((button) => {
     if (button.dataset.wired === "1") return;
     button.dataset.wired = "1";
     button.addEventListener("click", closeResultsModal);
-  });
-
-  introModal.addEventListener("click", (event) => {
-    if (event.target === introModal) closeIntroModal();
-  });
-
-  introModal.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      event.preventDefault();
-      closeIntroModal();
-      return;
-    }
-    if (event.key !== "Tab") return;
-
-    const first = introCloseButtons[0];
-    const last = introCloseButtons[introCloseButtons.length - 1];
-    const boundary = event.shiftKey ? first : last;
-    if (document.activeElement === boundary) {
-      event.preventDefault();
-      (event.shiftKey ? last : first).focus();
-    }
   });
 
   resultsModal.addEventListener("click", (event) => {
@@ -3936,14 +3943,19 @@ function initializeDiabeticCaseQuizPage() {
   if (page.dataset.shownWired !== "1") {
     page.dataset.shownWired = "1";
     document.addEventListener("page:shown", (event) => {
-      if (event.detail?.id !== "diabeticCaseQuizPage") return;
+      if (!page.isConnected) return;
+      if (event.detail?.id !== "diabeticCaseQuizPage") {
+        closeIntroModal();
+        return;
+      }
+      if (introModal.open) return;
       resetQuiz();
       openIntroModal();
     });
   }
 
   const openIntroIfVisible = () => {
-    if (window.getComputedStyle(page).display !== "none") {
+    if (page.isConnected && window.getComputedStyle(page).display !== "none") {
       openIntroModal();
       return true;
     }

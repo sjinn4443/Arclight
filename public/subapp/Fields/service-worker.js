@@ -1,10 +1,18 @@
 const CACHE_PREFIX = "arclight-fields-";
-const CACHE_NAME = `${CACHE_PREFIX}20260928-logic1-info-20260929-ui20260930-fleetui3`;
+const CACHE_NAME = `${CACHE_PREFIX}20261204-guide-motion`;
 const APP_SHELL = [
   "../i18n-lo.js?v=20260901-2",
   "./",
   "./index.html",
-  "./fleet-ui-refinements.css?v=20260930-ui3",
+  "../miniapp-intro.js?v=20261204-guide-motion",
+  "../miniapp-intro.css?v=20261204-guide-motion",
+  "../../guide-previews/fields-entry.webp",
+  "./assets/guide/context.webp",
+  "./assets/guide/pathway.webp",
+  "./assets/guide/result.webp",
+  "./assets/guide/teaching.webp",
+  "./assets/images/eye-field.webp",
+  "./fleet-ui-refinements.css?v=20261204-demo",
   "./home.html",
   "./manifest.webmanifest?v=20260722-3",
   "./styles.css?v=20260928-ui1",
@@ -66,10 +74,11 @@ self.addEventListener("fetch", (event) => {
   const hostUrl = new URL(event.request.url);
   const hostScope = new URL("./", self.location.href);
   if (hostUrl.origin !== hostScope.origin) return;
-  const sharedLocale =
+  const sharedGuideOrLocale =
     hostUrl.pathname === new URL("../i18n-lo.js", hostScope).pathname ||
-    hostUrl.pathname.startsWith("/translation/");
-  if (sharedLocale && event.request.method === "GET") {
+    hostUrl.pathname.startsWith("/translation/") ||
+    /^\/guide-previews\/[^/]+\.webp$/.test(hostUrl.pathname);
+  if (sharedGuideOrLocale && event.request.method === "GET") {
     event.respondWith(
       matchAppCache(event.request, { ignoreSearch: true })
         .then((cached) => cached || caches.match(event.request))

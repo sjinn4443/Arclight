@@ -18,9 +18,50 @@ const baseline = {
   backSelection: "normal",
 };
 
+const expectedFindings = {
+  nuclear: {
+    fundal: "The red reflex can look uniformly dull.",
+    back: "Nuclear haze can soften retinal detail across the view.",
+  },
+  cortical: {
+    fundal: "Cortical opacities can cast radial, spoke-like shadows.",
+    back: "The retina may be visible through clearer parts of the lens.",
+  },
+  subcapsular: {
+    fundal: "A posterior subcapsular opacity can interrupt the central reflex.",
+    back: "Central retinal detail can be blurred by the lens opacity.",
+  },
+  normal: {
+    fundal: "A clear optical pathway usually gives an even red reflex.",
+    back: "Retinal detail is visible without lens haze. A clear reflex alone does not establish that the retina is normal.",
+  },
+  detachment: {
+    fundal: "The red reflex can remain normal with a retinal detachment.",
+    back: "The detached retina may look raised or folded.",
+  },
+  child: {
+    fundal:
+      "A white reflex in a child can arise from the lens or from behind it.",
+    back: "The view may be obscured by a lens opacity, or an abnormal retinal finding may be visible.",
+  },
+};
+
 export const CATARACT_QUIZ_CASES = [
   {
     id: "child-white-reflex",
+    distractorFindings: ["nuclear", "normal", "cortical"],
+    reasoning: {
+      historyOptions: [1, 2, 4],
+      historyAnswer: 1,
+      examOptions: [
+        "A white reflex in one eye",
+        "A clear fellow eye",
+        "Poor fixation with the affected eye",
+      ],
+      examAnswer: 0,
+      explanation:
+        "A reported white pupil and a white reflex on examination point to childhood leukocoria. Poor fixation adds concern. An obscured fundus leaves the cause uncertain.",
+    },
     retinalViews: { right: "obscured", left: "clear" },
     findings: {
       ageBand: "baby",
@@ -49,6 +90,19 @@ export const CATARACT_QUIZ_CASES = [
   },
   {
     id: "nuclear",
+    distractorFindings: ["cortical", "subcapsular", "normal"],
+    reasoning: {
+      historyOptions: [0, 1, 2],
+      historyAnswer: 2,
+      examOptions: [
+        "Reduced visual acuity",
+        "A dull reflex with diffuse haze",
+        "A similar view in both eyes",
+      ],
+      examAnswer: 1,
+      explanation:
+        "A slow increase in cloudy vision and a diffusely dull reflex favour nuclear change. A focal central shadow or radial spokes would point towards a different opacity.",
+    },
     retinalViews: { right: "diffuse", left: "diffuse" },
     findings: {},
     lines: [
@@ -70,6 +124,19 @@ export const CATARACT_QUIZ_CASES = [
   },
   {
     id: "cortical",
+    distractorFindings: ["nuclear", "subcapsular", "detachment"],
+    reasoning: {
+      historyOptions: [0, 2, 3],
+      historyAnswer: 2,
+      examOptions: [
+        "Spoke-like shadows in the reflex",
+        "Mild blur of the fundus detail",
+        "An asymmetry between eyes",
+      ],
+      examAnswer: 0,
+      explanation:
+        "Glare is consistent with a lens opacity. The radial shadows favour cortical cataract over a central posterior subcapsular opacity.",
+    },
     retinalViews: { right: "mild", left: "clear" },
     findings: {
       fundalSelection: "patches",
@@ -95,6 +162,19 @@ export const CATARACT_QUIZ_CASES = [
   },
   {
     id: "subcapsular",
+    distractorFindings: ["nuclear", "cortical", "normal"],
+    reasoning: {
+      historyOptions: [0, 2, 3],
+      historyAnswer: 2,
+      examOptions: [
+        "A clear fellow eye",
+        "Reduced distance acuity",
+        "A central shadow in the reflex",
+      ],
+      examAnswer: 2,
+      explanation:
+        "Glare and difficulty reading are consistent with a posterior subcapsular opacity. The central interruption of the reflex helps distinguish it from cortical spokes and diffuse nuclear haze.",
+    },
     retinalViews: { right: "central", left: "clear" },
     findings: { ageBand: "middle_aged", eyes: "one", fundalSelection: "spots" },
     lines: [
@@ -116,6 +196,19 @@ export const CATARACT_QUIZ_CASES = [
   },
   {
     id: "mature",
+    distractorFindings: ["normal", "cortical", "child"],
+    reasoning: {
+      historyOptions: [0, 1, 2],
+      historyAnswer: 1,
+      examOptions: [
+        "Hand-movement vision",
+        "White reflexes with both fundi obscured",
+        "Similar findings in both eyes",
+      ],
+      examAnswer: 1,
+      explanation:
+        "Years of worsening bilateral vision, white reflexes and obscured fundi favour mature cataract. The fundal view is too limited to exclude disease behind the lens.",
+    },
     retinalViews: { right: "obscured", left: "obscured" },
     findings: {
       fundalSelection: "white",
@@ -142,6 +235,19 @@ export const CATARACT_QUIZ_CASES = [
   },
   {
     id: "detached",
+    distractorFindings: ["nuclear", "cortical", "normal"],
+    reasoning: {
+      historyOptions: [0, 3, 4],
+      historyAnswer: 1,
+      examOptions: [
+        "An even red reflex",
+        "A clear view through the lens",
+        "A raised, folded area of retina",
+      ],
+      examAnswer: 2,
+      explanation:
+        "A sudden curtain-like shadow and a raised, folded retina support detachment over an isolated cataract. An even red reflex does not exclude detachment.",
+    },
     retinalViews: { right: "clear", left: "clear" },
     findings: {
       onsetValue: "sudden",
@@ -169,6 +275,19 @@ export const CATARACT_QUIZ_CASES = [
   },
   {
     id: "cupping",
+    distractorFindings: ["nuclear", "detachment", "normal"],
+    reasoning: {
+      historyOptions: [0, 1, 2],
+      historyAnswer: 1,
+      examOptions: [
+        "An enlarged optic disc cup",
+        "A dull red reflex",
+        "Reduced distance acuity",
+      ],
+      examAnswer: 0,
+      explanation:
+        "Slow, bilateral change fits chronic disease. The dull reflex supports lens opacity, and the enlarged cup raises a separate concern for glaucoma.",
+    },
     retinalViews: { right: "diffuse", left: "diffuse" },
     findings: { fundalSelection: "dark", backSelection: "cupping" },
     lines: [
@@ -191,6 +310,19 @@ export const CATARACT_QUIZ_CASES = [
   },
   {
     id: "retinal-disease",
+    distractorFindings: ["cortical", "normal", "child"],
+    reasoning: {
+      historyOptions: [0, 1, 2],
+      historyAnswer: 2,
+      examOptions: [
+        "Patchy shadows in the red reflex",
+        "New vessels at the disc and elsewhere",
+        "Reduced distance acuity",
+      ],
+      examAnswer: 1,
+      explanation:
+        "Longstanding diabetes and retinal new vessels support proliferative retinopathy. Patchy reflex shadows can suggest a concurrent lens opacity, which cannot account for the new vessels.",
+    },
     retinalViews: { right: "mild", left: "mild" },
     nextStep:
       "Arrange urgent review by a retinal specialist. Do not delay this for cataract treatment.",
@@ -214,7 +346,18 @@ export const CATARACT_QUIZ_CASES = [
   },
 ].map((item) => {
   const findings = { ...baseline, ...item.findings };
-  return { ...item, findings, result: evaluateCataractDecision(findings) };
+  const distractorFeedback = Object.fromEntries(
+    item.distractors.map((answer, index) => [
+      answer,
+      expectedFindings[item.distractorFindings[index]],
+    ]),
+  );
+  return {
+    ...item,
+    findings,
+    distractorFeedback,
+    result: evaluateCataractDecision(findings),
+  };
 });
 
 // Reuse the Fundal Reflex app's paired teaching drawings and the retinal

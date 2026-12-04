@@ -120,3 +120,29 @@
     gap: 22px;
   }
 }
+
+.app-bar #info-icon {
+  box-sizing: border-box;
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid #d6dfed;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.app-bar #info-icon .appbar-glyph-info {
+  color: #175ea7;
+  font-size: 20px;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.app-bar #menu-icon {
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid #d6dfed;
+  color: #926000;
+  border-radius: 10px;
+}

@@ -8,6 +8,7 @@ import {
 import { setLessonProgress } from "./lessonProgress.js";
 
 export const CATARACT_CASE_QUIZ_ID = "cataractCaseQuizPage";
+export const CATARACT_ADVANCED_SUBMIT_LIMIT = 3;
 export const CATARACT_CASE_QUIZ_LEVELS = {
   cataractCaseQuizPrimaryPage: {
     level: "primary",
@@ -107,25 +108,29 @@ function createQuiz(page, config, showPage) {
   modalCard.classList.add("casechat-modal__content");
   const footer = element("div", "cataract-quiz-footer");
   log.after(footer);
-  let pool = shuffle(CATARACT_QUIZ_CASES);
+  const runKey = `arclight:cataractQuiz:v2:${config.level}`;
   const makeSessions = () =>
-    pool.map((item) => ({
+    shuffle(CATARACT_QUIZ_CASES).map((item) => ({
       item,
       elapsed: 0,
       revealed: 0,
       attempts: 2,
+      submitClicks: 0,
       options: shuffle([item.answer, ...item.distractors]),
       wrongAnswers: [],
       selected: null,
       outcome: null,
+      reasoning: null,
     }));
-  let sessions = makeSessions();
+  let sessions = [];
   let index = 0;
   let started = false;
+  let runId;
   let active = false;
   let interval = null;
   let lastTick = 0;
   let submit;
+  let submitCount;
   let inlineChoices;
   let historyBubbles = [];
   let returnFocus;
@@ -140,12 +145,57 @@ function createQuiz(page, config, showPage) {
       primary
         ? text
         : text
-            .replace(/\bright[ -]eye\b/gi, "R.E.")
-            .replace(/\bleft[ -]eye\b/gi, "L.E."),
+            .replace(/\bright[ -]eye\b/gi, "RE")
+            .replace(/\bleft[ -]eye\b/gi, "LE"),
     );
 
   function translate(node) {
     window.I18N?.applyTranslations?.(node);
+  }
+
+  function readRun() {
+    try {
+      return JSON.parse(localStorage.getItem(runKey));
+    } catch {
+      return null;
+    }
+  }
+
+  function saveRun(finished = false) {
+    if (!started || !runId) return;
+    const saved = readRun();
+    if (saved?.finished || (saved && saved.id !== runId)) return;
+    try {
+      localStorage.setItem(
+        runKey,
+        JSON.stringify({
+          id: runId,
+          index,
+          finished,
+          sessions: sessions.map(({ item, ...session }) => ({
+            ...session,
+            caseId: item.id,
+          })),
+        }),
+      );
+    } catch {}
+  }
+
+  function restoreRun(run) {
+    if (!run || run.sessions?.length !== CATARACT_QUIZ_CASES.length)
+      return false;
+    const restored = run.sessions.map((session) => ({
+      ...session,
+      item: CATARACT_QUIZ_CASES.find((item) => item.id === session.caseId),
+    }));
+    if (restored.some((session) => !session.item)) return false;
+    sessions = restored;
+    runId = run.id;
+    started = true;
+    index = run.finished ? sessions.length : run.index;
+    if (run.finished) completion();
+    else renderCase();
+    return true;
   }
 
   function bubble(text, kind = "system", container = log) {
@@ -196,6 +246,21 @@ function createQuiz(page, config, showPage) {
     resume();
   }
 
+  function dismissModal() {
+    const state = current();
+    if (
+      advanced &&
+      !state.outcome &&
+      state.submitClicks >= CATARACT_ADVANCED_SUBMIT_LIMIT
+    ) {
+      finish(
+        false,
+        "No diagnosis selected after opening Submit Answer three times.",
+        "No answer",
+      );
+    } else closeModal();
+  }
+
   function openModal(title, mode, dismissible = false) {
     if (modal.hidden) returnFocus = document.activeElement;
     stop();
@@ -207,7 +272,7 @@ function createQuiz(page, config, showPage) {
     heading.id = `${page.id}DialogTitle`;
     top.append(heading);
     if (dismissible) {
-      const close = button("✕", "casechat-modal__close", () => closeModal());
+      const close = button("✕", "casechat-modal__close", dismissModal);
       close.setAttribute("aria-label", "Close");
       close.dataset.i18n = "languageInstall.closeButton:aria-label";
       top.append(close);
@@ -238,8 +303,8 @@ function createQuiz(page, config, showPage) {
       figure.append(element("figcaption", "", title));
       const pair = element("div", "cataract-quiz-eye-pair");
       for (const [side, label] of [
-        ["right", primary ? "Right eye" : "R.E."],
-        ["left", primary ? "Left eye" : "L.E."],
+        ["right", primary ? "Right eye" : "RE"],
+        ["left", primary ? "Left eye" : "LE"],
       ]) {
         const selection = eyes[side][kind];
         const eye = element("figure", "cataract-quiz-eye");
@@ -430,8 +495,13 @@ function createQuiz(page, config, showPage) {
     stop();
     closeModal({ restoreFocus: false });
     index = Math.max(0, index + direction);
-    if (index >= sessions.length) completion();
-    else renderCase();
+    if (index >= sessions.length) {
+      saveRun(true);
+      completion();
+    } else {
+      saveRun();
+      renderCase();
+    }
   }
 
   function appendCaseNavigation(container) {
@@ -464,6 +534,7 @@ function createQuiz(page, config, showPage) {
       state.attempts -= 1;
       state.wrongAnswers.push(answer);
       state.selected = null;
+      saveRun();
       if (state.attempts === 0) finish(false, "", answer);
       else if (primary) {
         renderChoices(inlineChoices, true);
@@ -473,13 +544,24 @@ function createQuiz(page, config, showPage) {
           "Try again · Attempts left: 1",
         );
         retry.setAttribute("role", "status");
-        inlineChoices.append(retry);
+        inlineChoices.append(retry, distractorExplanation(state.item, answer));
         submit.disabled = true;
       } else answerChoices();
     }
   }
 
-  function renderChoices(container, inline = false) {
+  function distractorExplanation(item, answer) {
+    const expected = item.distractorFeedback[answer];
+    const panel = element("div", "cataract-quiz-distractor");
+    panel.append(
+      element("strong", "", answer),
+      feedbackParagraph(`Fundal reflex: ${expected.fundal}`),
+      feedbackParagraph(`Back of eye: ${expected.back}`),
+    );
+    return panel;
+  }
+
+  function renderChoices(container, inline = false, onSelect) {
     const state = current();
     const choices = element("div", "casechat-dxlist");
     choices.setAttribute("role", "radiogroup");
@@ -509,7 +591,9 @@ function createQuiz(page, config, showPage) {
       const right = state.outcome && answer === state.item.answer;
       const choice = button(null, "casechat-dxitem", () => {
         if (state.outcome || wrong) return;
-        if (inline) {
+        if (onSelect) {
+          onSelect(answer);
+        } else if (inline) {
           state.selected = answer;
           renderChoices(container, true);
           submit.disabled = false;
@@ -574,10 +658,81 @@ function createQuiz(page, config, showPage) {
       );
       nextStep.classList.add("cataract-quiz-next-step");
       feedback.append(nextStep);
+      if (state.reasoning) {
+        const { reasoning } = state.item;
+        const correct =
+          state.reasoning.history === reasoning.historyAnswer &&
+          state.reasoning.exam === reasoning.examAnswer;
+        feedback.append(
+          feedbackParagraph(
+            correct ? "Both clues identified." : "Review the key clues.",
+            true,
+          ),
+          feedbackParagraph(reasoning.explanation),
+        );
+      }
+      const alternatives = element("details", "cataract-quiz-distractors");
+      alternatives.append(element("summary", "", "Compare other diagnoses"));
+      state.item.distractors.forEach((option) =>
+        alternatives.append(distractorExplanation(state.item, option)),
+      );
+      feedback.append(alternatives);
     } else if (state.wrongAnswers.length) {
-      feedback.append(element("div", "casechat-tryagain", "Try again"));
+      feedback.append(
+        element("div", "casechat-tryagain", "Try again"),
+        distractorExplanation(state.item, state.wrongAnswers.at(-1)),
+      );
     }
     return feedback;
+  }
+
+  function appendReasoning(card, state, onChange) {
+    const { item } = state;
+    const { reasoning } = item;
+
+    for (const [key, question, options] of [
+      [
+        "history",
+        "Which clue in the history helps most?",
+        reasoning.historyOptions.map((line) => item.lines[line]),
+      ],
+      [
+        "exam",
+        "Which finding helps you choose a diagnosis?",
+        reasoning.examOptions,
+      ],
+    ]) {
+      const group = element("fieldset", "cataract-quiz-reasoning");
+      group.append(element("legend", "", question));
+      const list = element("div", "casechat-dxlist");
+      options.forEach((option, optionIndex) => {
+        const label = element("label", "casechat-dxitem");
+        const input = element("input");
+        input.type = "radio";
+        input.name = `${page.id}-${key}-clue`;
+        input.checked = state.reasoning?.[key] === optionIndex;
+        input.disabled = Boolean(state.outcome);
+        label.classList.toggle("is-selected", input.checked);
+        input.addEventListener("change", () => {
+          state.reasoning ??= {};
+          state.reasoning[key] = optionIndex;
+          list.querySelectorAll(".casechat-dxitem").forEach((row) => {
+            row.classList.toggle("is-selected", row === label);
+          });
+          onChange();
+        });
+        const radio = element("span", "casechat-radio");
+        radio.setAttribute("aria-hidden", "true");
+        label.append(
+          input,
+          radio,
+          element("span", "casechat-dxlabel", eyeCopy(option)),
+        );
+        list.append(label);
+      });
+      group.append(list);
+      card.append(group);
+    }
   }
 
   function primaryResult({ focus = true } = {}) {
@@ -599,7 +754,11 @@ function createQuiz(page, config, showPage) {
   function answerChoices({ focus = true } = {}) {
     const state = current();
     if (!state) return;
-    const card = openModal("Answer", "answer", true);
+    const card = openModal(
+      advanced ? "Clinical reasoning and answer" : "Answer",
+      "answer",
+      true,
+    );
     if (!state.outcome && state.attempts > 0)
       card.append(
         element(
@@ -611,15 +770,55 @@ function createQuiz(page, config, showPage) {
         ),
       );
     const choices = element("div");
-    renderChoices(choices);
+    const submitAnswer =
+      advanced && !state.outcome
+        ? button(
+            "Submit answer",
+            "casechat-confirm__btn is-ok cataract-quiz-final-submit",
+            () => {
+              if (!submitAnswer.disabled) gradeAnswer(state.selected);
+            },
+          )
+        : null;
+    const updateAnswer = () => {
+      if (submitAnswer)
+        submitAnswer.disabled =
+          state.reasoning?.history == null ||
+          state.reasoning?.exam == null ||
+          !state.selected;
+      saveRun();
+    };
+    if (advanced) {
+      appendReasoning(card, state, updateAnswer);
+      card.append(
+        element("h3", "cataract-quiz-reasoning-title", "Choose a diagnosis"),
+      );
+    }
+    const selectDiagnosis = (answer) => {
+      state.selected = answer;
+      renderChoices(choices, false, selectDiagnosis);
+      choices
+        .querySelector('[aria-checked="true"]')
+        ?.focus({ preventScroll: true });
+      updateAnswer();
+    };
+    renderChoices(choices, false, submitAnswer ? selectDiagnosis : undefined);
     const feedback = answerFeedback(state);
     if (state.outcome) appendCaseNavigation(feedback);
     card.append(choices, feedback);
+    if (submitAnswer) {
+      updateAnswer();
+      card.append(submitAnswer);
+    }
     translate(card);
     if (focus) {
       if (state.outcome)
         card
           .querySelector(".casechat-case-navigation button:not(:disabled)")
+          ?.focus({ preventScroll: true });
+      else if (advanced && state.reasoning?.history == null)
+        card
+          .querySelector('input[type="radio"]')
           ?.focus({ preventScroll: true });
       else focusModal();
     }
@@ -630,13 +829,24 @@ function createQuiz(page, config, showPage) {
     if (!state || state.outcome) return;
     stop();
     state.outcome = { ok, message, answer };
+    updateSubmitCount();
     while (state.revealed < state.item.lines.length) revealHistoryLine(state);
-    setLessonProgress(page.id, (completed().length / pool.length) * 100);
+    saveRun();
+    setLessonProgress(page.id, (completed().length / sessions.length) * 100);
     if (primary) {
       inlineChoices.hidden = false;
       renderChoices(inlineChoices, true);
       primaryResult();
     } else answerChoices();
+  }
+
+  function updateSubmitCount() {
+    if (!advanced || !submitCount) return;
+    const state = current();
+    submitCount.textContent = state.outcome
+      ? ""
+      : `Submit Answer openings left: ${CATARACT_ADVANCED_SUBMIT_LIMIT - state.submitClicks}`;
+    if (state.outcome) submit.textContent = "Review answer";
   }
 
   function renderCase() {
@@ -649,9 +859,9 @@ function createQuiz(page, config, showPage) {
     page.dataset.caseId = state.item.id;
     const number = index + 1;
     const header = bubble(
-      quizText("caseHeading", `Case ${number} (${number}/${pool.length})`, {
+      quizText("caseHeading", `Case ${number} of ${sessions.length}`, {
         number,
-        total: pool.length,
+        total: sessions.length,
       }),
     );
     header.classList.add("cataract-quiz-case-heading");
@@ -678,8 +888,17 @@ function createQuiz(page, config, showPage) {
       "Submit Answer",
       "casechat-confirm__btn is-ok cataract-quiz-submit",
       () => {
-        if (primary && !state.outcome) gradeAnswer(state.selected);
-        else answerChoices();
+        if (primary && !state.outcome) {
+          gradeAnswer(state.selected);
+          return;
+        }
+        if (advanced && !state.outcome) {
+          if (state.submitClicks >= CATARACT_ADVANCED_SUBMIT_LIMIT) return;
+          state.submitClicks += 1;
+          updateSubmitCount();
+          saveRun();
+        }
+        answerChoices();
       },
     );
     if (primary) {
@@ -687,6 +906,18 @@ function createQuiz(page, config, showPage) {
         !state.outcome && (inlineChoices.hidden || !state.selected);
     }
     footer.replaceChildren(submit);
+    if (advanced) {
+      submitCount = element("p", "cataract-quiz-submit-count");
+      submitCount.setAttribute("aria-live", "polite");
+      footer.append(submitCount);
+      updateSubmitCount();
+      if (
+        !state.outcome &&
+        state.submitClicks >= CATARACT_ADVANCED_SUBMIT_LIMIT
+      ) {
+        answerChoices({ focus: false });
+      }
+    }
     renderTimer();
     translate(log);
     translate(footer);
@@ -717,7 +948,8 @@ function createQuiz(page, config, showPage) {
     log.replaceChildren();
     footer.replaceChildren();
     log.append(scoreSummary());
-    sessions.forEach(({ item, outcome }, i) => {
+    sessions.forEach((state, i) => {
+      const { item, outcome } = state;
       const section = element("section", "cataract-quiz-review");
       section.append(
         element(
@@ -743,14 +975,14 @@ function createQuiz(page, config, showPage) {
         element("h4", "", "Your answer"),
         element("p", "", outcome?.answer || "No answer"),
       );
-      const explanation = answerFeedback({ item, outcome });
+      const explanation = answerFeedback(state);
       explanation.classList.add("cataract-quiz-review-explanation");
       explanation.prepend(element("h4", "", "Answer and explanation"));
       section.append(history, response, explanation);
       log.append(section);
     });
     log.append(
-      button("Restart", "casechat-nextcase", restart),
+      button("Restart", "casechat-nextcase", startNewRun),
       button("Back to Cataract", "casechat-nextcase", returnToFolder),
     );
     translate(log);
@@ -765,9 +997,9 @@ function createQuiz(page, config, showPage) {
       element(
         "strong",
         "cataract-quiz-score-correct",
-        quizText("score", `${score()} out of ${pool.length} correct.`, {
+        quizText("score", `${score()} out of ${sessions.length} correct.`, {
           score: score(),
-          total: pool.length,
+          total: sessions.length,
         }),
       ),
     );
@@ -784,19 +1016,24 @@ function createQuiz(page, config, showPage) {
     );
     actions.append(
       button("Review", "casechat-confirm__btn", review),
-      button("Restart", "casechat-confirm__btn is-ok", restart),
+      button("Restart", "casechat-confirm__btn is-ok", startNewRun),
       button("Quit", "casechat-confirm__btn is-cancel", returnToFolder),
     );
     card.append(actions);
     focusModal();
   }
 
-  function restart() {
+  function startNewRun() {
     closeModal({ restoreFocus: false });
     stop();
-    pool = shuffle(CATARACT_QUIZ_CASES);
     sessions = makeSessions();
     index = 0;
+    started = true;
+    runId = window.crypto?.randomUUID?.() || String(Date.now());
+    try {
+      localStorage.removeItem(runKey);
+    } catch {}
+    saveRun();
     renderCase();
   }
 
@@ -811,10 +1048,12 @@ function createQuiz(page, config, showPage) {
       ],
       ["Read the history", "Look for the key clues", "history"],
       [
-        "Choose your answer",
+        advanced ? "Choose the clues, then diagnose" : "Choose your answer",
         primary
-          ? "No time limit · 2 attempts per case. After the history appears, choose an answer below it, then press Submit Answer."
-          : `${config.seconds} seconds · 2 attempts per case`,
+          ? "You have 2 attempts per case. Read the history, choose an answer and press Submit Answer."
+          : advanced
+            ? `${config.seconds} seconds per case. Open Submit Answer up to 3 times per case. The answer panel allows 2 diagnosis choices.`
+            : `${config.seconds} seconds · 2 attempts per case`,
         "answer",
       ],
     ];
@@ -822,6 +1061,7 @@ function createQuiz(page, config, showPage) {
     const card = openModal(`Cataract Quiz · ${config.name}`, "intro");
     card.dataset.step = String(step + 1);
     const dots = element("div", "cataract-quiz-intro-dots");
+    dots.setAttribute("role", "img");
     dots.setAttribute(
       "aria-label",
       quizText("stepOf", `Step ${step + 1} of ${steps.length}`, {
@@ -874,7 +1114,11 @@ function createQuiz(page, config, showPage) {
           "cataract-quiz-intro-clock",
           primary ? "∞" : `${config.seconds}s`,
         ),
-        element("span", "cataract-quiz-intro-attempts", "2 tries"),
+        element(
+          "span",
+          "cataract-quiz-intro-attempts",
+          advanced ? "3 openings" : "2 tries",
+        ),
       );
       const options = element("div", "cataract-quiz-intro-options");
       ["Nuclear cataract", "Cortical cataract", "Subcapsular cataract"].forEach(
@@ -910,14 +1154,11 @@ function createQuiz(page, config, showPage) {
       else intro(step - 1);
     });
     const next = button(
-      step === 2 ? "Start" : "Next",
+      step === steps.length - 1 ? "Start" : "Next",
       "casechat-confirm__btn is-ok",
       () => {
         if (step < 2) intro(step + 1);
-        else {
-          closeModal({ restoreFocus: false });
-          renderCase();
-        }
+        else startNewRun();
       },
     );
     actions.append(back, next);
@@ -930,7 +1171,7 @@ function createQuiz(page, config, showPage) {
     if (modal.hidden) return;
     if (event.key === "Escape" && modalMode === "answer") {
       event.preventDefault();
-      closeModal();
+      dismissModal();
       return;
     }
     if (
@@ -947,7 +1188,11 @@ function createQuiz(page, config, showPage) {
       ]?.focus();
     }
     if (event.key !== "Tab") return;
-    const buttons = [...modalCard.querySelectorAll("button:not(:disabled)")];
+    const buttons = [
+      ...modalCard.querySelectorAll(
+        "button:not(:disabled), input:not(:disabled), summary",
+      ),
+    ];
     const first = buttons[0],
       last = buttons.at(-1);
     if (event.shiftKey && document.activeElement === first) {
@@ -960,16 +1205,21 @@ function createQuiz(page, config, showPage) {
   }
   modal.addEventListener("keydown", modalKeyboard);
   function visibility() {
-    if (document.hidden) stop();
-    else resume();
+    if (document.hidden) {
+      stop();
+      saveRun();
+    } else resume();
   }
+  const saveBeforeLeaving = () => saveRun();
   document.addEventListener("visibilitychange", visibility);
+  window.addEventListener("pagehide", saveBeforeLeaving);
   return {
     page,
     setActive(value) {
       active = value;
       if (!value) {
         stop();
+        saveRun();
         return;
       }
       try {
@@ -988,12 +1238,13 @@ function createQuiz(page, config, showPage) {
           sessionStorage.setItem("interactiveLearning:cataractFolderOpen", "1");
         }
       } catch {}
-      if (!started) intro();
+      if (!started && !restoreRun(readRun())) intro();
       else resume();
     },
     dispose() {
       stop();
       document.removeEventListener("visibilitychange", visibility);
+      window.removeEventListener("pagehide", saveBeforeLeaving);
     },
   };
 }

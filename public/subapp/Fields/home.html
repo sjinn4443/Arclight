@@ -23,15 +23,20 @@
     />
     <link rel="stylesheet" href="styles.css?v=20260928-ui1" />
     <link rel="stylesheet" href="cup-achievement.css?v=20260722-3" />
-    <link rel="stylesheet" href="fleet-ui-refinements.css?v=20260930-ui3" />
+    <link rel="stylesheet" href="fleet-ui-refinements.css?v=20261204-demo" />
+    <link
+      rel="stylesheet"
+      href="../miniapp-intro.css?v=20261204-guide-motion"
+    />
   </head>
-  <body>
+  <body data-miniapp-intro="fields">
     <header class="app-bar">
       <button
         type="button"
         id="menu-icon"
         class="appbar-button appbar-button-left"
-        aria-label="Open MCQ menu"
+        aria-label="Open quiz sets"
+        data-embedded-icon-surface
         aria-expanded="false"
         aria-controls="side-menu"
       >
@@ -42,7 +47,7 @@
         type="button"
         id="info-icon"
         class="appbar-button appbar-button-right"
-        aria-label="Open app info"
+        aria-label="Open quick guide"
         aria-expanded="false"
         aria-controls="info-popup"
       >
@@ -1065,5 +1070,6 @@
     <script src="cup-achievement.js?v=20260723-round1" defer></script>
     <script src="pwa-register.js?v=20260722-3" defer></script>
     <script src="../i18n-lo.js?v=20260901-2" defer></script>
+    <script src="../miniapp-intro.js?v=20261204-guide-motion" defer></script>
   </body>
 </html>

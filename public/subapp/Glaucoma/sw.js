@@ -1,11 +1,18 @@
 const CACHE_PREFIX = "arclight-glaucoma-";
-const CACHE_NAME = `${CACHE_PREFIX}v1.1-20260930-clinical2-perf1`;
+const CACHE_NAME = `${CACHE_PREFIX}v1.1-20261204-guide-motion`;
 const ASSETS = [
   "../i18n-lo.js?v=20260901-2",
   "./",
   "./index.html",
+  "../miniapp-intro.js?v=20261204-guide-motion",
+  "../miniapp-intro.css?v=20261204-guide-motion",
+  "../../guide-previews/glaucoma-inputs.webp",
+  "../../guide-previews/glaucoma-result.webp",
+  "./assets/guide/disc.webp",
+  "./assets/guide/findings.webp",
+  "./assets/guide/quiz.webp",
   "./fleet-ui-refinements.css?v=20260930-ui2",
-  "./styles.css?v=20260929-logic1",
+  "./styles.css?v=20261204-guide",
   "./styles/base.css?v=20260725-report2",
   "./styles/layout.css?v=20260726-refactor1",
   "./styles/components.css?v=20260726-refactor1",
@@ -49,10 +56,11 @@ self.addEventListener("fetch", (event) => {
   const hostUrl = new URL(event.request.url);
   const hostScope = new URL("./", self.location.href);
   if (hostUrl.origin !== hostScope.origin) return;
-  const sharedLocale =
+  const sharedGuideOrLocale =
     hostUrl.pathname === new URL("../i18n-lo.js", hostScope).pathname ||
-    hostUrl.pathname.startsWith("/translation/");
-  if (sharedLocale && event.request.method === "GET") {
+    hostUrl.pathname.startsWith("/translation/") ||
+    /^\/guide-previews\/[^/]+\.webp$/.test(hostUrl.pathname);
+  if (sharedGuideOrLocale && event.request.method === "GET") {
     event.respondWith(
       matchAppCache(event.request, { ignoreSearch: true })
         .then((cached) => cached || caches.match(event.request))

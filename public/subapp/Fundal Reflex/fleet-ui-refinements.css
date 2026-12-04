@@ -94,3 +94,60 @@
 .refraction-trigger {
   min-height: 44px;
 }
+
+.controls-deck {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.controls-deck .advanced-dock-toggle {
+  grid-column: 1;
+  grid-row: auto;
+  flex-direction: row;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  height: auto;
+  padding: 4px 10px;
+}
+
+.controls-deck .advanced-dock-toggle__label {
+  color: #34445f;
+  font-size: 13px;
+  transform: none;
+}
+
+.eye-fullscreen {
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 8px;
+  z-index: 1003;
+  min-height: 36px;
+  padding: 5px 9px;
+  border: 1px solid #a7b4c5;
+  border-radius: 8px;
+  background: #fff;
+  color: #172033;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.eyes-wrapper:is(:fullscreen, .is-eye-fullscreen) {
+  box-sizing: border-box;
+  display: grid;
+  align-content: center;
+  margin: 0;
+  padding: 56px 12px 44px;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  border-radius: 0;
+  overflow: auto;
+}
+
+.eyes-wrapper.is-eye-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+}

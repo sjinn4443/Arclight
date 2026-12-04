@@ -16,19 +16,24 @@
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="stylesheet" href="style.css?v=20260928-ui1" />
     <link rel="stylesheet" href="cup-achievement.css" />
-    <link rel="stylesheet" href="fleet-ui-refinements.css?v=20260930-ui2" />
+    <link rel="stylesheet" href="fleet-ui-refinements.css?v=20261204-host" />
+    <link
+      rel="stylesheet"
+      href="../miniapp-intro.css?v=20261204-guide-motion"
+    />
   </head>
-  <body>
+  <body data-miniapp-intro="squint">
     <header class="app-bar">
       <button
         id="sidebar-toggle"
         class="appbar-button appbar-button-left"
         type="button"
-        aria-label="Open menu"
+        aria-label="Select palsy or open tests"
         aria-controls="sidebar"
         aria-expanded="false"
       >
         <span class="appbar-glyph appbar-glyph-menu" aria-hidden="true"></span>
+        <span class="appbar-button-label">Select palsy</span>
       </button>
       <h1
         class="app-title"
@@ -40,7 +45,7 @@
         id="info-toggle"
         class="appbar-button appbar-button-right"
         type="button"
-        aria-label="Open information"
+        aria-label="Open quick guide"
         aria-controls="info-popup"
         aria-expanded="false"
         aria-haspopup="dialog"
@@ -934,5 +939,6 @@
     <script src="session-reset.js" defer></script>
     <script src="pwa.js" defer></script>
     <script src="../i18n-lo.js?v=20260901-2" defer></script>
+    <script src="../miniapp-intro.js?v=20261204-guide-motion" defer></script>
   </body>
 </html>

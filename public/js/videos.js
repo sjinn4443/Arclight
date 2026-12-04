@@ -48,6 +48,7 @@ const DIABETIC_WORKSHOP_PROGRESS_PREFIX = "diabeticWorkshop:progress:";
 const GLAUCOMA_WORKSHOP_PROGRESS_PREFIX = "glaucomaWorkshop:progress:";
 const LESSON_PROGRESS_PREFIX = "lessonProgress:";
 const INTERACTIVE_LEARNING_RETURN_KEY = "interactiveLearning:returnTarget";
+const INTERACTIVE_TEST_RETURN_KEY = "interactiveLearning:returnToForTest";
 const INTERACTIVE_TEST_FOLDER_KEY = "interactiveLearning:testFolderOpen";
 const FULL_PUPIL_FOLDER_RETURN_KEY = "interactiveLearning:fullPupilReturn";
 const CHILDHOOD_WORKSHOP_PROGRESS_EVENT = "childhoodWorkshop:progress-changed";
@@ -632,6 +633,25 @@ function updateLessonProgressBars() {
 
 const INTERACTIVE_FOLDER_ITEM_COUNTS_ENABLED = false;
 
+document.addEventListener("page:shown", (event) => {
+  if (event.detail?.id !== "interactiveLearningPage") return;
+
+  // The route navigator can show the fragment before the videos initializer
+  // reveals it. Restore the scroll position after that last reveal.
+  requestAnimationFrame(() => {
+    try {
+      if (window.__videosPendingTarget === "interactiveLearningPage") return;
+      if (sessionStorage.getItem(INTERACTIVE_TEST_RETURN_KEY) !== "1") return;
+      const section = document.querySelector(
+        "#interactiveLearningPage .pupil-level--for-test",
+      );
+      if (!section?.getClientRects().length) return;
+      sessionStorage.removeItem(INTERACTIVE_TEST_RETURN_KEY);
+      section.scrollIntoView({ block: "start", behavior: "instant" });
+    } catch {}
+  });
+});
+
 function rememberInteractiveLearningReturnTarget(row) {
   const targetPageId = row?.getAttribute?.("data-target") || "";
   const targetPage = targetPageId
@@ -652,6 +672,11 @@ function rememberInteractiveLearningReturnTarget(row) {
   if (!subPageId) return;
 
   try {
+    if (row.closest(".pupil-level--for-test")) {
+      sessionStorage.setItem(INTERACTIVE_TEST_RETURN_KEY, "1");
+    } else {
+      sessionStorage.removeItem(INTERACTIVE_TEST_RETURN_KEY);
+    }
     sessionStorage.setItem(
       INTERACTIVE_LEARNING_RETURN_KEY,
       JSON.stringify({

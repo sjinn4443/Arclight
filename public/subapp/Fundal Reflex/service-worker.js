@@ -1,14 +1,23 @@
-const CACHE_NAME =
-  "fundal-reflex-v1-1-20260929-engine1-info-20260929-ui20260930-fleetui2-host20261002-1";
+const CACHE_NAME = "fundal-reflex-v1-1-20261204-guide-motion";
 const APP_SHELL = [
   "../i18n-lo.js?v=20260901-2",
   "./i18n-lo.js?v=20260828-6",
   "./",
   "./index.html",
-  "./fleet-ui-refinements.css?v=20260930-ui2",
+  "../miniapp-intro.js?v=20261204-guide-motion",
+  "../miniapp-intro.css?v=20261204-guide-motion",
+  "../../guide-previews/fundal-light.webp",
+  "../../guide-previews/fundal-controls.webp",
+  "../../guide-previews/fundal-advanced.webp",
+  "../../guide-previews/fundal-cases.webp",
+  "../../guide-previews/fundal-quiz.webp",
+  "./assets/case-thumbnails/zero.webp",
+  "../../images/full-pupil/arclight-held.webp",
+  "./fleet-ui-refinements.css?v=20261204-demo",
   "./style.css?v=20261002-host1",
   "./cup-achievement.css",
   "./app.bundle.js?v=20261002-host1",
+  "./eye-fullscreen.js?v=20261204-feedback",
   "./manifest.webmanifest",
   "./favicon.svg",
   "./cup-achievement.js?v=20260723-round1",
@@ -53,10 +62,11 @@ self.addEventListener("fetch", (event) => {
   const hostUrl = new URL(event.request.url);
   const hostScope = new URL("./", self.location.href);
   if (hostUrl.origin !== hostScope.origin) return;
-  const sharedLocale =
+  const sharedGuideOrLocale =
     hostUrl.pathname === new URL("../i18n-lo.js", hostScope).pathname ||
-    hostUrl.pathname.startsWith("/translation/");
-  if (sharedLocale && event.request.method === "GET") {
+    hostUrl.pathname.startsWith("/translation/") ||
+    /^\/guide-previews\/[^/]+\.webp$/.test(hostUrl.pathname);
+  if (sharedGuideOrLocale && event.request.method === "GET") {
     event.respondWith(
       matchAppCache(event.request, { ignoreSearch: true })
         .then((cached) => cached || caches.match(event.request))

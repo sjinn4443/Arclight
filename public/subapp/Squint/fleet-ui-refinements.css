@@ -132,3 +132,69 @@
     min-width: 0;
   }
 }
+
+html:not(.arclight-embedded-subapp) .appbar-button.appbar-button-left {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: auto;
+  min-width: 44px;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+
+.appbar-button-label {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.analysis-wrapper {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.analysis-wrapper .analysis {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+}
+
+.analysis-value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  #analysis-output .analysis-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .result-summary {
+    flex-wrap: wrap;
+  }
+
+  .result-summary .raw-output-line {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+.app-bar #info-toggle {
+  box-sizing: border-box;
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid #d6dfed;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.app-bar #info-toggle .appbar-glyph-info {
+  color: #aa6b00;
+  font-size: 20px;
+  line-height: 1;
+  font-weight: 800;
+}

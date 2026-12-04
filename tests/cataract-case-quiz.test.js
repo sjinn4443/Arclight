@@ -13,6 +13,14 @@ import {
   syncCataractCaseQuiz,
 } from "../public/js/cataractCaseQuiz.js";
 
+const itemOnScreen = () =>
+  CATARACT_QUIZ_CASES.find((item) => item.id === quiz().dataset.caseId);
+const selectReasoning = (item) => {
+  const groups = quiz().querySelectorAll(".cataract-quiz-reasoning");
+  groups[0].querySelectorAll("input")[item.reasoning.historyAnswer].click();
+  groups[1].querySelectorAll("input")[item.reasoning.examAnswer].click();
+};
+
 const html = fs.readFileSync("public/html/videos.html", "utf8");
 let activeQuizId = "cataractCaseQuizPage";
 const quiz = () => document.getElementById(activeQuizId);
@@ -91,7 +99,7 @@ test("cases preserve simulator clinical actions and use existing images", () => 
   }
 });
 
-test("shuffles all eight cases on first start and restart, preserving navigation", () => {
+test("shuffles all eight cases and allows an immediate restart", () => {
   Math.random.mockReturnValue(0);
   start();
   const ids = [];
@@ -105,7 +113,9 @@ test("shuffles all eight cases on first start and restart, preserving navigation
     );
     click("Next >");
   }
-  expect(new Set(ids).size).toBe(8);
+  expect(new Set(ids)).toEqual(
+    new Set(CATARACT_QUIZ_CASES.map((item) => item.id)),
+  );
   expect(ids).not.toEqual(CATARACT_QUIZ_CASES.map((item) => item.id));
   Math.random.mockReturnValue(0.999999);
   click("Restart");
@@ -131,8 +141,8 @@ test("pairs findings for each eye and presents histories in the third person", (
   expect(panels).toHaveLength(2);
   for (const panel of panels) {
     expect(panel.querySelectorAll(".cataract-quiz-eye")).toHaveLength(2);
-    expect(panel.textContent).toContain("R.E.");
-    expect(panel.textContent).toContain("L.E.");
+    expect(panel.textContent).toContain("RE");
+    expect(panel.textContent).toContain("LE");
   }
   jest.advanceTimersByTime(9000);
   click("Submit Answer");
@@ -248,7 +258,7 @@ test("reveals history sequentially, permits two attempts and records progress", 
   expect(
     JSON.parse(localStorage.getItem("lessonProgress:cataractCaseQuizPage"))
       .percent,
-  ).toBe(12.5);
+  ).toBe(100 / CATARACT_QUIZ_CASES.length);
   click("Next >");
   expect(
     quiz().querySelector(".cataract-quiz-case-heading").textContent,
@@ -275,7 +285,10 @@ test("pauses on exit and handles timeout, completion, review and restart", () =>
     "7 out of 8",
   );
   click("Review");
-  expect(quiz().querySelectorAll(".cataract-quiz-review")).toHaveLength(8);
+  expect(quiz().querySelectorAll(".cataract-quiz-review")).toHaveLength(
+    CATARACT_QUIZ_CASES.length,
+  );
+
   click("Restart");
   expect(quiz().querySelectorAll(".cataract-quiz-review")).toHaveLength(0);
   expect(quiz().querySelector(".caseTimer text").textContent).toBe("90");
@@ -413,9 +426,7 @@ test("finished answers hide the attempt hint and status, with equally unselected
 test("Primary reveals inline choices after history and only grades on Submit Answer without a timeout", () => {
   start("cataractCaseQuizPrimaryPage");
   expect(quiz().querySelector(".caseTimer").hidden).toBe(true);
-  expect(quiz().querySelector(".cataract-quiz-eye-note").textContent).toBe(
-    "Poor view",
-  );
+  expect(quiz().dataset.caseId).toBe(CATARACT_QUIZ_CASES[0].id);
   expect(quiz().querySelector(".cataract-quiz-inline-choices").hidden).toBe(
     true,
   );
@@ -451,7 +462,7 @@ test("Primary reveals inline choices after history and only grades on Submit Ans
     JSON.parse(
       localStorage.getItem("lessonProgress:cataractCaseQuizPrimaryPage"),
     ).percent,
-  ).toBe(12.5);
+  ).toBeCloseTo(100 / CATARACT_QUIZ_CASES.length);
   expect(
     localStorage.getItem("lessonProgress:cataractCaseQuizPage"),
   ).toBeNull();
@@ -481,7 +492,7 @@ test("Advanced explains its viewing window, abbreviates eyes, allows keyboard ex
   );
   expect(mask.style.getPropertyValue("--view-x")).toBe("55%");
   jest.advanceTimersByTime(9000);
-  expect(quiz().querySelector(".casechat-log").textContent).toContain("R.E.");
+  expect(quiz().querySelector(".casechat-log").textContent).toContain("RE");
   expect(quiz().querySelector(".casechat-log").textContent).not.toMatch(
     /right eye|left eye/i,
   );
@@ -495,7 +506,7 @@ test("Advanced explains its viewing window, abbreviates eyes, allows keyboard ex
     JSON.parse(
       localStorage.getItem("lessonProgress:cataractCaseQuizAdvancedPage"),
     ).percent,
-  ).toBe(12.5);
+  ).toBeCloseTo(100 / CATARACT_QUIZ_CASES.length);
 });
 
 test("switching levels pauses the inactive timer and keeps answers separate", () => {
@@ -523,8 +534,8 @@ test.each([
   (pageId) => {
     start(pageId);
     const primary = pageId === "cataractCaseQuizPrimaryPage";
-    for (let i = 0; i < CATARACT_QUIZ_CASES.length; i++) {
-      const item = CATARACT_QUIZ_CASES[i];
+    const cases = CATARACT_QUIZ_CASES;
+    for (const [i, item] of cases.entries()) {
       if (primary) {
         jest.advanceTimersByTime(9000);
         click(item.answer);
@@ -534,18 +545,20 @@ test.each([
           expect(quiz().querySelector(".casechat-modal").hidden).toBe(true);
           expect(
             quiz().querySelector(".cataract-quiz-inline-feedback").textContent,
-          ).toContain(CATARACT_QUIZ_CASES[0].explanation);
+          ).toContain(cases[0].explanation);
           click("Next >");
         }
       } else {
         click("Submit Answer");
+        if (pageId === "cataractCaseQuizAdvancedPage") selectReasoning(item);
         click(item.answer);
+        if (pageId === "cataractCaseQuizAdvancedPage") click("Submit answer");
       }
       click("Next >");
     }
     expect(
       quiz().querySelector(".cataract-quiz-score-correct").textContent,
-    ).toBe("8 out of 8 correct.");
+    ).toBe(cases.length + " out of " + cases.length + " correct.");
     const actions = quiz().querySelector(".cataract-quiz-completion-actions");
     expect(
       [...actions.querySelectorAll("button")].map((node) => node.textContent),
@@ -555,19 +568,62 @@ test.each([
       quiz().querySelectorAll(
         ".cataract-quiz-review-history .casechat-bubble--bot",
       ),
-    ).toHaveLength(40);
+    ).toHaveLength(cases.length * 5);
     expect(
       quiz().querySelectorAll(".cataract-quiz-review-response"),
-    ).toHaveLength(8);
+    ).toHaveLength(cases.length);
     expect(
       quiz().querySelectorAll(
         ".cataract-quiz-review-explanation .cataract-quiz-next-step",
       ),
-    ).toHaveLength(8);
+    ).toHaveLength(cases.length);
     expect(
       quiz().querySelectorAll(".cataract-quiz-viewing-window"),
     ).toHaveLength(0);
+
     click("Restart");
     expect(quiz().querySelectorAll(".cataract-quiz-review")).toHaveLength(0);
   },
 );
+
+test("Advanced counts openings per case and retains the remaining count on reload", () => {
+  const pageId = "cataractCaseQuizAdvancedPage";
+  start(pageId);
+  const first = itemOnScreen();
+  const close = () => quiz().querySelector('[aria-label="Close"]').click();
+  const remaining = () =>
+    quiz().querySelector(".cataract-quiz-submit-count").textContent;
+  expect(remaining()).toContain("3");
+  click("Submit Answer");
+  const submitCombined = () =>
+    quiz().querySelector(".casechat-modalCard button.is-ok");
+  expect(submitCombined().disabled).toBe(true);
+  selectReasoning(first);
+  expect(submitCombined().disabled).toBe(true);
+  click(first.answer);
+  expect(submitCombined().disabled).toBe(false);
+  close();
+  click("Submit Answer");
+  close();
+
+  syncCataractCaseQuiz("interactiveLearningPage");
+  document.body.innerHTML = html;
+  initializeCataractCaseQuiz();
+  syncCataractCaseQuiz(pageId);
+  expect(itemOnScreen()).toBe(first);
+  expect(remaining()).toContain("1");
+  click("Submit Answer");
+  expect(submitCombined().disabled).toBe(false);
+  expect(remaining()).toContain("0");
+  close();
+  expect(
+    quiz().querySelector(".cataract-quiz-answer-feedback").textContent,
+  ).toContain("No diagnosis selected");
+  expect(quiz().querySelector(".cataract-quiz-submit").textContent).toBe(
+    "Review answer",
+  );
+  close();
+  click("Review answer");
+  click("Next >");
+  expect(remaining()).toContain("3");
+});

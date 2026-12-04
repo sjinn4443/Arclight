@@ -5743,8 +5743,19 @@ select.onb-input.has-value + .onb-select-caret {
   margin-left: 4px;
 }
 
+.diabetic-case-quiz__viewer {
+  min-width: 0;
+  margin-top: 12px;
+}
+
+.diabetic-case-quiz__case-summary span {
+  display: block;
+  margin-top: 4px;
+}
+
 .diabetic-case-quiz__stage {
-  margin: 18px 0 0;
+  aspect-ratio: 1;
+  margin: 8px 0 0;
   cursor: default;
   border-radius: 8px;
   background: #030406;
@@ -5834,20 +5845,6 @@ select.onb-input.has-value + .onb-select-caret {
   cursor: pointer;
 }
 
-#diabeticCaseQuizPage .diabetic-case-quiz__intro-steps {
-  display: grid;
-  gap: 10px;
-  margin: 16px 0 20px;
-  padding-inline-start: 22px;
-  color: #333333;
-  font-size: 14px;
-  line-height: 1.45;
-}
-
-#diabeticCaseQuizPage .diabetic-case-quiz__intro-steps li::marker {
-  font-weight: 750;
-}
-
 #diabeticCaseQuizPage .casechat-confirm__actions {
   display: flex;
   justify-content: flex-end;
@@ -5893,7 +5890,7 @@ select.onb-input.has-value + .onb-select-caret {
   margin: 0;
   padding: 4px 14px;
   border-radius: 999px;
-  background: #c74914;
+  background: #ff7a00;
   color: #ffffff;
   font-size: 13px;
   font-weight: 800;
@@ -6075,7 +6072,7 @@ select.onb-input.has-value + .onb-select-caret {
     padding: 12px 14px;
   }
 
-  #diabeticCaseQuizStage {
+  .diabetic-case-quiz__viewer {
     grid-area: stage;
     justify-self: center;
     width: min(100%, calc(100vh - 330px), 620px);

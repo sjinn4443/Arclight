@@ -92,6 +92,36 @@ describe("experimental mini app notice", () => {
     expect(overlay.hidden).toBe(false);
   });
 
+  it("opens the guide on each visit and ignores duplicate events for that visit", async () => {
+    const opened = [];
+    const previous = window.ArclightMiniappIntro;
+    window.ArclightMiniappIntro = {
+      open(key) {
+        opened.push(key);
+        return { open: false };
+      },
+    };
+    const nextFrame = () =>
+      new Promise((resolve) => requestAnimationFrame(resolve));
+    const visitFields = () => {
+      showPage("fieldsInteractivePage");
+      document.querySelector("[data-experimental-miniapp-ok]").click();
+    };
+    try {
+      visitFields();
+      showPage("fieldsInteractivePage");
+      await nextFrame();
+      expect(opened).toEqual(["fields"]);
+
+      showPage("interactiveLearningPage");
+      visitFields();
+      await nextFrame();
+      expect(opened).toEqual(["fields", "fields"]);
+    } finally {
+      window.ArclightMiniappIntro = previous;
+    }
+  });
+
   it("shows the RAPD rotate prompt before the learning notice on a portrait phone", () => {
     Object.defineProperty(window, "innerWidth", {
       configurable: true,
@@ -150,11 +180,26 @@ describe("experimental mini app notice", () => {
     expect(
       document.querySelector("[data-experimental-miniapp-title]")?.textContent,
     ).toBe("Pupil App Test");
-    expect(
-      document.querySelector("[data-experimental-miniapp-body]")?.textContent,
-    ).toContain("press Submit answer");
-    expect(
-      document.querySelector("[data-experimental-miniapp-ok]")?.textContent,
-    ).toBe("Start test");
+    const body = document.querySelector("[data-experimental-miniapp-body]");
+    const next = document.querySelector("[data-experimental-miniapp-ok]");
+    const back = document.querySelector("[data-rapd-notice-back]");
+    const progress = document.querySelector(".rapd-notice-progress");
+    expect(progress.children).toHaveLength(2);
+    expect(body.textContent).toContain("Perform the swinging light test");
+    expect(progress.getAttribute("aria-label")).toBe("Step 1 of 2");
+    expect(progress.firstElementChild.classList.contains("is-current")).toBe(
+      true,
+    );
+    expect(next.textContent).toBe("Next");
+    next.click();
+    expect(progress.getAttribute("aria-label")).toBe("Step 2 of 2");
+    expect(progress.lastElementChild.classList.contains("is-current")).toBe(
+      true,
+    );
+    expect(body.textContent).toContain("Choose No RAPD, Left or Right");
+    expect(body.textContent).toContain("press Submit answer");
+    expect(next.textContent).toBe("Start");
+    back.click();
+    expect(body.textContent).toContain("Perform the swinging light test");
   });
 });

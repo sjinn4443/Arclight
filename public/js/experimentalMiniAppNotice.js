@@ -36,14 +36,25 @@ const RAPD_PAGE_ID = "glaucomaRAPDFullSwingInteractive";
 const RAPD_ORIENTATION_OVERLAY_ID = "rapdOrientationNoticeOverlay";
 const RAPD_MOBILE_LAYOUT_ATTR = "data-rapd-mobile-layout";
 const RAPD_ORIENTATION_OPEN_ATTR = "data-rapd-orientation-notice-open";
+const PAGE_GUIDES = {
+  fundalReflexSimulatorPage: "fundal",
+  glaucomaSimulatorPage: "glaucoma",
+  squintPalsySimulatorPage: "squint",
+  fieldsInteractivePage: "fields",
+  glaucomaACDInteractive: "acd",
+};
 
 let initialized = false;
 let currentTargetId = null;
+let guidedTargetId = null;
+let guideDialog = null;
 let overlayEl = null;
 let titleEl = null;
 let bodyEl = null;
 let demoEl = null;
 let okBtnEl = null;
+let backBtnEl = null;
+let rapdStep = 0;
 let rapdMobileSession = false;
 let orientationOverlayEl = null;
 
@@ -53,6 +64,11 @@ function isExperimentalPageId(id) {
 
 function isHubPageId(id) {
   return EXPERIMENTAL_HUB_PAGE_IDS.has(String(id || "").trim());
+}
+
+async function returnToInteractiveLearning() {
+  const navigation = await import("./navigation.js");
+  return navigation.returnToInteractiveLearning();
 }
 
 function readAck() {
@@ -106,13 +122,20 @@ function getCopy(targetId) {
   }
 
   if (rapdTest) {
+    const action = rapdStep === 0 ? "Next" : "Start";
     return {
       title: noticeText("interactive_notice_rapd_title", "Pupil App Test"),
-      body: noticeText(
-        "interactive_notice_rapd_body",
-        "Perform the 'swinging light' test to look for an RAPD.\n\nChoose No RAPD or the patient's Left/Right side, select the severity, then press Submit answer.",
-      ),
-      button: noticeText("interactive_notice_start_test", "Start test"),
+      body:
+        rapdStep === 0
+          ? noticeText(
+              "interactive_notice_rapd_perform",
+              "Perform the swinging light test. Swing the light from one eye to the other and watch both pupils.",
+            )
+          : noticeText(
+              "interactive_notice_rapd_choose",
+              "Choose No RAPD, Left or Right. If there is an RAPD, choose 1 (mild), 2 (moderate) or 3 (severe). Then press Submit answer.",
+            ),
+      button: window.I18N?.translateLiteral?.(action) || action,
       demo: true,
     };
   }
@@ -264,6 +287,7 @@ function ensureOverlay() {
     bodyEl = overlayEl.querySelector("[data-experimental-miniapp-body]");
     demoEl = overlayEl.querySelector("[data-rapd-test-notice-demo]");
     okBtnEl = overlayEl.querySelector("[data-experimental-miniapp-ok]");
+    backBtnEl = overlayEl.querySelector("[data-rapd-notice-back]");
     return overlayEl;
   }
 
@@ -285,6 +309,14 @@ function ensureOverlay() {
   titleEl.className = "guest-modal__title experimental-miniapp-modal__title";
   titleEl.setAttribute("data-experimental-miniapp-title", "");
 
+  const progress = document.createElement("div");
+  progress.className = "miniapp-intro__dots rapd-notice-progress";
+  progress.setAttribute("role", "img");
+  progress.append(
+    document.createElement("span"),
+    document.createElement("span"),
+  );
+
   bodyEl = document.createElement("p");
   bodyEl.id = "experimentalMiniAppNoticeBody";
   bodyEl.className = "guest-modal__text experimental-miniapp-modal__text";
@@ -301,14 +333,26 @@ function ensureOverlay() {
         <span data-rapd-demo="no-rapd">No RAPD</span><span data-rapd-demo="left">Left</span><span data-rapd-demo="right">Right</span>
       </div>
       <div class="rapd-test-notice-demo__severity">
-        <small data-rapd-demo="mild">Mild</small><span>1</span><span>2</span><span>3</span><small data-rapd-demo="severe">Severe</small>
+        <small data-rapd-demo="mild">Mild</small>
+        <div class="rapd-demo-severity-steps">
+          <span>1</span>
+          <span>2</span>
+          <span>3</span>
+        </div>
+        <small data-rapd-demo="severe">Severe</small>
       </div>
       <div class="rapd-test-notice-demo__scene" aria-hidden="true">
-        <img class="rapd-test-notice-demo__eyes" src="/images/learning/GlaucomaRAPD/eyes.webp" alt="" />
+        <div class="rapd-test-notice-demo__eyes">
+          <img src="/images/learning/GlaucomaRAPD/eyes.webp" alt="" />
+          <i class="rapd-demo-pupil rapd-demo-pupil--right"></i>
+          <i class="rapd-demo-pupil rapd-demo-pupil--left"></i>
+        </div>
+        <i class="rapd-demo-exam-beam"></i>
         <img class="rapd-test-notice-demo__torch" src="/images/learning/GlaucomaRAPD/arclight.webp" alt="" />
+        <span class="rapd-demo-hint">Pick up Arclight, then swing the light between the eyes</span>
       </div>
-      <button type="button" tabindex="-1" data-rapd-demo="submit">Submit answer</button>
-      <i class="rapd-test-notice-demo__pointer"></i>
+      <div class="rapd-demo-submit"><span data-rapd-demo="submit">Submit answer</span></div>
+      <i class="rapd-demo-cursor"></i>
     </div>`;
 
   okBtnEl = document.createElement("button");
@@ -317,14 +361,38 @@ function ensureOverlay() {
     "guest-modal__cta btn-primary experimental-miniapp-modal__cta";
   okBtnEl.setAttribute("data-experimental-miniapp-ok", "");
   okBtnEl.addEventListener("click", () => {
+    if (!demoEl.hidden && rapdStep === 0) {
+      rapdStep = 1;
+      renderCopy(currentTargetId);
+      return;
+    }
     writeAck(true);
     closeNotice();
+    showPageGuide(currentTargetId);
   });
 
+  backBtnEl = document.createElement("button");
+  backBtnEl.type = "button";
+  backBtnEl.className = "rapd-notice-back";
+  backBtnEl.setAttribute("data-rapd-notice-back", "");
+  backBtnEl.addEventListener("click", () => {
+    if (!demoEl.hidden && rapdStep === 1) {
+      rapdStep = 0;
+      renderCopy(currentTargetId);
+      return;
+    }
+    closeNotice();
+    void returnToInteractiveLearning();
+  });
+  const actions = document.createElement("div");
+  actions.className = "experimental-miniapp-modal__actions";
+  actions.append(backBtnEl, okBtnEl);
+
   modal.appendChild(titleEl);
+  modal.appendChild(progress);
   modal.appendChild(bodyEl);
   modal.appendChild(demoEl);
-  modal.appendChild(okBtnEl);
+  modal.appendChild(actions);
   overlayEl.appendChild(modal);
   document.body.appendChild(overlayEl);
 
@@ -339,6 +407,28 @@ function renderCopy(targetId) {
   titleEl.textContent = copy.title;
   bodyEl.textContent = copy.body;
   if (demoEl) demoEl.hidden = copy.demo !== true;
+  if (demoEl && copy.demo)
+    demoEl.dataset.step = rapdStep === 0 ? "perform" : "answer";
+  overlay.classList.toggle("has-rapd-demo", copy.demo === true);
+  const progress = overlay.querySelector(".rapd-notice-progress");
+  if (progress) {
+    progress.hidden = copy.demo !== true;
+    const step = rapdStep + 1;
+    progress.setAttribute(
+      "aria-label",
+      window.I18N?.t?.("cataractQuiz.stepOf", `Step ${step} of 2`, {
+        step,
+        total: 2,
+      }) || `Step ${step} of 2`,
+    );
+    Array.from(progress.children).forEach((dot, index) => {
+      dot.classList.toggle("is-current", index === rapdStep);
+    });
+  }
+  if (backBtnEl) {
+    backBtnEl.textContent = window.I18N?.translateLiteral?.("Back") || "Back";
+    backBtnEl.hidden = copy.demo !== true;
+  }
   okBtnEl.textContent = copy.button;
   if (demoEl && copy.demo === true) {
     const labels = {
@@ -351,7 +441,7 @@ function renderCopy(targetId) {
     };
     Object.entries(labels).forEach(([name, value]) => {
       const element = demoEl.querySelector(`[data-rapd-demo="${name}"]`);
-      if (element) element.textContent = value;
+      if (element?.firstChild) element.firstChild.nodeValue = value;
     });
     const question = demoEl.querySelector("strong");
     if (question) {
@@ -367,11 +457,12 @@ function openNotice(targetId) {
   const overlay = ensureOverlay();
   if (!overlay) return;
 
+  if (overlay.hidden) rapdStep = 0;
   currentTargetId = targetId;
   renderCopy(targetId);
   overlay.hidden = false;
   setOpenState(true);
-  okBtnEl?.focus?.();
+  okBtnEl?.focus?.({ preventScroll: true });
 }
 
 function closeNotice() {
@@ -383,10 +474,34 @@ function closeNotice() {
 
 function clearAckAndClose() {
   currentTargetId = null;
+  resetPageGuide();
   closeOrientationNotice();
   setRapdMobileLayout(false);
   writeAck(false);
   closeNotice();
+}
+
+function showPageGuide(targetId) {
+  const guide = PAGE_GUIDES[targetId];
+  if (!guide || guidedTargetId === targetId) return;
+  requestAnimationFrame(() => {
+    if (
+      currentTargetId === targetId &&
+      guidedTargetId !== targetId &&
+      overlayEl?.hidden !== false
+    ) {
+      guideDialog = window.ArclightMiniappIntro?.open(guide, {
+        onBack: returnToInteractiveLearning,
+      });
+      if (guideDialog) guidedTargetId = targetId;
+    }
+  });
+}
+
+function resetPageGuide() {
+  if (guideDialog?.open) guideDialog.close();
+  guideDialog = null;
+  guidedTargetId = null;
 }
 
 function showInteractiveNoticeIfNeeded(targetId) {
@@ -402,6 +517,7 @@ function showInteractiveNoticeIfNeeded(targetId) {
   }
   if (readAck()) {
     closeNotice();
+    showPageGuide(targetId);
     return;
   }
   openNotice(targetId);
@@ -434,6 +550,7 @@ function processPageShown(targetId) {
     setRapdMobileLayout(isPhoneSizedDevice());
   }
 
+  if (currentTargetId !== targetId) resetPageGuide();
   currentTargetId = targetId;
   if (targetId === RAPD_PAGE_ID && rapdMobileSession) {
     syncRapdOrientationFlow();
@@ -494,7 +611,9 @@ export function resetExperimentalMiniAppNoticeForTests() {
   window.removeEventListener("resize", handleViewportChanged);
   window.removeEventListener("orientationchange", handleViewportChanged);
   initialized = false;
+  rapdStep = 0;
   currentTargetId = null;
+  resetPageGuide();
   rapdMobileSession = false;
   writeAck(false);
   setOpenState(false);

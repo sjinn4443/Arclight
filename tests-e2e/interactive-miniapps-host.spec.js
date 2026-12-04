@@ -15,12 +15,57 @@ async function acknowledgeNotice(page) {
   await expect(notice).toBeHidden();
 }
 
+const guidedPages = {
+  fundalReflexSimulatorPage: ["primary", 6],
+  glaucomaSimulatorPage: ["primary", 5],
+  fieldsInteractivePage: ["intermediate", 4],
+  squintPalsySimulatorPage: ["primary", 5],
+  glaucomaACDInteractive: ["primary", 3],
+};
+
+async function finishGuide(page, id) {
+  const guide = page.locator(".miniapp-intro");
+  await expect(guide).toBeVisible();
+  const [level, steps] = guidedPages[id];
+  await expect(guide).toHaveAttribute("data-level", level);
+  const back = guide.getByRole("button", { name: "Back", exact: true });
+  const next = guide.getByRole("button", { name: "Next", exact: true });
+  const start = guide.getByRole("button", { name: "Start", exact: true });
+  await expect(back).toHaveCSS("color", "rgb(255, 255, 255)");
+  await expect(back).toHaveCSS("background-color", "rgb(100, 116, 139)");
+  await expect(next).toHaveCSS("color", "rgb(255, 255, 255)");
+  const accent = level === "primary" ? "rgb(21, 225, 21)" : "rgb(255, 122, 0)";
+  await expect(guide.locator(".is-current")).toHaveCSS(
+    "background-color",
+    accent,
+  );
+  for (let step = 0; step < steps; step += 1) {
+    const images = await guide.locator(".miniapp-intro__visual img").all();
+    expect(images.length).toBeGreaterThan(0);
+    for (const image of images) await image.evaluate((node) => node.decode());
+    const video = guide.locator("video");
+    if (await video.count()) {
+      await expect
+        .poll(() => video.evaluate((node) => node.currentTime))
+        .toBeGreaterThan(0);
+    }
+    if (step < steps - 1) await next.click();
+  }
+  await expect(start).toHaveCSS("color", "rgb(255, 255, 255)");
+  await start.click();
+  await expect(guide).toBeHidden();
+}
+
 test("Discs opens from Interactive Learning with the existing notice, controls and return flow", async ({
   page,
 }) => {
   await page.goto("/#videos/interactiveLearningPage");
   const hub = page.locator("#interactiveLearningPage");
   await expect(hub).toBeVisible();
+  await expect(hub.locator('[data-folder="testCataract"]')).toHaveAttribute(
+    "data-interactive-folder-wired",
+    "1",
+  );
   await expect(
     hub.locator('.eyes-topbar__title a[aria-label="Go to dashboard"]'),
   ).toBeVisible();
@@ -77,6 +122,7 @@ for (const id of embeddedPages) {
     await page.goto(`/#videos/${id}`);
     await expect(page.locator(`#${id}`)).toBeVisible();
     await acknowledgeNotice(page);
+    if (guidedPages[id]) await finishGuide(page, id);
     await expect(page.locator("body")).toHaveAttribute(
       "data-interactive-subapp-open",
       "true",
@@ -146,17 +192,65 @@ for (const id of embeddedPages) {
           .color,
       };
     });
-    for (const colour of [
-      colours.back,
-      colours.arrow,
-      colours.info,
-      colours.infoGlyph,
-      colours.menu,
-      colours.menuGlyph,
-    ]) {
+    for (const colour of [colours.back, colours.arrow, colours.info]) {
       expect(colour).toBe(colours.title);
     }
+    const infoGlyphColours = {
+      fieldsInteractivePage: "rgb(23, 94, 167)",
+      squintPalsySimulatorPage: "rgb(170, 107, 0)",
+    };
+    expect(colours.infoGlyph).toBe(infoGlyphColours[id] ?? colours.title);
+    const menuColour =
+      id === "fieldsInteractivePage" ? "rgb(146, 96, 0)" : colours.title;
+    expect(colours.menu).toBe(menuColour);
+    expect(colours.menuGlyph).toBe(menuColour);
     await back.click();
     await expect(page.locator("#interactiveLearningPage")).toBeVisible();
   });
 }
+
+test("Anterior Chamber Depth guide opens again after Back returns to Interactive Learning", async ({
+  page,
+}) => {
+  const id = "glaucomaACDInteractive";
+  await page.goto("/#videos/interactiveLearningPage");
+  const hub = page.locator("#interactiveLearningPage");
+  const row = hub.locator(`[data-target="${id}"]`).last();
+  const ready = hub.locator('[data-folder="testCataract"]');
+
+  await expect(ready).toHaveAttribute("data-interactive-folder-wired", "1");
+  await row.click();
+  await acknowledgeNotice(page);
+  const guide = page.locator(".miniapp-intro");
+  await expect(guide.getByRole("heading")).toHaveText("Why check the depth?");
+  await guide.getByRole("button", { name: "Back", exact: true }).click();
+  await expect(page).toHaveURL(/interactiveLearningPage$/);
+  await expect(hub).toBeVisible();
+  await expect(hub.getByText("For Test", { exact: true })).toBeInViewport();
+
+  await expect(ready).toHaveAttribute("data-interactive-folder-wired", "1");
+  await row.click();
+  await acknowledgeNotice(page);
+  await finishGuide(page, id);
+  await expect(page.locator("#acdStage")).toBeVisible();
+});
+
+test("Diabetic Retinopathy guide Back returns to the For Test section", async ({
+  page,
+}) => {
+  await page.goto("/#videos/interactiveLearningPage");
+  const hub = page.locator("#interactiveLearningPage");
+  const ready = hub.locator('[data-folder="testCataract"]');
+  await expect(ready).toHaveAttribute("data-interactive-folder-wired", "1");
+  await hub
+    .locator('.pupil-level--for-test [data-target="diabeticCaseQuizPage"]')
+    .click();
+
+  const guide = page.locator(".miniapp-intro[open]");
+  await expect(guide.getByRole("heading")).toHaveText(
+    "Start with a normal fundus",
+  );
+  await guide.getByRole("button", { name: "Back", exact: true }).click();
+  await expect(page).toHaveURL(/interactiveLearningPage$/);
+  await expect(hub.getByText("For Test", { exact: true })).toBeInViewport();
+});

@@ -41,9 +41,13 @@
     </style>
     <link rel="stylesheet" href="style.css?v=20261002-host1" />
     <link rel="stylesheet" href="cup-achievement.css" />
-    <link rel="stylesheet" href="fleet-ui-refinements.css?v=20260930-ui2" />
+    <link rel="stylesheet" href="fleet-ui-refinements.css?v=20261204-demo" />
+    <link
+      rel="stylesheet"
+      href="../miniapp-intro.css?v=20261204-guide-motion"
+    />
   </head>
-  <body>
+  <body data-miniapp-intro="fundal">
     <!-- App Bar -->
     <header class="app-bar">
       <button
@@ -589,7 +593,7 @@
         aria-label="Open advanced controls"
         title="Open advanced controls"
       >
-        <span class="advanced-dock-toggle__label">Adv</span>
+        <span class="advanced-dock-toggle__label">Advanced controls</span>
         <span class="advanced-dock-toggle__indicator" aria-hidden="true"></span>
       </button>
 
@@ -778,8 +782,10 @@
 
     <!-- Main Content -->
     <main>
-      <!-- Eyes Wrapper -->
       <div class="eyes-wrapper">
+        <button type="button" id="eye-fullscreen" class="eye-fullscreen">
+          Full screen
+        </button>
         <section
           id="test-status-banner"
           class="test-status-banner"
@@ -1163,8 +1169,10 @@
 
     <!-- Main JS -->
     <script src="app.bundle.js?v=20261002-host1" defer></script>
+    <script src="eye-fullscreen.js?v=20261204-feedback" defer></script>
     <script src="cup-achievement.js?v=20260723-round1" defer></script>
     <script src="../i18n-lo.js?v=20260901-2" defer></script>
     <script src="i18n-lo.js?v=20260828-6" defer></script>
+    <script src="../miniapp-intro.js?v=20261204-guide-motion" defer></script>
   </body>
 </html>
