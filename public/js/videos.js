@@ -4999,7 +4999,14 @@ function show(id, origin = currentPageElement) {
   syncFullPupilLesson(id, () => showVideosPageById("interactiveLearningPage"));
   if (id === FULL_PUPIL_PAGE_ID) {
     try {
-      sessionStorage.setItem(FULL_PUPIL_FOLDER_RETURN_KEY, "1");
+      // For Test already remembers its open folder across route changes.
+      if (
+        sessionStorage.getItem(INTERACTIVE_TEST_FOLDER_KEY) === "testPupilApp"
+      ) {
+        sessionStorage.removeItem(FULL_PUPIL_FOLDER_RETURN_KEY);
+      } else {
+        sessionStorage.setItem(FULL_PUPIL_FOLDER_RETURN_KEY, "1");
+      }
     } catch {}
   }
   syncRouteHash("videos", { replace: true, subPageId: id });

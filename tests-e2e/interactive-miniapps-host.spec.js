@@ -311,6 +311,44 @@ for (const id of embeddedPages) {
   });
 }
 
+test("Full Pupil App shares progress and returns to the Pupils folder that opened it", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      "lessonProgress:fullPupilAppPage",
+      JSON.stringify({ percent: 50 }),
+    );
+  });
+  await page.goto("/#videos/interactiveLearningPage");
+  const hub = page.locator("#interactiveLearningPage");
+  const testFolder = hub.locator('[data-folder="testPupilApp"]');
+  await expect(testFolder).toHaveAttribute(
+    "data-interactive-folder-wired",
+    "1",
+  );
+  await expect(testFolder.locator(".lesson-type")).toHaveText("Pupils");
+
+  for (const key of ["testPupilApp", "pupilApp"]) {
+    await hub.locator(`[data-folder="${key}"]`).click();
+    const folder = hub.locator(`[data-section="${key}"]`);
+    const row = folder.getByRole("button", { name: /Full Pupil App/ });
+    await expect(row.getByRole("progressbar")).toHaveAttribute(
+      "aria-valuenow",
+      "50",
+    );
+    await row.click();
+    await expect(page).toHaveURL(/fullPupilAppPage$/);
+    if (key === "testPupilApp") await page.reload();
+    const intro = page.locator("#fullPupilAppPage [data-pupil-intro]");
+    await expect(intro).toBeVisible();
+    await intro.getByRole("button", { name: "Back", exact: true }).click();
+    await expect(page).toHaveURL(/interactiveLearningPage$/);
+    await expect(row).toBeVisible();
+    await folder.getByRole("button", { name: "Close ^" }).click();
+  }
+});
+
 test("Anterior Chamber Depth guide opens again after Back returns to Interactive Learning", async ({
   page,
 }) => {

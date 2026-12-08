@@ -6303,10 +6303,12 @@ html.is-apple-ui :is(.eyes-topbar .menuBtn, .icon.menuBtn, #tocToggleBtn) {
   grid-row: 1;
   width: 62px;
   height: 52px;
-  background-image: var(
-    --interactive-folder-thumb,
-    url("/images/icon/eyes/moduleicons/primary_folder.webp")
-  );
+}
+#interactiveLearningPage
+  :is(#interactiveCataractFolders, .interactive-acd-folders)
+  .lesson-row--folder:where(:not(.pupil-level--for-test *))
+  .thumb {
+  background-image: url("/images/icon/eyes/moduleicons/primary_folder.webp");
 }
 #interactiveLearningPage
   :is(#interactiveCataractFolders, .interactive-acd-folders)
@@ -6317,16 +6319,15 @@ html.is-apple-ui :is(.eyes-topbar .menuBtn, .icon.menuBtn, #tocToggleBtn) {
 }
 #interactiveLearningPage
   :is(#interactiveCataractFolders, .interactive-acd-folders)
-  .lesson-cta,
+  .lesson-cta:where(:not(.pupil-level--for-test *)),
 #interactiveLearningPage
   :is(
     #interactiveCataractInline,
     #for-test-interactiveCataractInline,
-    #interactiveAcdInline,
-    #for-test-interactiveAcdInline
+    #interactiveAcdInline
   )
   .see-all-toggle {
-  color: var(--interactive-folder-action, #15e115);
+  color: #15e115;
 }
 #interactiveLearningPage
   :is(
@@ -6440,11 +6441,6 @@ html.is-apple-ui :is(.eyes-topbar .menuBtn, .icon.menuBtn, #tocToggleBtn) {
   .thumb {
   background-image: url("/images/icon/eyes/moduleicons/primary_interactive.webp") !important;
   background-position: center;
-}
-
-#interactiveLearningPage .pupil-level--for-test .interactive-acd-folders {
-  --interactive-folder-thumb: url("/images/icon/eyes/moduleicons/intermediate_folder.webp");
-  --interactive-folder-action: var(--accent);
 }
 
 #interactiveLearningPage
