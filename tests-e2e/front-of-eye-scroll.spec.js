@@ -122,7 +122,10 @@ test("Front of Eye opens in order, holds every final frame and restores completi
   await expect(
     stages.last().locator(".childhood-fundal-stage-replay-btn"),
   ).toBeVisible({ timeout: 30_000 });
-  await page.locator("#backBtnGlobal").click();
+  await page
+    .getByRole("link", { name: "Back to Front of Eye", exact: true })
+    .or(page.getByRole("button", { name: "Go back", exact: true }))
+    .click();
   await expect(page.locator("#frontOfEyePage")).toBeVisible();
   await expect(guide.locator("audio")).toHaveCount(0);
   expect(failures).toEqual([]);

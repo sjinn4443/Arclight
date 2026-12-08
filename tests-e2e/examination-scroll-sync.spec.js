@@ -315,6 +315,10 @@ test("Front of Eye first sound click mutes, resumes at the same clock, and clean
     .poll(() => audio.evaluate((el) => el.currentTime))
     .toBeGreaterThan(before + 0.4);
   await expect(audio).toHaveJSProperty("paused", false);
-  await page.locator("#backBtnGlobal").click();
+  await page
+    .getByRole("link", { name: "Back to Front of Eye", exact: true })
+    .or(page.getByRole("button", { name: "Go back", exact: true }))
+    .click();
+  await expect(page.locator("#frontOfEyePage")).toBeVisible();
   await expect(audio).toHaveCount(0);
 });
