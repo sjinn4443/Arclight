@@ -1,15 +1,20 @@
 import { setLessonProgress } from "./lessonProgress.js";
-import { ADIE, HORNER, buildPupilCases } from "./fullPupilCases.js";
+import {
+  ADIE,
+  HORNER,
+  THIRD_NERVE,
+  THIRD_NERVE_APPEARANCE,
+  buildPupilCases,
+} from "./fullPupilCases.js";
 
 export const FULL_PUPIL_PAGE_ID = "fullPupilAppPage";
 
 // The room and the patient sprite sheets use coordinates from BigPupilAppPpl.pdf.
-// The room artwork is on page 8, observations are on page 9, and the open
-// clipboard and off position of the switch are on page 10.
 const ASSETS = "images/full-pupil/";
 const WIDTH = 595.276;
 const HEIGHT = 841.89;
-const PATIENT_COUNT = 7;
+// The extra face goes below the glasses in both sprite sheets.
+const THIRD_NERVE_SPRITE_ROW = 560;
 const CLOSE_UP = { x: 40, y: 112, width: 515, height: 171, scale: 2.65 };
 const DETAIL_SCALE = 6;
 const DOCK = { x: 125, y: 782 };
@@ -65,26 +70,24 @@ function loadAssets() {
     loadImage("switch-off.webp"),
     loadImage("arclight.webp"),
     loadImage("arclight-held.webp"),
-    fetch(ASSETS + "patients.json").then((response) => {
+    fetch(ASSETS + "patients.json").then(async (response) => {
       if (!response.ok) throw new Error("Could not load the pupil cases");
-      return response.json();
+      const patients = await response.json();
+      return Promise.all(
+        patients.map(async (patient, i) => ({
+          ...patient,
+          image: await loadImage(`patient-${i + 1}.webp`),
+          detailFile: `patient-detail-${i + 1}.webp`,
+        })),
+      );
     }),
-    Promise.all(
-      Array.from({ length: PATIENT_COUNT }, (_, i) =>
-        loadImage(`patient-${i + 1}.webp`),
-      ),
-    ),
   ])
-    .then(([room, switchOff, device, heldDevice, patients, images]) => ({
+    .then(([room, switchOff, device, heldDevice, patients]) => ({
       room,
       switchOff,
       device,
       heldDevice,
-      patients: patients.map((patient, i) => ({
-        ...patient,
-        image: images[i],
-        detailFile: `patient-detail-${i + 1}.webp`,
-      })),
+      patients,
     }))
     .catch((error) => {
       assetRequest = null;
@@ -326,10 +329,15 @@ function startLesson(page, returnToLessons) {
   }
 
   function drawPatient(now, detail = null) {
-    const { patient, appearance, eyes } = currentCase;
+    const { patient, appearance, eyes, finding } = currentCase;
     const image = detail ?? patient.image;
     const density = detail ? DETAIL_SCALE : 2;
-    const row = detail ? 96 + appearance * 64 : appearance * 70;
+    const row =
+      appearance === THIRD_NERVE_APPEARANCE
+        ? THIRD_NERVE_SPRITE_ROW
+        : detail
+          ? 96 + appearance * 64
+          : appearance * 70;
     if (detail) {
       sprite(image, density, 0, 0, 210, 90, 195, patient.faceTop - 29);
     } else {
@@ -346,6 +354,8 @@ function startLesson(page, returnToLessons) {
       patient.faceTop,
     );
     eyes.forEach(([x, y], side) => {
+      // The right pupil is fixed and remains part of the third-nerve artwork.
+      if (finding === THIRD_NERVE && side === 0) return;
       const scale = pupilScale(motions[side], now);
       sprite(
         image,
@@ -491,6 +501,7 @@ function startLesson(page, returnToLessons) {
     const now = performance.now();
     const { finding } = currentCase;
     motions = motions.map((motion, side) => {
+      if (finding === THIRD_NERVE && side === 0) return motion;
       const stimulus = {
         adieEye: finding === ADIE && side === 1,
         hornerEye: finding === HORNER && side === 0,

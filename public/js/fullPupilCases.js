@@ -1,5 +1,7 @@
 export const HORNER = 4;
 export const ADIE = 5;
+export const THIRD_NERVE = 7;
+export const THIRD_NERVE_APPEARANCE = 6;
 
 const RAPD = 6;
 const ACTIONS = [
@@ -18,6 +20,7 @@ const OBSERVATIONS = [
   "One pupil with an irregular outline",
   "Anisocoria with a smaller pupil and mild ptosis",
   "Anisocoria with a larger pupil",
+  "A larger pupil with a drooping eyelid and an eye that points down and out",
 ];
 
 const DIRECT_RESPONSES = [
@@ -25,6 +28,7 @@ const DIRECT_RESPONSES = [
   "Both pupils constrict less when light is shone into the patient’s right eye",
   "Both pupils constrict less when light is shone into the patient’s left eye",
   "The left pupil slowly gets a little smaller when you shine a light into either eye",
+  "The right pupil stays large when you shine a light into it",
 ];
 
 const SWINGING_LIGHT_FINDINGS = [
@@ -32,6 +36,7 @@ const SWINGING_LIGHT_FINDINGS = [
   "Both pupils dilate when the light swings to the patient’s right eye",
   "Both pupils dilate when the light swings to the patient’s left eye",
   "The right pupil responds quickly and the left slowly gets a little smaller",
+  "The right pupil stays large and the left constricts with light in either eye",
 ];
 
 const DIAGNOSES = [
@@ -43,6 +48,7 @@ const DIAGNOSES = [
   "Holmes–Adie (tonic pupil)",
   "Right relative afferent pupillary defect (RAPD)",
   "Left relative afferent pupillary defect (RAPD)",
+  "Third cranial nerve palsy",
 ];
 
 const EXPLANATIONS = [
@@ -53,6 +59,7 @@ const EXPLANATIONS = [
   "Both pupils constrict to light. With mild ptosis and a smaller pupil on the same side, the difference in size becomes more marked around 4–5 seconds after the room darkens.",
   "The larger pupil takes time to react to light and gets only a little smaller. It gets much smaller when the patient looks at a nearby target. It slowly grows again when they look far away.",
   "The pupils look alike in room light. When the light moves from the better-responding eye to the affected eye, the weaker incoming light signal causes both pupils to dilate.",
+  "The right eyelid droops and the eye points down and out. The right pupil stays large when light is shone into either eye because the third nerve cannot make it constrict. The left pupil still reacts to light in either eye.",
 ];
 
 const ACTION_EXPLANATIONS = [
@@ -63,6 +70,7 @@ const ACTION_EXPLANATIONS = [
   "Refer new, unexplained Horner syndrome. Acute onset with head or neck pain needs emergency assessment.",
   "Refer for assessment of the new anisocoria and to confirm the cause.",
   "Refer an unexplained RAPD for assessment of the retina and optic nerve.",
+  "Refer immediately for emergency assessment. A new third nerve palsy with a large pupil can be caused by an aneurysm and needs urgent imaging.",
 ];
 
 function shuffle(items) {
@@ -95,14 +103,28 @@ export function buildPupilCases(patients) {
   return shuffle(patients).map((patient, index) => {
     const finding = findings[index];
     const rapdSide = finding === RAPD ? Math.floor(Math.random() * 2) : null;
-    const appearance = finding === RAPD ? 0 : finding;
-    const diagnosis = finding === RAPD ? RAPD + rapdSide : finding;
-    const lightFinding =
-      finding === ADIE ? 3 : rapdSide === null ? 0 : 1 + rapdSide;
+    let appearance = finding;
+    let diagnosis = finding;
+    let lightFinding = 0;
+    if (finding === RAPD) {
+      appearance = 0;
+      diagnosis = RAPD + rapdSide;
+      lightFinding = 1 + rapdSide;
+    } else if (finding === THIRD_NERVE) {
+      appearance = THIRD_NERVE_APPEARANCE;
+      diagnosis = 8;
+      lightFinding = 4;
+    } else if (finding === ADIE) {
+      lightFinding = 3;
+    }
     const diagnosisIds =
       appearance === 0
-        ? shuffle([0, RAPD, RAPD + 1, shuffle([1, 2, 3, HORNER, ADIE])[0]])
+        ? shuffle([0, RAPD, RAPD + 1, shuffle([1, 2, 3, HORNER, ADIE, 8])[0]])
         : randomChoices(DIAGNOSES, diagnosis);
+    const lightIds =
+      lightFinding < 3
+        ? shuffle([0, 1, 2, 3])
+        : randomChoices(DIRECT_RESPONSES, lightFinding);
     return {
       patient,
       finding,
@@ -114,10 +136,10 @@ export function buildPupilCases(patients) {
           ids: randomChoices(OBSERVATIONS, appearance),
         }),
         direct: question(DIRECT_RESPONSES, lightFinding, {
-          ids: shuffle([0, 1, 2, 3]),
+          ids: lightIds,
         }),
         swing: question(SWINGING_LIGHT_FINDINGS, lightFinding, {
-          ids: shuffle([0, 1, 2, 3]),
+          ids: shuffle(lightIds),
         }),
         diagnosis: question(DIAGNOSES, diagnosis, {
           ids: diagnosisIds,
