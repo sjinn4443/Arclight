@@ -1,0 +1,30 @@
+export const examinationCatalogs = new Map([
+  ["visualAcuityPage", "backList"],
+  ["pupilsPage", "backPupils"],
+  ["frontOfEyePage", "backFront"],
+  ["directOphthalmoscopy", "backOphthalmoscopy"],
+  ["fundalReflexInteractivePage", "backFundal"],
+  ["fundalReflexPage", "backFundal"],
+  ["arclightPage", "backTools"],
+  ["holoOverviewPage", "backHolo"],
+  ["interactiveLearningPage", "backInteractive"],
+  ["squintPalsyPage", "backSquint"],
+  ["extendedExaminationPage", "backExtended"],
+  ["casestudyPage", "backHistory"],
+  ["cataractPage", "backCataract"],
+  ["glaucomaInteractivePage", "backGlaucoma"],
+  ["diabeticRetinopathyPage", "backDiabetic"],
+  ["childhoodEyeScreeningPage", "backChildhood"],
+]);
+
+export const lessonPdfCatalogs = new Map([
+  ["visualAcuityPdf", "visualAcuityPage"],
+  ["pupilsPecPdf", "pupilsPage"],
+  ["pupilsAdvancedPdf", "pupilsPage"],
+  ["frontOfEyePdf", "frontOfEyePage"],
+  ["frontOfEyePdfTest", "frontOfEyePage"],
+  ["fundalReflexPdf", "fundalReflexInteractivePage"],
+  ["binocularIndirectOphthalmoscopyPdf", "directOphthalmoscopy"],
+  ["directOphthalmoscopyPdf", "directOphthalmoscopy"],
+  ["directOphthalmoscopyMobile", "directOphthalmoscopy"],
+]);

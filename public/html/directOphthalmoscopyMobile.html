@@ -1,12 +1,33 @@
 <link rel="stylesheet" href="style/directOphthalmoscopyBook.css" />
 <section
   id="directOphthalmoscopyMobilePage"
-  class="page active has-eyes-topbar"
+  class="page active has-eyes-topbar core-examination-pdf-page"
+  data-fit-pdf
+  data-pdf-label="Direct Ophthalmoscopy PDF (Mobile)"
+  data-pdf-title-key="visualAcuityWorkspace.mobileDO"
 >
-  <div class="container">
+  <div class="container pupils-container">
     <div class="eyes-topbar">
       <div class="eyes-topbar__title">Direct Ophthalmoscopy PDF (Mobile)</div>
       <div class="eyes-topbar__icons">
+        <div class="va-pdf-zoom"></div>
+        <a
+          class="core-examination-pdf-download"
+          href="images/pdf/Workshop/DO/DO.pdf"
+          download
+          aria-label="Download PDF"
+          data-i18n="i18nExtra.download_pdf:aria-label"
+          ><svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+        ></a>
         <span
           class="icon menuBtn"
           role="button"
@@ -18,45 +39,55 @@
       </div>
     </div>
 
-    <div class="foe-book">
-      <nav
-        class="foe-book__sections"
-        aria-label="Sections"
-        data-i18n="accessibility.sections:aria-label"
-      ></nav>
-      <div class="foe-book__section fundal-reflex-section-divider">
-        <h2
-          id="directBookSection"
-          class="fundal-reflex-section-divider__title"
-        ></h2>
+    <div
+      id="directOphthalmoscopyMobileViewer"
+      class="book-viewport core-examination-pdf-viewer"
+      tabindex="0"
+      role="region"
+      aria-label="Direct Ophthalmoscopy PDF (Mobile)"
+    >
+      <div class="workshop-pdf-stage">
+        <div class="foe-book">
+          <nav
+            class="foe-book__sections"
+            aria-label="Sections"
+            data-i18n="accessibility.sections:aria-label"
+          ></nav>
+          <div class="foe-book__section fundal-reflex-section-divider">
+            <h2
+              id="directBookSection"
+              class="fundal-reflex-section-divider__title"
+            ></h2>
+          </div>
+          <div
+            class="foe-book__position"
+            aria-live="polite"
+            aria-atomic="true"
+          ></div>
+          <article class="foe-book__sheet" aria-labelledby="directBookHeading">
+            <h1 id="directBookHeading" tabindex="-1"></h1>
+            <p class="foe-book__hint">Tap an image to enlarge.</p>
+            <div class="foe-book__panels foe-book__panels--square"></div>
+          </article>
+          <nav
+            class="foe-book__navigation"
+            aria-label="PDF pages"
+            data-i18n="accessibility.pdfPages:aria-label"
+          >
+            <button type="button" class="childhood-prev-btn" data-book-previous>
+              &lt; Previous
+            </button>
+            <span class="foe-book__page-number" aria-hidden="true"></span>
+            <button
+              type="button"
+              class="childhood-next-btn is-ready"
+              data-book-next
+            >
+              Next &gt;
+            </button>
+          </nav>
+        </div>
       </div>
-      <div
-        class="foe-book__position"
-        aria-live="polite"
-        aria-atomic="true"
-      ></div>
-      <article class="foe-book__sheet" aria-labelledby="directBookHeading">
-        <h1 id="directBookHeading" tabindex="-1"></h1>
-        <p class="foe-book__hint">Tap an image to enlarge.</p>
-        <div class="foe-book__panels foe-book__panels--square"></div>
-      </article>
-      <nav
-        class="foe-book__navigation"
-        aria-label="PDF pages"
-        data-i18n="accessibility.pdfPages:aria-label"
-      >
-        <button type="button" class="childhood-prev-btn" data-book-previous>
-          &lt; Previous
-        </button>
-        <span class="foe-book__page-number" aria-hidden="true"></span>
-        <button
-          type="button"
-          class="childhood-next-btn is-ready"
-          data-book-next
-        >
-          Next &gt;
-        </button>
-      </nav>
     </div>
   </div>
   <dialog

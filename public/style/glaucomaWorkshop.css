@@ -318,3 +318,401 @@
   .glaucoma-folder-row[aria-expanded="true"] {
   display: none !important;
 }
+#glaucomaACDInteractive .acd-wrap {
+  padding: 12px 0 24px 0;
+}
+
+#glaucomaACDInteractive .acd-instructions {
+  font-size: 16px;
+  line-height: 1.3;
+  margin: 6px 0 12px 0;
+  opacity: 0.9;
+}
+
+#glaucomaACDInteractive #acdStage {
+  position: relative;
+  width: min(100%, 320px);
+  height: min(62vh, 520px);
+  margin: 0 auto;
+  background: #000;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  touch-action: none;
+}
+
+/* main eyes graphic */
+#glaucomaACDInteractive #acdEyesImg {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  width: min(92%, 720px);
+  height: auto;
+  user-select: none;
+  pointer-events: none;
+}
+
+#glaucomaACDInteractive #acdCrescentRight {
+  position: absolute;
+  left: 73%;
+  top: calc(52% + 7px);
+  transform: translate(-50%, -50%) scaleX(-1);
+  width: 50px;
+  height: 32px;
+  background: rgba(0, 0, 0, 0.62);
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+
+  /* true crescent: cut-out with mask */
+  -webkit-mask: radial-gradient(
+    circle at 34% 50%,
+    transparent 0 56%,
+    #000 57% 100%
+  );
+  mask: radial-gradient(circle at 34% 50%, transparent 0 56%, #000 57% 100%);
+
+  filter: blur(0.6px);
+}
+
+/* shadow.webp overlay: follows the crescent position and visibility */
+#glaucomaACDInteractive #acdShadowImg {
+  position: absolute;
+  left: 214px;
+  top: 65px;
+  transform: translate(-50%, -50%);
+  width: 29px;
+  height: 17px;
+  pointer-events: none;
+  user-select: none;
+  z-index: 500;
+}
+
+#glaucomaACDInteractive .acd-shadow-linked {
+  position: absolute;
+  width: clamp(54px, 10vw, 74px);
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  z-index: 510;
+  opacity: 0;
+  display: none;
+}
+#glaucomaACDInteractive #acdNormalFlashImg {
+  top: 46px;
+  left: -31px;
+  width: 80px;
+  z-index: 999;
+}
+#glaucomaACDInteractive #acdNormalArrowImg {
+  top: 60px;
+  left: -48px;
+  width: 192px;
+  transform: scaleX(-1);
+}
+#glaucomaACDInteractive #acdShallowFlashImg {
+  top: 47px;
+  right: -33px;
+  width: 83px;
+  z-index: 999;
+}
+#glaucomaACDInteractive #acdShallowArrowImg {
+  top: 65px;
+  right: -23px;
+  width: 124px;
+}
+
+/* hint (top, centred) */
+#glaucomaACDInteractive #acdHint {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  font-size: 14px;
+  opacity: 1;
+  transition: opacity 180ms ease;
+  pointer-events: none;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* flashlight OFF (pickup) */
+#glaucomaACDInteractive #acdFlashlightOff {
+  position: absolute;
+  top: 56%;
+  left: 95%;
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: auto;
+  user-select: none;
+  cursor: grab;
+  touch-action: none;
+}
+#glaucomaACDInteractive #acdFlashlightOff:active {
+  cursor: grabbing;
+}
+
+/* speech bubble */
+#glaucomaACDInteractive #acdBubble {
+  position: absolute;
+  top: 26%;
+  left: 72%;
+  transform: translate(-50%, -50%);
+  width: 40vw;
+  padding: 13px 11px;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #111;
+  font-size: 14px;
+  line-height: 1.25;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+#glaucomaACDInteractive #acdBubble::after {
+  content: "";
+  position: absolute;
+  right: 9px;
+  bottom: -10px;
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid #ffffff;
+}
+
+/* flashlight ON (left + right), initially hidden */
+#glaucomaACDInteractive .acd-flashlight {
+  position: absolute;
+  top: calc(52% + 65px);
+  width: 94px;
+  height: auto;
+  transform: translate(-50%, -50%);
+  user-select: none;
+  display: none;
+  cursor: grab;
+  touch-action: none;
+}
+#glaucomaACDInteractive .acd-flashlight:active {
+  cursor: grabbing;
+}
+
+/* FIX: mirror the LEFT flashlight instead of the RIGHT */
+#glaucomaACDInteractive #acdFlashlightLeft {
+  transform: translate(-50%, -50%) scaleX(-1);
+}
+#glaucomaACDInteractive #acdFlashlightRight {
+  transform: translate(-50%, -50%);
+}
+
+/* ACD result labels */
+#glaucomaACDInteractive .acd-label {
+  position: absolute;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  opacity: 1;
+  transition: opacity 180ms ease;
+  pointer-events: none;
+  white-space: nowrap;
+  text-align: center;
+}
+
+#glaucomaACDInteractive .acd-label {
+  top: 53px;
+}
+
+/* label images */
+#glaucomaACDInteractive .acd-label-img {
+  display: block;
+  width: 108px;
+  height: auto;
+  margin: 0 auto 6px auto;
+  opacity: 0;
+  transition: opacity 180ms ease;
+  user-select: none;
+  pointer-events: none;
+}
+
+#glaucomaACDInteractive .acd-label-text {
+  display: block;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+/* left eye */
+#glaucomaACDInteractive #acdLabelLeft {
+  left: 28%;
+  transform: translateX(-50%);
+}
+
+/* right eye */
+#glaucomaACDInteractive #acdLabelRight {
+  left: 72%;
+  transform: translateX(-50%);
+}
+
+#glaucomaACDInteractive .acd-practice-eye-labels {
+  position: absolute;
+  top: calc(52% + 76px);
+  inset-inline: 6% auto;
+  width: 88%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  direction: ltr;
+  z-index: 1;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+  pointer-events: none;
+}
+
+#glaucomaACDInteractive [data-acd-test-only][hidden],
+#glaucomaACDInteractive[data-acd-mode="test"] #acdFlashlightOff[hidden],
+#glaucomaACDInteractive[data-acd-mode="test"]
+  :is(
+    .acd-instructions,
+    .acd-practice-eye-labels,
+    #acdHint,
+    #acdBubble,
+    #acdLabelLeft,
+    #acdLabelRight,
+    #acdShadowImg
+  ) {
+  display: none;
+}
+
+#glaucomaACDInteractive .acd-test-instructions,
+#glaucomaACDInteractive .acd-test {
+  box-sizing: border-box;
+  width: min(100%, 320px);
+  margin: 0 auto 0.85rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+#glaucomaACDInteractive .acd-test {
+  margin-top: 1rem;
+}
+
+#glaucomaACDInteractive[data-acd-mode="test"] #acdCrescentRight {
+  top: calc(52% + 7px);
+  width: 16.5%;
+}
+
+#glaucomaACDInteractive[data-acd-mode="test"] #acdStage {
+  height: min(47vh, 440px) !important;
+}
+
+#glaucomaACDInteractive .acd-test__progress {
+  margin: 0 0 0.35rem;
+  font-weight: 700;
+}
+
+#glaucomaACDInteractive .acd-test-instructions p:last-child {
+  margin: 0;
+}
+
+#glaucomaACDInteractive[data-acd-mode="test"] .acd-flashlight {
+  top: calc(52% + 65px);
+}
+
+#glaucomaACDInteractive .acd-test__answers {
+  min-width: 0;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  border: 0;
+}
+
+#glaucomaACDInteractive .acd-test__answers legend {
+  margin-bottom: 0.55rem;
+  padding: 0;
+  font-weight: 700;
+}
+
+#glaucomaACDInteractive .acd-test .casechat-dxitem {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 12px;
+  color: #111;
+  cursor: pointer;
+}
+
+#glaucomaACDInteractive .acd-test .casechat-dxitem input {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  opacity: 0;
+}
+
+#glaucomaACDInteractive .acd-test .casechat-radio {
+  pointer-events: none;
+}
+
+#glaucomaACDInteractive .acd-test .casechat-dxitem:focus-within {
+  outline: 2px solid #176821;
+  outline-offset: 2px;
+}
+
+#glaucomaACDInteractive .acd-test .casechat-dxitem:where(:has(input:checked)) {
+  border-color: #176821;
+  background: #f0fbf1;
+}
+
+#glaucomaACDInteractive
+  .acd-test
+  .casechat-dxitem:has(input:checked)
+  .casechat-radio::after,
+#glaucomaACDInteractive
+  .acd-test
+  .casechat-dxitem.is-correct
+  .casechat-radio::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+#glaucomaACDInteractive .acd-test .casechat-dxitem.is-correct {
+  border-color: #176821;
+  background: #e9f8ea;
+  color: #176821;
+}
+
+#glaucomaACDInteractive .acd-test .casechat-dxitem.is-wrong {
+  border-color: #b51a22;
+  background: #fff0f0;
+  color: #b51a22;
+}
+
+#glaucomaACDInteractive
+  :is(.acd-test__submit, .acd-test__next, .acd-test__retry) {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 2rem;
+  color: #fff;
+  background: #176821;
+  font:
+    700 0.875rem Arial,
+    sans-serif;
+  cursor: pointer;
+}
+
+#glaucomaACDInteractive :is(.acd-test__feedback, .acd-test__score):empty {
+  display: none;
+}
+
+#glaucomaACDInteractive .acd-test__feedback[data-result="correct"] {
+  color: #176821;
+}
+
+#glaucomaACDInteractive .acd-test__feedback[data-result="incorrect"] {
+  color: #b51a22;
+}

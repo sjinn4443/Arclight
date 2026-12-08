@@ -8,6 +8,7 @@ test("Glaucoma 3D opens from Intermediate with Eyes controls and working orange 
   await page.addInitScript(() => {
     localStorage.setItem("arclight:onboarded", "1");
     localStorage.setItem("prefLang", "en");
+    sessionStorage.setItem("arclight:account:nudge-dismissed", "1");
     window.addEventListener("securitypolicyviolation", (event) => {
       throw new Error(
         `CSP violation: ${event.violatedDirective} ${event.blockedURI}`,
@@ -18,6 +19,10 @@ test("Glaucoma 3D opens from Intermediate with Eyes controls and working orange 
   const hub = page.locator("#interactiveLearningPage");
   const lesson = hub.locator(
     '.pupil-level--intermediate [data-target="glaucoma3DInteractivePage"]',
+  );
+  await expect(hub.locator('[data-folder="testCataract"]')).toHaveAttribute(
+    "data-interactive-folder-wired",
+    "1",
   );
   await expect(lesson.locator(".lesson-type")).toHaveText("Glaucoma 3D");
   await expect(hub.locator(".pupil-level--intermediate")).toHaveCSS(
@@ -33,6 +38,21 @@ test("Glaucoma 3D opens from Intermediate with Eyes controls and working orange 
   const notice = page.locator("#experimentalMiniAppNoticeOverlay");
   await expect(notice).toBeVisible();
   await notice.locator("[data-experimental-miniapp-ok]").click();
+  const guide = page.locator(".miniapp-intro[open]");
+  await expect(guide).toHaveAttribute("data-level", "intermediate");
+  for (let step = 1; step <= 4; step++) {
+    await expect(guide.locator(".miniapp-intro__step")).toHaveText(
+      `Step ${step} of 4`,
+    );
+    await guide.locator("img").evaluate((image) => image.decode());
+    await expect
+      .poll(() => guide.locator("video").evaluate((video) => video.currentTime))
+      .toBeGreaterThan(0);
+    await guide
+      .getByRole("button", { name: step === 4 ? "Start" : "Next" })
+      .click();
+  }
+  await expect(guide).toHaveCount(0);
   await expect(host.locator(".eyes-topbar__title a")).toBeVisible();
   await expect(host.locator(".eyes-topbar .menuBtn")).toBeVisible();
   await expect(page.locator("#backBtnGlobal")).toBeVisible();
@@ -94,6 +114,10 @@ test("Glaucoma 3D opens from Intermediate with Eyes controls and working orange 
   await expect(page.locator("#menuOverlay")).toBeHidden();
   await page.locator("#backBtnGlobal").click();
   await expect(hub).toBeVisible();
+  await expect(hub.locator('[data-folder="testCataract"]')).toHaveAttribute(
+    "data-interactive-folder-wired",
+    "1",
+  );
   await lesson.focus();
   await page.keyboard.press("Enter");
   await expect(host).toBeVisible();

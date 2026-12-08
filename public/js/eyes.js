@@ -1204,94 +1204,16 @@ export function initializeEyesCatalog() {
       const target =
         card.dataset?.target || card.dataset?.route || card.dataset?.page || "";
 
-      const label = (card.getAttribute("data-label") || "").toLowerCase();
-
       _e.preventDefault();
       saveEyesCarouselState(pageEl);
 
-      // Direct-open Pupils
-      if (target === "pupilsPage" || label === "pupils") {
-        try {
-          window.__videosPendingTarget = "pupilsPage";
-          window.__videosSuppressFlash = true;
-          // Fallback for older code paths:
-          sessionStorage.setItem("gotoSubPage", "pupilsPage");
-        } catch {
-          void 0; // Intentionally empty
-        }
-        await loadPage("videos");
-
-        try {
-          const { goToVideosSection } = await import("./videos.js");
-          if (typeof goToVideosSection === "function") {
-            goToVideosSection("pupilsPage", { skipDefault: true }); // show the Pupils section
-          } else {
-            sessionStorage.setItem("gotoSubPage", "pupilsPage"); // fallback used by main.js
-          }
-        } catch {
-          sessionStorage.setItem("gotoSubPage", "pupilsPage"); // fallback
-        }
-        return;
-      }
-
-      // Direct-open other video pages from Eyes
-      const VIDEO_TARGETS = new Set([
-        "visualAcuityPage",
-        "fundalReflexPage",
-        "anteriorSegmentVideoPage",
-        "directOphthalmoscopy",
-      ]);
-
-      if (VIDEO_TARGETS.has(target)) {
-        try {
-          window.__videosPendingTarget = target;
-          window.__videosSuppressFlash = true;
-          sessionStorage.setItem("gotoSubPage", target);
-        } catch {
-          void 0;
-        }
-
-        await loadPage("videos");
-
-        try {
-          const { goToVideosSection } = await import("./videos.js");
-          if (typeof goToVideosSection === "function") {
-            goToVideosSection(target, { skipDefault: true });
-          } else {
-            sessionStorage.setItem("gotoSubPage", target);
-          }
-        } catch {
-          sessionStorage.setItem("gotoSubPage", target);
-        }
-        return;
-      }
-
-      // Other video sections
       if (VIDEO_PAGE_IDS.has(target)) {
-        try {
-          window.__videosPendingTarget = target;
-          window.__videosSuppressFlash = true;
-          sessionStorage.setItem("gotoSubPage", target);
-        } catch {
-          void 0; // Intentionally empty
-        }
-        await loadPage("videos");
-
-        try {
-          const { goToVideosSection } = await import("./videos.js");
-          if (typeof goToVideosSection === "function") {
-            goToVideosSection(target, { skipDefault: true });
-          } else {
-            sessionStorage.setItem("gotoSubPage", target);
-          }
-        } catch {
-          sessionStorage.setItem("gotoSubPage", target);
-        }
+        await loadPage("videos", { subPageId: target });
         return;
       }
 
       // Non-video targets
-      go(target);
+      await go(target);
     },
     { passive: false },
   );

@@ -1,4 +1,6 @@
+import { initializeImageHandout } from "./fundalReflexPdf.js";
 import { loadPage } from "./navigation.js";
+import { initializeAcdTest, isAcdTestLaunch } from "./acdTest.js";
 import { ROUTES } from "./config.js";
 import { showExperimentalMiniAppNoticeForPage } from "./experimentalMiniAppNotice.js";
 import {
@@ -21,6 +23,16 @@ import {
   rapdCasesMatch,
   scoreRapdAnswers,
 } from "./rapdCases.js";
+import {
+  CONSTRICT_MIN,
+  DILATE_MAX,
+  RAPD_PULSE_WITH_LATENCY_MS,
+  createEyeState,
+  getEyeScale,
+  resetEyeState,
+  updateEyeDesiredWithLatency,
+  updateEyeEscapeState,
+} from "./rapdPupilResponse.js";
 
 // videos.html 내 섹션 id로 정규화 (childhood workshop 방식 참고) :contentReference[oaicite:4]{index=4}
 function normaliseVideosSubpageId(raw) {
@@ -539,270 +551,19 @@ function setupVisualFieldsSubfolder(page) {
   });
 }
 
-function setupAtomsPanZoom(viewerEl, stageEl) {
-  let scale = 1;
-  let tx = 0;
-  let ty = 0;
-
-  function apply() {
-    stageEl.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
-  }
-
-  function clampScale(next) {
-    return Math.max(0.6, Math.min(6, next));
-  }
-
-  // wheel zoom (desktop)
-  viewerEl.addEventListener(
-    "wheel",
-    (e) => {
-      e.preventDefault();
-
-      const rect = viewerEl.getBoundingClientRect();
-      const cx = e.clientX - rect.left;
-      const cy = e.clientY - rect.top;
-
-      const prev = scale;
-      const next = clampScale(prev * (e.deltaY > 0 ? 0.9 : 1.1));
-      if (next === prev) return;
-
-      const k = next / prev;
-      tx = cx - k * (cx - tx);
-      ty = cy - k * (cy - ty);
-      scale = next;
-      apply();
-    },
-    { passive: false },
-  );
-
-  // pointer pan + pinch (mobile)
-  const pointers = new Map();
-  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
-
-  let panStart = null;
-  let pinchStart = null;
-
-  viewerEl.addEventListener("pointerdown", (e) => {
-    viewerEl.setPointerCapture(e.pointerId);
-    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-
-    if (pointers.size === 1) {
-      panStart = { x: e.clientX, y: e.clientY, tx, ty };
-      pinchStart = null;
-    } else if (pointers.size === 2) {
-      const [p1, p2] = [...pointers.values()];
-      pinchStart = { d: dist(p1, p2), scale };
-      panStart = null;
-    }
-  });
-
-  viewerEl.addEventListener("pointermove", (e) => {
-    if (!pointers.has(e.pointerId)) return;
-    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-
-    if (pointers.size === 1 && panStart) {
-      const p = [...pointers.values()][0];
-      tx = panStart.tx + (p.x - panStart.x);
-      ty = panStart.ty + (p.y - panStart.y);
-      apply();
-    }
-
-    if (pointers.size === 2 && pinchStart) {
-      const [p1, p2] = [...pointers.values()];
-      const d = dist(p1, p2);
-
-      const rect = viewerEl.getBoundingClientRect();
-      const mid = {
-        x: (p1.x + p2.x) / 2 - rect.left,
-        y: (p1.y + p2.y) / 2 - rect.top,
-      };
-
-      const prev = scale;
-      const next = clampScale(pinchStart.scale * (d / pinchStart.d));
-      if (next === prev) return;
-
-      const k = next / prev;
-      tx = mid.x - k * (mid.x - tx);
-      ty = mid.y - k * (mid.y - ty);
-      scale = next;
-      apply();
-    }
-  });
-
-  function clearPointer(e) {
-    pointers.delete(e.pointerId);
-    if (pointers.size === 0) {
-      panStart = null;
-      pinchStart = null;
-    }
-  }
-
-  viewerEl.addEventListener("pointerup", clearPointer);
-  viewerEl.addEventListener("pointercancel", clearPointer);
-
-  viewerEl.style.touchAction = "none";
-  stageEl.style.transformOrigin = "0 0";
-
-  apply();
-}
-
-function setupGlaucomaAtomsButtonZoom(viewerEl, stageEl) {
-  let zoom = 1;
-
-  const controls = document.createElement("div");
-  controls.className = "workshop-atoms-zoom-controls";
-  controls.innerHTML = `
-    <span aria-hidden="true"></span>
-    <button type="button" data-atoms-zoom-out aria-label="Zoom out" data-i18n="ears.viewer.zoomOut:aria-label">-</button>
-    <button type="button" data-atoms-zoom-in aria-label="Zoom in" data-i18n="ears.viewer.zoomIn:aria-label">+</button>
-  `;
-  viewerEl.prepend(controls);
-  window.I18N?.applyTranslations?.(controls);
-  positionGlaucomaAtomsControlsBelowMenu(viewerEl, controls);
-
-  const apply = () => {
-    stageEl.style.width = `${Math.round(zoom * 100)}%`;
-    stageEl.style.maxWidth = `${Math.round(zoom * 980)}px`;
-  };
-
-  const setZoom = (next) => {
-    zoom = Math.max(0.72, Math.min(2.6, next));
-    apply();
-  };
-
-  controls
-    .querySelector("[data-atoms-zoom-out]")
-    ?.addEventListener("click", () => setZoom(zoom - 0.18));
-  controls
-    .querySelector("[data-atoms-zoom-in]")
-    ?.addEventListener("click", () => setZoom(zoom + 0.18));
-
-  stageEl.style.transform = "none";
-  stageEl.style.transformOrigin = "50% 0";
-  viewerEl.style.touchAction = "auto";
-  apply();
-}
-
-function positionGlaucomaAtomsControlsBelowMenu(viewerEl, controls) {
-  const page = viewerEl.closest(".page");
-  const menu = page?.querySelector(".eyes-topbar .icon.menuBtn");
-  if (!menu || !controls) return;
-
-  const place = () => {
-    const menuRect = menu.getBoundingClientRect();
-    const controlRect = controls.getBoundingClientRect();
-    const width = controlRect.width || 128;
-    const left = Math.max(
-      8,
-      Math.min(
-        (window.innerWidth || document.documentElement.clientWidth || width) -
-          width -
-          8,
-        menuRect.left + menuRect.width / 2 - width / 2,
-      ),
-    );
-
-    controls.style.left = `${Math.round(left)}px`;
-    controls.style.right = "auto";
-    controls.style.top = `${Math.round(menuRect.bottom + 10)}px`;
-  };
-
-  window.requestAnimationFrame(place);
-  window.addEventListener("resize", place, { passive: true });
-  document.addEventListener("page:shown", (event) => {
-    if (event?.detail?.id === page?.id) {
-      window.requestAnimationFrame(place);
-    }
-  });
-}
-
-function lockGlaucomaAtomsViewerHeight(viewerEl, img) {
-  if (!viewerEl || !img) return;
-
-  const lock = () => {
-    if (viewerEl.dataset.heightLocked === "1") return;
-    const height = Math.ceil(viewerEl.scrollHeight);
-    if (!height) return;
-    viewerEl.style.height = `${height}px`;
-    viewerEl.style.overflowY = "auto";
-    viewerEl.dataset.heightLocked = "1";
-  };
-
-  const scheduleLock = () =>
-    window.requestAnimationFrame(() => window.requestAnimationFrame(lock));
-
-  if (img.complete) {
-    scheduleLock();
-  } else {
-    img.addEventListener("load", scheduleLock, { once: true });
-  }
-}
-
-function initGlaucomaSummaryAtomsPage(pageId, viewerId, imgSrc) {
-  const page = document.getElementById(pageId);
-  const viewer = document.getElementById(viewerId);
-
-  if (!page || !viewer) return;
-  if (viewer.dataset.inited === "1") return;
-
-  viewer.style.position = "relative";
-  viewer.style.top = "auto";
-  viewer.style.left = "auto";
-  viewer.style.right = "auto";
-  viewer.style.bottom = "auto";
-  viewer.style.width = "100%";
-  viewer.style.minHeight = "0";
-  viewer.style.overflowX = "auto";
-  viewer.style.overflowY = "visible";
-  viewer.style.padding = "62px 0 12px";
-  viewer.style.background = "#fff";
-
-  viewer.innerHTML = `
-    <div class="atoms-handout-container" style="
-      width: 100%;
-      overflow: visible;
-      position: relative;
-      touch-action: auto;
-    ">
-      <div class="atoms-handout-stage" style="
-        width: 100%;
-        max-width: 980px;
-        margin: 0 auto 48px;
-        transform-origin: 50% 0;
-      ">
-        <img src="${imgSrc}" alt="ATOMS handout" data-i18n="i18nLiteral.ATOMS handout:alt" style="
-          display: block;
-          width: 100%;
-          max-width: none;
-          height: auto;
-          margin: 0 auto;
-        " />
-      </div>
-    </div>
-  `;
-
-  const stage = viewer.querySelector(".atoms-handout-stage");
-  const img = viewer.querySelector(".atoms-handout-stage img");
-  if (!stage) return;
-
-  window.I18N?.applyTranslations?.(viewer);
-  setupGlaucomaAtomsButtonZoom(viewer, stage);
-  lockGlaucomaAtomsViewerHeight(viewer, img);
-
-  viewer.dataset.inited = "1";
-}
-
 function initGlaucomaSummaryAtomsPages() {
-  initGlaucomaSummaryAtomsPage(
+  initializeImageHandout(
     "glaucomaFundusSummaryAtomsPage",
     "glaucomaFundusSummaryAtomsViewer",
     "/images/pdf/Workshop/Glaucoma/07Summary/Atoms/01.png",
+    { show: false },
   );
 
-  initGlaucomaSummaryAtomsPage(
+  initializeImageHandout(
     "glaucomaGlaucomaSummaryAtomsPage",
     "glaucomaGlaucomaSummaryAtomsViewer",
     "/images/pdf/Workshop/Glaucoma/07Summary/Atoms/02.png",
+    { show: false },
   );
 }
 
@@ -955,6 +716,14 @@ function initGlaucomaACDInteractive() {
     return;
   }
   page.dataset.inited = "1";
+  if (isAcdTestLaunch()) {
+    page.dataset.acdMode = "test";
+    page.querySelector(
+      "[data-miniapp-intro-open='acd']",
+    ).dataset.miniappIntroOpen = "acdTest";
+    initializeAcdTest(page);
+    return;
+  }
 
   const stage = page.querySelector("#acdStage");
   const hint = page.querySelector("#acdHint");
@@ -1068,7 +837,7 @@ function initGlaucomaACDInteractive() {
     // keep it inside too
     rightX = clamp(rightX, half, rect.width - half);
 
-    // ✅ Crescent strength is driven by the RIGHT flashlight's pixel position.
+    // The torch on screen right lights the patient's left eye.
     //    Far from the eye (more to the right) => 0
     //    As it moves left towards the eye => 0 -> 1
     const START_SHOW_RIGHT = 273; // start to appear
@@ -1081,7 +850,7 @@ function initGlaucomaACDInteractive() {
     flashlightLeft.style.left = `${leftX}px`;
     flashlightRight.style.left = `${rightX}px`;
 
-    // crescent shadow on RIGHT eye only
+    // The patient's left eye shows the shallow chamber in Practice.
     rightCrescent.style.opacity = `${strength}`;
 
     // ✅ Show label text ONLY when fully visible
@@ -1281,22 +1050,8 @@ function initGlaucomaRAPDFullSwingInteractive() {
 
   flashlight.style.transition = "opacity 120ms linear";
 
-  const LATENCY_MS = 250;
-  const CONSTRICT_MIN = 0.82;
-  const DILATE_MAX = 1.2;
-  const CONSTRICT_FAST_MS = 85;
-  const CONSTRICT_SLOW_MS = 620;
-  const ESCAPE_HOLD_MS = 140;
-  const ESCAPE_RAMP_MS = 1800;
-  const ESCAPE_TARGET_SCALE = 0.92;
-  const ESCAPE_STABLE_AFTER_FULL_MS = 3000;
   const LIGHT_MOTION_THRESHOLD = 0.045;
-  const DILATE_RAMP_MS = 520;
-  const RAPD_PULSE_MS = 220;
-  const RAPD_PULSE_WITH_LATENCY_MS = LATENCY_MS + RAPD_PULSE_MS;
   const SLOW_CENTER_DWELL_MS = 160;
-  const HIPPUS_AMP_LIGHT = 0.008;
-  const HIPPUS_AMP_DARK = 0.016;
   const EYE_LEFT_X_IN_ART = 670.23 / 1807;
   const EYE_RIGHT_X_IN_ART = 1161.34 / 1807;
   const EYE_Y_IN_ART = 1116.46 / 2283;
@@ -1347,33 +1102,9 @@ function initGlaucomaRAPDFullSwingInteractive() {
     return a + (b - a) * t;
   }
 
-  function easeOutCubic(t) {
-    const x = clamp(t, 0, 1);
-    return 1 - (1 - x) * (1 - x) * (1 - x);
-  }
-
   function easeInOutSine(t) {
     const x = clamp(t, 0, 1);
     return -(Math.cos(Math.PI * x) - 1) / 2;
-  }
-
-  function createEyeState(seed) {
-    const now = performance.now();
-    return {
-      desiredConstricted: false,
-      desiredChangedAt: now,
-      effectiveConstricted: false,
-      constrictStartedAt: null,
-      dilateStartedAt: null,
-      dilateStartScale: DILATE_MAX,
-      constrictMinTarget: CONSTRICT_MIN,
-      constrictMinActive: CONSTRICT_MIN,
-      dilateTarget: DILATE_MAX,
-      escapeStartedAt: null,
-      hippusSeedA: seed,
-      hippusSeedB: seed + 1.73,
-      hippusSeedC: seed + 3.41,
-    };
   }
 
   state.eyes.left = createEyeState(0.61);
@@ -1466,156 +1197,8 @@ function initGlaucomaRAPDFullSwingInteractive() {
     );
   }
 
-  function resetEyeState(eye, now) {
-    eye.desiredConstricted = false;
-    eye.desiredChangedAt = now;
-    eye.effectiveConstricted = false;
-    eye.constrictStartedAt = null;
-    eye.dilateStartedAt = null;
-    eye.dilateStartScale = DILATE_MAX;
-    eye.constrictMinTarget = CONSTRICT_MIN;
-    eye.constrictMinActive = CONSTRICT_MIN;
-    eye.dilateTarget = DILATE_MAX;
-    eye.escapeStartedAt = null;
-  }
-
-  function getConstrictedScale(eye, now) {
-    if (!eye.effectiveConstricted) return DILATE_MAX;
-
-    const constrictStart = eye.constrictStartedAt ?? now;
-    const elapsed = Math.max(0, now - constrictStart);
-    const minTarget = eye.constrictMinActive;
-    const constrictSpan = DILATE_MAX - minTarget;
-    const fastTarget = DILATE_MAX - (constrictSpan * 2) / 3;
-
-    if (elapsed < CONSTRICT_FAST_MS) {
-      const p = elapsed / CONSTRICT_FAST_MS;
-      return lerp(DILATE_MAX, fastTarget, easeOutCubic(p));
-    }
-
-    if (elapsed < CONSTRICT_FAST_MS + CONSTRICT_SLOW_MS) {
-      const p = (elapsed - CONSTRICT_FAST_MS) / CONSTRICT_SLOW_MS;
-      return lerp(fastTarget, minTarget, easeInOutSine(p));
-    }
-
-    const escapeTarget = Math.max(minTarget, ESCAPE_TARGET_SCALE);
-    if (eye.escapeStartedAt === null) return minTarget;
-
-    const escapeElapsed = Math.max(0, now - eye.escapeStartedAt);
-    if (escapeElapsed < ESCAPE_HOLD_MS) return minTarget;
-    if (escapeElapsed < ESCAPE_HOLD_MS + ESCAPE_RAMP_MS) {
-      const p = (escapeElapsed - ESCAPE_HOLD_MS) / ESCAPE_RAMP_MS;
-      return lerp(minTarget, escapeTarget, easeInOutSine(p));
-    }
-
-    return escapeTarget;
-  }
-
-  function getDilatedScale(eye, now) {
-    if (eye.effectiveConstricted) return eye.dilateTarget;
-    if (eye.dilateStartedAt === null) return eye.dilateTarget;
-
-    const elapsed = Math.max(0, now - eye.dilateStartedAt);
-    if (elapsed >= DILATE_RAMP_MS) return eye.dilateTarget;
-
-    const p = easeInOutSine(elapsed / DILATE_RAMP_MS);
-    return lerp(eye.dilateStartScale, eye.dilateTarget, p);
-  }
-
-  function updateEyeDesiredWithLatency(
-    eye,
-    shouldConstrict,
-    now,
-    constrictMin,
-    dilateTarget = DILATE_MAX,
-  ) {
-    const previousDilateTarget = eye.dilateTarget;
-    const currentDilatedScale = eye.effectiveConstricted
-      ? null
-      : getDilatedScale(eye, now);
-    eye.dilateTarget = dilateTarget;
-    if (
-      currentDilatedScale !== null &&
-      Math.abs(previousDilateTarget - dilateTarget) > 0.001
-    ) {
-      eye.dilateStartScale = currentDilatedScale;
-      eye.dilateStartedAt = now;
-    }
-
-    eye.constrictMinTarget = constrictMin;
-    eye.constrictMinActive = lerp(
-      eye.constrictMinActive,
-      eye.constrictMinTarget,
-      0.22,
-    );
-
-    if (eye.desiredConstricted !== shouldConstrict) {
-      eye.desiredConstricted = shouldConstrict;
-      eye.desiredChangedAt = now;
-    }
-
-    if (
-      eye.effectiveConstricted !== eye.desiredConstricted &&
-      now - eye.desiredChangedAt >= LATENCY_MS
-    ) {
-      if (eye.desiredConstricted) {
-        eye.effectiveConstricted = true;
-        eye.constrictStartedAt = now;
-        eye.dilateStartedAt = null;
-        eye.dilateStartScale = DILATE_MAX;
-        eye.escapeStartedAt = null;
-      } else {
-        const dilateFrom = getConstrictedScale(eye, now);
-        eye.effectiveConstricted = false;
-        eye.constrictStartedAt = null;
-        eye.dilateStartedAt = now;
-        eye.dilateStartScale = dilateFrom;
-        eye.escapeStartedAt = null;
-      }
-    }
-  }
-
-  function updateEyeEscapeState(eye, now, stimulusOn, lastMoveAt) {
-    if (!stimulusOn || !eye.effectiveConstricted) {
-      eye.escapeStartedAt = null;
-      return;
-    }
-
-    const fullConstrictAt =
-      (eye.constrictStartedAt ?? now) + CONSTRICT_FAST_MS + CONSTRICT_SLOW_MS;
-    const stableFrom = Number.isFinite(lastMoveAt) ? lastMoveAt : now;
-    const canEscapeAt =
-      Math.max(fullConstrictAt, stableFrom) + ESCAPE_STABLE_AFTER_FULL_MS;
-
-    if (now >= canEscapeAt) {
-      if (eye.escapeStartedAt === null) eye.escapeStartedAt = now;
-    } else {
-      eye.escapeStartedAt = null;
-    }
-  }
-
-  function getHippusOffset(eye, now, amplitudeScale = 1) {
-    const t = now / 1000;
-    const mixed =
-      0.62 * Math.sin(2 * Math.PI * 0.87 * t + eye.hippusSeedA) +
-      0.38 * Math.sin(2 * Math.PI * 1.33 * t + eye.hippusSeedB);
-    const wander =
-      0.7 + 0.3 * Math.sin(2 * Math.PI * 0.12 * t + eye.hippusSeedC);
-    const amp = eye.effectiveConstricted ? HIPPUS_AMP_LIGHT : HIPPUS_AMP_DARK;
-    return amp * amplitudeScale * mixed * wander;
-  }
-
-  function applyEyeScale(el, eye, now, hippusScale = 1) {
-    const base = eye.effectiveConstricted
-      ? getConstrictedScale(eye, now)
-      : getDilatedScale(eye, now);
-    const hippus = getHippusOffset(eye, now, hippusScale);
-    const scaled = clamp(
-      base + hippus,
-      CONSTRICT_MIN,
-      DILATE_MAX + HIPPUS_AMP_DARK,
-    );
-    setPupilScale(el, scaled);
+  function applyEyeScale(el, eye, now, hippusScale) {
+    setPupilScale(el, getEyeScale(eye, now, hippusScale));
   }
 
   function render() {

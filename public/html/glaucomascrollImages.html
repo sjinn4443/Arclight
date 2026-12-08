@@ -3555,248 +3555,6 @@
       </div>
     </div>
 
-    <style>
-      /* scoped to ACD interactive page */
-      #glaucomaACDInteractive .acd-wrap {
-        padding: 12px 0 24px 0;
-      }
-
-      #glaucomaACDInteractive .acd-instructions {
-        font-size: 16px;
-        line-height: 1.3;
-        margin: 6px 0 12px 0;
-        opacity: 0.9;
-      }
-
-      #glaucomaACDInteractive #acdStage {
-        position: relative;
-        width: 320px;
-        height: min(62vh, 520px);
-        background: #000;
-        border-radius: 16px;
-        overflow: hidden;
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-        touch-action: none;
-      }
-
-      /* main eyes graphic */
-      #glaucomaACDInteractive #acdEyesImg {
-        position: absolute;
-        left: 50%;
-        top: 52%;
-        transform: translate(-50%, -50%);
-        width: min(92%, 720px);
-        height: auto;
-        user-select: none;
-        pointer-events: none;
-      }
-
-      #glaucomaACDInteractive #acdCrescentRight {
-        position: absolute;
-        left: 236px;
-        top: 246px;
-        transform: translate(-50%, -50%) scaleX(-1);
-        width: 50px;
-        height: 32px;
-        background: rgba(0, 0, 0, 0.62);
-        border-radius: 999px;
-        opacity: 0;
-        pointer-events: none;
-
-        /* true crescent: cut-out with mask */
-        -webkit-mask: radial-gradient(
-          circle at 34% 50%,
-          transparent 0 56%,
-          #000 57% 100%
-        );
-        mask: radial-gradient(
-          circle at 34% 50%,
-          transparent 0 56%,
-          #000 57% 100%
-        );
-
-        filter: blur(0.6px);
-      }
-
-      /* shadow.webp overlay: follows the crescent position and visibility */
-      #glaucomaACDInteractive #acdShadowImg {
-        position: absolute;
-        left: 214px;
-        top: 65px;
-        transform: translate(-50%, -50%);
-        width: 29px;
-        height: 17px;
-        pointer-events: none;
-        user-select: none;
-        z-index: 500;
-      }
-
-      #glaucomaACDInteractive .acd-shadow-linked {
-        position: absolute;
-        width: clamp(54px, 10vw, 74px);
-        height: auto;
-        pointer-events: none;
-        user-select: none;
-        z-index: 510;
-        opacity: 0;
-        display: none;
-      }
-      #glaucomaACDInteractive #acdNormalFlashImg {
-        top: 46px;
-        left: -31px;
-        width: 80px;
-        z-index: 999;
-      }
-      #glaucomaACDInteractive #acdNormalArrowImg {
-        top: 60px;
-        left: -48px;
-        width: 192px;
-        transform: scaleX(-1);
-      }
-      #glaucomaACDInteractive #acdShallowFlashImg {
-        top: 47px;
-        right: -33px;
-        width: 83px;
-        z-index: 999;
-      }
-      #glaucomaACDInteractive #acdShallowArrowImg {
-        top: 65px;
-        right: -23px;
-        width: 124px;
-      }
-
-      /* hint (top, centred) */
-      #glaucomaACDInteractive #acdHint {
-        position: absolute;
-        top: 10px;
-        left: 50%;
-        transform: translateX(-50%);
-        padding: 8px 12px;
-        background: rgba(255, 255, 255, 0.08);
-        border-radius: 999px;
-        font-size: 14px;
-        opacity: 1;
-        transition: opacity 180ms ease;
-        pointer-events: none;
-        color: rgba(255, 255, 255, 0.92);
-      }
-
-      /* flashlight OFF (pickup) */
-      #glaucomaACDInteractive #acdFlashlightOff {
-        position: absolute;
-        top: 56%;
-        left: 95%;
-        transform: translate(-50%, -50%);
-        width: 14px;
-        height: auto;
-        user-select: none;
-        cursor: grab;
-        touch-action: none;
-      }
-      #glaucomaACDInteractive #acdFlashlightOff:active {
-        cursor: grabbing;
-      }
-
-      /* speech bubble */
-      #glaucomaACDInteractive #acdBubble {
-        position: absolute;
-        top: 26%;
-        left: 72%;
-        transform: translate(-50%, -50%);
-        width: 40vw;
-        padding: 13px 11px;
-        border-radius: 14px;
-        background: #ffffff;
-        color: #111;
-        font-size: 14px;
-        line-height: 1.25;
-        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-        pointer-events: none;
-      }
-      #glaucomaACDInteractive #acdBubble::after {
-        content: "";
-        position: absolute;
-        right: 9px;
-        bottom: -10px;
-        width: 0;
-        height: 0;
-        border-left: 10px solid transparent;
-        border-right: 10px solid transparent;
-        border-top: 10px solid #ffffff;
-      }
-
-      /* flashlight ON (left + right), initially hidden */
-      #glaucomaACDInteractive .acd-flashlight {
-        position: absolute;
-        top: 304px;
-        width: 94px;
-        height: auto;
-        transform: translate(-50%, -50%);
-        user-select: none;
-        display: none;
-        cursor: grab;
-        touch-action: none;
-      }
-      #glaucomaACDInteractive .acd-flashlight:active {
-        cursor: grabbing;
-      }
-
-      /* FIX: mirror the LEFT flashlight instead of the RIGHT */
-      #glaucomaACDInteractive #acdFlashlightLeft {
-        transform: translate(-50%, -50%) scaleX(-1);
-      }
-      #glaucomaACDInteractive #acdFlashlightRight {
-        transform: translate(-50%, -50%);
-      }
-
-      /* ACD result labels */
-      #glaucomaACDInteractive .acd-label {
-        position: absolute;
-        font-size: 14px;
-        font-weight: 600;
-        color: #ffffff;
-        opacity: 1;
-        transition: opacity 180ms ease;
-        pointer-events: none;
-        white-space: nowrap;
-        text-align: center;
-      }
-
-      #glaucomaACDInteractive .acd-label {
-        top: 53px;
-      }
-
-      /* label images */
-      #glaucomaACDInteractive .acd-label-img {
-        display: block;
-        width: 108px;
-        height: auto;
-        margin: 0 auto 6px auto;
-        opacity: 0;
-        transition: opacity 180ms ease;
-        user-select: none;
-        pointer-events: none;
-      }
-
-      #glaucomaACDInteractive .acd-label-text {
-        display: block;
-        opacity: 0;
-        transition: opacity 180ms ease;
-      }
-
-      /* left eye */
-      #glaucomaACDInteractive #acdLabelLeft {
-        left: 28%;
-        transform: translateX(-50%);
-      }
-
-      /* right eye */
-      #glaucomaACDInteractive #acdLabelRight {
-        left: 72%;
-        transform: translateX(-50%);
-      }
-    </style>
-
     <div class="acd-wrap">
       <div class="acd-instructions">
         <span data-i18n="i18nExtra.glaucomascroll_drag_from"
@@ -3806,6 +3564,15 @@
         <span data-i18n="i18nExtra.glaucomascroll_compare_eyes"
           >to compare the two eyes</span
         >
+      </div>
+
+      <div class="acd-test-instructions" data-acd-test-only hidden>
+        <p class="acd-test__progress" aria-live="polite"></p>
+        <p>
+          Drag Arclight in from each temple and look for a shadow near the nose.
+          The patient faces you, so their right eye is on your left. You can
+          also use the Left and Right arrow keys.
+        </p>
       </div>
 
       <div id="acdStage" aria-label="Anterior Chamber Depth interactive">
@@ -3824,7 +3591,12 @@
           draggable="false"
         />
 
-        <!-- crescent shadow overlay (right eye nasal iris) -->
+        <div class="acd-practice-eye-labels">
+          <span data-i18n="i18nLiteral.Right eye">Right eye</span>
+          <span data-i18n="i18nLiteral.Left eye">Left eye</span>
+        </div>
+
+        <!-- Practice shadow on the patient's left iris. Test positions it for each case. -->
         <div id="acdCrescentRight" aria-hidden="true"></div>
         <img
           id="acdShadowImg"
@@ -3930,6 +3702,32 @@
           draggable="false"
         />
       </div>
+
+      <form class="acd-test" data-acd-test-only hidden>
+        <fieldset class="acd-test__answers">
+          <legend>Which eye has a shallow chamber?</legend>
+          <label class="casechat-dxitem">
+            <input type="radio" name="acd-answer" value="right" required />
+            <span class="casechat-radio" aria-hidden="true"></span>
+            <span class="casechat-dxlabel">Right eye</span>
+          </label>
+          <label class="casechat-dxitem">
+            <input type="radio" name="acd-answer" value="left" />
+            <span class="casechat-radio" aria-hidden="true"></span>
+            <span class="casechat-dxlabel">Left eye</span>
+          </label>
+          <label class="casechat-dxitem">
+            <input type="radio" name="acd-answer" value="none" />
+            <span class="casechat-radio" aria-hidden="true"></span>
+            <span class="casechat-dxlabel">Neither eye</span>
+          </label>
+        </fieldset>
+        <button class="acd-test__submit" type="submit">Submit answer</button>
+        <p class="acd-test__feedback" role="status"></p>
+        <p class="acd-test__score" aria-live="polite"></p>
+        <button class="acd-test__next" type="button" hidden>Next case</button>
+        <button class="acd-test__retry" type="button" hidden>Try again</button>
+      </form>
     </div>
   </div>
 </div>

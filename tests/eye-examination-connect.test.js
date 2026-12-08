@@ -116,6 +116,8 @@ describe("Eye examination Connect game", () => {
     expect(board.textContent).toContain("Visual Acuity");
     expect(board.textContent).toContain("Direct Ophthalmoscopy");
 
+    document.getElementById("eyeExaminationConnectPage").style.display =
+      "block";
     document.dispatchEvent(
       new CustomEvent("page:shown", {
         detail: { id: "eyeExaminationConnectPage" },
@@ -126,12 +128,9 @@ describe("Eye examination Connect game", () => {
 
     next.click();
     next.click();
-    expect(next.textContent).toBe("Start game");
+    expect(next.textContent).toBe("Start");
     next.click();
     expect(tutorial.hidden).toBe(true);
-    expect(localStorage.getItem("eyeExaminationConnect:tutorialSeen:v5")).toBe(
-      "1",
-    );
 
     for (let step = 0; step < 4; step += 1) {
       board.dispatchEvent(

@@ -1,3 +1,4 @@
+import { examinationCatalogs } from "./examinationCatalogs.js";
 /**
  * @fileoverview This file contains videos related functions and logic.
  */
@@ -50,6 +51,7 @@ const LESSON_PROGRESS_PREFIX = "lessonProgress:";
 const INTERACTIVE_LEARNING_RETURN_KEY = "interactiveLearning:returnTarget";
 const INTERACTIVE_TEST_RETURN_KEY = "interactiveLearning:returnToForTest";
 const INTERACTIVE_TEST_FOLDER_KEY = "interactiveLearning:testFolderOpen";
+const ACD_FOLDER_RETURN_KEY = "interactiveLearning:acdFolderOpen";
 const FULL_PUPIL_FOLDER_RETURN_KEY = "interactiveLearning:fullPupilReturn";
 const CHILDHOOD_WORKSHOP_PROGRESS_EVENT = "childhoodWorkshop:progress-changed";
 const DIABETIC_WORKSHOP_PROGRESS_EVENT = "diabeticWorkshop:progress-changed";
@@ -594,22 +596,6 @@ function updateLessonProgressBars() {
     const target = row.getAttribute("data-target");
     if (!target) return;
 
-    // Preserve the actual launch context. Several of these videos also appear
-    // in workshop lists, so a hard-coded Back destination is incorrect when
-    // the user opened them from Eyes > Visual Acuity.
-    if (
-      document.getElementById("visualAcuityPage")?.classList.contains("active")
-    ) {
-      try {
-        sessionStorage.setItem(
-          "videos:contextualReturn:v1",
-          JSON.stringify({ from: "visualAcuityPage", target }),
-        );
-      } catch {
-        /* navigation still works with the structural fallback */
-      }
-    }
-
     const fill = row.querySelector(".lesson-progress__fill");
     if (!fill) return;
 
@@ -677,11 +663,15 @@ function rememberInteractiveLearningReturnTarget(row) {
     } else {
       sessionStorage.removeItem(INTERACTIVE_TEST_RETURN_KEY);
     }
+    const level = ["primary", "intermediate", "advanced"].find((tier) =>
+      row.closest(`.pupil-level--${tier}`),
+    );
     sessionStorage.setItem(
       INTERACTIVE_LEARNING_RETURN_KEY,
       JSON.stringify({
         routeName: "videos",
         subPageId,
+        level,
       }),
     );
   } catch {}
@@ -784,6 +774,8 @@ function setupInteractiveLearningFolders() {
       } else {
         sessionStorage.removeItem("interactiveLearning:cataractFolderOpen");
       }
+      if (key === "acd") sessionStorage.setItem(ACD_FOLDER_RETURN_KEY, "1");
+      else sessionStorage.removeItem(ACD_FOLDER_RETURN_KEY);
     } catch {}
     page.classList.add("diabetic-folder-open");
     page.dataset.interactiveOpenFolder = key;
@@ -816,6 +808,7 @@ function setupInteractiveLearningFolders() {
       openFolderRow.setAttribute("aria-expanded", "false");
       try {
         sessionStorage.removeItem(INTERACTIVE_TEST_FOLDER_KEY);
+        if (key === "acd") sessionStorage.removeItem(ACD_FOLDER_RETURN_KEY);
         if (key === "cataract") {
           sessionStorage.removeItem("interactiveLearning:cataractFolderOpen");
         }
@@ -866,8 +859,10 @@ function setupInteractiveLearningFolders() {
       showSectionByKey("pupilApp");
     } else {
       const testFolder = sessionStorage.getItem(INTERACTIVE_TEST_FOLDER_KEY);
-      if (testFolder === "testCataract" || testFolder === "testPupilApp") {
+      if (["testCataract", "testPupilApp", "testAcd"].includes(testFolder)) {
         showSectionByKey(testFolder);
+      } else if (sessionStorage.getItem(ACD_FOLDER_RETURN_KEY) === "1") {
+        showSectionByKey("acd");
       } else if (
         sessionStorage.getItem("interactiveLearning:cataractFolderOpen") === "1"
       ) {
@@ -4892,7 +4887,7 @@ function resumePupilFullExamIfNeeded() {
 }
 
 // ----- Internal helper to show a specific videos subpage -----
-function show(id) {
+function show(id, origin = currentPageElement) {
   if (id === PUPILS_ADVANCED_SCROLL_PAGE_ID && !document.getElementById(id)) {
     syncRouteHash("videos", { subPageId: "pupilsPage", replace: true });
     show("pupilsPage");
@@ -4969,9 +4964,34 @@ function show(id) {
   }
   if (currentPageElement && currentPageElement !== newPageElement) {
     currentPageElement.style.display = "none";
+    currentPageElement.removeAttribute("data-lesson-catalog-entry");
+  }
+
+  // The global router can reveal a launcher without updating currentPageElement.
+  if (
+    newPageElement.classList.contains("interactive-subapp-page") &&
+    newPageElement.parentElement?.id === "videos"
+  ) {
+    for (const page of newPageElement.parentElement.children) {
+      if (
+        page !== newPageElement &&
+        page.matches(".page") &&
+        page.getClientRects().length
+      ) {
+        page.style.display = "none";
+        page.classList.remove("active");
+      }
+    }
   }
 
   // Show the new page
+  if (origin && newPageElement !== origin) {
+    newPageElement.toggleAttribute(
+      "data-lesson-catalog-entry",
+      examinationCatalogs.has(origin.id) &&
+        newPageElement.querySelector("video") !== null,
+    );
+  }
   newPageElement.style.display = "block";
   wireVideoFeedback(newPageElement);
   currentPageElement = newPageElement;
@@ -5276,6 +5296,9 @@ if (!window[__videosGlobalBoundKey]) {
     (e) => {
       const hit = e.target && e.target.closest("[data-page]");
       if (!hit) return;
+      const lessonRow = e.target.closest(".lesson-row[data-target]");
+      if (lessonRow && examinationCatalogs.has(lessonRow.closest(".page")?.id))
+        return;
       const target = hit.getAttribute("data-page");
       if (!target || isVideosRootDataPageElement(hit)) return;
       primeExaminationNarration(
@@ -5309,13 +5332,25 @@ if (!window[__videosGlobalBoundKey]) {
     const target = row.getAttribute("data-target");
     if (!target) return;
 
-    if (row.closest("#extendedExaminationPage")) {
-      try {
-        sessionStorage.setItem(
-          "videos:contextualReturn:v1",
-          JSON.stringify({ from: "extendedExaminationPage", target }),
-        );
-      } catch {}
+    const origin = row.closest(".page");
+    if (examinationCatalogs.has(origin?.id)) {
+      if (origin.id !== "extendedExaminationPage") {
+        if (row.dataset.route) {
+          // This row owns the route change, including its target subpage.
+          e.stopPropagation();
+        } else if (window.__videosPendingTarget === origin.id) {
+          // A fast second click can precede the asynchronous route initializer.
+          window.__videosPendingTarget = target;
+        }
+      }
+      if (origin.id !== "diabeticRetinopathyPage") {
+        try {
+          sessionStorage.setItem(
+            "videos:contextualReturn:v1",
+            JSON.stringify({ from: origin.id, target }),
+          );
+        } catch {}
+      }
     }
 
     if (row.closest("#diabeticRetinopathyPage")) {
@@ -5331,6 +5366,14 @@ if (!window[__videosGlobalBoundKey]) {
     );
 
     const rapdLaunchMode = row.getAttribute("data-rapd-launch-mode");
+    if (target === "glaucomaACDInteractive") {
+      try {
+        sessionStorage.setItem(
+          "acdExperience:launchMode",
+          row.dataset.acdLaunchMode || "practice",
+        );
+      } catch {}
+    }
     if (rapdLaunchMode) {
       try {
         sessionStorage.setItem("rapdExperience:launchMode", rapdLaunchMode);
@@ -5348,7 +5391,7 @@ if (!window[__videosGlobalBoundKey]) {
       return;
     }
 
-    show(target);
+    show(target, row.closest(".page"));
   });
 
   // Keyboard activation (Enter/Space)

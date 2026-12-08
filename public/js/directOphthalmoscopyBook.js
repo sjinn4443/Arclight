@@ -1,3 +1,4 @@
+import { initializeBookZoom } from "./documentZoom.js";
 import { sections, pages } from "./directOphthalmoscopyBookData.js";
 import { setLessonProgress } from "./lessonProgress.js";
 
@@ -8,6 +9,7 @@ export function initializeDirectOphthalmoscopyBook() {
   const page = document.getElementById("directOphthalmoscopyMobilePage");
   if (!page || page.dataset.bookReady) return;
   page.dataset.bookReady = "true";
+  initializeBookZoom(page);
   const heading = page.querySelector("h1");
   const sectionTitle = page.querySelector("h2");
   const chooser = page.querySelector(".foe-book__sections");
@@ -17,16 +19,6 @@ export function initializeDirectOphthalmoscopyBook() {
   let opener;
   zoom.addEventListener("close", () => opener?.focus({ preventScroll: true }));
   const enlarged = zoom.querySelector("img");
-  const magnify = zoom.querySelector("[data-book-magnify]");
-  const detail = zoom.querySelector(".direct-book-detail");
-  function setMagnification(on) {
-    magnify.setAttribute("aria-pressed", String(on));
-    magnify.textContent = on ? "Fit image" : "Zoom in";
-    detail.classList.toggle("is-magnified", on);
-    detail.scrollTo(0, 0);
-  }
-  magnify.onclick = () =>
-    setMagnification(!detail.classList.contains("is-magnified"));
   const panels = page.querySelector(".foe-book__panels");
   const sectionButtons = sections.map((title, section) => {
     const button = document.createElement("button");
@@ -68,13 +60,13 @@ export function initializeDirectOphthalmoscopyBook() {
         button.setAttribute("aria-label", `Enlarge: ${alt}`);
         const img = document.createElement("img");
         img.alt = alt;
+        img.draggable = false;
         img.src = assetRoot + name + "-hd.webp";
         button.append(img);
         button.onclick = () => {
           opener = button;
           enlarged.src = img.src;
           enlarged.alt = alt;
-          setMagnification(false);
           zoom.showModal();
         };
         return button;
@@ -89,6 +81,7 @@ export function initializeDirectOphthalmoscopyBook() {
     }
     setLessonProgress(page.id, (100 * (index + 1)) / pages.length);
     if (focus) {
+      page.querySelector(".book-viewport").scrollTop = 0;
       heading.focus({ preventScroll: true });
       heading.closest(".foe-book").scrollIntoView({ block: "start" });
     }

@@ -2096,7 +2096,10 @@
 <!-- Fundus ATOMS -->
 <div
   id="glaucomaFundusSummaryAtomsPage"
-  class="page pupils-like has-eyes-topbar"
+  data-fit-pdf
+  data-fit-image
+  data-pdf-label="Fundus ATOMS"
+  class="page pupils-like has-eyes-topbar core-examination-pdf-page"
   style="display: none"
 >
   <div class="container pupils-container">
@@ -2105,22 +2108,13 @@
         Fundus
       </div>
       <div class="eyes-topbar__icons">
+        <div class="va-pdf-zoom"></div>
         <a
           id="downloadGlaucomaFundusSummaryBtn"
           href="images/pdf/Workshop/Glaucoma/07Summary/Atoms/01.png"
           download
           aria-label="Download Fundus ATOMS"
-          style="
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 36px;
-            height: 36px;
-            border: none;
-            background: transparent;
-            padding: 0;
-            cursor: pointer;
-          "
+          class="core-examination-pdf-download"
         >
           <!-- simple download icon -->
           <svg
@@ -2149,15 +2143,10 @@
 
     <div
       id="glaucomaFundusSummaryAtomsViewer"
-      style="
-        position: fixed;
-        top: 50px;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        overflow: hidden;
-        background: #ffffff;
-      "
+      class="core-examination-pdf-viewer"
+      tabindex="0"
+      role="region"
+      aria-label="Fundus ATOMS"
     ></div>
   </div>
 </div>
@@ -2165,7 +2154,10 @@
 <!-- Glaucoma ATOMS -->
 <div
   id="glaucomaGlaucomaSummaryAtomsPage"
-  class="page pupils-like has-eyes-topbar"
+  data-fit-pdf
+  data-fit-image
+  data-pdf-label="Glaucoma ATOMS"
+  class="page pupils-like has-eyes-topbar core-examination-pdf-page"
   style="display: none"
 >
   <div class="container pupils-container">
@@ -2177,22 +2169,13 @@
         Glaucoma
       </div>
       <div class="eyes-topbar__icons">
+        <div class="va-pdf-zoom"></div>
         <a
           id="downloadGlaucomaSummaryBtn"
           href="images/pdf/Workshop/Glaucoma/07Summary/Atoms/02.png"
           download
           aria-label="Download Glaucoma ATOMS"
-          style="
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 36px;
-            height: 36px;
-            border: none;
-            background: transparent;
-            padding: 0;
-            cursor: pointer;
-          "
+          class="core-examination-pdf-download"
         >
           <!-- simple download icon -->
           <svg
@@ -2221,15 +2204,10 @@
 
     <div
       id="glaucomaGlaucomaSummaryAtomsViewer"
-      style="
-        position: fixed;
-        top: 50px;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        overflow: hidden;
-        background: #ffffff;
-      "
+      class="core-examination-pdf-viewer"
+      tabindex="0"
+      role="region"
+      aria-label="Glaucoma ATOMS"
     ></div>
   </div>
 </div>

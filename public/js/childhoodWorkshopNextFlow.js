@@ -226,7 +226,12 @@ function findFlowIndexByOccurrence(target, occurrence) {
 
 function resolveFlowIndexForCurrentTarget(target) {
   const canon = canonicalTarget(target);
-  if (!canon) return null;
+  if (
+    !canon ||
+    document.getElementById(canon)?.hasAttribute("data-lesson-catalog-entry")
+  ) {
+    return null;
+  }
 
   const arr = TARGET_TO_INDICES.get(canon) || [];
   const first = arr[0] ?? null;

@@ -8,9 +8,12 @@ const {
   writeOfflineAssetManifest,
 } = require("../utils/offline-manifest.cjs");
 
+const miniAppGuideAsset = /^\/subapp\/[^/]+\/assets\/guide\//;
+
 // Keep original URLs across the shell and the separately deployable content tree.
 /** @param {string} url */
 function isPackAsset(url) {
+  if (miniAppGuideAsset.test(url)) return false;
   return (
     /^\/documents\/ears\//.test(url) ||
     /^\/(?:videos|video-hls|video-subtitles|narration|subapp|scrolly|scrolls|AnteriorSegmentQuiz)\//.test(
@@ -78,14 +81,15 @@ async function packageDistribution(root) {
   await walk(root);
   const shell = await collectOfflineAssetManifest(root);
   const media = await collectOfflineAssetManifest(mediaRoot);
-  const deferredCaptions = shell.assets.filter((asset) =>
-    lazyCaptions.has(asset.url),
+  const deferredAssets = shell.assets.filter(
+    ({ url }) => lazyCaptions.has(url) || miniAppGuideAsset.test(url),
   );
+  const deferredUrls = new Set(deferredAssets.map(({ url }) => url));
   /** @type {Record<string, string>} */
   const revisions = {};
-  for (const asset of [...media.assets, ...deferredCaptions]) {
+  for (const asset of [...media.assets, ...deferredAssets]) {
     const hash = createHash("sha256");
-    const assetRoot = lazyCaptions.has(asset.url) ? root : mediaRoot;
+    const assetRoot = deferredUrls.has(asset.url) ? root : mediaRoot;
     for await (const chunk of createReadStream(
       path.join(assetRoot, decodeURIComponent(asset.url)),
     ))
@@ -94,7 +98,7 @@ async function packageDistribution(root) {
   }
   const precache = shell.assets.filter(
     (asset) =>
-      !lazyCaptions.has(asset.url) &&
+      !deferredUrls.has(asset.url) &&
       !/\/sw\.js$|version\.json$/.test(asset.url),
   );
   const manifest = {

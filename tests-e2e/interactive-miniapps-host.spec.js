@@ -4,6 +4,7 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem("arclight:onboarded", "1");
     localStorage.setItem("prefLang", "en");
+    sessionStorage.setItem("arclight:account:nudge-dismissed", "1");
   });
 });
 
@@ -21,7 +22,28 @@ const guidedPages = {
   fieldsInteractivePage: ["intermediate", 4],
   squintPalsySimulatorPage: ["primary", 5],
   glaucomaACDInteractive: ["primary", 3],
+  morphSimulatorPage: ["primary", 6],
+  cataractSimulatorPage: ["primary", 4],
+  amslerInteractivePage: ["primary", 4],
+  miresPage: ["intermediate", 4],
+  refractInteractivePage: ["intermediate", 5],
+  sauronInteractivePage: ["intermediate", 5],
+  discsInteractivePage: ["intermediate", 5],
+  swollenDiscsInteractivePage: ["intermediate", 4],
+  traumaInteractivePage: ["intermediate", 4],
 };
+
+const fullPupilGuides = new Set([
+  "morphSimulatorPage",
+  "cataractSimulatorPage",
+  "amslerInteractivePage",
+  "miresPage",
+  "refractInteractivePage",
+  "sauronInteractivePage",
+  "discsInteractivePage",
+  "swollenDiscsInteractivePage",
+  "traumaInteractivePage",
+]);
 
 async function finishGuide(page, id) {
   const guide = page.locator(".miniapp-intro");
@@ -31,15 +53,36 @@ async function finishGuide(page, id) {
   const back = guide.getByRole("button", { name: "Back", exact: true });
   const next = guide.getByRole("button", { name: "Next", exact: true });
   const start = guide.getByRole("button", { name: "Start", exact: true });
+  const fullPupilStyle = fullPupilGuides.has(id);
+  const actionFill =
+    level === "primary" ? "rgb(21, 225, 21)" : "rgb(255, 122, 0)";
   await expect(back).toHaveCSS("color", "rgb(255, 255, 255)");
   await expect(back).toHaveCSS("background-color", "rgb(100, 116, 139)");
   await expect(next).toHaveCSS("color", "rgb(255, 255, 255)");
+  if (fullPupilStyle) {
+    await expect(guide).toHaveClass(/miniapp-intro--full-pupil/);
+    await expect(back).toHaveCSS("font-size", "14px");
+    await expect(next).toHaveCSS("font-size", "14px");
+    await expect(next).toHaveCSS("background-color", actionFill);
+  }
   const accent = level === "primary" ? "rgb(21, 225, 21)" : "rgb(255, 122, 0)";
   await expect(guide.locator(".is-current")).toHaveCSS(
     "background-color",
     accent,
   );
   for (let step = 0; step < steps; step += 1) {
+    if (fullPupilStyle) {
+      await expect(guide.locator(".miniapp-intro__step")).toHaveText(
+        `Step ${step + 1} of ${steps}`,
+      );
+      expect(
+        await guide.evaluate(
+          (card) =>
+            card.scrollHeight > card.clientHeight ||
+            card.scrollWidth > card.clientWidth,
+        ),
+      ).toBe(false);
+    }
     const images = await guide.locator(".miniapp-intro__visual img").all();
     expect(images.length).toBeGreaterThan(0);
     for (const image of images) await image.evaluate((node) => node.decode());
@@ -48,13 +91,58 @@ async function finishGuide(page, id) {
       await expect
         .poll(() => video.evaluate((node) => node.currentTime))
         .toBeGreaterThan(0);
+      expect(
+        await page.evaluate(() => Boolean(document.fullscreenElement)),
+      ).toBe(false);
     }
     if (step < steps - 1) await next.click();
   }
   await expect(start).toHaveCSS("color", "rgb(255, 255, 255)");
+  if (fullPupilStyle) {
+    await expect(start).toHaveCSS("font-size", "14px");
+    await expect(start).toHaveCSS("background-color", actionFill);
+  }
   await start.click();
   await expect(guide).toBeHidden();
+  if (id === "morphSimulatorPage") {
+    await expect(
+      page.frameLocator(`#${id} iframe`).locator("#cataractSlider"),
+    ).toBeFocused();
+  }
 }
+
+test("Morph uses the workshop tier and returns to the Disc App folder", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#medicalStudentsWorkshop");
+  const workshop = page.locator("#medicalStudentsWorkshopPage");
+  await expect(workshop).toHaveAttribute("data-inited", "1");
+  await workshop.locator('[data-folder="trainOnSimTools"]').click();
+  await workshop.locator('[data-nested-folder="discApp"]').click();
+  const launcher = workshop.locator('[data-target="morphSimulatorPage"]');
+  await launcher.click();
+  await acknowledgeNotice(page);
+
+  const guide = page.locator(".miniapp-intro[open]");
+  await expect(guide).toHaveAttribute("data-level", "intermediate");
+  const next = guide.getByRole("button", { name: "Next", exact: true });
+  const back = guide.getByRole("button", { name: "Back", exact: true });
+  await expect(guide.locator(".is-current")).toHaveCSS(
+    "background-color",
+    "rgb(255, 122, 0)",
+  );
+  await expect(next).toHaveCSS("background-color", "rgb(255, 122, 0)");
+  await expect(guide.locator("video")).toHaveCount(0);
+  await expect(guide.locator("img")).toBeVisible();
+  await next.click();
+  await expect(guide.locator(".miniapp-intro__step")).toHaveText("Step 2 of 6");
+  await back.click();
+  await expect(guide.locator(".miniapp-intro__step")).toHaveText("Step 1 of 6");
+  await back.click();
+  await expect(guide).toHaveCount(0);
+  await expect(launcher).toBeVisible();
+});
 
 test("Discs opens from Interactive Learning with the existing notice, controls and return flow", async ({
   page,
@@ -66,15 +154,19 @@ test("Discs opens from Interactive Learning with the existing notice, controls a
     "data-interactive-folder-wired",
     "1",
   );
-  await expect(
-    hub.locator('.eyes-topbar__title a[aria-label="Go to dashboard"]'),
-  ).toBeVisible();
-  await expect(hub.locator(".eyes-topbar .menuBtn")).toBeVisible();
+  const mobile = page.viewportSize().width < 1024;
+  if (mobile) {
+    await expect(
+      hub.locator('.eyes-topbar__title a[aria-label="Go to dashboard"]'),
+    ).toBeVisible();
+    await expect(hub.locator(".eyes-topbar .menuBtn")).toBeVisible();
+  }
   const card = hub.locator('[data-page="discsInteractivePage"]');
   await expect(card.locator(".lesson-type")).toHaveText("Discs");
   await card.locator(".lesson-row").click();
   await expect(page.locator("#discsInteractivePage")).toBeVisible();
   await acknowledgeNotice(page);
+  await finishGuide(page, "discsInteractivePage");
 
   const frame = page.frameLocator("#discsInteractivePage iframe");
   await expect(frame.locator(".app-bar h1")).toHaveText("Discs");
@@ -89,14 +181,24 @@ test("Discs opens from Interactive Learning with the existing notice, controls a
   await frame.locator("#closeDrawerButton").click();
   await frame.locator("#arclightEmbeddedBackButton").click();
   await expect(hub).toBeVisible();
-  await expect(hub.locator(".eyes-topbar .menuBtn")).toBeVisible();
+  if (mobile) await expect(hub.locator(".eyes-topbar .menuBtn")).toBeVisible();
   await expect(page.locator("body")).not.toHaveAttribute(
     "data-interactive-subapp-open",
     "true",
   );
+  await expect(hub.locator('[data-folder="testCataract"]')).toHaveAttribute(
+    "data-interactive-folder-wired",
+    "1",
+  );
   await card.locator(".lesson-row").focus();
   await page.keyboard.press("Enter");
-  await acknowledgeNotice(page);
+  const guide = page.locator(".miniapp-intro[open]");
+  const notice = page.locator("#experimentalMiniAppNoticeOverlay:visible");
+  await expect(guide.or(notice)).toBeVisible();
+  if (await notice.isVisible()) await acknowledgeNotice(page);
+  await expect(guide.locator(".miniapp-intro__step")).toHaveText("Step 1 of 5");
+  await guide.getByRole("button", { name: "Back" }).click();
+  await expect(hub).toBeVisible();
 });
 
 const embeddedPages = [
@@ -212,13 +314,44 @@ for (const id of embeddedPages) {
 test("Anterior Chamber Depth guide opens again after Back returns to Interactive Learning", async ({
   page,
 }) => {
-  const id = "glaucomaACDInteractive";
   await page.goto("/#videos/interactiveLearningPage");
   const hub = page.locator("#interactiveLearningPage");
-  const row = hub.locator(`[data-target="${id}"]`).last();
+  const row = hub.locator(
+    '#for-test-interactiveAcdInline [data-acd-launch-mode="practice"]',
+  );
   const ready = hub.locator('[data-folder="testCataract"]');
 
   await expect(ready).toHaveAttribute("data-interactive-folder-wired", "1");
+  for (const [folderKey, asset, filter] of [
+    ["acd", /primary_folder\.webp/, "none"],
+    ["testAcd", /intermediate_folder\.webp/, "hue-rotate(248deg)"],
+  ]) {
+    const thumb = hub.locator(`[data-folder="${folderKey}"] .thumb`);
+    await expect(thumb).toHaveCSS("background-image", asset);
+    await expect(thumb).toHaveCSS("filter", filter);
+  }
+  const testFolder = hub.locator('[data-folder="testAcd"]');
+  await expect(testFolder.locator(".lesson-cta")).toHaveCSS(
+    "color",
+    "rgb(102, 43, 176)",
+  );
+  await testFolder.click();
+  const openFolder = hub.locator("#for-test-interactiveAcdInline");
+  for (const mode of ["practice", "test"]) {
+    const item = openFolder.locator(`[data-acd-launch-mode="${mode}"]`);
+    await expect(item.locator(".thumb")).toHaveCSS(
+      "background-image",
+      /intermediate_interactive\.webp/,
+    );
+    await expect(item.locator(".thumb")).toHaveCSS(
+      "filter",
+      "hue-rotate(248deg)",
+    );
+    await expect(item.locator(".lesson-cta")).toHaveCSS(
+      "color",
+      "rgb(102, 43, 176)",
+    );
+  }
   await row.click();
   await acknowledgeNotice(page);
   const guide = page.locator(".miniapp-intro");
@@ -231,8 +364,154 @@ test("Anterior Chamber Depth guide opens again after Back returns to Interactive
   await expect(ready).toHaveAttribute("data-interactive-folder-wired", "1");
   await row.click();
   await acknowledgeNotice(page);
-  await finishGuide(page, id);
-  await expect(page.locator("#acdStage")).toBeVisible();
+  const next = guide.getByRole("button", { name: "Next", exact: true });
+  await next.click();
+  await expect(guide).toContainText("their right eye is on your left");
+  await next.click();
+  await expect(guide).toContainText("The patient's left eye is on your right");
+  await guide.getByRole("button", { name: "Start", exact: true }).click();
+
+  const stage = page.locator("#acdStage");
+  const labels = stage.locator(".acd-practice-eye-labels");
+  await expect(labels).toBeVisible();
+  const right = await labels
+    .getByText("Right eye", { exact: true })
+    .boundingBox();
+  const left = await labels
+    .getByText("Left eye", { exact: true })
+    .boundingBox();
+  expect(right.x).toBeLessThan(left.x);
+
+  await stage.locator("#acdFlashlightOff").click();
+  const torch = await stage.locator("#acdFlashlightRight").boundingBox();
+  const bounds = await stage.boundingBox();
+  const y = torch.y + torch.height / 2;
+  await page.mouse.move(torch.x + torch.width / 2, y);
+  await page.mouse.down();
+  await page.mouse.move(bounds.x + bounds.width * 0.04, y, { steps: 8 });
+  await page.mouse.up();
+  const shadow = stage.locator("#acdCrescentRight");
+  await expect(shadow).toHaveCSS("opacity", "1");
+  const shadowBox = await shadow.boundingBox();
+  expect(shadowBox.x + shadowBox.width / 2).toBeGreaterThan(left.x);
+});
+
+test("Anterior Chamber Depth Test can show a shadow in either eye or neither eye", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Math.random = () => 0.1;
+  });
+  await page.goto("/#videos/interactiveLearningPage");
+  const folder = page.locator('[data-folder="testAcd"]');
+  await expect(folder).toHaveAttribute("data-interactive-folder-wired", "1");
+  await folder.click();
+  const testRow = page.locator(
+    '#for-test-interactiveAcdInline [data-acd-launch-mode="test"]',
+  );
+  await expect(testRow.locator(".thumb")).toHaveCSS(
+    "background-image",
+    /intermediate_interactive\.webp/,
+  );
+  await testRow.click();
+  await acknowledgeNotice(page);
+  const guide = page.locator(".miniapp-intro[open]");
+  await expect(guide.getByRole("heading")).toHaveText("Examine both eyes");
+  await guide.getByRole("button", { name: "Next", exact: true }).click();
+  await guide.getByRole("button", { name: "Start", exact: true }).click();
+
+  const stage = page.locator("#acdStage");
+  const shadow = stage.locator("#acdCrescentRight");
+  await expect(stage.locator(".acd-practice-eye-labels")).toBeHidden();
+  await expect(stage.getByText(/^(LE|RE)$/)).toHaveCount(0);
+  await stage.scrollIntoViewIfNeeded();
+  const bounds = await stage.boundingBox();
+  const y = bounds.y + bounds.height * 0.55;
+  await page.mouse.move(bounds.x + bounds.width * 0.06, y);
+  await page.mouse.down();
+  await page.mouse.move(bounds.x + bounds.width * 0.27, y, { steps: 8 });
+  await page.mouse.up();
+  await expect(shadow).toHaveCSS("opacity", "1");
+
+  const form = page.locator(".acd-test");
+  const nextCase = form.getByRole("button", { name: "Next case" });
+  for (const [index, label, visible, message] of [
+    [
+      0,
+      "Right eye",
+      ["1", "0"],
+      "Correct. The patient's right eye shows a shadow.",
+    ],
+    [
+      1,
+      "Left eye",
+      ["0", "1"],
+      "Correct. The patient's left eye shows a shadow.",
+    ],
+    [2, "Neither eye", ["0", "0"], "Correct. Neither eye shows a shadow."],
+    [
+      3,
+      "Right eye",
+      ["1", "0"],
+      "Correct. The patient's right eye shows a shadow.",
+    ],
+  ]) {
+    if (index) {
+      await nextCase.click();
+      await expect(form.locator("input:checked")).toHaveCount(0);
+    }
+    await expect(page.locator(".acd-test__progress")).toHaveText(
+      `Case ${index + 1} of 4`,
+    );
+    await stage.press("ArrowLeft");
+    await expect(shadow).toHaveCSS("opacity", visible[0]);
+    await stage.press("ArrowRight");
+    await expect(shadow).toHaveCSS("opacity", visible[1]);
+    if (visible[0] === "1") await stage.press("ArrowLeft");
+    await form.getByRole("radio", { name: label, exact: true }).check();
+    await form.getByRole("button", { name: "Submit answer" }).click();
+    await expect(form.getByRole("status")).toHaveText(message);
+    await expect(form.locator(".casechat-dxitem.is-correct")).toHaveText(label);
+  }
+  await expect(nextCase).toBeHidden();
+  await expect(form.locator(".acd-test__score")).toHaveText(
+    "You scored 4 out of 4.",
+  );
+  await form.getByRole("button", { name: "Try again" }).click();
+  await expect(page.locator(".acd-test__progress")).toHaveText("Case 1 of 4");
+  await expect(form.locator("input:checked")).toHaveCount(0);
+});
+
+test("Fields keeps the patient photo visible until the learner starts", async ({
+  page,
+}) => {
+  await page.goto("/#videos/interactiveLearningPage");
+  await page
+    .locator('.pupil-level--for-test [data-target="fieldsInteractivePage"]')
+    .click();
+  const photo = page
+    .frameLocator("#fieldsInteractivePage iframe")
+    .locator("#patient-overlay");
+  await expect(photo).toBeVisible();
+  await expect(photo).toHaveCSS("opacity", "1");
+  await acknowledgeNotice(page);
+  // Let the patient photo's normal fade duration elapse while the guide is open.
+  await page.waitForTimeout(2000);
+  await expect(photo).toHaveCSS("opacity", "1");
+  const guide = page.locator(".miniapp-intro[open]");
+  const next = guide.getByRole("button", { name: "Next", exact: true });
+  const start = guide.getByRole("button", { name: "Start", exact: true });
+  while (!(await start.isVisible())) {
+    await next.click();
+    await expect(photo).toHaveCSS("opacity", "1");
+  }
+  await expect(guide).toBeVisible();
+  await expect(photo.locator("img")).toHaveJSProperty("complete", true);
+  await expect(photo).toHaveCSS("opacity", "1");
+  await start.click();
+  await expect(guide).toBeHidden();
+  await expect(photo).toBeVisible();
+  await expect(photo).toBeHidden();
 });
 
 test("Diabetic Retinopathy guide Back returns to the For Test section", async ({

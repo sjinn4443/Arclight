@@ -2,6 +2,12 @@ import { expect, test } from "@playwright/test";
 
 const topic = "diabeticRetinopathyPage";
 
+function backButton(page) {
+  return page.locator(
+    page.viewportSize().width >= 1024 ? ".va-bar a" : "#backBtnGlobal",
+  );
+}
+
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem("arclight:onboarded", "1");
@@ -37,7 +43,7 @@ test("Conditions activates its own topic while Workshops retains its curriculum"
     path: test.info().outputPath("condition.png"),
     fullPage: true,
   });
-  await page.locator("#backBtnGlobal").click();
+  await backButton(page).click();
   await expect(page.locator("#eyesCatalogPage")).toBeVisible();
 });
 
@@ -61,9 +67,15 @@ for (const [target, route] of [
     await expect(page.locator(".diabetic-next-wrap:visible")).toHaveCount(0);
     await page.reload();
     await expect(page.locator(`#${target}`)).toBeVisible();
-    await page.locator("#backBtnGlobal").click();
+    if (target === "diabeticCaseQuizPage") {
+      const intro = page.locator("#diabeticCaseQuizIntroModal");
+      await intro.getByRole("button", { name: "Next", exact: true }).click();
+      await intro.getByRole("button", { name: "Next", exact: true }).click();
+      await intro.getByRole("button", { name: "Start", exact: true }).click();
+    }
+    await backButton(page).click();
     await expect(page.locator(`#${topic}`)).toBeVisible();
-    await page.locator("#backBtnGlobal").click();
+    await backButton(page).click();
     await expect(page.locator("#eyesCatalogPage")).toBeVisible();
   });
 }
@@ -98,9 +110,9 @@ test("workshop keeps its own Back and Previous/Next after a condition visit", as
     .locator(`#${topic} [data-target="diabeticWhatIsRetinopathyPage"]`)
     .click();
   await expect(page.locator("#diabeticWhatIsRetinopathyPage")).toBeVisible();
-  await page.locator("#backBtnGlobal").click();
+  await backButton(page).click();
   await expect(page.locator(`#${topic}`)).toBeVisible();
-  await page.locator("#backBtnGlobal").click();
+  await backButton(page).click();
   await expect(page.locator("#eyesCatalogPage")).toBeVisible();
   await page
     .locator(
@@ -116,6 +128,6 @@ test("workshop keeps its own Back and Previous/Next after a condition visit", as
   await expect(
     page.locator("#diabeticWhatIsRetinopathyPage .diabetic-next-wrap"),
   ).toBeVisible();
-  await page.locator("#backBtnGlobal").click();
+  await backButton(page).click();
   await expect(page.locator("#diabeticRetinopathyWorkshopPage")).toBeVisible();
 });

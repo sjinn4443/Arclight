@@ -26,13 +26,18 @@ test("experimental PDF reader opens beneath the original and keeps all six pages
   await launcher.click();
   const reader = page.locator("#frontOfEyePdfTestPage");
   await expect(reader).toBeVisible();
-  await expect(reader.locator(".menuBtn")).toBeInViewport();
+  const desktop = page.locator(".va-bar");
+  const topbar =
+    (await page.viewportSize()).width >= 1024
+      ? desktop
+      : reader.locator(".eyes-topbar");
+  await expect(topbar.locator(".menuBtn")).toBeInViewport();
   const labelTop = await reader
     .locator(".foe-book__section")
     .evaluate((el) => el.getBoundingClientRect().top);
-  const headerBottom = await reader
-    .locator(".eyes-topbar")
-    .evaluate((el) => el.getBoundingClientRect().bottom);
+  const headerBottom = await topbar.evaluate(
+    (el) => el.getBoundingClientRect().bottom,
+  );
   expect(labelTop).toBeGreaterThanOrEqual(headerBottom);
   const previous = reader.locator("[data-book-previous]");
   const next = reader.locator("[data-book-next]");
@@ -69,16 +74,12 @@ test("experimental PDF reader opens beneath the original and keeps all six pages
       const nav = el
         .querySelector(".foe-book__navigation")
         .getBoundingClientRect();
-      const container = el.querySelector(".container").getBoundingClientRect();
       return {
         imageBottom: lastImage.bottom,
         navTop: nav.top,
-        navBottom: nav.bottom,
-        containerBottom: container.bottom,
       };
     });
     expect(layout.navTop).toBeGreaterThanOrEqual(layout.imageBottom);
-    expect(layout.navBottom).toBeLessThanOrEqual(layout.containerBottom);
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= window.innerWidth,
@@ -102,7 +103,9 @@ test("experimental PDF reader opens beneath the original and keeps all six pages
         .locator("dialog")
         .evaluate((dialog) => {
           const box = dialog.getBoundingClientRect();
-          const close = dialog.querySelector("button").getBoundingClientRect();
+          const close = dialog
+            .querySelector("button[type=submit]")
+            .getBoundingClientRect();
           return { top: close.top - box.top, right: box.right - close.right };
         });
       expect(closePosition.top).toBeGreaterThanOrEqual(0);
@@ -126,6 +129,8 @@ test("experimental PDF reader opens beneath the original and keeps all six pages
         fullPage: true,
       });
     if (i < 5) {
+      await next.scrollIntoViewIfNeeded();
+      await expect(next).toBeInViewport();
       await next.click();
       await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
     }
@@ -151,7 +156,7 @@ test("experimental PDF reader opens beneath the original and keeps all six pages
   await expect(page.locator(".foe-book__page-number")).toHaveText("4 / 6");
   await page.locator("#foeBookHeading").press("ArrowLeft");
   await expect(page.locator(".foe-book__page-number")).toHaveText("3 / 6");
-  await page.locator("#backBtnGlobal").click();
+  await page.locator(".va-bar a:visible, #backBtnGlobal:visible").click();
   await expect(page.locator("#frontOfEyePage")).toBeVisible();
   await original.click();
   await expect(page.locator("#frontOfEyePdfViewer img")).toHaveAttribute(

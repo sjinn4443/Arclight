@@ -1,15 +1,15 @@
-const CACHE_NAME = "squint-v1-1-20261204-guide-motion";
+const CACHE_NAME = "squint-v1-1-20261208-guide-four-cases";
 const APP_SHELL = [
   "../i18n-lo.js?v=20260901-2",
   "./",
   "./index.html",
-  "../miniapp-intro.js?v=20261204-guide-motion",
-  "../miniapp-intro.css?v=20261204-guide-motion",
+  "../miniapp-intro.js?v=20261208-guide-four-cases",
+  "../miniapp-intro.css?v=20261208-guide-four-cases",
   "../../guide-previews/squint-gaze.webp",
-  "./assets/guide/cover.webp",
+  "../../guide-previews/squint-cover.webp",
+  "../../guide-previews/squint-signs.webp",
   "./assets/guide/presets.webp",
   "./assets/guide/result.webp",
-  "./assets/guide/signs.webp",
   "./assets/guide/test-me.webp",
   "./fleet-ui-refinements.css?v=20261204-host",
   "./style.css?v=20260928-ui1",

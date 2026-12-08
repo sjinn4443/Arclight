@@ -1,4 +1,5 @@
-import { loadPage, returnToInteractiveLearning } from "./navigation.js";
+import { goBack, loadPage, returnToInteractiveLearning } from "./navigation.js";
+import { isDiabeticConditionLesson } from "./diabeticConditionContext.js";
 import { translateLiteral } from "./i18n.js";
 import {
   initializeDiabeticWorkshopProgressInfra,
@@ -3578,8 +3579,10 @@ function initializeDiabeticCaseQuizPage() {
   const openIntroModal = () => {
     window.ArclightMiniappIntro?.open("diabetic", {
       dialog: introModal,
-      onBack: returnToInteractiveLearning,
-      exampleQuestions: DIABETIC_CASE_QUIZ_CASES[0].questions,
+      onBack: () => {
+        if (isDiabeticConditionLesson(page.id)) goBack();
+        else returnToInteractiveLearning();
+      },
       onClose: () => title.focus({ preventScroll: true }),
     });
   };

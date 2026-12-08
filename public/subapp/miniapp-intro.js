@@ -4,6 +4,29 @@
   const acd = "images/learning/GlaucomaACD/";
   const normalFundus = "subapp/diabetic/assets/images/diabetic/case-01.webp";
   const pupilArt = "scrolly/coreexam/pupils-advanced/images/";
+  const exampleQuestions = [
+    {
+      label: "Sign",
+      prompt: "What can you see?",
+      type: "multi",
+      options: ["Small red spots", "New vessels"],
+      correct: ["Small red spots"],
+    },
+    {
+      label: "Diagnosis",
+      prompt: "Which fits the findings?",
+      type: "single",
+      options: ["Early changes", "No changes"],
+      correct: ["Early changes"],
+    },
+    {
+      label: "Action",
+      prompt: "What would you do next?",
+      type: "single",
+      options: ["Routine review", "Refer"],
+      correct: ["Routine review"],
+    },
+  ];
   const preview = (app, frame, alt = "") => [
     "subapp/" + encodeURIComponent(app) + "/assets/guide/" + frame + ".webp",
     alt,
@@ -13,7 +36,386 @@
     alt,
     "guide-previews/" + name + ".mp4",
   ];
+  const morphRecording = (frame, alt) => [
+    ...preview("Morph", frame, alt),
+    "subapp/Morph/assets/guide/" + frame + ".mp4",
+  ];
+  const walkthrough = (app, name, level, steps) => ({
+    name,
+    level,
+    fullPupilStyle: true,
+    steps: steps.map(([title, hint, clip, alt]) => {
+      const file = `walkthrough-${clip}`;
+      const image = preview(app, file, alt);
+      return [
+        title,
+        hint,
+        "recording",
+        [[...image, image[0].replace(/\.webp$/, ".mp4")]],
+      ];
+    }),
+  });
   const guides = {
+    cataractFacilitator: walkthrough(
+      "Cataract",
+      "Cataract · Facilitators Material",
+      "primary",
+      [
+        [
+          "Record the history",
+          "Select onset, the affected eyes and whether there is pain or redness. Record age and visual acuity.",
+          "history",
+          "The history panel records visual loss, symptoms, age and visual acuity.",
+        ],
+        [
+          "Complete the examination checks",
+          "Record the pupil, anterior segment and light response findings. The app shows which findings still need an answer.",
+          "checks",
+          "The examination checks sit below the history and visual acuity controls.",
+        ],
+        [
+          "Compare the fundal reflex",
+          "Select the image that matches the fundal reflex. Continue to Back of Eye when the section opens.",
+          "reflex",
+          "Select a fundal reflex, then compare the available Back of Eye images.",
+        ],
+        [
+          "Review the suggested action",
+          "Read the Result after recording the findings. Open the menu for New assessment and MCQ practice.",
+          "result",
+          "Result appears below the retinal images. The top-right menu opens assessment and practice controls.",
+        ],
+      ],
+    ),
+    cataractPrimary: walkthrough(
+      "Cataract",
+      "Cataract Quiz · Primary",
+      "primary",
+      [
+        [
+          "Compare both eyes",
+          "Compare the fundal reflex and retinal images for each eye. Read the history as it appears below.",
+          "quiz-examine",
+          "The case shows both eyes above the patient history.",
+        ],
+        [
+          "Choose a diagnosis",
+          "Choose a diagnosis below the history and select Submit Answer. You have two attempts per case.",
+          "quiz-answer",
+          "The diagnosis list and Submit Answer appear below the history.",
+        ],
+        [
+          "Review your feedback",
+          "Read the explanation and use Next to move to the next case. Review your score and answers at the end.",
+          "quiz-review",
+          "Submitted answers display feedback and case navigation. The final result has a review option.",
+        ],
+      ],
+    ),
+    amsler: walkthrough("Amsler", "Amsler", "primary", [
+      [
+        "Choose the eye",
+        "Select RE or LE and use the central fixation point. Use Flash, Red or Diag to change the grid cues.",
+        "eye",
+        "The eye tabs and grid cue buttons sit above the drawing area.",
+      ],
+      [
+        "Mark the visual defect",
+        "Draw what the patient reports. Use the tools for distortion, missing areas or red marks. Open the pen settings to change line width.",
+        "mark",
+        "The drawing tools mark the Amsler grid for the selected eye.",
+      ],
+      [
+        "Compute and save a report",
+        "Use Compute to summarise the marks, then Generate report. Add patient details through the patient information button when needed.",
+        "report",
+        "The patient information button opens the entry form. Compute enables the report action below the grid.",
+      ],
+      [
+        "Practise or start again",
+        "Open the top-right menu for MCQs or New assessment. Earn the Cup by passing the required practice.",
+        "menu",
+        "The menu under the top-right button lists MCQs, the Cup and New assessment.",
+      ],
+    ]),
+    glaucoma3d: walkthrough("Glaucoma3D", "Glaucoma 3D", "intermediate", [
+      [
+        "Explore the 3D eye",
+        "Drag to rotate the eye. Scroll or pinch to zoom. With the model focused, use arrow keys to rotate and + or − to zoom.",
+        "rotate",
+        "Dragging the 3D eye exposes different structures.",
+      ],
+      [
+        "Identify optic nerve structures",
+        "Select an anatomy label or use Next part. Open the details to compare the optic disc, cup and neuroretinal rim.",
+        "anatomy",
+        "Select the optic disc label and open its details to see the cup and rim diagram.",
+      ],
+      [
+        "Play glaucoma progression",
+        "Use Start progression, the stage buttons or the slider to compare cupping. Use the playback settings for speed or looping.",
+        "progression",
+        "The playback controls move through the three stages of optic disc cupping.",
+      ],
+      [
+        "Change the view",
+        "Open View for Focus nerve, Labels and Reset view. Return to Anatomy to explore the eye again.",
+        "view",
+        "The View button opens focus, label and reset controls.",
+      ],
+    ]),
+    mires: walkthrough("Mires", "Mires", "intermediate", [
+      [
+        "Align the Goldmann mires",
+        "Move the mires into the centre. Use Separation to bring their inner edges together. Try Blue light + NaFl and Zoom.",
+        "align",
+        "The separation control changes where the inner edges of the Goldmann mires meet.",
+      ],
+      [
+        "Adjust mire motion",
+        "Open Advanced motion to change jitter, sudden movement, drift or mire thickness. Use Reset to restore the controls.",
+        "motion",
+        "Advanced motion expands the sliders under the main controls.",
+      ],
+      [
+        "Practise IOP readings",
+        "Open Newton IOP to choose a reading and check it. Open Variable IOPs to choose a tier and try a new case.",
+        "iop",
+        "The two IOP panels open from opposite sides of the simulator.",
+      ],
+      [
+        "Use the practice menu",
+        "Open the top-right menu for MCQs, the Cup and New training session.",
+        "menu",
+        "The top-right menu leads to the practice levels and session reset.",
+      ],
+    ]),
+    refract: walkthrough("Refract", "Refract", "intermediate", [
+      [
+        "Set the patient context",
+        "Enter age and record the patient context. Set health and precision using the switches at the top.",
+        "context",
+        "The age, context and switches are grouped at the top of Refract.",
+      ],
+      [
+        "Enter the current prescription",
+        "Record the current lenses for RE and LE. Use Adv to enter cylinder, axis and near addition. Transpose changes the prescription notation.",
+        "current",
+        "Adv reveals the cylinder and axis entries and the Transpose control.",
+      ],
+      [
+        "Enter objective refraction",
+        "Enter objective refraction for both eyes. Record measurement quality or accuracy as available.",
+        "objective",
+        "The Objective section records both eyes and includes measurement quality controls.",
+      ],
+      [
+        "Review the suggested output",
+        "Compare the Output for RE and LE. Open Why these values? to see the rules applied to the entries.",
+        "output",
+        "Output shows the suggested values and the explanation below them.",
+      ],
+      [
+        "Start a new case",
+        "Open the top-right menu for New case and MCQs. The Cup appears in the same menu.",
+        "menu",
+        "The top-right menu leads to practice and New case.",
+      ],
+    ]),
+    sauron: walkthrough("Sauron", "Sauron", "intermediate", [
+      [
+        "Sweep and rotate the streak",
+        "Drag the sweep handle across the pupil and the rotate handle around it. Compare the direction of the retinoscopic reflex.",
+        "streak",
+        "The two handles sweep and rotate the retinoscopy streak across the pupil.",
+      ],
+      [
+        "Compare reflex movement",
+        "Choose RE or LE. Compare neutral, with and against movement in different cases. Rotate the streak to compare meridians.",
+        "reflex",
+        "The eye selector and adjacent case arrows let you compare retinoscopic reflexes.",
+      ],
+      [
+        "Change the viewing conditions",
+        "Use the reflex colour, gaze, dilation and baby controls. Open Adv for manual eye movement, cataract and nystagmus.",
+        "controls",
+        "Adv opens additional viewing controls below the main switches.",
+      ],
+      [
+        "Choose a practice case",
+        "Select the case name to open Cases or use the arrows to move through them. Read the case note before examining.",
+        "cases",
+        "The case picker opens from the named case beneath the controls.",
+      ],
+      [
+        "Test yourself",
+        "Open the top-right menu for Test me, MCQs and Reset simulator. Use Next in Test me to move to another case.",
+        "menu",
+        "The top-right menu opens the practice, test and reset controls.",
+      ],
+    ]),
+    discs: walkthrough("Discs", "Discs", "intermediate", [
+      [
+        "Compare optic disc cases",
+        "Choose General discs, Normal cups or Glaucoma sequence. Use the case arrows and the small i to compare the images and read the case description.",
+        "cases",
+        "The case set buttons and arrows change the selected optic disc.",
+      ],
+      [
+        "Adjust the fundus view",
+        "Drag the viewing window. Switch RE or LE, choose Arclight or Holo and adjust field, gaze, dilation, skin tone or cataract.",
+        "viewer",
+        "The viewing window and optical controls change the appearance of the teaching image.",
+      ],
+      [
+        "Record both eyes in Exam",
+        "Open Exam below the viewer. Enter visual acuity, view and disc signs for RE and LE. Switch between General and Glaucoma findings.",
+        "exam",
+        "The Exam opener reveals both eyes' visual acuity, view and finding controls.",
+      ],
+      [
+        "Read Action and referral",
+        "Open Action after recording the findings. Review the suggested next step and open Referral note when available to copy or share it.",
+        "action",
+        "Action expands below the exam findings and shows the referral tools when available.",
+      ],
+      [
+        "Use the practice menu",
+        "Open the top-right menu for image cases, MCQs, guide sections and New assessment.",
+        "menu",
+        "The menu contains Practice, Guide and Assessment sections.",
+      ],
+    ]),
+    swollenDiscs: walkthrough(
+      "Swollen Discs",
+      "Swollen Discs",
+      "intermediate",
+      [
+        [
+          "Compare disc appearances",
+          "Select Normal, Suspicious or Swollen. Compare the disc margin, cup, vessels and any haemorrhage in the example.",
+          "compare",
+          "Selecting a condition changes the optic disc image and the teaching summary.",
+        ],
+        [
+          "Adjust the fundus view",
+          "Drag to inspect the disc. Switch RE or LE and adjust Field or Cataract. Use Phone-size preview where available.",
+          "viewer",
+          "The scope shows the effect of changing field size and cataract level.",
+        ],
+        [
+          "Read the interpretation",
+          "Read the teaching example below the viewer. Compare what changes as you move between conditions.",
+          "interpretation",
+          "The interpretation panel updates with the selected disc appearance.",
+        ],
+        [
+          "Practise and review",
+          "Open the top-right menu for MCQ or Timed sets. In timed practice, choose an appearance and submit it before the countdown ends. Use New training session to reset.",
+          "menu",
+          "The top-right menu opens the MCQ and timed sets and the training reset.",
+        ],
+      ],
+    ),
+    trauma: walkthrough("Trauma", "Trauma", "intermediate", [
+      [
+        "Select presenting visual acuity",
+        "Choose the presenting VA from the list at the top of the calculator.",
+        "acuity",
+        "The presenting visual acuity selector sits above Risk Factors.",
+      ],
+      [
+        "Record the risk factors",
+        "Select the findings recorded in the eye injury assessment. The Ocular Trauma Score estimate updates as you change them.",
+        "risk",
+        "The risk factor controls update the estimate below the calculator.",
+      ],
+      [
+        "Review or export the result",
+        "Read Estimated VA at 6 months. Open Show calculation for the score breakdown. Use Copy result or Export summary.",
+        "result",
+        "The result panel has a calculation disclosure and copy and export actions.",
+      ],
+      [
+        "Practise or reset the case",
+        "Open the top-right menu for MCQs or Reset case. Select i in the app bar for the Ocular Trauma Score guide.",
+        "menu",
+        "The menu opens practice and case reset, and the information icon opens the score guide.",
+      ],
+    ]),
+    morph: {
+      name: "Morph",
+      level: "primary",
+      fullPupilStyle: true,
+      steps: [
+        [
+          "Move the ophthalmoscope",
+          "Drag the ophthalmoscope across the fundus. Release for a steadier view. Select Child to simulate more eye movement.",
+          "recording",
+          [
+            morphRecording(
+              "scan-and-mode-scope",
+              "The ophthalmoscope moves across the fundus. The view moves more in Child mode.",
+            ),
+          ],
+        ],
+        [
+          "Compare fields of view",
+          "Choose a Field size. Direct ophthalmoscopy shows an upright image. Binocular indirect ophthalmoscopy (BIO) gives a wider, inverted and reversed view.",
+          "recording",
+          [
+            morphRecording(
+              "field-scope",
+              "Direct 5, Direct 15 and BIO 25 show different field sizes and orientations.",
+            ),
+          ],
+        ],
+        [
+          "Adjust refraction and cataract",
+          "In Direct, use Rx to change magnification. Select 0 to restore the default. Increase Cataract to see blur and loss of contrast.",
+          "recording",
+          [
+            morphRecording(
+              "refraction-and-cataract-scope",
+              "Rx changes fundus magnification. Increasing the cataract level blurs the fundus and reduces contrast.",
+            ),
+          ],
+        ],
+        [
+          "Compare fundus conditions",
+          "Choose from the list below Rx or the menu at the top right. Compare the normal fundus with Swollen disc, Cupped disc, CRVO and AMD.",
+          "recording",
+          [
+            morphRecording(
+              "condition-context",
+              "Open the list below Rx or select the top-right menu. Each condition changes the retinal image.",
+            ),
+          ],
+        ],
+        [
+          "Save your Morph Cup",
+          "Try every condition, then open the menu at the top right. Select Save below the conditions to download your certificate.",
+          "recording",
+          [
+            morphRecording(
+              "cup-context",
+              "Open the top-right menu and find the Cup below the conditions. Save becomes available after trying every condition.",
+            ),
+          ],
+        ],
+        [
+          "Reset or get help",
+          "Open the top-right menu and select New training session twice to reset. Select i for the Quick guide. Use the back arrow to return to your lessons.",
+          "recording",
+          [
+            morphRecording(
+              "session-and-help-context",
+              "Open the top-right menu to find New training session. The i beside the menu opens the Quick guide.",
+            ),
+          ],
+        ],
+      ],
+    },
     diabetic: {
       name: "Diabetic Retinopathy",
       level: "advanced",
@@ -187,25 +589,23 @@
         ],
         [
           "Cover either eye",
-          "Use RE or LE above the eyes to cover the right or left eye. Watch how the uncovered eye moves.",
-          "live-preview",
+          "Select RE or LE above the eyes to cover that eye. Watch the other eye. Select the same button again to uncover it.",
+          "recording",
           [
-            preview(
-              "Squint",
-              "cover",
-              "The two eyes with RE and LE cover controls above them.",
+            recording(
+              "squint-cover",
+              "The RE and LE cover controls hide and uncover the eyes in turn.",
             ),
           ],
         ],
         [
           "Change the signs",
-          "Try Dilated or Baby above the eyes. Open Adv to add signs and symptoms, such as a drooping lid or pain.",
-          "live-preview",
+          "Select Adv to open more controls. Drag an Upper lid slider to show a drooping lid. Use the switches above the sliders to add symptoms such as pain.",
+          "recording",
           [
-            preview(
-              "Squint",
-              "signs",
-              "The switches above the eyes and the open Adv panel.",
+            recording(
+              "squint-signs",
+              "The Adv panel opens and the Upper lid slider changes the simulated eyelid.",
             ),
           ],
         ],
@@ -269,14 +669,13 @@
           ],
         ],
         [
-          "Use Teaching cards or try a quiz",
-          "Open the menu and choose Teaching cards to match field patterns to possible problems along the visual pathway. Choose an MCQ set from the same menu to practise.",
-          "live-preview",
+          "Find the teaching cards",
+          "Open the menu and select Teaching cards below the quiz levels. Scroll through the cards to see possible conditions for each field pattern and where the problem may be.",
+          "recording",
           [
-            preview(
-              "Fields",
-              "teaching",
-              "A teaching card with example fields and the affected part of the visual pathway.",
+            recording(
+              "fields-teaching",
+              "The menu opens, Teaching cards is selected and the field patterns and possible conditions appear.",
             ),
           ],
         ],
@@ -300,17 +699,32 @@
           ],
         ],
         [
-          "Why both pupils get bigger",
-          "One eye sends a weaker light signal. When you move the light from the better eye to that eye, both pupils get bigger. Watch both pupils as you swing the light.",
-          "rapd-swing",
+          "Compare both responses",
+          "Move the light from the left eye to the right eye. Both pupils stay small in the normal response. With a right RAPD, both pupils get bigger when the light reaches the right eye.",
+          "rapd-compare",
+          [["guide-previews/rapd-face.webp", ""]],
+        ],
+      ],
+    },
+    acdTest: {
+      name: "Anterior Chamber Depth Test",
+      level: "primary",
+      steps: [
+        [
+          "Examine both eyes",
+          "Drag the light in from each temple and look for a shadow near the nose. The patient faces you, so their right eye is on your left.",
+          "recording",
           [
-            [
-              pupilArt + "swing-rapd-dark.webp",
-              "Patient with an RAPD in their right eye",
-            ],
-            [pupilArt + "swing-rapd-lit-0.webp", ""],
-            [pupilArt + "swing-rapd-lit-1.webp", ""],
+            recording(
+              "acd-side-light",
+              "Arclight shines across the front of an eye from the temple side.",
+            ),
           ],
+        ],
+        [
+          "Choose and submit",
+          "Choose Right eye, Left eye or Neither eye and select Submit answer to check your choice. Select Next case to continue. After four cases, you can see your score and try again.",
+          "acd-test-answer",
         ],
       ],
     },
@@ -328,23 +742,23 @@
         ],
         [
           "Use one Arclight",
-          "Check one eye at a time. Shine from the temple side, across the front of the eye and towards the nose.",
+          "The patient faces you, so their right eye is on your left. Shine Arclight from the temple towards the nose, one eye at a time.",
           "recording",
           [
             recording(
               "acd-side-light",
-              "The simulator shows the Arclight shining across the front of each eye from the temple side.",
+              "One Arclight shines across the front of the eye from the temple towards the nose.",
             ),
           ],
         ],
         [
           "Look for a shadow",
-          "Look at the iris next to the pupil. In the shallow chamber, a crescent-shaped shadow appears on the side nearest the nose.",
+          "The patient's left eye is on your right. In this example, look for a crescent-shaped shadow on the iris near the nose in that eye.",
           "recording",
           [
             recording(
               "acd-shadow",
-              "The simulator shows the original crescent-shaped shadow on the iris on the nose side.",
+              "The patient's right eye is on the left of the preview. The patient's left eye on the right shows a shallow chamber with a shadow near the nose.",
             ),
           ],
         ],
@@ -465,22 +879,32 @@
     });
   }
 
-  function drawRapdScene(visual, images) {
-    const frame = make("div", "miniapp-eye-scene");
-    for (const [path, alt] of images) {
+  function drawRapdComparison(visual, [[path]]) {
+    const faces = make("div", "miniapp-rapd-comparison");
+    for (const [type, label] of [
+      ["normal", "Normal response"],
+      ["rapd", "Right RAPD"],
+    ]) {
+      const figure = make("figure", `miniapp-rapd-example is-${type}`);
+      const frame = make("div", "miniapp-rapd-face");
+      frame.setAttribute("aria-hidden", "true");
       const image = make("img");
       image.src = new URL(path, assetRoot).href;
-      image.alt = alt;
-      frame.append(image);
+      image.alt = "";
+      const light = make("i", "miniapp-rapd-light");
+      frame.append(
+        image,
+        make("i", "miniapp-rapd-iris is-right"),
+        make("i", "miniapp-rapd-iris is-left"),
+        light,
+      );
+      figure.append(frame, make("figcaption", "", label));
+      faces.append(figure);
     }
-    frame.append(
-      make("i", "miniapp-rapd-pupil is-right"),
-      make("i", "miniapp-rapd-pupil is-left"),
-    );
-    visual.append(frame);
+    visual.append(faces);
   }
 
-  function drawRecording(visual, [posterPath, label, clipPath]) {
+  function drawRecording(visual, [posterPath, label, clipPath], loop) {
     const poster = make("img");
     poster.src = new URL(posterPath, assetRoot).href;
     poster.alt = label;
@@ -490,19 +914,56 @@
     const video = make("video");
     video.src = new URL(clipPath, assetRoot).href;
     video.poster = poster.src;
+    video.dataset.preventAutoFullscreen = "true";
     video.setAttribute("aria-label", label);
-    video.autoplay = true;
+    video.autoplay = !loop || !document.hidden;
     video.muted = true;
     video.playsInline = true;
+    video.loop = loop;
+    if (loop) {
+      video.setAttribute("aria-hidden", "true");
+      video.addEventListener(
+        "playing",
+        () => {
+          video.dataset.ready = "";
+        },
+        { once: true },
+      );
+    }
     video.addEventListener("error", () => video.remove(), { once: true });
     visual.append(video);
   }
 
-  function drawDemo(visual, scene, images, exampleQuestions) {
+  function drawDemo(visual, scene, images) {
     visual.dataset.scene = scene;
+    visual.querySelector("video")?.pause();
     visual.replaceChildren();
-    if (scene === "rapd-swing") return drawRapdScene(visual, images);
-    if (scene === "recording") return drawRecording(visual, images[0]);
+    if (scene === "rapd-compare") return drawRapdComparison(visual, images);
+    if (scene === "acd-test-answer") {
+      const choices = make("div", "miniapp-acd-choices");
+      choices.append(make("strong", "", "Which eye has a shallow chamber?"));
+      for (const label of ["Right eye", "Left eye", "Neither eye"]) {
+        const option = make("span", "");
+        option.append(make("i", ""), make("span", "", label));
+        choices.append(option);
+      }
+      const actions = make("div", "miniapp-acd-actions");
+      actions.append(
+        make("span", "miniapp-acd-submit", "Submit answer"),
+        make("span", "miniapp-acd-next", "Next case"),
+      );
+      choices.append(
+        actions,
+        make(
+          "span",
+          "miniapp-acd-result",
+          "Correct. Neither eye shows a shadow.",
+        ),
+      );
+      visual.append(choices);
+      return;
+    }
+    if (scene === "recording") return drawRecording(visual, images[0], true);
     if (scene === "fundus-order") return drawFundusOrder(visual);
     if (scene === "example-quiz")
       return drawQuizExample(visual, exampleQuestions);
@@ -531,7 +992,7 @@
     visual.append(pointer);
   }
 
-  function open(key, { dialog, onBack, onClose, exampleQuestions = [] } = {}) {
+  function open(key, { dialog, onBack, onClose, onStart, level } = {}) {
     const guide = guides[key];
     if (
       !guide ||
@@ -544,7 +1005,12 @@
     dialog ??= make("dialog");
     if (temporary) document.body.append(dialog);
     dialog.classList.add("miniapp-intro");
-    dialog.dataset.level = guide.level || "primary";
+    dialog.classList.add("miniapp-intro--full-pupil");
+    dialog.classList.toggle(
+      "miniapp-intro--fixed-preview",
+      guide.fullPupilStyle === true,
+    );
+    dialog.dataset.level = level || guide.level || "primary";
     const id = dialog.id || "miniapp-intro";
     dialog.id = id;
     dialog.setAttribute("aria-labelledby", id + "-title");
@@ -567,46 +1033,82 @@
       }
     });
     const next = controls("Next", "miniapp-intro__next", () => {
-      if (step === guide.steps.length - 1) dialog.close();
-      else render(step + 1);
+      if (step < guide.steps.length - 1) render(step + 1);
+      else {
+        dialog.close();
+        onStart?.();
+      }
     });
     next.autofocus = true;
     const actions = make("div", "miniapp-intro__actions");
     actions.append(back, next);
-    dialog.replaceChildren(name, dots, visual, title, hint, actions);
+    const stepCounter = make("p", "miniapp-intro__step");
+    dots.removeAttribute("role");
+    dots.setAttribute("aria-hidden", "true");
+    const copy = make("div", "miniapp-intro__copy");
+    title.removeAttribute("aria-live");
+    copy.setAttribute("aria-live", "polite");
+    copy.append(stepCounter, title, hint);
+    dialog.replaceChildren(name, dots, visual, copy, actions);
 
     function render(index) {
       step = index;
       const [heading, copy, scene, images = []] = guide.steps[index];
       title.textContent = heading;
       hint.textContent = copy;
-      dots.setAttribute(
-        "aria-label",
-        window.I18N?.t?.(
-          "cataractQuiz.stepOf",
-          `Step ${step + 1} of ${guide.steps.length}`,
-          { step: step + 1, total: guide.steps.length },
-        ) || `Step ${step + 1} of ${guide.steps.length}`,
-      );
+      const fallback = `Step ${step + 1} of ${guide.steps.length}`;
+      const counter =
+        window.I18N?.t?.("cataractQuiz.stepOf", fallback, {
+          step: step + 1,
+          total: guide.steps.length,
+        }) || fallback;
+      stepCounter.textContent = counter;
       dots.replaceChildren(
         ...guide.steps.map((_, i) =>
           make("span", i === step ? "is-current" : ""),
         ),
       );
       dialog.dataset.scene = scene;
-      drawDemo(visual, scene, images, exampleQuestions);
+      drawDemo(visual, scene, images);
       next.textContent = step === guide.steps.length - 1 ? "Start" : "Next";
       window.I18N?.applyTranslations?.(dialog);
     }
 
+    const lifecycle = new AbortController();
+    const { signal } = lifecycle;
+    window
+      .matchMedia("(prefers-reduced-motion: reduce)")
+      .addEventListener("change", () => render(step), { signal });
+    document.addEventListener(
+      "visibilitychange",
+      () => {
+        const video = visual.querySelector("video");
+        if (document.hidden) video?.pause();
+        else video?.play().catch(() => {});
+      },
+      { signal },
+    );
     dialog.addEventListener(
       "close",
       () => {
+        lifecycle.abort();
+        visual.querySelector("video")?.pause();
         if (temporary) dialog.remove();
         onClose?.();
       },
       { once: true },
     );
+    if (onBack) {
+      dialog.addEventListener(
+        "cancel",
+        (event) => {
+          event.preventDefault();
+          dialog.close();
+          onBack();
+        },
+        { signal },
+      );
+    }
     render(0);
     dialog.showModal();
     return dialog;
@@ -615,9 +1117,24 @@
   window.ArclightMiniappIntro = { open };
   document.addEventListener("click", (event) => {
     const trigger = event.target.closest("[data-miniapp-intro-open]");
-    if (trigger) open(trigger.dataset.miniappIntroOpen);
+    if (trigger) {
+      open(trigger.dataset.miniappIntroOpen, {
+        onClose: () => trigger.focus({ preventScroll: true }),
+      });
+    }
   });
   if (window.top === window && document.body.dataset.miniappIntro) {
-    open(document.body.dataset.miniappIntro);
+    const key = document.body.dataset.miniappIntro;
+    open(key, {
+      onBack:
+        key === "fields"
+          ? () =>
+              window.location.assign("../../#videos/interactiveLearningPage")
+          : undefined,
+      onStart:
+        key === "fields"
+          ? () => window.dispatchEvent(new Event("arclight:fields-start"))
+          : undefined,
+    });
   }
 })();

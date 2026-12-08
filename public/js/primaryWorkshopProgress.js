@@ -57,6 +57,12 @@ export function beginPrimaryWorkshopLesson(context) {
   write(sessionStorage, ACTIVE_KEY, active);
 }
 
+export function getActivePrimaryWorkshopRoute(route, pageId) {
+  return active?.route === route && active.target === pageId
+    ? active.workshop
+    : null;
+}
+
 function rowPercent(workshop, row) {
   const saved = percent(
     read(localStorage, keyFor(workshop, row.dataset.lesson))?.percent,

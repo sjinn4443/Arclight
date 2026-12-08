@@ -26914,17 +26914,21 @@ img[src*="/images/learning/Diabetic/Diabetes/ProliferativeAndOtherDisease/"] {
 }
 
 .exam-connect-tutorial {
-  position: fixed;
-  inset: 0;
-  z-index: 3000;
-  display: grid;
-  place-items: center;
-  overflow-y: auto;
-  background: rgba(5, 12, 18, 0.7);
-  padding: max(18px, env(safe-area-inset-top)) 16px
-    max(18px, env(safe-area-inset-bottom));
-  backdrop-filter: blur(7px);
-  -webkit-backdrop-filter: blur(7px);
+  box-sizing: border-box;
+  width: min(27rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 1.65rem;
+  box-shadow: 0 14px 40px #0004;
+  color: #182430;
+  background: #fff;
+}
+
+.exam-connect-tutorial::backdrop {
+  background: #17130d91;
+  backdrop-filter: blur(3px);
 }
 
 .exam-connect-tutorial[hidden] {
@@ -26932,21 +26936,24 @@ img[src*="/images/learning/Diabetic/Diabetes/ProliferativeAndOtherDisease/"] {
 }
 
 .exam-connect-tutorial__card {
-  box-sizing: border-box;
-  width: min(92vw, 430px);
-  border-radius: 26px;
-  background: #fff;
-  box-shadow: 0 26px 80px rgba(0, 0, 0, 0.34);
-  padding: 18px 20px 20px;
+  padding: clamp(1rem, 5vw, 1.6rem);
   text-align: center;
   animation: examConnectTutorialIn 300ms ease both;
+}
+
+.exam-connect-tutorial__name {
+  margin: 0;
+  color: #586577;
+  font-size: 0.8rem;
+  font-weight: 650;
+  text-align: start;
 }
 
 .exam-connect-tutorial__progress {
   display: flex;
   justify-content: center;
   gap: 6px;
-  margin-bottom: 12px;
+  margin: 0.7rem 0 1.05rem;
 }
 
 .exam-connect-tutorial__progress span {
@@ -27086,17 +27093,15 @@ img[src*="/images/learning/Diabetic/Diabetes/ProliferativeAndOtherDisease/"] {
 
 .exam-connect-tutorial__step {
   margin: 0 0 5px;
-  color: var(--connect-green) !important;
-  font-size: 10px !important;
-  font-weight: 900 !important;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
+  color: #176821;
+  font-size: 0.74rem;
+  font-weight: 750;
 }
 
 .exam-connect-tutorial__slide h3 {
   margin: 0;
   color: var(--connect-ink);
-  font-size: 22px;
+  font-size: 1.25rem;
   font-weight: 900;
   letter-spacing: -0.025em;
 }
@@ -27106,26 +27111,31 @@ img[src*="/images/learning/Diabetic/Diabetes/ProliferativeAndOtherDisease/"] {
   min-height: 42px;
   margin: 8px auto 0;
   color: var(--connect-muted);
-  font-size: 13px;
+  font-size: 0.9rem;
   font-weight: 600;
   line-height: 1.5;
 }
 
 .exam-connect-tutorial__actions {
   display: grid;
-  grid-template-columns: 0.72fr 1.28fr;
-  gap: 9px;
-  margin-top: 16px;
+  grid-template-columns: 3fr 5fr;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
 }
 
 .exam-connect-tutorial__actions button {
-  min-height: 42px;
-  font-size: 13px;
+  min-height: 2.75rem;
+  color: #fff;
+  font:
+    700 0.875rem Arial,
+    sans-serif;
+  background: #15e115;
+  text-shadow: 0 1px 2px #123e1b;
 }
 
 #examConnectTutorialBack {
-  background: #edf1f3;
-  color: #46515d;
+  background: #64748b;
+  text-shadow: none;
 }
 
 #examConnectTutorialBack:disabled {

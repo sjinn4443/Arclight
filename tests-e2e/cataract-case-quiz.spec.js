@@ -113,6 +113,12 @@ test("cataract folder preserves the simulator and restores on return", async ({
   await panel.locator('[data-target="cataractSimulatorPage"]').click();
   await expect(page.locator("#cataractSimulatorPage")).toBeVisible();
   await page.locator("[data-experimental-miniapp-ok]").click();
+  const guide = page.locator(".miniapp-intro[open]");
+  await expect(guide.locator(".miniapp-intro__name")).toHaveText(
+    "Cataract · Facilitators Material",
+  );
+  for (const name of ["Next", "Next", "Next", "Start"])
+    await guide.getByRole("button", { name, exact: true }).click();
   const frame = page.frameLocator("#cataractSimulatorPage iframe");
   await expect(frame.locator("#fundal-section")).toBeAttached();
   await frame.locator("#arclightEmbeddedBackButton").click();
@@ -449,12 +455,15 @@ test("Primary shows choices below the history and waits for submission", async (
   });
   await page.goto("/#videos/cataractCaseQuizPrimaryPage");
   const quiz = page.locator("#cataractCaseQuizPrimaryPage");
-  await expect(quiz.locator(".cataract-quiz-onboarding")).toBeVisible();
+  const guide = quiz.locator(".miniapp-intro[open]");
+  await expect(guide.locator(".miniapp-intro__step")).toHaveText("Step 1 of 3");
+  await guide.locator("img").evaluate((image) => image.decode());
   await page.clock.install();
   await quiz.getByRole("button", { name: "Next", exact: true }).click();
   await quiz.getByRole("button", { name: "Next", exact: true }).click();
-  await expect(quiz.locator(".cataract-quiz-intro-hint")).not.toContainText(
-    /no time limit/i,
+  await expect(guide.locator(".miniapp-intro__step")).toHaveText("Step 3 of 3");
+  await expect(guide.locator(".miniapp-intro__hint")).toContainText(
+    "Review your score",
   );
   await quiz.getByRole("button", { name: "Start", exact: true }).click();
   await expect(quiz.locator(".caseTimer")).toBeHidden();
@@ -505,6 +514,37 @@ test("Primary shows choices below the history and waits for submission", async (
         ).percent,
     ),
   ).toBeCloseTo(100 / CATARACT_QUIZ_CASES.length);
+});
+
+test("Advanced asks before submitting with blank answers", async ({ page }) => {
+  await page.goto("/#videos/cataractCaseQuizAdvancedPage");
+  const quiz = page.locator("#cataractCaseQuizAdvancedPage");
+  for (const name of ["Next", "Next", "Start"]) {
+    await quiz.getByRole("button", { name, exact: true }).click();
+  }
+  await quiz
+    .getByRole("button", { name: "Submit Answer", exact: true })
+    .click();
+  const answer = quiz.getByRole("dialog", {
+    name: "Clinical reasoning and answer",
+  });
+  const selected = answer.locator(".cataract-quiz-reasoning input").first();
+  await selected.check();
+  const submit = answer.getByRole("button", {
+    name: "Submit answer",
+    exact: true,
+  });
+  const confirm = page.getByRole("dialog", { name: "Submit your answers?" });
+  await submit.click();
+  await expect(confirm).toBeVisible();
+  await confirm.getByRole("button", { name: "Keep answering" }).click();
+  await expect(confirm).toBeHidden();
+  await expect(selected).toBeChecked();
+  await submit.click();
+  await confirm.getByRole("button", { name: "Submit anyway" }).click();
+  await expect(
+    answer.getByText("No diagnosis selected.", { exact: true }),
+  ).toBeVisible();
 });
 
 test("Advanced has a draggable retinal window and a 30 second timer", async ({
@@ -593,7 +633,13 @@ for (const [level, id, markerColour] of [
     });
     await page.goto(`/#videos/${id}`);
     const quiz = page.locator(`#${id}`);
-    await expect(quiz.locator(".cataract-quiz-onboarding")).toBeVisible();
+    await expect(
+      quiz.locator(
+        level === "Primary"
+          ? ".miniapp-intro[open]"
+          : ".cataract-quiz-onboarding",
+      ),
+    ).toBeVisible();
     await page.clock.install();
     for (const name of ["Next", "Next", "Start"])
       await quiz.getByRole("button", { name, exact: true }).click();
@@ -638,7 +684,8 @@ for (const [level, id, markerColour] of [
             exact: true,
           });
           await expect(submit).toHaveCSS("margin-top", "32px");
-          await expect(submit).toBeDisabled();
+          await expect(submit).toHaveCSS("font-size", "14px");
+          await expect(submit).toBeEnabled();
           await diagnosis.click();
           await submit.click();
         } else {

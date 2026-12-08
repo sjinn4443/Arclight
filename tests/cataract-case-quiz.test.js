@@ -597,9 +597,9 @@ test("Advanced counts openings per case and retains the remaining count on reloa
   click("Submit Answer");
   const submitCombined = () =>
     quiz().querySelector(".casechat-modalCard button.is-ok");
-  expect(submitCombined().disabled).toBe(true);
+  expect(submitCombined().disabled).toBe(false);
   selectReasoning(first);
-  expect(submitCombined().disabled).toBe(true);
+  expect(submitCombined().disabled).toBe(false);
   click(first.answer);
   expect(submitCombined().disabled).toBe(false);
   close();

@@ -342,6 +342,7 @@ function renderLesson(key) {
   if (!lesson || !content) return;
   content.replaceChildren();
   const isPdf = Boolean(lesson.pdf);
+  page.toggleAttribute("data-fit-pdf", isPdf);
   page.classList.toggle("core-examination-pdf-page", isPdf);
   page.classList.toggle("pec-eye-lesson-page", !isPdf);
   page.classList.toggle("primary-ear-lesson-page", !isPdf);
@@ -353,7 +354,13 @@ function renderLesson(key) {
   const title = page.querySelector(".eyes-topbar__title");
   title.dataset.i18n = `primaryEarCareWorkshop.${isPdf ? "otoscope_pdf" : "title"}`;
   title.textContent = t(isPdf ? "otoscope_pdf" : "title");
-  if (isPdf) page.dataset.pdfTitle = t("otoscope_pdf");
+  if (isPdf) {
+    page.dataset.pdfLabel = t("otoscope_pdf");
+    page.dataset.pdfTitleKey = "primaryEarCareWorkshop.otoscope_pdf";
+  } else {
+    delete page.dataset.pdfLabel;
+    delete page.dataset.pdfTitleKey;
+  }
   const section = document.createElement("section");
   section.className =
     "diabetic-screening-lesson diabetic-screening-lesson--tight-hero";
@@ -414,6 +421,7 @@ function renderLesson(key) {
     const viewer = document.createElement("div");
     viewer.id = "primaryEarCarePdfViewer";
     viewer.className = "core-examination-pdf-viewer";
+    viewer.tabIndex = 0;
     viewer.setAttribute("aria-label", t("otoscope_pdf"));
     content.append(viewer);
     initializePrimaryEarCareOtoscopePdf();

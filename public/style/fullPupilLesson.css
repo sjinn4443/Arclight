@@ -847,8 +847,10 @@
   padding: 0.5rem 0.85rem;
   border: 0;
   border-radius: 2rem;
-  background: #eaf0f3;
-  color: #324457;
+  background: #64748b;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 0.875rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -1129,6 +1131,11 @@
   color: #222;
   box-shadow: 0 8px 24px #0004;
 }
+.cataract-submit-confirmation {
+  --full-pupil-red: #e41e26;
+  --full-pupil-button-radius: 10px;
+}
+
 .full-pupil-confirm::backdrop {
   background: #17130d70;
 }

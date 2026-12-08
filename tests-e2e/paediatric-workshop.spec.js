@@ -5,6 +5,12 @@ import {
   PAEDIATRIC_LESSONS as LESSONS,
 } from "../public/js/paediatricWorkshopData.js";
 
+function backButton(page) {
+  return page.locator(
+    page.viewportSize().width >= 1024 ? ".va-bar a" : "#backBtnGlobal",
+  );
+}
+
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     for (const key of [
@@ -200,7 +206,7 @@ test("source objectives, keyboard folders and scrolly progress survive reload", 
   await page.reload();
   await expect(lesson).toBeVisible();
   await expect(lesson.locator(".paediatric-flow-nav")).toHaveCount(1);
-  await page.locator("#backBtnGlobal").click();
+  await backButton(page).click();
   await expect(home.locator('[data-section="front"]')).toBeVisible();
   await expect(
     home.locator(
@@ -255,7 +261,7 @@ test("front of eye follows animation, PDF and video navigation", async ({
     "src",
     /Core\/FrontofEye\/FE_Full_220p/,
   );
-  await page.locator("#backBtnGlobal").click();
+  await backButton(page).click();
   await expect(home.locator('[data-nested-section="front-how"]')).toBeVisible();
 });
 
@@ -291,7 +297,7 @@ test("fundal and direct folders target existing PDFs, animations and training", 
         .frameLocator("iframe")
         .locator("#arclightEmbeddedBackButton")
         .click();
-    } else await page.locator("#backBtnGlobal").click();
+    } else await backButton(page).click();
     await expect(home).toBeVisible();
   }
 });
@@ -306,7 +312,7 @@ for (const id of [
   }) => {
     const home = await workshop(page);
     await openEntry(page, home, id);
-    await page.locator("#backBtnGlobal").click();
+    await backButton(page).click();
     await expect(home).toBeVisible();
     const entry = LESSONS.find((item) => item.id === id);
     await expect(
@@ -323,7 +329,7 @@ test("reused Medical Students pages return to this workshop without duplicate co
   await expect(lesson.locator(".medical-next-wrap")).not.toBeVisible();
   await page.reload();
   await expect(lesson.locator(".paediatric-flow-nav")).toHaveCount(1);
-  await page.locator("#backBtnGlobal").click();
+  await backButton(page).click();
   await expect(
     home.locator('[data-nested-section="front-train"]'),
   ).toBeVisible();
@@ -349,7 +355,7 @@ test("reused Medical Students pages return to this workshop without duplicate co
   await expect(chat).toHaveClass(/pec-case-study-unlimited/);
   await expect(chat.locator("#caseTimerBtn")).not.toBeVisible();
   await expect(chat.locator(".casechat-imgwrap.is-revealed")).toHaveCount(1);
-  await page.locator("#backBtnGlobal").click();
+  await backButton(page).click();
   await expect(
     home.locator('[data-nested-section="front-train"]'),
   ).toBeVisible();
@@ -382,7 +388,7 @@ test("otoscopy reuses the existing video and two-page PDF, and marks missing ani
     "src",
     /Otoscopy_Instructional_Video_051124_720p.mp4/,
   );
-  await page.locator("#backBtnGlobal").click();
+  await backButton(page).click();
   const unavailable = home.locator(
     '[data-paediatric-lesson="paediatricOtoscopyAnimation"]',
   );
@@ -521,7 +527,7 @@ test("ear image MCQs score, review, persist, restart, and fit mobile", async ({
       path: testInfo.outputPath(`ear-quiz-${width}.png`),
     });
   }
-  await page.locator("#backBtnGlobal").click();
+  await backButton(page).click();
   await expect(
     home.locator(
       '[data-paediatric-lesson="paediatricEarImagePracticePage"] [role="progressbar"]',
@@ -636,7 +642,7 @@ test("illustrated objectives pair clinical images with aligned captions", async 
       path: testInfo.outputPath(`${id}.png`),
       fullPage: true,
     });
-    await page.locator("#backBtnGlobal").click();
+    await backButton(page).click();
     const entry = LESSONS.find((item) => item.id === id);
     await expect(
       home.locator(`[data-section="${entry.folder}"]`),
@@ -650,7 +656,7 @@ test("single fundal and direct tests open the requested shared quizzes and retur
   const home = await workshop(page);
   const fundal = await openEntry(page, home, "paediatricFundalTest");
   await expect(fundal).toHaveAttribute("id", "fundalReflexQuizPage");
-  await page.locator("#backBtnGlobal").click();
+  await backButton(page).click();
   await expect(home.locator('[data-section="fundal"]')).toBeVisible();
   const direct = await openEntry(page, home, "paediatricDirectTest");
   await expect(direct).toHaveAttribute("id", "diabeticCaseQuizPage");
@@ -675,7 +681,7 @@ test("single fundal and direct tests open the requested shared quizzes and retur
     direct.locator(".diabetic-case-quiz__question-label").first(),
   ).toHaveCSS("background-color", "rgb(242, 86, 0)");
   await expect(direct.locator(".diabetic-next-wrap")).not.toBeVisible();
-  await page.locator("#backBtnGlobal").click();
+  await backButton(page).click();
   await expect(home.locator('[data-section="direct"]')).toBeVisible();
 });
 
@@ -707,7 +713,7 @@ test("reused hearing, ear examination and otoscopy practice have one orange navi
     await expect(
       lesson.locator(".paediatric-flow-nav .pec-flow-next"),
     ).toHaveCSS("background-color", "rgb(242, 86, 0)");
-    await page.locator("#backBtnGlobal").click();
+    await backButton(page).click();
     await expect(home).toBeVisible();
   }
   await page.goto("/#/primaryEarCareWorkshop");
@@ -760,7 +766,7 @@ test("My Learning resumes local lessons under the new workshop without duplicati
   await expect(page).toHaveURL(
     new RegExp(`#/${ROUTE}/paediatricFrontObjectivesPage$`),
   );
-  await page.locator("#backBtnGlobal").click();
+  await backButton(page).click();
   await expect(page.locator(`#${PAGE} [data-section="front"]`)).toBeVisible();
 });
 
@@ -771,7 +777,7 @@ test("all source objectives support direct links and leaving the workshop clears
   const lesson = page.locator("#paediatricDirectObjectivesPage");
   await expect(lesson).toContainText("raised intracranial pressure");
   await expect(lesson.locator(".paediatric-flow-nav")).toHaveCount(1);
-  await page.locator("#backBtnGlobal").click();
+  await backButton(page).click();
   await expect(page.locator(`#${PAGE} [data-section="direct"]`)).toBeVisible();
   await page.goto("/#/eyes");
   await page

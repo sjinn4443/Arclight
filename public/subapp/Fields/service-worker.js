@@ -1,21 +1,21 @@
 const CACHE_PREFIX = "arclight-fields-";
-const CACHE_NAME = `${CACHE_PREFIX}20261204-guide-motion`;
+const CACHE_NAME = `${CACHE_PREFIX}20261208-guide-four-cases`;
 const APP_SHELL = [
   "../i18n-lo.js?v=20260901-2",
   "./",
   "./index.html",
-  "../miniapp-intro.js?v=20261204-guide-motion",
-  "../miniapp-intro.css?v=20261204-guide-motion",
+  "../miniapp-intro.js?v=20261208-guide-four-cases",
+  "../miniapp-intro.css?v=20261208-guide-four-cases",
   "../../guide-previews/fields-entry.webp",
   "./assets/guide/context.webp",
   "./assets/guide/pathway.webp",
   "./assets/guide/result.webp",
-  "./assets/guide/teaching.webp",
+  "../../guide-previews/fields-teaching.webp",
   "./assets/images/eye-field.webp",
   "./fleet-ui-refinements.css?v=20261204-demo",
   "./home.html",
   "./manifest.webmanifest?v=20260722-3",
-  "./styles.css?v=20260928-ui1",
+  "./styles.css?v=20261208-fields-portrait",
   "./cup-achievement.css?v=20260722-3",
   "./favicon.svg",
   "./assets/fonts/inter-latin-400-800.woff2",
@@ -41,7 +41,7 @@ const APP_SHELL = [
   "./src/mcq-data/sets.js?v=20260726-mcq2",
   "./src/mcq-data.js?v=20260726-mcq2",
   "./src/mcq.js?v=20260930-ui1",
-  "./src/main.js?v=20260726-refactor1",
+  "./src/main.js?v=20261208-guide-four-cases",
   "./cup-achievement.js?v=20260723-round1",
   "./pwa-register.js?v=20260722-3",
 ];

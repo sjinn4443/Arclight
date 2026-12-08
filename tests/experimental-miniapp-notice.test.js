@@ -93,6 +93,10 @@ describe("experimental mini app notice", () => {
   });
 
   it("opens the guide on each visit and ignores duplicate events for that visit", async () => {
+    const target = document.createElement("section");
+    target.id = "fieldsInteractivePage";
+    target.getClientRects = () => [{ width: 320, height: 400 }];
+    document.body.append(target);
     const opened = [];
     const previous = window.ArclightMiniappIntro;
     window.ArclightMiniappIntro = {
@@ -185,7 +189,9 @@ describe("experimental mini app notice", () => {
     const back = document.querySelector("[data-rapd-notice-back]");
     const progress = document.querySelector(".rapd-notice-progress");
     expect(progress.children).toHaveLength(2);
-    expect(body.textContent).toContain("Perform the swinging light test");
+    const heading = document.querySelector(".rapd-notice-heading");
+    expect(heading.textContent).toBe("Perform the swinging light test");
+    expect(body.textContent).toContain("watch both pupils");
     expect(progress.getAttribute("aria-label")).toBe("Step 1 of 2");
     expect(progress.firstElementChild.classList.contains("is-current")).toBe(
       true,
@@ -197,9 +203,18 @@ describe("experimental mini app notice", () => {
       true,
     );
     expect(body.textContent).toContain("Choose No RAPD, Left or Right");
-    expect(body.textContent).toContain("press Submit answer");
+    expect(heading.textContent).toBe("Submit your answer");
+    expect(body.textContent).toContain(
+      "Select Submit answer to see your result",
+    );
+    expect(
+      document.querySelector('[data-rapd-demo="correct"]').textContent,
+    ).toMatch(/^Correct\./);
+    expect(
+      document.querySelector('[data-rapd-demo="incorrect"]').textContent,
+    ).toMatch(/^Incorrect\./);
     expect(next.textContent).toBe("Start");
     back.click();
-    expect(body.textContent).toContain("Perform the swinging light test");
+    expect(heading.textContent).toBe("Perform the swinging light test");
   });
 });

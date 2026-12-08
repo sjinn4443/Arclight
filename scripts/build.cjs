@@ -507,27 +507,30 @@ const build = async () => {
         "public/js/offline.js",
         "public/js/onboarding.js",
         "public/js/pwa.js",
-        "public/js/quiz-launcher.js",
-        "public/js/reports.js",
-        "public/js/runtime-bootstrap.js",
         "public/js/safe-console-init.js",
         "public/js/toc.js",
         "public/js/videoplayer.js",
+        "public/js/videos.js",
       ],
       bundle: true,
+      format: "esm",
+      splitting: true,
+      chunkNames: "chunks/[name]-[hash]",
       minify: true,
       outdir: path.join(distPath, "js"),
       sourcemap: "external",
       target: "es2020",
     });
 
-    // videos.js is also imported directly by browser-level validation and other
-    // runtime consumers, so keep its named exports in the standalone bundle.
+    // Keep classic scripts and the separately served reports entry standalone.
     await esbuild.build({
-      entryPoints: ["public/js/videos.js"],
+      entryPoints: [
+        "public/js/quiz-launcher.js",
+        "public/js/reports.js",
+        "public/js/runtime-bootstrap.js",
+      ],
       bundle: true,
       minify: true,
-      format: "esm",
       outdir: path.join(distPath, "js"),
       sourcemap: "external",
       target: "es2020",

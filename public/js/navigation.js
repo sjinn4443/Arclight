@@ -2,6 +2,7 @@
  * @fileoverview This file handles client-side page navigation, including loading HTML fragments, managing browser history, and dispatching custom events for page transitions.
  */
 
+import { examinationCatalogs } from "./examinationCatalogs.js";
 import { ROUTES } from "./config.js";
 import { closeMenu } from "./menu.js";
 import { mountDesktopWorkspaceRoute } from "./desktopWorkspaceRoutes.js";
@@ -388,6 +389,9 @@ function injectInteractiveSubappChrome(iframe) {
       .arclight-embedded-actions [data-arclight-embedded-info-button="true"] {
         order: 1 !important;
         color: var(--arclight-embedded-control-color, currentColor) !important;
+        border-radius: 50% !important;
+        background: #fff !important;
+        border: 1px solid #d7deea !important;
       }
 
       .arclight-embedded-actions [data-arclight-embedded-menu-button="true"] {
@@ -443,13 +447,7 @@ function injectInteractiveSubappChrome(iframe) {
     backBtn.setAttribute("data-i18n", "i18nLiteral.Back:aria-label");
     backBtn.addEventListener("click", (event) => {
       event.preventDefault();
-      if (goToStoredInteractiveLearningReturn()) return;
-      loadPage("videos", {
-        replace: true,
-        force: currentRoute === "videos",
-        recordHistory: false,
-        subPageId: "interactiveLearningPage",
-      });
+      returnFromEmbeddedMiniApp();
     });
     appBar.insertBefore(backBtn, appBar.firstChild);
   }
@@ -1007,6 +1005,16 @@ function goToStoredInteractiveLearningReturn() {
   return true;
 }
 
+export function returnFromEmbeddedMiniApp() {
+  if (goToStoredInteractiveLearningReturn()) return;
+  return loadPage("videos", {
+    replace: true,
+    force: currentRoute === "videos",
+    recordHistory: false,
+    subPageId: "interactiveLearningPage",
+  });
+}
+
 function recordShownSubPage(id) {
   if (isApplyingBackNavigation) return;
 
@@ -1054,6 +1062,7 @@ const STRUCTURAL_BACK_TARGETS = {
   childhoodAskQuestionsObservePage: {
     routeName: "childhoodEyeScreeningWorkshop",
   },
+  childhoodAssessment: { routeName: "childhoodEyeScreeningWorkshop" },
   childhoodEyeBrainImages: { routeName: "childhoodEyeScreeningWorkshop" },
   childhoodEyeScreeningWorkshop: { routeName: "eyes" },
   childhoodFundalAfterExamination: {
@@ -1081,6 +1090,14 @@ const STRUCTURAL_BACK_TARGETS = {
   },
   childhoodRefer: { routeName: "childhoodEyeScreeningWorkshop" },
   diabeticRetinopathyWorkshop: { routeName: "eyes" },
+  diabeticObservationFundalReflex: { routeName: "diabeticRetinopathyWorkshop" },
+  diabeticPositioningFlightPath: { routeName: "diabeticRetinopathyWorkshop" },
+  diabeticHowToExamine: { routeName: "diabeticRetinopathyWorkshop" },
+  diabeticBioPreparation: { routeName: "diabeticRetinopathyWorkshop" },
+  diabeticBioFundoscopySitting: { routeName: "diabeticRetinopathyWorkshop" },
+  diabeticBioFundoscopyIndentation: {
+    routeName: "diabeticRetinopathyWorkshop",
+  },
   directOphthalmoscopyPdf: { routeName: "diabeticRetinopathyWorkshop" },
   editProfile: { routeName: "myprofile" },
   ears: { routeName: "dashboard" },
@@ -1250,7 +1267,7 @@ function normalizeStructuralBackTarget(target) {
   };
 }
 
-function getStructuralBackTarget(routeName, subPageId = null) {
+export function getStructuralBackTarget(routeName, subPageId = null) {
   const normalizedRoute = normalizeRouteName(routeName);
   if (!normalizedRoute) return null;
   if (EAR_ROUTE_PARENTS[normalizedRoute])
@@ -1457,6 +1474,7 @@ export async function loadPage(routeName, options = {}) {
     }
     return; // Add the guard
   }
+  const previousRoute = currentRoute;
   currentRoute = routeName; // Update currentRoute
 
   if (routeName === "videos" && subPageId) {
@@ -1534,7 +1552,13 @@ export async function loadPage(routeName, options = {}) {
 
   // Inject the fetched HTML
   if (currentRoute !== routeName) return;
-  await mountDesktopWorkspaceRoute(container, routeName, html);
+  await mountDesktopWorkspaceRoute(
+    container,
+    routeName,
+    html,
+    subPageId,
+    previousRoute,
+  );
   if (currentRoute !== routeName) return;
 
   // ✅ Always reset scroll position on route change
@@ -1586,10 +1610,7 @@ export async function loadPage(routeName, options = {}) {
   const suppressInitialVideoDefault =
     routeName === "videos" && Boolean(subPageId);
   if (suppressInitialVideoDefault) {
-    const videosRoot =
-      pageElement.id === "videos"
-        ? pageElement
-        : pageElement.querySelector("#videos");
+    const videosRoot = container.querySelector("#videos");
     if (videosRoot) {
       videosRoot.style.visibility = "hidden";
       videosRoot.querySelectorAll(".page").forEach((page) => {
@@ -1604,7 +1625,7 @@ export async function loadPage(routeName, options = {}) {
   const defaultActive = pageElement.querySelector('[data-default="true"]');
   if (defaultActive && !suppressInitialVideoDefault) {
     defaultActive.classList.add("active");
-  } else {
+  } else if (!suppressInitialVideoDefault) {
     pageElement.classList.add("active"); // Apply active class to the main page element
   }
 
@@ -1636,7 +1657,10 @@ export async function loadPage(routeName, options = {}) {
     new CustomEvent("page:rendered", { detail: { routeName } }),
   );
 
-  if (!showSubPageIfPresent(subPageId)) {
+  // initializeVideos reveals the requested catalog once its lesson links are wired.
+  const openingLessonCatalog =
+    routeName === "videos" && examinationCatalogs.has(subPageId);
+  if (!openingLessonCatalog && !showSubPageIfPresent(subPageId)) {
     showRoutePageIfPresent(routeName);
   }
 
@@ -1655,7 +1679,7 @@ export async function loadPage(routeName, options = {}) {
  * Navigates back in the application's history stack.
  * If there's a previous page, it loads it; otherwise, it defaults to the dashboard.
  */
-export function goBack() {
+export function goBack(workshopReturn = null) {
   if (currentPageName === "mylearning") {
     const returnTarget = consumeMyLearningReturnTarget();
     if (returnTarget?.routeName) {
@@ -1802,10 +1826,9 @@ export function goBack() {
     }
   }
 
-  const structuralTarget = getStructuralBackTarget(
-    currentPageName,
-    activeSubPageId,
-  );
+  const structuralTarget = workshopReturn
+    ? { routeName: workshopReturn }
+    : getStructuralBackTarget(currentPageName, activeSubPageId);
   if (structuralTarget?.routeName) {
     replaceHistoryWithStructuralTarget(structuralTarget);
     isApplyingBackNavigation = true;
@@ -1906,7 +1929,7 @@ export function initializePageNavigation() {
   const backBtn = document.getElementById("backBtnGlobal");
   backBtn?.addEventListener("click", (e) => {
     e.preventDefault();
-    goBack();
+    goBack(backBtn.dataset.workshopReturn);
   });
 }
 

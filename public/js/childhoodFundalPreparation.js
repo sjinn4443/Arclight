@@ -8825,6 +8825,8 @@ function initializeStageAutoplayMode(
   );
 
   let lastViewportScrollTop = null;
+  let selectedChapterStart = null;
+  let pendingChapter = null;
 
   function hasNextStage(state) {
     return Number(state?.fileIndex) < states.length - 1;
@@ -9471,6 +9473,8 @@ function initializeStageAutoplayMode(
   function getFirstStageStartScrollTop(metrics = getScrollHostMetrics()) {
     const firstStage = stages[0];
     if (!firstStage) return 0;
+    // Start the desktop lesson at the top of its card, including the rounded frame.
+    if (page.dataset.vaView === "guide") return 0;
     if (cfg.centerPlaybackGroup && !cfg.topAlignedFirstStage)
       return getCenteredScrollTopForStage(firstStage, metrics);
 
@@ -9609,6 +9613,20 @@ function initializeStageAutoplayMode(
   }
 
   function handleDelegatedAdvanceControlClick(event) {
+    const chapterButton = event.target.closest?.("[data-lesson-chapter]");
+    if (chapterButton && page.dataset.vaView === "guide") {
+      const section = cfg.sections.find(
+        (entry) => entry.title === chapterButton.dataset.lessonChapter,
+      );
+      const target = states[section?.startIndex];
+      if (!target || target.failed) return;
+      firstStageStartQueued = true;
+      selectedChapterStart = target.fileIndex;
+      pendingChapter = target;
+      ensureStageAnimationLoaded(target);
+      if (target.ready) startSelectedChapter();
+      return;
+    }
     const pageButton = event?.target?.closest?.(
       "[data-fundal-page-next-btn='1'], [data-fundal-page-prev-btn='1']",
     );
@@ -9991,7 +10009,7 @@ function initializeStageAutoplayMode(
   }
 
   function getNextAutoplayCandidate() {
-    for (let i = 0; i < states.length; i += 1) {
+    for (let i = selectedChapterStart ?? 0; i < states.length; i += 1) {
       const state = states[i];
       if (state.failed || state.started) continue;
       if (i > 0 && !states[i - 1]?.completed) return null;
@@ -10119,6 +10137,7 @@ function initializeStageAutoplayMode(
 
   function isRouteCompletionSatisfied(completedState = null) {
     if (areAllStagesComplete()) return true;
+    if (selectedChapterStart !== null) return false;
     const completedIndex = Number(completedState?.fileIndex);
     return (
       Number.isFinite(completedIndex) &&
@@ -10764,6 +10783,27 @@ function initializeStageAutoplayMode(
     await playStage(state, { replay: true });
   }
 
+  // A chapter jump interrupts the current narrated clip. Only stages the
+  // learner actually finishes contribute to lesson completion.
+  function startSelectedChapter() {
+    const target = pendingChapter;
+    pendingChapter = null;
+    const playing = states.find((state) => state.playing);
+    if (playing) {
+      cancelAnimationFrame(playing.timelineRaf);
+      playing.anim?.pause();
+      playing.playing = false;
+      playing.manualSegmentPlayback = false;
+      playing.started = playing.completed;
+    }
+    setPlaybackScrollLocked(false);
+    const heading = target.stage
+      .closest(".fundal-reflex-examination-section")
+      ?.querySelector("[data-section-title]");
+    heading?.scrollIntoView({ block: "start", behavior: "instant" });
+    void playStage(target, { replay: true, skipAlign: true });
+  }
+
   function maybeStartEligibleStage() {
     if (shouldDisableFundalE2EAutoplay()) return;
     if (states.some((state) => state.playing)) return;
@@ -10902,6 +10942,10 @@ function initializeStageAutoplayMode(
       state.ready = true;
       prepareInitialFrame(state);
       updateStageControlAnchors(state);
+      if (pendingChapter === state && !sessionDisposed) {
+        startSelectedChapter();
+        return;
+      }
       if (
         cfg.narrationTimeline &&
         state.requestedPlayback &&
@@ -10916,6 +10960,7 @@ function initializeStageAutoplayMode(
       }
       if (state.fileIndex === 0 && !firstStageStartQueued) {
         requestAnimationFrame(() => {
+          if (sessionDisposed || selectedChapterStart !== null) return;
           scrollToFirstStageStart();
           maybeStartEligibleStage();
         });
@@ -11179,6 +11224,8 @@ function initializeStageAutoplayMode(
 
   cleanupLegacyTopbarReplay(page);
   page.addEventListener("click", handleDelegatedAdvanceControlClick);
+  if (cfg.sections?.length)
+    page.setAttribute("data-chapter-navigation-ready", "");
   window.addEventListener("touchstart", rememberBoundaryTouchPoint, {
     passive: true,
   });
@@ -11247,6 +11294,7 @@ function initializeStageAutoplayMode(
       window.removeEventListener("pageshow", onViewportChange);
       window.removeEventListener("orientationchange", onViewportChange);
       page.removeEventListener("click", handleDelegatedAdvanceControlClick);
+      page.removeAttribute("data-chapter-navigation-ready");
       states.forEach((state) => {
         if (state.timelineRaf != null) cancelAnimationFrame(state.timelineRaf);
         cancelStagePosterHideCheck(state);
@@ -11382,6 +11430,9 @@ export async function initializeChildhoodFundalReflexScrollPage(routeName) {
 
   if (cfg.playMode === "stageAutoplay") {
     await i18nReadyPromise;
+    // Rapid navigation can replace the stage list while Lottie and the
+    // dictionary load. A detached list must never acquire the scroll lock.
+    if (!stages[0].isConnected || !page.contains(stages[0])) return;
     activeSession = initializeStageAutoplayMode(
       routeName,
       cfg,

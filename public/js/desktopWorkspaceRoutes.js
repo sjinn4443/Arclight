@@ -3,6 +3,12 @@ import {
   mountWorkspaceHeader,
   restoreWorkspaceHeader,
 } from "./desktopWorkspaceHeader.js";
+import { watchLessonWorkspace } from "./visualAcuityWorkspace.js";
+
+import { lessonPdfCatalogs } from "./examinationCatalogs.js";
+import { getStructuralBackTarget } from "./navigation.js";
+import { getActivePrimaryWorkshopRoute } from "./primaryWorkshopProgress.js";
+
 const WORKSPACE_ROUTES = new Map([
   ["mylearning", ["myLearningTitle", "My Learning"]],
   ["atomscard", ["atomsCardTitle", "Atoms Card"]],
@@ -15,10 +21,8 @@ const WORKSPACE_ROUTES = new Map([
 const desktop = globalThis.matchMedia?.("(min-width: 1024px)");
 let shellRequest;
 
-async function ensureShell(container, route) {
-  let root = container.querySelector("#unifiedDashboard");
-  if (root?.querySelector(".dashboard-desktop")) return root;
-  shellRequest ||= fetch("html/dashboard.html", { cache: "no-store" })
+function dashboardMarkup() {
+  return (shellRequest ||= fetch("html/dashboard.html", { cache: "no-store" })
     .then((response) => {
       if (!response.ok) throw Error("Dashboard shell unavailable");
       return response.text();
@@ -26,8 +30,13 @@ async function ensureShell(container, route) {
     .catch((error) => {
       shellRequest = null;
       throw error;
-    });
-  const markup = await shellRequest;
+    }));
+}
+
+async function ensureShell(container, route) {
+  let root = container.querySelector("#unifiedDashboard");
+  if (root?.querySelector(".dashboard-desktop")) return root;
+  const markup = await dashboardMarkup();
   if (document.body.dataset.currentRoute !== route) return null;
   container.innerHTML = markup;
   const { initializeDashboard } = await import("./dashboard.js");
@@ -57,7 +66,51 @@ function setWorkspaceRoute(root, route) {
   window.I18N?.applyTranslations?.(title);
 }
 
-export async function mountDesktopWorkspaceRoute(container, route, html) {
+function isEyesLearningRoute(route) {
+  if (
+    ["videos", "casestudy", "quizzes"].includes(route) ||
+    lessonPdfCatalogs.has(route)
+  )
+    return true;
+  const visited = new Set();
+  for (let parent = route; parent && !visited.has(parent); ) {
+    visited.add(parent);
+    parent = getStructuralBackTarget(parent)?.routeName;
+    if (parent === "eyes") return true;
+  }
+  return false;
+}
+
+let stopWatching;
+export async function mountDesktopWorkspaceRoute(
+  container,
+  route,
+  html,
+  initialPage,
+  previousRoute,
+) {
+  stopWatching?.();
+  stopWatching = null;
+  const sharedEarLesson =
+    route === "primaryEarCareWorkshop" &&
+    (previousRoute === "paediatricSurgicalEyeEarWorkshop" ||
+      getActivePrimaryWorkshopRoute(route, initialPage) ===
+        "paediatricSurgicalEyeEarWorkshop");
+  if (
+    !WORKSPACE_ROUTES.has(route) &&
+    (sharedEarLesson || isEyesLearningRoute(route))
+  ) {
+    container.innerHTML = html;
+    stopWatching = watchLessonWorkspace(
+      container,
+      route,
+      initialPage,
+      previousRoute,
+      desktop,
+      dashboardMarkup,
+    );
+    return;
+  }
   if (!WORKSPACE_ROUTES.has(route) || !desktop?.matches) {
     container.innerHTML = html;
     return;

@@ -194,3 +194,30 @@
   width: 100%;
   height: auto;
 }
+
+.core-examination-pdf-page .foe-book__zoom form {
+  height: 52px;
+  background: white;
+}
+.core-examination-pdf-page [data-book-magnify] {
+  left: 8px;
+  right: auto;
+  width: auto;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.core-examination-pdf-page .direct-book-detail {
+  max-height: calc(90dvh - 52px);
+  overflow: auto;
+}
+.core-examination-pdf-page .direct-book-detail.is-magnified img {
+  width: 200%;
+  max-width: none;
+}
+.direct-book-detail.is-magnified {
+  cursor: grab;
+}
+.direct-book-detail.is-dragging {
+  cursor: grabbing;
+}

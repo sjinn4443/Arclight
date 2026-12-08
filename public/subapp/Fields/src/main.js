@@ -62,7 +62,7 @@ function alignPatientIntroImage(
   return true;
 }
 
-function startPatientFacingIntro(onComplete) {
+function startPatientFacingIntro(onComplete, waitForGuide) {
   const container = document.querySelector(".eye-container");
   const overlay = document.getElementById("patient-overlay");
   const imageEl = document.getElementById("patient-overlay-image");
@@ -70,103 +70,80 @@ function startPatientFacingIntro(onComplete) {
   const leftEyeCircle = document.getElementById("left-eye");
   const instructionCard = document.querySelector(".instruction-card");
 
-  let completeFired = false;
-
-  function fireComplete() {
-    if (completeFired) return;
-    completeFired = true;
-    if (typeof onComplete === "function") {
-      onComplete();
-    }
-  }
-
   if (!container || !overlay || !imageEl || !rightEyeCircle || !leftEyeCircle) {
-    fireComplete();
-    return false;
+    onComplete?.();
+    return;
   }
 
-  let done = false;
-  let played = false;
+  let held = waitForGuide;
   let fadeTimer = null;
   let hideTimer = null;
+  let collapseTimer = null;
+  let collapseEndTimer = null;
 
   function collapseInstructionCard() {
     if (!instructionCard || instructionCard.classList.contains("is-collapsed"))
       return;
     instructionCard.classList.add("is-collapsing");
-    window.setTimeout(() => {
+    collapseEndTimer = window.setTimeout(() => {
       instructionCard.classList.add("is-collapsed");
     }, PATIENT_INTRO_CONFIG.collapseAnimMs);
   }
 
   function finishIntro() {
-    if (done) return;
-    done = true;
-
-    if (fadeTimer) window.clearTimeout(fadeTimer);
-    if (hideTimer) window.clearTimeout(hideTimer);
-
     overlay.classList.remove("is-fading");
     overlay.hidden = true;
     container.classList.remove("eye-container-intro-active");
-    window.removeEventListener("resize", handleResize);
-    fireComplete();
-
-    if (played) {
-      window.setTimeout(
-        collapseInstructionCard,
-        PATIENT_INTRO_CONFIG.collapseDelayMs,
-      );
-    }
+    onComplete?.();
+    collapseTimer = window.setTimeout(
+      collapseInstructionCard,
+      PATIENT_INTRO_CONFIG.collapseDelayMs,
+    );
   }
 
   function handleResize() {
-    if (done || overlay.hidden) return;
+    if (overlay.hidden) return;
     alignPatientIntroImage(container, imageEl, rightEyeCircle, leftEyeCircle);
   }
 
-  function playIntro() {
-    if (done) return;
-    if (
-      !alignPatientIntroImage(container, imageEl, rightEyeCircle, leftEyeCircle)
-    ) {
-      finishIntro();
-      return;
-    }
-
-    overlay.hidden = false;
-    overlay.classList.remove("is-fading");
-    container.classList.add("eye-container-intro-active");
-    played = true;
-
+  function scheduleFade() {
+    if (held || overlay.hidden || hideTimer !== null) return;
     fadeTimer = window.setTimeout(() => {
       overlay.classList.add("is-fading");
     }, PATIENT_INTRO_CONFIG.holdMs);
-
     hideTimer = window.setTimeout(
-      () => {
-        finishIntro();
-      },
+      finishIntro,
       PATIENT_INTRO_CONFIG.holdMs + PATIENT_INTRO_CONFIG.fadeMs + 20,
     );
   }
 
-  window.addEventListener("resize", handleResize);
-  imageEl.addEventListener("error", finishIntro, { once: true });
-
-  if (imageEl.complete && imageEl.naturalWidth > 0) {
-    window.requestAnimationFrame(playIntro);
-  } else {
-    imageEl.addEventListener(
-      "load",
-      () => {
-        window.requestAnimationFrame(playIntro);
-      },
-      { once: true },
-    );
+  function playIntro() {
+    overlay.hidden = false;
+    overlay.classList.toggle("is-held", held);
+    overlay.classList.remove("is-fading");
+    container.classList.add("eye-container-intro-active");
+    handleResize();
+    scheduleFade();
   }
 
-  return true;
+  window.addEventListener("arclight:fields-hold", () => {
+    held = true;
+    window.clearTimeout(fadeTimer);
+    window.clearTimeout(hideTimer);
+    window.clearTimeout(collapseTimer);
+    window.clearTimeout(collapseEndTimer);
+    hideTimer = null;
+    instructionCard?.classList.remove("is-collapsing", "is-collapsed");
+    playIntro();
+  });
+  window.addEventListener("arclight:fields-start", () => {
+    held = false;
+    overlay.classList.remove("is-held");
+    scheduleFade();
+  });
+  new ResizeObserver(handleResize).observe(container);
+  imageEl.addEventListener("load", handleResize, { once: true });
+  playIntro();
 }
 
 function initPathwayPhotoToggle() {
@@ -490,11 +467,15 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   refreshAssessmentOutputs();
+  const waitForGuide =
+    window.top === window
+      ? document.body.dataset.miniappIntro === "fields"
+      : !!window.frameElement?.closest("#fieldsInteractivePage");
   startPatientFacingIntro(() => {
     if (typeof setSectionLocksEnabled === "function") {
       setSectionLocksEnabled(true);
     }
 
     refreshAssessmentOutputs();
-  });
+  }, waitForGuide);
 });

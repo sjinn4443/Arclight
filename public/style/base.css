@@ -784,6 +784,9 @@ video::cue {
   border-radius: 8px;
   background: #e41e26;
   color: white;
+  font-family: Arial, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
 }
 #pdfDownloadDialog .pdf-download-close {
   background: #eee;

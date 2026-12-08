@@ -668,6 +668,10 @@ function renderMedicalNavigation(targetId) {
 
   const page = document.getElementById(targetId);
   if (!page) return;
+  if (page.hasAttribute("data-lesson-catalog-entry")) {
+    removeMedicalNextButtons();
+    return;
+  }
   page.dataset.medicalStudentsReturn = "true";
   removeMedicalNextButtons();
   document

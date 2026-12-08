@@ -2,7 +2,13 @@
 <!-- FILE: public/html/fundalReflexPdf.html            -->
 <!-- ================================================ -->
 
-<div id="fundalReflexPdfPage" class="page has-eyes-topbar">
+<div
+  id="fundalReflexPdfPage"
+  data-fit-pdf
+  data-pdf-title-key="medicalStudentsWorkshop.content.fundal_reflex_pdf"
+  data-pdf-title="Fundal Reflex"
+  class="page has-eyes-topbar core-examination-pdf-page"
+>
   <div class="container pupils-container">
     <!-- Eyes top bar (do not change existing structure patterns) -->
     <div class="eyes-topbar">
@@ -14,23 +20,14 @@
       </div>
 
       <div class="eyes-topbar__icons">
+        <div class="va-pdf-zoom"></div>
         <!-- Download button (SVG icon) -->
         <a
           id="fundalPdfDownloadBtn"
           href="images/pdf/Workshop/Childhood/FundalPDF.pdf"
           download
           aria-label="Download PDF"
-          style="
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 36px;
-            height: 36px;
-            border: none;
-            background: transparent;
-            padding: 0;
-            cursor: pointer;
-          "
+          class="core-examination-pdf-download"
           data-i18n="i18nExtra.download_pdf:aria-label"
         >
           <!-- simple download icon -->
@@ -63,6 +60,9 @@
     <!-- Fullscreen SVG viewer (below topbar) -->
     <div
       id="fundalPdfViewer"
+      tabindex="0"
+      class="core-examination-pdf-viewer"
+      role="region"
       aria-label="Fundal reflex PDF viewer"
       data-i18n="auto.fundalreflexpdf.fundal_reflex:aria-label"
     ></div>
@@ -71,7 +71,9 @@
 
 <div
   id="directOphthalmoscopyPdfPage"
-  class="page has-eyes-topbar"
+  class="page has-eyes-topbar core-examination-pdf-page"
+  data-fit-pdf
+  data-pdf-title-key="medicalStudentsWorkshop.content.direct_ophthalmoscopy_pdf"
   data-pdf-title="Direct Ophthalmoscopy"
 >
   <div class="container pupils-container">
@@ -83,22 +85,13 @@
         Direct Ophthalmoscopy
       </div>
       <div class="eyes-topbar__icons">
+        <div class="va-pdf-zoom"></div>
         <a
           id="directOphthalmoscopyPdfDownloadBtn"
           href="images/pdf/Workshop/DO/DO.pdf"
           download
           aria-label="Download PDF"
-          style="
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 36px;
-            height: 36px;
-            border: none;
-            background: transparent;
-            padding: 0;
-            cursor: pointer;
-          "
+          class="core-examination-pdf-download"
           data-i18n="i18nExtra.download_pdf:aria-label"
         >
           <svg
@@ -127,6 +120,9 @@
 
     <div
       id="directOphthalmoscopyPdfViewer"
+      tabindex="0"
+      class="core-examination-pdf-viewer"
+      role="region"
       aria-label="Direct Ophthalmoscopy PDF viewer"
     ></div>
   </div>
@@ -134,7 +130,9 @@
 
 <div
   id="binocularIndirectOphthalmoscopyPdfPage"
-  class="page has-eyes-topbar"
+  class="page has-eyes-topbar core-examination-pdf-page"
+  data-fit-pdf
+  data-pdf-title-key="auto.fundalreflexpdf.binocular_indirect_ophthalmoscopy"
   data-pdf-title="Binocular Indirect Ophthalmoscopy"
 >
   <div class="container pupils-container">
@@ -146,22 +144,13 @@
         Binocular Indirect Ophthalmoscopy
       </div>
       <div class="eyes-topbar__icons">
+        <div class="va-pdf-zoom"></div>
         <a
           id="binocularIndirectOphthalmoscopyPdfDownloadBtn"
           href="images/pdf/Workshop/BIO/BIO.pdf"
           download
           aria-label="Download PDF"
-          style="
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 36px;
-            height: 36px;
-            border: none;
-            background: transparent;
-            padding: 0;
-            cursor: pointer;
-          "
+          class="core-examination-pdf-download"
           data-i18n="i18nExtra.download_pdf:aria-label"
         >
           <svg
@@ -190,6 +179,9 @@
 
     <div
       id="binocularIndirectOphthalmoscopyPdfViewer"
+      tabindex="0"
+      class="core-examination-pdf-viewer"
+      role="region"
       aria-label="Binocular Indirect Ophthalmoscopy PDF viewer"
     ></div>
   </div>
@@ -199,6 +191,7 @@
 <div
   id="visualAcuityPdfPage"
   class="page has-eyes-topbar core-examination-pdf-page"
+  data-fit-pdf
   data-pdf-title="Visual Acuity"
 >
   <div class="container pupils-container">
@@ -211,6 +204,7 @@
         Visual Acuity
       </div>
       <div class="eyes-topbar__icons">
+        <div class="va-pdf-zoom"></div>
         <a
           class="core-examination-pdf-download"
           href="images/pdf/Workshop/CoreExamination/VisualAcuity.pdf"
@@ -244,6 +238,7 @@
     <div
       id="visualAcuityPdfViewer"
       class="core-examination-pdf-viewer"
+      tabindex="0"
       role="region"
       aria-labelledby="visualAcuityPdfHeading"
     ></div>
@@ -253,7 +248,9 @@
 <div
   id="pupilsPecPdfPage"
   class="page has-eyes-topbar core-examination-pdf-page"
+  data-fit-pdf
   data-pdf-title="Pupils PEC"
+  data-pdf-title-key="medicalStudentsWorkshop.content.pupils_pec_pdf"
 >
   <div class="container pupils-container">
     <div class="eyes-topbar">
@@ -265,6 +262,7 @@
         Pupils PEC PDF
       </div>
       <div class="eyes-topbar__icons">
+        <div class="va-pdf-zoom"></div>
         <a
           class="core-examination-pdf-download"
           href="images/pdf/Workshop/CoreExamination/PupilsPEC.pdf"
@@ -298,6 +296,7 @@
     <div
       id="pupilsPecPdfViewer"
       class="core-examination-pdf-viewer"
+      tabindex="0"
       role="region"
       aria-labelledby="pupilsPecPdfHeading"
     ></div>
@@ -307,7 +306,9 @@
 <div
   id="pupilsAdvancedPdfPage"
   class="page has-eyes-topbar core-examination-pdf-page"
+  data-fit-pdf
   data-pdf-title="Pupils Advanced"
+  data-pdf-title-key="medicalStudentsWorkshop.content.pupils_advanced_pdf"
 >
   <div class="container pupils-container">
     <div class="eyes-topbar">
@@ -319,6 +320,7 @@
         Pupils Advanced PDF
       </div>
       <div class="eyes-topbar__icons">
+        <div class="va-pdf-zoom"></div>
         <a
           class="core-examination-pdf-download"
           href="images/pdf/Workshop/CoreExamination/PupilsAdvanced.pdf"
@@ -352,6 +354,7 @@
     <div
       id="pupilsAdvancedPdfViewer"
       class="core-examination-pdf-viewer"
+      tabindex="0"
       role="region"
       aria-labelledby="pupilsAdvancedPdfHeading"
     ></div>
@@ -361,6 +364,8 @@
 <div
   id="frontOfEyePdfPage"
   class="page has-eyes-topbar core-examination-pdf-page"
+  data-fit-pdf
+  data-pdf-title-key="medicalStudentsWorkshop.content.front_of_eye_pdf"
   data-pdf-title="Front of Eye"
 >
   <div class="container pupils-container">
@@ -373,6 +378,7 @@
         Front of Eye
       </div>
       <div class="eyes-topbar__icons">
+        <div class="va-pdf-zoom"></div>
         <a
           class="core-examination-pdf-download"
           href="images/pdf/Workshop/CoreExamination/FrontofEye.pdf"
@@ -405,6 +411,7 @@
     </div>
     <div
       id="frontOfEyePdfViewer"
+      tabindex="0"
       class="core-examination-pdf-viewer"
       role="region"
       aria-labelledby="frontOfEyePdfHeading"
@@ -413,29 +420,26 @@
 </div>
 
 <!-- ATOMS Handout 1-->
-<div id="atomsHandout1Page" class="page pupils-like has-eyes-topbar">
+<div
+  id="atomsHandout1Page"
+  data-fit-pdf
+  data-fit-image
+  data-pdf-label="ATOMS Handout 1"
+  class="page pupils-like has-eyes-topbar core-examination-pdf-page"
+>
   <div class="container pupils-container">
     <div class="eyes-topbar">
       <div class="eyes-topbar__title" data-i18n="auto.fundalreflexpdf.eyes">
         Eyes
       </div>
       <div class="eyes-topbar__icons">
+        <div class="va-pdf-zoom"></div>
         <a
           id="downloadAtomsHandout1Btn"
           href="images/pdf/Workshop/Childhood/AtomsHandout1.png"
           download
           aria-label="Download ATOMS handout 1"
-          style="
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 36px;
-            height: 36px;
-            border: none;
-            background: transparent;
-            padding: 0;
-            cursor: pointer;
-          "
+          class="core-examination-pdf-download"
         >
           <!-- simple download icon -->
           <svg
@@ -462,34 +466,37 @@
       </div>
     </div>
 
-    <div id="atomsHandout1Viewer"></div>
+    <div
+      id="atomsHandout1Viewer"
+      class="core-examination-pdf-viewer"
+      tabindex="0"
+      role="region"
+      aria-label="ATOMS Handout 1"
+    ></div>
   </div>
 </div>
 
 <!-- ATOMS Handout 2-->
-<div id="atomsHandout2Page" class="page pupils-like has-eyes-topbar">
+<div
+  id="atomsHandout2Page"
+  data-fit-pdf
+  data-fit-image
+  data-pdf-label="ATOMS Handout 2"
+  class="page pupils-like has-eyes-topbar core-examination-pdf-page"
+>
   <div class="container pupils-container">
     <div class="eyes-topbar">
       <div class="eyes-topbar__title" data-i18n="auto.fundalreflexpdf.eyes">
         Eyes
       </div>
       <div class="eyes-topbar__icons">
+        <div class="va-pdf-zoom"></div>
         <a
           id="downloadAtomsHandout2Btn"
           href="images/pdf/Workshop/Childhood/AtomsHandout2.png"
           download
           aria-label="Download ATOMS handout 2"
-          style="
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 36px;
-            height: 36px;
-            border: none;
-            background: transparent;
-            padding: 0;
-            cursor: pointer;
-          "
+          class="core-examination-pdf-download"
         >
           <!-- simple download icon -->
           <svg
@@ -516,6 +523,12 @@
       </div>
     </div>
 
-    <div id="atomsHandout2Viewer"></div>
+    <div
+      id="atomsHandout2Viewer"
+      class="core-examination-pdf-viewer"
+      tabindex="0"
+      role="region"
+      aria-label="ATOMS Handout 2"
+    ></div>
   </div>
 </div>

@@ -5,7 +5,6 @@ export const EYE_EXAMINATION_CONNECT_GRID_SIZE = 7;
 
 const TOTAL_CELLS =
   EYE_EXAMINATION_CONNECT_GRID_SIZE * EYE_EXAMINATION_CONNECT_GRID_SIZE;
-const TUTORIAL_STORAGE_KEY = "eyeExaminationConnect:tutorialSeen:v5";
 
 function connectText(source, variables = {}) {
   let translated = window.I18N?.translateLiteral?.(source, source) ?? source;
@@ -184,22 +183,6 @@ export function evaluateEyeExaminationConnectPath(path = []) {
     startsCorrectly,
     unique,
   };
-}
-
-function readTutorialSeen() {
-  try {
-    return localStorage.getItem(TUTORIAL_STORAGE_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-
-function writeTutorialSeen() {
-  try {
-    localStorage.setItem(TUTORIAL_STORAGE_KEY, "1");
-  } catch {
-    // The tutorial can still close when storage is unavailable.
-  }
 }
 
 function getExpectedCheckpoint(path) {
@@ -690,32 +673,61 @@ function createController(page) {
     tutorialDots.forEach((dot, index) => {
       dot.classList.toggle("is-active", index === state.tutorialIndex);
     });
-    tutorialBack.disabled = state.tutorialIndex === 0;
+    tutorialSlideshowLabel();
     tutorialNext.textContent = connectText(
-      state.tutorialIndex === tutorialSlides.length - 1 ? "Start game" : "Next",
+      state.tutorialIndex === tutorialSlides.length - 1 ? "Start" : "Next",
     );
   };
 
-  const closeTutorial = () => {
+  function tutorialSlideshowLabel() {
+    const slide = tutorialSlides[state.tutorialIndex];
+    const heading = slide.querySelector("h3");
+    heading.id = "examConnectTutorialTitle";
+    tutorialSlides.forEach((other) => {
+      if (other !== slide) other.querySelector("h3").removeAttribute("id");
+    });
+  }
+
+  const closeTutorial = ({ focus = true } = {}) => {
+    if (tutorial.hidden) return;
+    if (tutorial.open) tutorial.close();
     tutorial.hidden = true;
     document.body.style.overflow = previousBodyOverflow;
-    writeTutorialSeen();
-    board.focus({ preventScroll: true });
+    if (focus)
+      (state.tutorialOpenedManually ? helpButton : board).focus({
+        preventScroll: true,
+      });
   };
 
   const openTutorial = ({ manual = false } = {}) => {
+    if (!tutorial.hidden) return;
     state.tutorialIndex = 0;
     state.tutorialOpenedManually = manual;
     previousBodyOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     tutorial.hidden = false;
     updateTutorial();
+    tutorial.showModal?.();
     window.setTimeout(() => tutorialNext.focus(), 0);
   };
 
   tutorialBack.addEventListener("click", () => {
-    state.tutorialIndex = Math.max(0, state.tutorialIndex - 1);
+    if (state.tutorialIndex === 0) {
+      const manual = state.tutorialOpenedManually;
+      closeTutorial({ focus: manual });
+      if (!manual)
+        void import("./navigation.js").then(({ returnToInteractiveLearning }) =>
+          returnToInteractiveLearning(),
+        );
+      return;
+    }
+    state.tutorialIndex -= 1;
     updateTutorial();
+  });
+
+  tutorial.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeTutorial();
   });
 
   tutorialNext.addEventListener("click", () => {
@@ -753,10 +765,11 @@ function createController(page) {
 
   return {
     openForPage() {
-      if (!readTutorialSeen()) {
-        window.requestAnimationFrame(() => openTutorial());
-      }
+      window.requestAnimationFrame(() => {
+        if (page.isConnected && page.style.display !== "none") openTutorial();
+      });
     },
+    closeForPage: () => closeTutorial({ focus: false }),
     reset,
     state,
   };
@@ -778,14 +791,15 @@ export function initializeEyeExaminationConnectGame() {
   if (!pageShownListenerBound) {
     pageShownListenerBound = true;
     document.addEventListener("page:shown", (event) => {
-      if (event.detail?.id !== EYE_EXAMINATION_CONNECT_PAGE_ID) return;
-      activeController?.openForPage();
+      if (event.detail?.id === EYE_EXAMINATION_CONNECT_PAGE_ID)
+        activeController?.openForPage();
+      else activeController?.closeForPage();
     });
   }
 
   // The module is often initialized after the router has already emitted the
   // page:shown event. Open the first-run tutorial immediately in that case.
-  if (page.classList.contains("active")) {
+  if (page.matches(".active") || page.style.display === "block") {
     activeController.openForPage();
   }
 

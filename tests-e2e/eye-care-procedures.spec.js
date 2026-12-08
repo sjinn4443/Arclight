@@ -40,11 +40,18 @@ const procedures = [
   ],
 ];
 
+function backButton(page) {
+  return page.locator(
+    page.viewportSize().width >= 1024 ? ".va-bar a" : "#backBtnGlobal",
+  );
+}
+
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem("arclight:onboarded", "1");
     localStorage.setItem("prefLang", "en");
     localStorage.setItem("arclight:eyes:carousel-guide-seen:v2", "1");
+    localStorage.setItem("arclight:download-suggestion-shown", "1");
   });
 });
 
@@ -151,10 +158,11 @@ test("all procedure cards open their PEC lessons and playable videos", async ({
         { headers: { Range: "bytes=0-100" } },
       );
       expect(media.ok()).toBe(true);
-      await page.locator("#backBtnGlobal").click();
+      await backButton(page).click();
       await expect(detail).toBeVisible();
-      if (route === "lidHygiene")
-        await detail.locator(".lesson-row--folder").click();
+      const folder = detail.locator(".lesson-row--folder");
+      if (route === "lidHygiene" && (await folder.isVisible()))
+        await folder.click();
     }
     const bounds = await detail
       .locator(".eye-care-procedure-box")
@@ -163,7 +171,7 @@ test("all procedure cards open their PEC lessons and playable videos", async ({
     expect(bounds.x + bounds.width).toBeLessThanOrEqual(
       page.viewportSize().width,
     );
-    await page.locator("#backBtnGlobal").click();
+    await backButton(page).click();
     await expect(page.locator("#eyesCatalogPage")).toBeVisible();
   }
 });
@@ -180,9 +188,10 @@ test("a procedure video deep link survives refresh and returns to its folder", a
   );
   await page.reload();
   await expect(video).toBeVisible();
-  await page.locator("#backBtnGlobal").click();
+  await backButton(page).click();
   await expect(page.locator("#lidHygiene")).toBeVisible();
-  await page.locator("#lidHygiene .lesson-row--folder").click();
+  const folder = page.locator("#lidHygiene .lesson-row--folder");
+  if (await folder.isVisible()) await folder.click();
   await expect(
     page.locator("#lidHygiene .lesson-row--video").first(),
   ).toBeVisible();

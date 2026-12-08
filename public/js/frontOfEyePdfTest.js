@@ -1,3 +1,4 @@
+import { initializeBookZoom } from "./documentZoom.js";
 import { setLessonProgress } from "./lessonProgress.js";
 
 const ASSET_ROOT = "images/pdf/Workshop/CoreExamination/front-of-eye-book/";
@@ -76,6 +77,7 @@ export function initializeFrontOfEyePdfTest() {
   const page = document.getElementById("frontOfEyePdfTestPage");
   if (!page || page.dataset.bookReady) return;
   page.dataset.bookReady = "true";
+  initializeBookZoom(page);
 
   const heading = page.querySelector("#foeBookHeading");
   const panels = page.querySelector(".foe-book__panels");
@@ -161,6 +163,7 @@ export function initializeFrontOfEyePdfTest() {
       ((index + 1) / PAGES.length) * 100,
     );
     if (moveFocus) {
+      page.querySelector(".book-viewport").scrollTop = 0;
       heading.focus({ preventScroll: true });
       window.scrollTo({ top: 0, behavior: "instant" });
     }

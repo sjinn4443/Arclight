@@ -6254,19 +6254,25 @@ html.is-apple-ui :is(.eyes-topbar .menuBtn, .icon.menuBtn, #tocToggleBtn) {
   }
 }
 
-/* Cataract uses the Eyes expanded-folder proportions. */
-#interactiveLearningPage #interactiveCataractFolders {
+/* Cataract and Anterior Chamber Depth use the Eyes folder proportions. */
+#interactiveLearningPage
+  :is(#interactiveCataractFolders, .interactive-acd-folders) {
   width: 100%;
   display: block !important;
 }
-#interactiveLearningPage #interactiveCataractFolders .lesson-row--folder {
+#interactiveLearningPage
+  :is(#interactiveCataractFolders, .interactive-acd-folders)
+  .lesson-row--folder {
   max-width: none;
   display: grid;
   grid-template-columns: 62px minmax(0, 1fr) auto !important;
   align-items: center;
   gap: 8px;
 }
-#interactiveLearningPage #interactiveCataractFolders .lesson-main {
+#interactiveLearningPage
+  :is(#interactiveCataractFolders, .interactive-acd-folders)
+  .lesson-row--folder
+  .lesson-main {
   grid-column: 2;
   grid-row: 1;
   min-width: 0;
@@ -6275,39 +6281,71 @@ html.is-apple-ui :is(.eyes-topbar .menuBtn, .icon.menuBtn, #tocToggleBtn) {
   padding: 0;
   transform: none;
 }
-#interactiveLearningPage #interactiveCataractFolders .lesson-top {
+#interactiveLearningPage
+  :is(#interactiveCataractFolders, .interactive-acd-folders)
+  .lesson-row--folder
+  .lesson-top {
   margin: 0;
   min-height: 0;
   width: auto;
 }
-#interactiveLearningPage #interactiveCataractFolders .lesson-type {
+#interactiveLearningPage
+  :is(#interactiveCataractFolders, .interactive-acd-folders)
+  .lesson-row--folder
+  .lesson-type {
   margin: 0 !important;
 }
-#interactiveLearningPage #interactiveCataractFolders .thumb {
+#interactiveLearningPage
+  :is(#interactiveCataractFolders, .interactive-acd-folders)
+  .lesson-row--folder
+  .thumb {
   grid-column: 1;
   grid-row: 1;
   width: 62px;
   height: 52px;
-  background-image: url("/images/icon/eyes/moduleicons/primary_folder.webp");
+  background-image: var(
+    --interactive-folder-thumb,
+    url("/images/icon/eyes/moduleicons/primary_folder.webp")
+  );
 }
-#interactiveLearningPage #interactiveCataractFolders .lesson-cta {
+#interactiveLearningPage
+  :is(#interactiveCataractFolders, .interactive-acd-folders)
+  .lesson-row--folder
+  .lesson-cta {
   grid-column: 3;
   grid-row: 1;
 }
-#interactiveLearningPage #interactiveCataractFolders .lesson-cta,
 #interactiveLearningPage
-  :is(#interactiveCataractInline, #for-test-interactiveCataractInline)
+  :is(#interactiveCataractFolders, .interactive-acd-folders)
+  .lesson-cta,
+#interactiveLearningPage
+  :is(
+    #interactiveCataractInline,
+    #for-test-interactiveCataractInline,
+    #interactiveAcdInline,
+    #for-test-interactiveAcdInline
+  )
   .see-all-toggle {
-  color: #15e115;
+  color: var(--interactive-folder-action, #15e115);
 }
 #interactiveLearningPage
-  :is(#interactiveCataractInline, #for-test-interactiveCataractInline) {
+  :is(
+    #interactiveCataractInline,
+    #for-test-interactiveCataractInline,
+    #interactiveAcdInline,
+    #for-test-interactiveAcdInline
+  ) {
   box-sizing: border-box;
   width: 100%;
   margin: 0;
 }
 #interactiveLearningPage
-  :is(#interactiveCataractInline, #for-test-interactiveCataractInline)
+  :is(
+    #interactiveCataractInline,
+    #for-test-interactiveCataractInline,
+    #interactiveAcdInline,
+    #for-test-interactiveAcdInline
+  )
   > h3 {
   display: flex;
   align-items: center;
@@ -6321,7 +6359,12 @@ html.is-apple-ui :is(.eyes-topbar .menuBtn, .icon.menuBtn, #tocToggleBtn) {
   font-weight: 700;
 }
 #interactiveLearningPage
-  :is(#interactiveCataractInline, #for-test-interactiveCataractInline)
+  :is(
+    #interactiveCataractInline,
+    #for-test-interactiveCataractInline,
+    #interactiveAcdInline,
+    #for-test-interactiveAcdInline
+  )
   .see-all-toggle {
   flex: 0 0 auto;
   margin-left: auto;
@@ -6336,34 +6379,96 @@ html.is-apple-ui :is(.eyes-topbar .menuBtn, .icon.menuBtn, #tocToggleBtn) {
   font-weight: 800;
 }
 #interactiveLearningPage
-  :is(#interactiveCataractInline, #for-test-interactiveCataractInline)
+  :is(
+    #interactiveCataractInline,
+    #for-test-interactiveCataractInline,
+    #interactiveAcdInline,
+    #for-test-interactiveAcdInline
+  )
   .lesson-row {
   width: calc(100% - 52px);
   max-width: 348px;
   margin: 8px auto 12px;
 }
 #interactiveLearningPage
-  :is(#interactiveCataractInline, #for-test-interactiveCataractInline)
+  :is(
+    #interactiveCataractInline,
+    #for-test-interactiveCataractInline,
+    #interactiveAcdInline,
+    #for-test-interactiveAcdInline
+  )
   .lesson-top {
   width: auto;
   margin: 0 !important;
   min-height: 0;
 }
 #interactiveLearningPage
-  :is(#interactiveCataractInline, #for-test-interactiveCataractInline)
+  :is(
+    #interactiveCataractInline,
+    #for-test-interactiveCataractInline,
+    #interactiveAcdInline,
+    #for-test-interactiveAcdInline
+  )
   .lesson-type {
   white-space: normal;
 }
 #interactiveLearningPage
-  :is(#interactiveCataractInline, #for-test-interactiveCataractInline)
+  :is(
+    #interactiveCataractInline,
+    #for-test-interactiveCataractInline,
+    #interactiveAcdInline,
+    #for-test-interactiveAcdInline
+  )
   .lesson-progress {
   width: 100%;
   margin-left: 0;
 }
 #interactiveLearningPage
-  :is(#interactiveCataractInline, #for-test-interactiveCataractInline)
+  :is(
+    #interactiveCataractInline,
+    #for-test-interactiveCataractInline,
+    #interactiveAcdInline,
+    #for-test-interactiveAcdInline
+  )
   .lesson-cta {
   margin-left: 0;
+}
+
+#interactiveLearningPage
+  .interactive-acd-folders
+  [data-acd-launch-mode]
+  .thumb {
+  background-image: url("/images/icon/eyes/moduleicons/primary_interactive.webp") !important;
+  background-position: center;
+}
+
+#interactiveLearningPage .pupil-level--for-test .interactive-acd-folders {
+  --interactive-folder-thumb: url("/images/icon/eyes/moduleicons/intermediate_folder.webp");
+  --interactive-folder-action: var(--accent);
+}
+
+#interactiveLearningPage
+  #for-test-interactiveAcdInline
+  [data-acd-launch-mode]
+  .thumb {
+  background-image: url("/images/icon/eyes/moduleicons/intermediate_interactive.webp") !important;
+  filter: hue-rotate(248deg);
+}
+
+#interactiveLearningPage
+  .pupil-level--for-test
+  .interactive-acd-folders
+  > .lesson-row--folder
+  .lesson-type,
+#interactiveLearningPage
+  #for-test-interactiveAcdInline
+  :is(.lesson-type, .lesson-cta) {
+  color: var(--accent);
+}
+
+#interactiveLearningPage #for-test-interactiveAcdInline > h3,
+#interactiveLearningPage #for-test-interactiveAcdInline .see-all-toggle {
+  color: color-mix(in srgb, var(--accent), white 45%);
 }
 
 /* Keep legacy row offsets out of the RTL grid and preserve the fill direction. */
@@ -6852,7 +6957,12 @@ html[dir="rtl"]
 }
 
 #interactiveLearningPage
-  :is(#interactiveCataractInline, #for-test-interactiveCataractInline)
+  :is(
+    #interactiveCataractInline,
+    #for-test-interactiveCataractInline,
+    #interactiveAcdInline,
+    #for-test-interactiveAcdInline
+  )
   .lesson-row {
   width: calc(100% - 52px) !important;
   grid-template-columns: 62px minmax(0, 1fr) 42px !important;
@@ -6860,7 +6970,12 @@ html[dir="rtl"]
   padding: 8px 10px !important;
 }
 #interactiveLearningPage
-  :is(#interactiveCataractInline, #for-test-interactiveCataractInline)
+  :is(
+    #interactiveCataractInline,
+    #for-test-interactiveCataractInline,
+    #interactiveAcdInline,
+    #for-test-interactiveAcdInline
+  )
   .lesson-main {
   margin: 0 !important;
   padding: 0 !important;
@@ -6872,20 +6987,35 @@ html[dir="rtl"]
   gap: 5px !important;
 }
 #interactiveLearningPage
-  :is(#interactiveCataractInline, #for-test-interactiveCataractInline)
+  :is(
+    #interactiveCataractInline,
+    #for-test-interactiveCataractInline,
+    #interactiveAcdInline,
+    #for-test-interactiveAcdInline
+  )
   .lesson-type {
   margin: 0 !important;
   line-height: 1.2 !important;
 }
 #interactiveLearningPage
-  :is(#interactiveCataractInline, #for-test-interactiveCataractInline)
+  :is(
+    #interactiveCataractInline,
+    #for-test-interactiveCataractInline,
+    #interactiveAcdInline,
+    #for-test-interactiveAcdInline
+  )
   .thumb {
   width: 62px;
   height: 52px;
   background-position: center;
 }
 #interactiveLearningPage
-  :is(#interactiveCataractInline, #for-test-interactiveCataractInline)
+  :is(
+    #interactiveCataractInline,
+    #for-test-interactiveCataractInline,
+    #interactiveAcdInline,
+    #for-test-interactiveAcdInline
+  )
   .lesson-cta {
   margin: 0 !important;
   align-self: end;
@@ -7036,6 +7166,7 @@ html[dir="rtl"]
 #cataractCaseQuizAdvancedPage
   .casechat-confirm__btn.cataract-quiz-final-submit {
   margin-top: 32px !important;
+  font-size: 14px;
 }
 
 .cataract-quiz-reasoning .casechat-dxitem {
@@ -7279,9 +7410,13 @@ html[dir="rtl"]
 
 /* Short visual walkthrough, matching the app's step-by-step onboarding. */
 :is(#cataractCaseQuizPage, .cataract-case-quiz) .cataract-quiz-onboarding {
-  width: min(88vw, 430px);
-  padding: 20px;
-  border-radius: 28px;
+  width: min(27rem, calc(100% - 2rem));
+  padding: clamp(1rem, 5vw, 1.6rem);
+  border-radius: 1.65rem;
+  font:
+    500 0.875rem/1.5 Inter,
+    system-ui,
+    sans-serif;
   text-align: center;
 }
 :is(#cataractCaseQuizPage, .cataract-case-quiz)
@@ -7292,9 +7427,9 @@ html[dir="rtl"]
 :is(#cataractCaseQuizPage, .cataract-case-quiz)
   .cataract-quiz-onboarding
   .casechat-modal__title {
-  color: #727b86;
-  font-size: 12px;
-  font-weight: 600;
+  color: #586577;
+  font-size: 0.8rem;
+  font-weight: 650;
 }
 :is(#cataractCaseQuizPage, .cataract-case-quiz) .cataract-quiz-intro-dots {
   display: flex;
@@ -7522,19 +7657,23 @@ html[dir="rtl"]
 :is(#cataractCaseQuizPage, .cataract-case-quiz) .cataract-quiz-intro-title {
   margin: 8px 0;
   color: #18232e;
-  font-size: 22px;
+  font-size: 1.25rem;
   line-height: 1.2;
 }
 :is(#cataractCaseQuizPage, .cataract-case-quiz) .cataract-quiz-intro-hint {
   min-height: 32px;
   margin: 0 0 24px;
   color: #727b86;
-  font-size: 13px;
+  font:
+    500 0.875rem/1.5 Inter,
+    system-ui,
+    sans-serif;
 }
 :is(#cataractCaseQuizPage, .cataract-case-quiz) .cataract-quiz-intro-actions {
   display: grid;
-  grid-template-columns: 1fr 1.7fr;
-  gap: 8px;
+  grid-template-columns: 3fr 5fr;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
 }
 :is(#cataractCaseQuizPage, .cataract-case-quiz)
   .cataract-quiz-intro-actions
@@ -7544,7 +7683,9 @@ html[dir="rtl"]
   min-height: 44px;
   margin: 0;
   border: 0;
-  border-radius: 24px !important;
+  border-radius: 2rem !important;
+  padding: 0.5rem 0.85rem !important;
+  font-family: Arial, sans-serif;
   font-size: 14px;
   font-weight: 700;
 }
@@ -7553,6 +7694,14 @@ html[dir="rtl"]
   .is-ok {
   background: var(--cataract-primary) !important;
   color: #fff !important;
+}
+#cataractCaseQuizPage .cataract-quiz-intro-actions button.is-ok {
+  background: #ff7a00 !important;
+  text-shadow: 0 1px 2px #663000;
+}
+
+#cataractCaseQuizPrimaryPage .cataract-quiz-intro-actions .is-ok {
+  text-shadow: 0 1px 2px #123e1b;
 }
 :is(#cataractCaseQuizPage, .cataract-case-quiz) .cataract-quiz-intro-back {
   background: #64748b;

@@ -1,6 +1,4 @@
-﻿// ================================================
-// FILE: public/js/fundalReflexPdf.js
-// ================================================
+import { setupDocumentZoom } from "./documentZoom.js";
 
 const LESSON_PROGRESS_PREFIX = "lessonProgress:";
 const LESSON_PROGRESS_EVENT = "arclight:lesson-progress-changed";
@@ -171,105 +169,14 @@ function setupPanZoomForStage(viewerEl, stageEl, opts = {}) {
   apply();
 }
 
-function setupAtomsButtonZoom(viewerEl, stageEl) {
-  let zoom = 1;
-
-  const controls = document.createElement("div");
-  controls.className = "workshop-atoms-zoom-controls";
-  controls.innerHTML = `
-    <span aria-hidden="true"></span>
-    <button type="button" data-atoms-zoom-out aria-label="Zoom out" data-i18n="ears.viewer.zoomOut:aria-label">-</button>
-    <button type="button" data-atoms-zoom-in aria-label="Zoom in" data-i18n="ears.viewer.zoomIn:aria-label">+</button>
-  `;
-  viewerEl.prepend(controls);
-  window.I18N?.applyTranslations?.(controls);
-  positionWorkshopAtomsControlsBelowMenu(viewerEl, controls);
-
-  const apply = () => {
-    stageEl.style.width = `${Math.round(zoom * 100)}%`;
-    stageEl.style.maxWidth = `${Math.round(zoom * 980)}px`;
-  };
-
-  const setZoom = (next) => {
-    zoom = Math.max(0.72, Math.min(2.6, next));
-    apply();
-  };
-
-  controls
-    .querySelector("[data-atoms-zoom-out]")
-    ?.addEventListener("click", () => setZoom(zoom - 0.18));
-  controls
-    .querySelector("[data-atoms-zoom-in]")
-    ?.addEventListener("click", () => setZoom(zoom + 0.18));
-
-  stageEl.style.transform = "none";
-  stageEl.style.transformOrigin = "50% 0";
-  viewerEl.style.touchAction = "auto";
-  apply();
-}
-
-function positionWorkshopAtomsControlsBelowMenu(viewerEl, controls) {
-  const page = viewerEl.closest(".page");
-  const menu = page?.querySelector(".eyes-topbar .icon.menuBtn");
-  if (!menu || !controls) return;
-
-  const place = () => {
-    const menuRect = menu.getBoundingClientRect();
-    const controlRect = controls.getBoundingClientRect();
-    const width = controlRect.width || 128;
-    const left = Math.max(
-      8,
-      Math.min(
-        (window.innerWidth || document.documentElement.clientWidth || width) -
-          width -
-          8,
-        menuRect.left + menuRect.width / 2 - width / 2,
-      ),
-    );
-
-    controls.style.left = `${Math.round(left)}px`;
-    controls.style.right = "auto";
-    controls.style.top = `${Math.round(menuRect.bottom + 10)}px`;
-  };
-
-  window.requestAnimationFrame(place);
-  window.addEventListener("resize", place, { passive: true });
-  document.addEventListener("page:shown", (event) => {
-    if (event?.detail?.id === page?.id) {
-      window.requestAnimationFrame(place);
-    }
-  });
-}
-
-function lockAtomsViewerHeight(viewerEl, img, isDesktop) {
-  if (!isDesktop || !viewerEl || !img) return;
-
-  const lock = () => {
-    if (viewerEl.dataset.heightLocked === "1") return;
-    const height = Math.ceil(viewerEl.scrollHeight);
-    if (!height) return;
-    viewerEl.style.height = `${height}px`;
-    viewerEl.style.overflowY = "auto";
-    viewerEl.dataset.heightLocked = "1";
-  };
-
-  const scheduleLock = () =>
-    window.requestAnimationFrame(() => window.requestAnimationFrame(lock));
-
-  if (img.complete) {
-    scheduleLock();
-  } else {
-    img.addEventListener("load", scheduleLock, { once: true });
-  }
-}
-
 function initImagePdfPage(pageId, viewerId, imgSrc, options = {}) {
-  showOnlyPage(pageId);
+  if (options.show !== false) showOnlyPage(pageId);
   const page = document.getElementById(pageId);
   if (!page) return;
 
   const viewer = page.querySelector(`#${viewerId}`);
   if (!viewer) return;
+  const zoomControls = page.querySelector(".va-pdf-zoom");
 
   if (viewer.dataset.inited !== "1") {
     viewer.dataset.inited = "1";
@@ -278,16 +185,9 @@ function initImagePdfPage(pageId, viewerId, imgSrc, options = {}) {
     const isDesktop = window.matchMedia?.("(min-width: 1024px)")?.matches;
     const stage = document.createElement("div");
     stage.className = "workshop-pdf-stage";
-    stage.style.position = isDesktop ? "relative" : "absolute";
-    stage.style.left = isDesktop ? "auto" : "0";
-    stage.style.top = isDesktop ? "auto" : "0";
-    stage.style.width = isDesktop
-      ? options.desktopWidth || "min(74vw, 980px)"
-      : "100%";
-    stage.style.margin = isDesktop ? "0 auto 32px" : "0";
 
     const imgSources = Array.isArray(imgSrc) ? imgSrc : [imgSrc];
-    const title = page.getAttribute("data-pdf-title") || "PDF";
+    const title = page.dataset.pdfLabel || page.dataset.pdfTitle || "PDF";
     imgSources.forEach((src, index) => {
       const img = document.createElement("img");
       img.src = src;
@@ -304,11 +204,33 @@ function initImagePdfPage(pageId, viewerId, imgSrc, options = {}) {
     });
 
     viewer.appendChild(stage);
-    setupPanZoomForStage(viewer, stage, {
-      transformOrigin: isDesktop ? "50% 0" : "0 0",
-    });
+    if (page.hasAttribute("data-fit-image")) {
+      const image = stage.firstElementChild;
+      const fit = () => {
+        if (!image.naturalWidth || !image.naturalHeight) return;
+        page.style.setProperty("--pdf-page-width", image.naturalWidth);
+        page.style.setProperty("--pdf-page-height", image.naturalHeight);
+      };
+      if (image.complete) fit();
+      else image.addEventListener("load", fit, { once: true });
+    }
+    if (zoomControls) {
+      setupDocumentZoom(viewer, stage, zoomControls);
+    } else {
+      stage.style.position = isDesktop ? "relative" : "absolute";
+      stage.style.left = isDesktop ? "auto" : "0";
+      stage.style.top = isDesktop ? "auto" : "0";
+      stage.style.width = isDesktop
+        ? options.desktopWidth || "min(74vw, 980px)"
+        : "100%";
+      stage.style.margin = isDesktop ? "0 auto 32px" : "0";
+      setupPanZoomForStage(viewer, stage, {
+        transformOrigin: isDesktop ? "50% 0" : "0 0",
+      });
+    }
   }
 
+  if (zoomControls) return;
   viewer.style.position = "relative";
   viewer.style.left = "auto";
   viewer.style.right = "auto";
@@ -329,131 +251,19 @@ function initImagePdfPage(pageId, viewerId, imgSrc, options = {}) {
 }
 
 export function initializeFundalReflexPdf() {
-  showOnlyPage("fundalReflexPdfPage");
-  const page = document.getElementById("fundalReflexPdfPage");
-  if (!page) return;
-
-  const viewer = page.querySelector("#fundalPdfViewer");
-  if (!viewer) return;
-
-  viewer.textContent = "";
-  const isDesktop = window.matchMedia?.("(min-width: 1024px)")?.matches;
-  const stage = document.createElement("div");
-  stage.id = "fundalPdfStage";
-  stage.style.position = isDesktop ? "relative" : "absolute";
-  stage.style.left = isDesktop ? "auto" : "0";
-  stage.style.top = isDesktop ? "auto" : "0";
-  stage.style.width = isDesktop ? "min(58vw, 760px)" : "100%";
-  stage.style.margin = isDesktop ? "0 auto 28px" : "0";
-
-  const img = document.createElement("img");
-  img.src = "images/pdf/Workshop/Childhood/FundalPDF.svg";
-  img.alt = "Fundal reflex PDF viewer";
-  img.setAttribute("data-i18n", "i18nLiteral.Fundal reflex PDF viewer:alt");
-  img.draggable = false;
-  img.style.display = "block";
-  img.style.width = "100%";
-  img.style.height = "auto";
-  img.style.maxWidth = "none";
-  img.style.userSelect = "none";
-  img.style.webkitUserDrag = "none";
-  img.style.pointerEvents = "none";
-
-  stage.appendChild(img);
-  viewer.appendChild(stage);
-  window.I18N?.applyTranslations?.(stage);
-
-  viewer.style.position = "relative";
-  viewer.style.left = "auto";
-  viewer.style.right = "auto";
-  viewer.style.top = "auto";
-  viewer.style.bottom = "auto";
-  viewer.style.width = "100%";
-  if (isDesktop) {
-    viewer.style.height = "auto";
-    viewer.style.minHeight = "calc(100vh - 62px)";
-    viewer.style.overflow = "visible";
-    viewer.style.padding = "20px 0 32px";
-  } else {
-    viewer.style.height = "calc(100vh - 62px)";
-    viewer.style.overflow = "hidden";
-    viewer.style.padding = "0";
-  }
-  viewer.style.background = "#fff";
-  viewer.style.touchAction = "none";
-
-  setupPanZoomForStage(viewer, stage, {
-    minScale: isDesktop ? 1 : 0.6,
-    transformOrigin: isDesktop ? "50% 0" : "0 0",
-  });
-
-  const dl = page.querySelector("#fundalPdfDownloadBtn");
-  if (dl) {
-    dl.addEventListener("click", () => {
-      // native download behaviour will handle it
-    });
-  }
+  initImagePdfPage(
+    "fundalReflexPdfPage",
+    "fundalPdfViewer",
+    "images/pdf/Workshop/Childhood/FundalPDF.svg",
+  );
 }
 
-function initAtomsHandoutPage(pageId, viewerId, imgSrc) {
-  const page = document.getElementById(pageId);
-  if (!page) return;
-
-  const viewer = page.querySelector(`#${viewerId}`);
-  if (!viewer) return;
-
-  // ì¤‘ë³µ initialise ë°©ì§€
-  if (viewer.dataset.inited === "1") return;
-  viewer.dataset.inited = "1";
-
-  const isDesktop = window.matchMedia?.("(min-width: 1024px)")?.matches;
-
-  viewer.style.position = "relative";
-  viewer.style.left = "auto";
-  viewer.style.right = "auto";
-  viewer.style.top = "auto";
-  viewer.style.bottom = "auto";
-  viewer.style.width = "100%";
-  viewer.style.minHeight = isDesktop ? "0" : "calc(100vh - 62px)";
-  viewer.style.overflowX = "auto";
-  viewer.style.overflowY = "visible";
-  viewer.style.padding = isDesktop ? "62px 0 12px" : "62px 0 48px";
-  viewer.style.background = "#fff";
-
-  viewer.textContent = "";
-
-  const stage = document.createElement("div");
-  stage.className = "atoms-stage";
-  stage.style.position = "relative";
-  stage.style.left = "auto";
-  stage.style.top = "auto";
-  stage.style.width = "100%";
-  stage.style.maxWidth = isDesktop ? "980px" : "100vw";
-  stage.style.margin = "0 auto 16px";
-
-  const img = document.createElement("img");
-  img.src = imgSrc;
-  img.alt = "ATOMS handout";
-  img.draggable = false;
-  img.style.display = "block";
-  img.style.width = "100%";
-  img.style.height = "auto";
-  img.style.maxWidth = "none";
-  img.style.userSelect = "none";
-  img.style.webkitUserDrag = "none";
-  img.style.pointerEvents = "none";
-
-  stage.appendChild(img);
-  viewer.appendChild(stage);
-  if (!stage) return;
-
-  setupAtomsButtonZoom(viewer, stage);
-  lockAtomsViewerHeight(viewer, img, isDesktop);
+export function initializeImageHandout(pageId, viewerId, source, options) {
+  initImagePdfPage(pageId, viewerId, source, options);
 }
 
 export function initializeAtomsHandout1() {
-  showOnlyPage("atomsHandout1Page");
-  initAtomsHandoutPage(
+  initializeImageHandout(
     "atomsHandout1Page",
     "atomsHandout1Viewer",
     "images/pdf/Workshop/Childhood/AtomsHandout1.png",
@@ -461,8 +271,7 @@ export function initializeAtomsHandout1() {
 }
 
 export function initializeAtomsHandout2() {
-  showOnlyPage("atomsHandout2Page");
-  initAtomsHandoutPage(
+  initializeImageHandout(
     "atomsHandout2Page",
     "atomsHandout2Viewer",
     "images/pdf/Workshop/Childhood/AtomsHandout2.png",

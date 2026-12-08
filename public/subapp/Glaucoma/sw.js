@@ -1,11 +1,11 @@
 const CACHE_PREFIX = "arclight-glaucoma-";
-const CACHE_NAME = `${CACHE_PREFIX}v1.1-20261204-guide-motion`;
+const CACHE_NAME = `${CACHE_PREFIX}v1.1-20261208-guide-four-cases`;
 const ASSETS = [
   "../i18n-lo.js?v=20260901-2",
   "./",
   "./index.html",
-  "../miniapp-intro.js?v=20261204-guide-motion",
-  "../miniapp-intro.css?v=20261204-guide-motion",
+  "../miniapp-intro.js?v=20261208-guide-four-cases",
+  "../miniapp-intro.css?v=20261208-guide-four-cases",
   "../../guide-previews/glaucoma-inputs.webp",
   "../../guide-previews/glaucoma-result.webp",
   "./assets/guide/disc.webp",

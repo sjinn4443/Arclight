@@ -223,10 +223,11 @@ export function initializeVideoPlayers() {
     });
   });
 
-  // === Share UI wiring (button below video) ===
-  const shareBtns = Array.from(
-    document.querySelectorAll("[data-video-share-btn]"),
-  );
+  initializeVideoShareButtons();
+}
+
+export function initializeVideoShareButtons(root = document) {
+  const shareBtns = Array.from(root.querySelectorAll("[data-video-share-btn]"));
 
   // If there are no share buttons on this page, do nothing.
   if (!shareBtns.length) return;
@@ -246,7 +247,12 @@ export function initializeVideoPlayers() {
     const explicit = btn.getAttribute("data-video-share-url");
     if (explicit && explicit.trim()) return explicit.trim();
 
-    const container = btn.closest(".video-container");
+    const container =
+      btn.closest(".video-container") ||
+      btn
+        .closest(".va-tools")
+        ?.closest(".page")
+        ?.querySelector(".video-container");
     const video = container ? container.querySelector("video") : null;
 
     if (video && video.currentSrc) return video.currentSrc;

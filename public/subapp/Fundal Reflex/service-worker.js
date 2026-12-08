@@ -1,11 +1,11 @@
-const CACHE_NAME = "fundal-reflex-v1-1-20261204-guide-motion";
+const CACHE_NAME = "fundal-reflex-v1-1-20261208-guide-four-cases";
 const APP_SHELL = [
   "../i18n-lo.js?v=20260901-2",
   "./i18n-lo.js?v=20260828-6",
   "./",
   "./index.html",
-  "../miniapp-intro.js?v=20261204-guide-motion",
-  "../miniapp-intro.css?v=20261204-guide-motion",
+  "../miniapp-intro.js?v=20261208-guide-four-cases",
+  "../miniapp-intro.css?v=20261208-guide-four-cases",
   "../../guide-previews/fundal-light.webp",
   "../../guide-previews/fundal-controls.webp",
   "../../guide-previews/fundal-advanced.webp",

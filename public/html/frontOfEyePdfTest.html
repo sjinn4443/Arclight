@@ -1,8 +1,32 @@
-<section id="frontOfEyePdfTestPage" class="page active has-eyes-topbar">
-  <div class="container">
+<section
+  id="frontOfEyePdfTestPage"
+  class="page active has-eyes-topbar core-examination-pdf-page"
+  data-fit-pdf
+  data-pdf-label="Front of Eye PDF(test)"
+  data-pdf-title-key="visualAcuityWorkspace.testFront"
+>
+  <div class="container pupils-container">
     <div class="eyes-topbar">
       <div class="eyes-topbar__title">Front of Eye PDF(test)</div>
       <div class="eyes-topbar__icons">
+        <div class="va-pdf-zoom"></div>
+        <a
+          class="core-examination-pdf-download"
+          href="images/pdf/Workshop/CoreExamination/FrontofEye.pdf"
+          download
+          aria-label="Download PDF"
+          data-i18n="i18nExtra.download_pdf:aria-label"
+          ><svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+        ></a>
         <span
           class="icon menuBtn"
           role="button"
@@ -14,45 +38,55 @@
       </div>
     </div>
 
-    <div class="foe-book">
-      <nav
-        class="foe-book__sections"
-        aria-label="Sections"
-        data-i18n="accessibility.sections:aria-label"
-      ></nav>
-      <div class="foe-book__section fundal-reflex-section-divider">
-        <h2
-          id="foeBookSection"
-          class="fundal-reflex-section-divider__title"
-        ></h2>
+    <div
+      id="frontOfEyePdfTestViewer"
+      class="book-viewport core-examination-pdf-viewer"
+      tabindex="0"
+      role="region"
+      aria-label="Front of Eye PDF(test)"
+    >
+      <div class="workshop-pdf-stage">
+        <div class="foe-book">
+          <nav
+            class="foe-book__sections"
+            aria-label="Sections"
+            data-i18n="accessibility.sections:aria-label"
+          ></nav>
+          <div class="foe-book__section fundal-reflex-section-divider">
+            <h2
+              id="foeBookSection"
+              class="fundal-reflex-section-divider__title"
+            ></h2>
+          </div>
+          <div
+            class="foe-book__position"
+            aria-live="polite"
+            aria-atomic="true"
+          ></div>
+          <article class="foe-book__sheet" aria-labelledby="foeBookHeading">
+            <h1 id="foeBookHeading" tabindex="-1"></h1>
+            <p class="foe-book__hint">Tap an image to enlarge.</p>
+            <div class="foe-book__panels"></div>
+          </article>
+          <nav
+            class="foe-book__navigation"
+            aria-label="PDF pages"
+            data-i18n="accessibility.pdfPages:aria-label"
+          >
+            <button type="button" class="childhood-prev-btn" data-book-previous>
+              &lt; Previous
+            </button>
+            <span class="foe-book__page-number" aria-hidden="true"></span>
+            <button
+              type="button"
+              class="childhood-next-btn is-ready"
+              data-book-next
+            >
+              Next &gt;
+            </button>
+          </nav>
+        </div>
       </div>
-      <div
-        class="foe-book__position"
-        aria-live="polite"
-        aria-atomic="true"
-      ></div>
-      <article class="foe-book__sheet" aria-labelledby="foeBookHeading">
-        <h1 id="foeBookHeading" tabindex="-1"></h1>
-        <p class="foe-book__hint">Tap an image to enlarge.</p>
-        <div class="foe-book__panels"></div>
-      </article>
-      <nav
-        class="foe-book__navigation"
-        aria-label="PDF pages"
-        data-i18n="accessibility.pdfPages:aria-label"
-      >
-        <button type="button" class="childhood-prev-btn" data-book-previous>
-          &lt; Previous
-        </button>
-        <span class="foe-book__page-number" aria-hidden="true"></span>
-        <button
-          type="button"
-          class="childhood-next-btn is-ready"
-          data-book-next
-        >
-          Next &gt;
-        </button>
-      </nav>
     </div>
   </div>
   <dialog
@@ -61,6 +95,9 @@
     data-i18n="accessibility.enlargedIllustration:aria-label"
   >
     <form method="dialog">
+      <button type="button" data-book-magnify aria-pressed="false">
+        Zoom in
+      </button>
       <button
         type="submit"
         aria-label="Close"
@@ -70,6 +107,14 @@
         ×
       </button>
     </form>
-    <img alt="" />
+    <div
+      class="direct-book-detail"
+      tabindex="0"
+      role="region"
+      aria-label="Illustration detail"
+      data-i18n="accessibility.illustrationDetail:aria-label"
+    >
+      <img alt="" />
+    </div>
   </dialog>
 </section>

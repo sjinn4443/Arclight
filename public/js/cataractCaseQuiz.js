@@ -106,6 +106,16 @@ function createQuiz(page, config, showPage) {
   const modal = page.querySelector(".casechat-modal");
   const modalCard = modal.querySelector(".casechat-modalCard");
   modalCard.classList.add("casechat-modal__content");
+  const primaryGuide = primary ? document.createElement("dialog") : null;
+  if (primaryGuide) {
+    primaryGuide.id = `${page.id}Guide`;
+    primaryGuide.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      primaryGuide.close();
+      returnToFolder();
+    });
+    page.append(primaryGuide);
+  }
   const footer = element("div", "cataract-quiz-footer");
   log.after(footer);
   const runKey = `arclight:cataractQuiz:v2:${config.level}`;
@@ -658,11 +668,11 @@ function createQuiz(page, config, showPage) {
       );
       nextStep.classList.add("cataract-quiz-next-step");
       feedback.append(nextStep);
-      if (state.reasoning) {
+      if (advanced) {
         const { reasoning } = state.item;
         const correct =
-          state.reasoning.history === reasoning.historyAnswer &&
-          state.reasoning.exam === reasoning.examAnswer;
+          state.reasoning?.history === reasoning.historyAnswer &&
+          state.reasoning?.exam === reasoning.examAnswer;
         feedback.append(
           feedbackParagraph(
             correct ? "Both clues identified." : "Review the key clues.",
@@ -751,6 +761,62 @@ function createQuiz(page, config, showPage) {
     }
   }
 
+  function submitAdvancedAnswer(state, trigger) {
+    const submitSelection = () => {
+      if (state !== current() || state.outcome) return;
+      if (state.selected) gradeAnswer(state.selected);
+      else finish(false, "No diagnosis selected.", "No answer");
+    };
+    if (
+      state.reasoning?.history != null &&
+      state.reasoning?.exam != null &&
+      state.selected
+    ) {
+      submitSelection();
+      return;
+    }
+
+    const confirmation = element(
+      "dialog",
+      "full-pupil-confirm cataract-submit-confirmation",
+    );
+    const title = element("h2", "", "Submit your answers?");
+    title.id = `${page.id}SubmitConfirmationTitle`;
+    const copy = element(
+      "p",
+      "",
+      "You have unanswered questions. Do you want to submit anyway?",
+    );
+    copy.id = `${page.id}SubmitConfirmationCopy`;
+    confirmation.setAttribute("aria-labelledby", title.id);
+    confirmation.setAttribute("aria-describedby", copy.id);
+    const actions = element("div", "full-pupil-dialog-actions");
+    const back = button("Keep answering", "", () => confirmation.close());
+    back.autofocus = true;
+    actions.append(
+      back,
+      button("Submit anyway", "full-pupil-primary", () =>
+        confirmation.close("submit"),
+      ),
+    );
+    confirmation.append(title, copy, actions);
+    confirmation.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") event.stopPropagation();
+    });
+    confirmation.addEventListener(
+      "close",
+      () => {
+        confirmation.remove();
+        if (confirmation.returnValue === "submit") submitSelection();
+        else if (trigger.isConnected) trigger.focus({ preventScroll: true });
+      },
+      { once: true },
+    );
+    modalCard.append(confirmation);
+    translate(confirmation);
+    confirmation.showModal();
+  }
+
   function answerChoices({ focus = true } = {}) {
     const state = current();
     if (!state) return;
@@ -775,21 +841,11 @@ function createQuiz(page, config, showPage) {
         ? button(
             "Submit answer",
             "casechat-confirm__btn is-ok cataract-quiz-final-submit",
-            () => {
-              if (!submitAnswer.disabled) gradeAnswer(state.selected);
-            },
+            () => submitAdvancedAnswer(state, submitAnswer),
           )
         : null;
-    const updateAnswer = () => {
-      if (submitAnswer)
-        submitAnswer.disabled =
-          state.reasoning?.history == null ||
-          state.reasoning?.exam == null ||
-          !state.selected;
-      saveRun();
-    };
     if (advanced) {
-      appendReasoning(card, state, updateAnswer);
+      appendReasoning(card, state, saveRun);
       card.append(
         element("h3", "cataract-quiz-reasoning-title", "Choose a diagnosis"),
       );
@@ -800,16 +856,13 @@ function createQuiz(page, config, showPage) {
       choices
         .querySelector('[aria-checked="true"]')
         ?.focus({ preventScroll: true });
-      updateAnswer();
+      saveRun();
     };
     renderChoices(choices, false, submitAnswer ? selectDiagnosis : undefined);
     const feedback = answerFeedback(state);
     if (state.outcome) appendCaseNavigation(feedback);
     card.append(choices, feedback);
-    if (submitAnswer) {
-      updateAnswer();
-      card.append(submitAnswer);
-    }
+    if (submitAnswer) card.append(submitAnswer);
     translate(card);
     if (focus) {
       if (state.outcome)
@@ -1038,6 +1091,20 @@ function createQuiz(page, config, showPage) {
   }
 
   function intro(step = 0) {
+    if (primaryGuide?.open) return;
+    if (
+      primaryGuide &&
+      window.ArclightMiniappIntro?.open("cataractPrimary", {
+        dialog: primaryGuide,
+        onBack: returnToFolder,
+        onStart() {
+          startNewRun();
+          log.tabIndex = -1;
+          log.focus({ preventScroll: true });
+        },
+      })
+    )
+      return;
     const steps = [
       [
         "Compare both eyes",
@@ -1218,6 +1285,7 @@ function createQuiz(page, config, showPage) {
     setActive(value) {
       active = value;
       if (!value) {
+        if (primaryGuide?.open) primaryGuide.close();
         stop();
         saveRun();
         return;
@@ -1242,6 +1310,8 @@ function createQuiz(page, config, showPage) {
       else resume();
     },
     dispose() {
+      if (primaryGuide?.open) primaryGuide.close();
+      primaryGuide?.remove();
       stop();
       document.removeEventListener("visibilitychange", visibility);
       window.removeEventListener("pagehide", saveBeforeLeaving);

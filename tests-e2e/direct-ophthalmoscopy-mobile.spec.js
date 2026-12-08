@@ -30,9 +30,15 @@ test("Direct PDF mobile reader preserves the source entry, zoom, focus, bookmark
   await expect(previous).toBeDisabled();
   for (const [i, definition] of pages.entries()) {
     await expect(reader.locator("h1")).toHaveText(definition.title);
-    await expect(reader.locator("h2")).toHaveText(sections[definition.section]);
+    await expect(reader.locator("#directBookSection")).toHaveText(
+      sections[definition.section],
+    );
     if (i > 0) {
-      const topbar = await reader.locator(".eyes-topbar").boundingBox();
+      const topbar = await page
+        .locator(
+          ".va-bar:visible, #directOphthalmoscopyMobilePage .eyes-topbar:visible",
+        )
+        .boundingBox();
       const chooser = await reader.locator(".foe-book__sections").boundingBox();
       expect(chooser.y).toBeGreaterThanOrEqual(topbar.y + topbar.height);
     }
@@ -90,7 +96,7 @@ test("Direct PDF mobile reader preserves the source entry, zoom, focus, bookmark
       .click();
     await expect(reader.locator("h1")).toHaveText("Flight path");
   }
-  await page.locator("#backBtnGlobal").click();
+  await page.locator(".va-bar a:visible, #backBtnGlobal:visible").click();
   await expect(row).toBeVisible();
   await page
     .locator(

@@ -31,6 +31,8 @@ function applyTopbarLogo(title) {
   if (!(title instanceof Element)) return;
   if (title.querySelector(":scope > .topbar-home-logo")) return;
 
+  title.dataset.originalTitle = title.textContent.trim();
+  if (title.dataset.i18n) title.dataset.originalTitleKey = title.dataset.i18n;
   title.removeAttribute("data-i18n");
   title.setAttribute("data-i18n-skip", "");
   title.replaceChildren(createTopbarLogoLink());
