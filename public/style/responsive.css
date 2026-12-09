@@ -4380,16 +4380,16 @@ html:has(body[data-interactive-subapp-open="host-topbar"]) {
 
   #atomsCardPage #closeTOCBtn,
   #atomsCardPage #tocInlineCloseBtn,
-  #atomsCardPage .top-right-icons button {
+  #atomsCardPage #tocToggleBtn {
     color: #fff !important;
   }
 
   #atomsCardPage #closeTOCBtn *,
   #atomsCardPage #tocInlineCloseBtn *,
-  #atomsCardPage .top-right-icons button *,
+  #atomsCardPage #tocToggleBtn *,
   #atomsCardPage #closeTOCBtn::before,
   #atomsCardPage #tocInlineCloseBtn::before,
-  #atomsCardPage .top-right-icons button::before {
+  #atomsCardPage #tocToggleBtn::before {
     color: #fff !important;
     fill: #fff !important;
     stroke: #fff !important;

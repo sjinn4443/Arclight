@@ -268,6 +268,10 @@ function startLesson(page, returnToLessons) {
       "--full-pupil-room-height",
       `${Math.max(300, viewportHeight - top - 8)}px`,
     );
+    resizeCanvas();
+  }
+
+  function resizeCanvas() {
     const { width, height } = stage.getBoundingClientRect();
     if (!width || !height) return;
     const density = Math.min(window.devicePixelRatio || 1, 4096 / height);
@@ -625,12 +629,19 @@ function startLesson(page, returnToLessons) {
       }
     });
     if (!caseNav.hidden) {
-      const activeTab = caseList.children[index].getBoundingClientRect();
+      const tab = caseList.children[index];
+      const activeTab = tab.getBoundingClientRect();
       const stack = caseList.getBoundingClientRect();
-      if (activeTab.top < stack.top)
+      if (page.hasAttribute("data-mobile-learning")) {
+        if (activeTab.left < stack.left)
+          caseList.scrollLeft += activeTab.left - stack.left;
+        else if (activeTab.right > stack.right)
+          caseList.scrollLeft += activeTab.right - stack.right;
+      } else if (activeTab.top < stack.top) {
         caseList.scrollTop += activeTab.top - stack.top;
-      else if (activeTab.bottom > stack.bottom)
+      } else if (activeTab.bottom > stack.bottom) {
         caseList.scrollTop += activeTab.bottom - stack.bottom;
+      }
     }
     title.textContent = "Pupil examination";
     questions.hidden = false;
@@ -698,6 +709,9 @@ function startLesson(page, returnToLessons) {
   position(clipboard, 474, 797);
   position(device, DOCK.x, DOCK.y);
   fitRoom();
+  const roomResize = new ResizeObserver(resizeCanvas);
+  roomResize.observe(stage);
+  signal.addEventListener("abort", () => roomResize.disconnect());
   on(window, "resize", fitRoom);
   if (window.visualViewport) on(window.visualViewport, "resize", fitRoom);
   on(retry, "click", prepare);

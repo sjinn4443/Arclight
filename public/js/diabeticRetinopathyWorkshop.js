@@ -7,6 +7,7 @@ import {
   updateDiabeticWorkshopProgressBars,
 } from "./diabeticWorkshopProgress.js";
 import { rememberDiabeticWorkshopFlowFromRow } from "./diabeticWorkshopNextFlow.js";
+import { workspaceViewport } from "./workspaceViewport.js";
 
 const DIABETIC_WORKSHOP_OPEN_FOLDER_KEY = "diabeticWorkshop:openFolderKey";
 const DIABETIC_WORKSHOP_RESTORE_OPEN_KEY = "diabeticWorkshop:restoreOpenFolder";
@@ -1835,6 +1836,16 @@ function updateWorkshopFolderItemBadges(page) {
     });
 }
 
+function preserveMobileFolderTitle(heading) {
+  const key = heading.getAttribute("data-i18n");
+  if (!key || workspaceViewport.matches) return;
+  const label = document.createElement("span");
+  label.dataset.i18n = key;
+  label.textContent = heading.textContent.trim();
+  heading.removeAttribute("data-i18n");
+  heading.replaceChildren(label);
+}
+
 function setupWorkshopFolders(page) {
   const folders = page.querySelectorAll(
     "#diabeticWorkshopFolders .diabetic-folder-row",
@@ -1893,7 +1904,7 @@ function setupWorkshopFolders(page) {
 
         const titleEl = nestedCard.querySelector("h3");
         if (!titleEl) return;
-
+        preserveMobileFolderTitle(titleEl);
         titleEl.style.display = "flex";
         titleEl.style.alignItems = "center";
         titleEl.style.width = "100%";
@@ -1963,7 +1974,7 @@ function setupWorkshopFolders(page) {
 
     const titleEl = card.querySelector("h3");
     if (!titleEl) return;
-
+    preserveMobileFolderTitle(titleEl);
     titleEl.style.display = "flex";
     titleEl.style.alignItems = "center";
     titleEl.style.width = "100%";

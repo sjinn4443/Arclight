@@ -17,6 +17,7 @@ import { initializeExperimentalMiniAppNotice } from "./experimentalMiniAppNotice
 import { initializeLessonCompletionTickObserver } from "./lessonCompletionTick.js";
 import { initializeLocalizedVideoSubtitles } from "./videoSubtitles.js";
 import { initializeTopbarLogos } from "./topbar-logo.js";
+import { initializeMobileLearning } from "./mobileLearning.js";
 import { EYE_CARE_PROCEDURES } from "./eyeCareProcedureData.js";
 import {
   initializeFundalReflexPdf,
@@ -36,6 +37,7 @@ import { initializePracticeReminders } from "./practiceReminders.js";
 
 installSafeConsole();
 initializeTopbarLogos();
+initializeMobileLearning();
 
 function withSentry(fn) {
   return (...args) => {

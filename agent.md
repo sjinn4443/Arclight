@@ -92,9 +92,13 @@ This applies to app graphics generally, as well as scrolly pages.
 
 ## Desktop workspace and lesson maintenance
 
-- At 1024px and above, `public/js/desktopWorkspaceRoutes.js` mounts Eyes, Ears,
+- On tablets and desktop, `public/js/desktopWorkspaceRoutes.js` mounts Eyes, Ears,
   My Learning, Atoms Card, My Profile, Edit Profile and Settings inside the
-  Dashboard workspace. `public/js/desktopWorkspaceHeader.js` moves the live
+  Dashboard workspace. Keep `public/js/workspaceViewport.js` and
+  `public/style/dashboard-workspace.css` aligned. The workspace starts at 600px
+  wide and also requires a 600px height on touch-first screens, so it stays
+  active in both tablet orientations and leaves landscape phones on the mobile
+  layout. `public/js/desktopWorkspaceHeader.js` moves the live
   page titlebars between the desktop topbar and their mobile positions.
   Preserve shell identity, existing route initializers, active control state,
   direct links and Back/Forward when changing either path.

@@ -33,9 +33,10 @@ const cardStyle = (panel) => {
   };
 };
 
-test("Ears scroll cards use the Eyes typography, spacing and images", async ({
+test("Ears scroll cards use the Eyes typography, spacing and images on phones", async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/#/medicalStudentsWorkshop/medicalArclightScrollPage");
   const reference = page
     .locator("#medicalArclightScrollPage .diabetic-screening-panel")
@@ -102,9 +103,10 @@ test("every Ears lesson fits its viewport and retains its two-button navigation"
   }
 });
 
-test("Ears videos match the Eyes PEC player width, heading and header toggle", async ({
+test("Ears videos match the Eyes PEC player width, heading and header toggle on phones", async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.addInitScript(() =>
     sessionStorage.setItem(
       "pecWorkshop:procedureVideo",

@@ -374,6 +374,24 @@ export function initializeDashboard() {
       void renderRecommendations(workspaceHost, true);
     });
   }
+  const mobileHost = root.querySelector(
+    "[data-mobile-dashboard-recommendations]",
+  );
+  if (mobileHost) {
+    void renderRecommendations(mobileHost, true);
+    const refresh = () => {
+      if (root.isConnected) void renderRecommendations(mobileHost, true);
+      else window.removeEventListener("i18n:languageChanged", refresh);
+    };
+    window.addEventListener("i18n:languageChanged", refresh);
+    root.addEventListener(
+      "dw:dispose",
+      () => {
+        window.removeEventListener("i18n:languageChanged", refresh);
+      },
+      { once: true },
+    );
+  }
 }
 
 function orderDashboardCategories(root) {

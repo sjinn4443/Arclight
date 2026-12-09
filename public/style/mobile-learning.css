@@ -1,0 +1,1660 @@
+.mobile-dash-brand,
+.mobile-dash-alerts,
+.mobile-dash-profile,
+.mobile-dash-intro,
+.mobile-dash-quick,
+.mobile-dash-recommended,
+.mobile-dash-offline,
+.mobile-dash-quick-icon,
+.mobile-learning-header,
+.mobile-learning-dock,
+.mobile-lesson-tabs,
+.mobile-lesson-shade,
+[data-mobile-lesson-panel] {
+  display: none;
+}
+#mobileVideosIndex {
+  display: none !important;
+}
+
+/* Complement the workspace query in workspaceViewport.js. */
+@media (width < 600px), (height < 600px) and (not (pointer: fine)) {
+  body.has-mobile-learning {
+    --ml-red: #b03127;
+    --ml-wash: #faebe8;
+    --ml-ground: #f0f1f6;
+    --ml-line: #d5d8e4;
+    --ml-muted: #515969;
+    --ml-profile-bg: #f2f2f7;
+    --ml-top: calc(54px + env(safe-area-inset-top, 0px));
+    --ml-tabs: 48px;
+    --ml-bottom: calc(63px + env(safe-area-inset-bottom, 0px));
+  }
+
+  body.has-mobile-learning #backBtnGlobal {
+    display: none !important;
+  }
+
+  body.has-mobile-learning:has([data-mobile-lesson-panel]:not([hidden])) {
+    overscroll-behavior-y: none;
+  }
+
+  [data-mobile-learning] {
+    min-height: 100dvh;
+    box-sizing: border-box;
+    padding-bottom: var(--ml-bottom);
+    background: #fff;
+  }
+
+  .mobile-learning-header,
+  .mobile-learning-dock,
+  .mobile-lesson-tabs {
+    position: fixed;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    inset-inline: 0;
+  }
+
+  .mobile-learning-header {
+    top: 0;
+    height: var(--ml-top);
+    padding: env(safe-area-inset-top, 0px) 8px 0 12px;
+    color: #fff;
+    background: var(--ml-red);
+  }
+
+  .mobile-learning-header button,
+  .mobile-learning-dock button,
+  .mobile-lesson-tabs button,
+  [data-mobile-lesson-panel] button {
+    color: inherit;
+    background: transparent;
+    border: 0;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 0;
+  }
+
+  .mobile-learning-header button {
+    min-height: 44px;
+  }
+
+  .mobile-learning-back {
+    flex: 0 0 44px;
+    width: 44px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+  }
+
+  .mobile-learning-back svg {
+    width: 23px;
+    height: 23px;
+  }
+  .mobile-learning-back:dir(rtl) svg {
+    transform: scaleX(-1);
+  }
+
+  .mobile-learning-header h1 {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding-inline-start: 12px;
+    border-inline-start: 3px solid #ffffffa6;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.25;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+
+  .mobile-learning-dock {
+    bottom: 0;
+    height: var(--ml-bottom);
+    padding: 4px 14px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: var(--ml-ground);
+    isolation: isolate;
+  }
+
+  .mobile-learning-dock::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 4px 14px calc(8px + env(safe-area-inset-bottom, 0px));
+    border: 1px solid var(--ml-line);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 4px 12px #15152120;
+  }
+
+  .mobile-learning-dock button {
+    display: grid;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 48px;
+    place-content: center;
+    justify-items: center;
+    gap: 4px;
+    padding: 0;
+    font-size: 11px;
+    color: var(--ml-muted);
+  }
+
+  .mobile-learning-dock svg {
+    width: 16px;
+    height: 16px;
+  }
+  .mobile-learning-dock [aria-current] {
+    color: #a12e24;
+    font-weight: 700;
+  }
+
+  :is(#eyesCatalogPage, #earsCatalogPage)[data-mobile-learning] .eyes-top,
+  :is(
+      #pupilsPage,
+      #casestudyPage,
+      #visualAcuityPage,
+      #visualAcuityExaminationScrollPage
+    )[data-mobile-learning]
+    .eyes-topbar,
+  #atomsCardPage[data-mobile-learning] .atoms-title-bar {
+    display: none !important;
+  }
+
+  :is(#eyesCatalogPage, #earsCatalogPage)[data-mobile-learning]
+    .eyes-container {
+    padding-top: calc(var(--ml-top) + 17px) !important;
+    padding-bottom: 12px;
+  }
+  :is(#eyesCatalogPage, #earsCatalogPage)[data-mobile-learning] .catalog-h2 {
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+  :is(#eyesCatalogPage, #earsCatalogPage)[data-mobile-learning]
+    .catalog-h2:first-of-type {
+    margin-top: 0;
+  }
+  :is(#eyesCatalogPage, #earsCatalogPage)[data-mobile-learning]
+    .eyes-card
+    .eyes-card__title {
+    font-size: 13px;
+  }
+  :is(#eyesCatalogPage, #earsCatalogPage)[data-mobile-learning]
+    .catalog-h2
+    .carousel-dots {
+    position: static;
+    align-self: center;
+    margin: 0;
+    margin-inline-start: auto;
+    gap: clamp(2px, calc((100vw - 320px) / 18), 5px);
+  }
+  #eyesCatalogPage[data-mobile-learning] .catalog-h2 > .see-all {
+    display: none;
+  }
+  :is(#eyesCatalogPage, #earsCatalogPage)[data-mobile-learning]
+    .catalog-h2
+    .carousel-dots
+    .dot {
+    margin: 0;
+    padding: 0;
+  }
+  :is(#eyesCatalogPage, #earsCatalogPage)[data-mobile-learning]
+    .carousel-dots
+    .dot::before {
+    flex-basis: 6px;
+    width: 6px;
+    height: 6px;
+  }
+
+  :is(#pupilsPage, #casestudyPage, #visualAcuityPage)[data-mobile-learning]
+    > .pupils-container {
+    margin-top: 0 !important;
+    padding-top: calc(var(--ml-top) + 15px) !important;
+    padding-bottom: 14px !important;
+  }
+  #casestudyPage[data-mobile-learning] {
+    padding-top: 0 !important;
+  }
+  #casestudyPage[data-mobile-learning] .pupils-subtitle {
+    margin-block-start: 10px !important;
+  }
+
+  #atomsCardPage[data-mobile-learning] .top-right-icons {
+    top: calc(var(--ml-top) + 9px) !important;
+  }
+
+  #atomsCardPage[data-mobile-learning] #atomsImageContainer {
+    min-height: calc(100dvh - var(--ml-bottom)) !important;
+  }
+  #atomsCardPage[data-mobile-learning] #tocToggleBtn {
+    top: calc(var(--ml-top) + 52px) !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: auto !important;
+    min-width: 68px;
+    padding-inline: 12px !important;
+    background: #fff !important;
+    border: 1px solid #e9e9ee !important;
+    color: #151620 !important;
+    font-size: 12px !important;
+  }
+
+  #unifiedDashboard[data-mobile-learning] .unified-container {
+    max-width: none;
+    padding: calc(var(--ml-top) + 15px) 16px 16px !important;
+    background: var(--ml-ground);
+    box-sizing: border-box;
+  }
+
+  #unifiedDashboard[data-mobile-learning] .unified-top {
+    position: fixed !important;
+    z-index: 1100;
+    inset: 0 0 auto !important;
+    width: 100% !important;
+    height: var(--ml-top) !important;
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 !important;
+    padding: env(safe-area-inset-top, 0px) 12px 0 14px !important;
+    background: var(--ml-red) !important;
+    color: #fff;
+    box-sizing: border-box;
+  }
+
+  #unifiedDashboard[data-mobile-learning]
+    :is(
+      .hello-wrap,
+      .unified-top .menuBtn,
+      #carouselDots,
+      .section-title,
+      #recommendedPlaceholder,
+      .quick-actions
+        .pill:not([data-action]):not([data-mobile-dashboard-learning])
+    ) {
+    display: none !important;
+  }
+
+  #unifiedDashboard[data-mobile-learning] .unified-top .icons {
+    display: flex;
+    position: static;
+    align-items: center;
+    gap: 0;
+  }
+
+  .mobile-dash-brand {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    font-size: 17px;
+  }
+
+  .mobile-dash-brand img {
+    display: block;
+    height: 34px;
+    width: auto;
+    object-fit: contain;
+  }
+  .mobile-dash-wordmark {
+    position: relative;
+  }
+  .mobile-dash-wordmark img {
+    filter: brightness(0) invert(1);
+  }
+  /* Add weight to the Project line using the original wordmark's outline. */
+  .mobile-dash-wordmark::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("/images/logo/2.webp") center / contain no-repeat;
+    filter: brightness(0) invert(1) drop-shadow(0.35px 0 #fff)
+      drop-shadow(-0.35px 0 #fff);
+    clip-path: inset(55% -1px -1px);
+    pointer-events: none;
+  }
+
+  .mobile-dash-alerts,
+  .mobile-dash-profile {
+    display: grid;
+    place-items: center;
+    min-width: 42px;
+    min-height: 44px;
+    position: relative;
+    padding: 0;
+    margin: 0;
+    width: auto;
+    border: 0;
+    background: transparent;
+    color: #fff;
+  }
+
+  .mobile-dash-profile span {
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    color: #92291f;
+    background: #fbe6e2 center/cover;
+  }
+
+  .mobile-dash-profile .profile-avatar--initial {
+    background-color: #fbe6e2 !important;
+  }
+  #unifiedDashboard[data-mobile-learning] .search-collapsed .search-icon {
+    color: #fff;
+    margin: 0;
+    inset-inline-end: 0;
+  }
+  #unifiedDashboard[data-mobile-learning] .search-collapsed {
+    gap: 0;
+  }
+  #unifiedDashboard[data-mobile-learning]
+    .search-expanded
+    input[type="search"] {
+    box-sizing: border-box;
+    width: clamp(84px, 40vw, 220px);
+    padding-inline: 12px 38px;
+    font-size: 16px;
+  }
+  #unifiedDashboard[data-mobile-learning] .search-expanded .search-icon {
+    color: #111;
+    inset-inline-end: 0;
+  }
+  #unifiedDashboard[data-mobile-learning] .dashboard-search-panel {
+    position: fixed;
+    inset: var(--ml-top) 0 auto;
+    box-sizing: border-box;
+    width: auto;
+    max-width: none;
+    max-height: min(62dvh, 440px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 12px 16px;
+    border: 1px solid var(--ml-line);
+    border-top: 0;
+    border-radius: 0 0 18px 18px;
+    transform: none;
+  }
+  #unifiedDashboard[data-mobile-learning]
+    :is(#dashboardSearchToggle, .mobile-dash-alerts, .mobile-dash-profile) {
+    width: 38px !important;
+    min-width: 38px;
+    height: 44px !important;
+    padding: 0;
+  }
+  #unifiedDashboard[data-mobile-learning]
+    :is(#dashboardSearchToggle, .mobile-dash-alerts)
+    svg {
+    width: 20px;
+    height: 20px;
+  }
+  #unifiedDashboard[data-mobile-learning] .mobile-dash-alerts .notif-dot {
+    position: absolute;
+    inset: 8px 8px auto auto;
+  }
+
+  .mobile-dash-intro,
+  .mobile-dash-quick,
+  .mobile-dash-recommended,
+  .mobile-dash-offline {
+    display: block;
+  }
+
+  .mobile-dash-intro h1 {
+    margin: 0;
+    color: #101217;
+    font-size: 28px;
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+  }
+  .mobile-dash-intro p {
+    margin-top: 4px;
+    color: #404b60;
+    font-size: 12px;
+  }
+
+  #unifiedDashboard[data-mobile-learning] #categoryCarousel {
+    width: 100%;
+    max-width: none;
+    display: grid !important;
+    grid-template-columns: 1.2fr 1fr;
+    grid-template-rows: repeat(2, clamp(96px, 27vw, 140px));
+    gap: 8px;
+    overflow: hidden;
+    padding: 0;
+    margin: 14px 0 17px;
+  }
+
+  #unifiedDashboard[data-mobile-learning] #categoryCarousel .category-card {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    margin: 0;
+    border-radius: 15px;
+    border: 0;
+    text-align: start;
+  }
+
+  #categoryCarousel [data-category="eyes"] {
+    grid-area: 1 / 1 / 3 / 2;
+  }
+  #unifiedDashboard[data-mobile-learning]
+    #categoryCarousel
+    [data-category="eyes"]
+    .category-card__bg {
+    object-position: calc(50% - 9px) center;
+  }
+  #categoryCarousel [data-category="ears"] {
+    grid-area: 1 / 2;
+  }
+  #categoryCarousel [data-category="skin"] {
+    grid-area: 2 / 2;
+  }
+  #unifiedDashboard[data-mobile-learning]
+    #categoryCarousel
+    [data-category="skin"] {
+    background: #2d3029;
+    opacity: 1;
+  }
+  #unifiedDashboard[data-mobile-learning]
+    #categoryCarousel
+    [data-category="skin"]
+    img {
+    opacity: 0.45;
+  }
+  #categoryCarousel [data-category="skin"] .category-card__title::after {
+    content: attr(data-caption);
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  #unifiedDashboard[data-mobile-learning]
+    #categoryCarousel
+    .category-card__title {
+    inset: 11px auto auto 11px;
+  }
+
+  .mobile-dash-quick {
+    margin: 0 0 8px;
+    font-size: 15px;
+    color: #111;
+  }
+  #unifiedDashboard[data-mobile-learning] .quick-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 0;
+    margin: 0 0 13px;
+  }
+  #unifiedDashboard[data-mobile-learning] .quick-actions .pill {
+    width: 100%;
+    min-height: 54px;
+    box-sizing: border-box;
+    display: grid;
+    place-content: center;
+    gap: 4px;
+    border: 1px solid var(--ml-line);
+    border-radius: 10px;
+    font-size: 12px;
+    padding: 4px;
+  }
+  .mobile-dash-quick-icon {
+    display: block;
+    justify-self: center;
+    width: 20px;
+    height: 20px;
+    color: var(--ml-red);
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+  }
+
+  .mobile-dash-recommended {
+    padding: 12px 10px 6px;
+    border: 1px solid var(--ml-line);
+    border-radius: 15px;
+    background: #fff;
+    color: #111;
+  }
+
+  .mobile-dash-recommended header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: auto;
+  }
+  .mobile-dash-recommended h2 {
+    margin: 3px 0 7px;
+    font-size: 15px;
+  }
+  #unifiedDashboard .mobile-dash-recommended .module-card {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 46px minmax(0, 1fr) 10px;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+    padding: 8px 4px;
+    min-height: 70px;
+    text-align: start;
+    border: 0;
+    border-bottom: 1px solid var(--ml-line);
+    border-radius: 0;
+    box-shadow: none;
+    background: #fff;
+    font-size: 15px;
+    font-weight: 650;
+  }
+  #unifiedDashboard .mobile-dash-recommended .module-card:last-child {
+    border-bottom: 0;
+  }
+  #unifiedDashboard .mobile-dash-recommended .module-card img {
+    width: 46px;
+    height: 46px;
+    border-radius: 7px;
+    object-fit: cover;
+  }
+  #unifiedDashboard .mobile-dash-recommended .module-info,
+  #unifiedDashboard
+    .mobile-dash-recommended
+    :is(.module-title, .module-subtitle) {
+    margin: 0;
+    padding: 0;
+  }
+  #unifiedDashboard .mobile-dash-recommended .module-title {
+    font-size: 16px;
+  }
+  #unifiedDashboard .mobile-dash-recommended .module-subtitle {
+    font-size: 14px;
+  }
+  #unifiedDashboard .mobile-dash-recommended .progress-bar {
+    display: none;
+  }
+  #unifiedDashboard .mobile-dash-recommended .module-card::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-block-start: 1px solid currentColor;
+    border-inline-end: 1px solid currentColor;
+    transform: rotate(45deg);
+    color: var(--ml-muted);
+  }
+
+  .mobile-dash-offline {
+    margin-top: 13px;
+    padding: 16px 13px;
+    border-radius: 15px;
+    background: var(--ml-red);
+    color: #fff;
+  }
+  .mobile-dash-offline h2 {
+    margin: 0 0 4px;
+    font-size: 16px;
+  }
+  .mobile-dash-offline p {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .mobile-dash-offline button {
+    margin-top: 3px;
+    padding: 9px 0;
+    color: #fff;
+    background: transparent;
+    border: 0;
+    text-decoration: underline;
+  }
+  .mobile-dash-offline button {
+    width: auto;
+  }
+
+  body.has-mobile-learning:has([data-mobile-lesson="guide"]) {
+    scroll-padding-top: calc(var(--ml-top) + var(--ml-tabs));
+  }
+  html:has([data-mobile-lesson="guide"]) {
+    scroll-padding-top: calc(102px + env(safe-area-inset-top, 0px));
+  }
+
+  .mobile-lesson-tabs {
+    top: var(--ml-top);
+    height: var(--ml-tabs);
+    background: #fff;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--ml-line);
+  }
+
+  .mobile-lesson-tabs button {
+    min-height: 47px;
+    border-radius: 0;
+    font-size: 13px;
+    padding: 0 4px;
+    color: var(--ml-muted);
+  }
+  .mobile-lesson-tabs svg {
+    width: 13px;
+    height: 13px;
+    margin-inline-end: 7px;
+    vertical-align: -2px;
+  }
+  .mobile-lesson-tabs [aria-expanded="true"] {
+    color: #a12e24;
+    box-shadow: inset 0 -3px var(--ml-red);
+    font-weight: 700;
+  }
+
+  #visualAcuityExaminationScrollPage[data-mobile-lesson] > .container {
+    margin-top: 0 !important;
+    padding-top: calc(var(--ml-top) + var(--ml-tabs)) !important;
+    padding-bottom: 16px !important;
+  }
+  #videos #visualAcuityExaminationScrollPage[data-mobile-lesson] {
+    padding-top: 0 !important;
+  }
+  #visualAcuityFullAnimationVideoPage[data-mobile-lesson] {
+    padding-top: calc(var(--ml-top) + var(--ml-tabs));
+  }
+  #visualAcuityFullAnimationVideoPage[data-mobile-lesson]
+    :is([data-video-page-actions], [data-video-share-btn]) {
+    display: none !important;
+  }
+  #visualAcuityFullAnimationVideoPage[data-mobile-lesson] .video-header {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 13px 8px !important;
+    box-sizing: border-box;
+    transform: none !important;
+    top: 0;
+    height: 52px;
+  }
+  #visualAcuityFullAnimationVideoPage[data-mobile-lesson] .video-header h3 {
+    font-size: 17px !important;
+    margin: 0;
+    text-align: center;
+  }
+  #videos
+    #visualAcuityFullAnimationVideoPage[data-mobile-lesson]
+    .video-container:not(.is-app-fullscreen):not(:fullscreen) {
+    position: relative;
+    width: 100% !important;
+    height: min(
+      107vw,
+      calc(100dvh - var(--ml-top) - var(--ml-tabs) - var(--ml-bottom) - 56px)
+    ) !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #050505;
+  }
+  #videos
+    #visualAcuityFullAnimationVideoPage[data-mobile-lesson]
+    .video-container:not(.is-app-fullscreen):not(:fullscreen)
+    > video {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    flex: none;
+    padding: 0;
+    object-fit: contain;
+    box-shadow: none;
+    border-radius: 0;
+    background: #050505;
+  }
+  #videos
+    #visualAcuityFullAnimationVideoPage[data-mobile-lesson]
+    .video-container:not(.is-app-fullscreen):not(:fullscreen)
+    > .dedicated-video-controls {
+    position: absolute;
+    inset: auto 0 0;
+    width: 100%;
+    z-index: 2;
+    background: linear-gradient(transparent, #000c);
+  }
+  #videos
+    #visualAcuityFullAnimationVideoPage[data-mobile-lesson]
+    .video-container:not(.is-app-fullscreen):not(:fullscreen)
+    > .childhood-pilot-subtitle-panel {
+    position: absolute;
+    inset: auto 6px 52px;
+    width: auto;
+    min-height: 0;
+    pointer-events: none;
+  }
+
+  .mobile-lesson-shade,
+  [data-mobile-lesson-panel] {
+    display: block;
+    position: fixed;
+    inset-inline: 0;
+    top: calc(var(--ml-top) + var(--ml-tabs));
+  }
+  .mobile-lesson-shade {
+    z-index: 1098;
+    bottom: var(--ml-bottom);
+    background: #12131a5c;
+    touch-action: none;
+  }
+  [data-mobile-lesson-panel] {
+    z-index: 1099;
+    max-height: calc(
+      100dvh - var(--ml-top) - var(--ml-tabs) - var(--ml-bottom)
+    );
+    overflow: auto;
+    overscroll-behavior: contain;
+    box-sizing: border-box;
+    padding: 0 18px 15px;
+    background: #fff;
+    color: #151620;
+    border: 1px solid var(--ml-line);
+    border-top: 0;
+    border-radius: 0 0 22px 22px;
+    box-shadow: 0 8px 24px #1515212b;
+    font-size: 14px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-mobile-lesson-panel]:not([hidden]) {
+      animation: mobile-lesson-reveal 210ms ease-out;
+    }
+  }
+  @keyframes mobile-lesson-reveal {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  [data-mobile-lesson-panel] .mobile-lesson-done {
+    display: block;
+    min-width: 44px;
+    min-height: 44px;
+    margin-inline-start: auto;
+    width: auto;
+    padding-block: 0;
+    color: #a12e24;
+    font-weight: 700;
+  }
+  .mobile-lesson-chapters {
+    display: grid;
+    border-inline-start: 2px solid var(--ml-line);
+    margin-bottom: 12px;
+  }
+  .mobile-lesson-chapters button {
+    text-align: start;
+    min-height: 44px;
+    padding: 5px 12px;
+    border-radius: 0 7px 7px 0;
+  }
+  .mobile-lesson-chapters [aria-current] {
+    background: var(--ml-wash);
+    box-shadow: -2px 0 var(--ml-red);
+    color: #a12e24;
+    font-weight: 700;
+  }
+  [data-mobile-lesson-panel] label,
+  .mobile-lesson-quality {
+    display: grid;
+    gap: 8px;
+    padding-bottom: 12px;
+    font-weight: 650;
+  }
+  [data-mobile-lesson-panel] select,
+  .childhood-fundal-scroll-page
+    [data-mobile-lesson-panel]
+    .fundal-scroll-narration-controls__language {
+    width: 100%;
+    padding: 0 10px;
+    min-height: 44px;
+    font: inherit;
+    font-weight: 400;
+    background: #fff;
+    color: inherit;
+    border: 1px solid var(--ml-line);
+    border-radius: 8px;
+    margin: 0;
+  }
+  [data-mobile-lesson-panel] :is(.mobile-lesson-narration, .va-switch-row) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 47px;
+    border-top: 1px solid var(--ml-line);
+  }
+  [data-mobile-lesson-panel]
+    :is([role="switch"], .fundal-scroll-narration-controls__toggle) {
+    position: relative;
+    min-width: 44px;
+    min-height: 44px;
+    width: 44px;
+    border: 0;
+    background: transparent;
+    font-size: 0;
+  }
+  [data-mobile-lesson-panel]
+    :is([role="switch"], .fundal-scroll-narration-controls__toggle)::before,
+  [data-mobile-lesson-panel]
+    :is([role="switch"], .fundal-scroll-narration-controls__toggle)::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  [data-mobile-lesson-panel]
+    :is([role="switch"], .fundal-scroll-narration-controls__toggle)::before {
+    inset-inline-end: 0;
+    width: 38px;
+    height: 23px;
+    border-radius: 13px;
+    background: #686d79;
+  }
+  [data-mobile-lesson-panel]
+    :is([role="switch"], .fundal-scroll-narration-controls__toggle)::after {
+    inset-inline-end: 17px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #fff;
+  }
+  [data-mobile-lesson-panel]
+    :is(
+      [aria-checked="true"],
+      .fundal-scroll-narration-controls__toggle[aria-pressed="true"]
+    )::before {
+    background: var(--ml-red);
+  }
+  [data-mobile-lesson-panel]
+    :is(
+      [aria-checked="true"],
+      .fundal-scroll-narration-controls__toggle[aria-pressed="true"]
+    )::after {
+    inset-inline-end: 3px;
+  }
+  .mobile-lesson-quality {
+    padding-top: 12px;
+    border-top: 1px solid var(--ml-line);
+  }
+  [data-mobile-lesson-panel] .mobile-lesson-controls {
+    display: flex;
+    flex-direction: column;
+  }
+  .mobile-playback-language:not([hidden]) {
+    display: contents;
+  }
+  .mobile-playback-language label {
+    order: 0;
+  }
+  .mobile-lesson-quality {
+    order: 1;
+  }
+  .mobile-playback-language .va-switch-row {
+    order: 2;
+  }
+  [data-mobile-lesson-panel] .mobile-lesson-share {
+    order: 3;
+  }
+
+  /* Keep the live page controls while replacing the small-screen navigation. */
+  #myProfilePage[data-mobile-learning],
+  #settingsPage[data-mobile-learning].profile-page,
+  #editProfilePage[data-mobile-learning] {
+    padding: var(--ml-top) 0 var(--ml-bottom) !important;
+    background: var(--ml-profile-bg) !important;
+  }
+  [data-mobile-learning].profile-page > .profile-topbar {
+    display: none !important;
+  }
+  #myProfilePage[data-mobile-learning] .profile-workspace,
+  #settingsPage[data-mobile-learning] .settings-page__content {
+    box-sizing: border-box;
+    width: min(calc(100% - 36px), 540px);
+    max-width: none;
+    margin-inline: auto;
+    padding-block: 16px 22px;
+  }
+  #myProfilePage[data-mobile-learning] .profile-overview-heading {
+    display: block;
+    margin-block-end: 12px;
+  }
+  #myProfilePage[data-mobile-learning] .profile-overview-heading h1 {
+    display: none;
+  }
+  #myProfilePage[data-mobile-learning] .profile-overview-heading p,
+  #myProfilePage[data-mobile-learning] .profile-card__row dt,
+  #settingsPage[data-mobile-learning] .settings-row__value {
+    color: #555d69;
+  }
+  #myProfilePage[data-mobile-learning] .profile-main-grid,
+  #myProfilePage[data-mobile-learning] .profile-learning-column {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  #myProfilePage[data-mobile-learning]
+    :is(
+      .profile-header.profile-card,
+      .profile-achievements-panel,
+      .settings-list
+    ),
+  #settingsPage[data-mobile-learning] .settings-section {
+    min-width: 0;
+    margin: 0;
+    border: 1px solid #dbdce3;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgb(25 30 50 / 4%);
+  }
+  #myProfilePage[data-mobile-learning] .profile-achievements-panel {
+    padding: 16px 12px;
+  }
+  #myProfilePage[data-mobile-learning] .profile-learning-stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0 0 14px;
+    padding: 0;
+  }
+  #myProfilePage[data-mobile-learning] .profile-learning-stats > div {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid #e7e7ee;
+    border-radius: 8px;
+    background: #f5f5f8;
+  }
+  #myProfilePage[data-mobile-learning] .profile-learning-stats dt {
+    font-size: 12px;
+  }
+  #myProfilePage[data-mobile-learning] .profile-learning-stats dd {
+    margin: 2px 0 0;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  #myProfilePage[data-mobile-learning] .settings-list {
+    padding-inline: 12px;
+  }
+  #myProfilePage[data-mobile-learning] .settings-list .settings-item {
+    align-items: center;
+    min-height: 44px;
+    margin: 0;
+    padding-block: 0;
+    line-height: 1.25;
+  }
+  #settingsPage[data-mobile-learning] .settings-section {
+    padding-inline: 15px;
+  }
+
+  #likedPage[data-mobile-learning] {
+    padding: var(--ml-top) 0 var(--ml-bottom);
+    background: var(--ml-ground) !important;
+  }
+  #likedPage[data-mobile-learning] .ml-topbar {
+    display: none !important;
+  }
+  #likedPage[data-mobile-learning] :is(.ml-header, .ml-container) {
+    position: static !important;
+    width: min(calc(100% - 32px), 540px) !important;
+    max-width: none !important;
+    margin-inline: auto !important;
+    transform: none !important;
+  }
+  #likedPage[data-mobile-learning] .ml-header {
+    padding: 12px 0 0 !important;
+    background: transparent;
+  }
+  #likedPage[data-mobile-learning] :is(.ml-tabs, .ml-chip-row, .search-wrap) {
+    width: 100%;
+    margin-inline: 0;
+  }
+  #likedPage[data-mobile-learning] .ml-tabs {
+    background: #fff;
+    border: 1px solid var(--ml-line);
+    border-radius: 12px;
+    box-sizing: border-box;
+  }
+  #likedPage[data-mobile-learning] .ml-tab {
+    min-height: 44px;
+  }
+  #likedPage[data-mobile-learning] .ml-tab.active {
+    color: var(--ml-red);
+  }
+  #likedPage[data-mobile-learning] .ml-tab.active::after,
+  #likedPage[data-mobile-learning] .ml-chip.active {
+    background: var(--ml-red);
+  }
+  #likedPage[data-mobile-learning] .ml-container {
+    padding: 12px 0 16px !important;
+  }
+  #likedPage[data-mobile-learning] #likedMasonry > .note:only-child {
+    column-span: all;
+    padding: 18px;
+    margin: 0;
+    border: 1px solid var(--ml-line);
+    border-radius: 12px;
+    background: white;
+    color: var(--ml-muted);
+    text-align: start;
+  }
+  [data-mobile-learning][data-mobile-listing] {
+    padding-top: 0 !important;
+  }
+  #page-content [data-mobile-listing] > .pupils-container {
+    width: 100%;
+    box-sizing: border-box;
+    margin-block-start: 0 !important;
+    padding: calc(var(--ml-top) + 16px) clamp(16px, 5vw, 26px) 18px !important;
+  }
+  #page-content
+    [data-mobile-listing]
+    > .pupils-container
+    > :is(.eyes-topbar, .pupils-subtitle) {
+    display: none !important;
+  }
+  #page-content [data-mobile-listing] .pupils-levels {
+    width: 100%;
+    padding-inline: 0;
+    box-sizing: border-box;
+  }
+  #page-content [data-mobile-listing] .pupils-levels .pupil-level {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+  #page-content [data-mobile-learning] {
+    --mobile-row-inset: clamp(12px, 4vw, 18px);
+    --mobile-thumb-width: clamp(44px, 14vw, 56px);
+  }
+  #page-content [data-mobile-learning] .eye-care-procedure-box {
+    width: min(100%, 420px);
+  }
+  #page-content [data-mobile-learning] .eye-care-procedure-lessons {
+    padding-inline: 0;
+  }
+  #page-content
+    [data-mobile-learning]
+    :is(
+      [data-section],
+      [data-nested-section],
+      [data-subsection],
+      .extended-section-card,
+      #fundalReflexSubRows
+    ):has(.lesson-row > .thumb) {
+    --mobile-row-inset: clamp(20px, 7vw, 30px);
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-inline: auto !important;
+    padding-inline: 0 !important;
+    inset-inline: auto !important;
+    transform: none !important;
+  }
+  #page-content
+    [data-mobile-learning]
+    [data-section]
+    :is([data-nested-section], [data-subsection], #fundalReflexSubRows):has(
+      .lesson-row > .thumb
+    ) {
+    --mobile-row-inset: clamp(27px, 9.5vw, 40px);
+  }
+  #page-content
+    [data-mobile-learning]
+    :is(
+      [data-section],
+      [data-nested-section],
+      [data-subsection],
+      .extended-section-card
+    ):has(.lesson-row > .thumb)
+    > :is(h2, h3) {
+    box-sizing: border-box;
+    width: calc(100% - 2 * var(--mobile-row-inset)) !important;
+    margin-inline: auto !important;
+    padding-inline: 0 !important;
+  }
+  #page-content
+    [data-mobile-learning]
+    :is([data-nested-section], [data-subsection], .extended-section-card)
+    > :is(h2, h3)
+    > .see-all-toggle {
+    flex-shrink: 0;
+  }
+  #page-content
+    [data-mobile-learning]
+    .pupil-card:not(
+      [data-section],
+      [data-nested-section],
+      [data-subsection],
+      .extended-section-card
+    ):has(> .lesson-row > .thumb) {
+    width: calc(100% - 2 * var(--mobile-row-inset)) !important;
+    min-width: 0;
+    max-width: 100%;
+    margin-inline: auto !important;
+    padding-inline: 0 !important;
+    box-sizing: border-box;
+  }
+  #page-content
+    :is(#interactiveLearningPage, [data-mobile-learning])[data-mobile-learning]
+    .lesson-row:has(> .thumb + .lesson-main) {
+    display: grid;
+    grid-template-columns: var(--mobile-thumb-width) minmax(0, 1fr) auto !important;
+    align-items: center;
+    gap: 8px !important;
+    width: var(
+      --mobile-row-width,
+      calc(100% - 2 * var(--mobile-row-inset))
+    ) !important;
+    min-width: 0;
+    max-width: 100%;
+    height: auto !important;
+    min-height: 68px !important;
+    box-sizing: border-box;
+    margin-inline: auto !important;
+    inset-inline: auto !important;
+    padding: 9px 10px !important;
+    transform: none;
+  }
+  #page-content
+    [data-mobile-learning]
+    .pupil-card:not(
+      [data-section],
+      [data-nested-section],
+      [data-subsection],
+      .extended-section-card
+    )
+    > .lesson-row:has(> .thumb + .lesson-main) {
+    --mobile-row-width: 100%;
+  }
+  #page-content
+    [data-mobile-learning]
+    .lesson-row:has(> .thumb + .lesson-main)
+    > .thumb {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    position: relative;
+    inset: auto;
+    width: var(--mobile-thumb-width) !important;
+    height: clamp(44px, 12.5vw, 50px) !important;
+    max-width: 100%;
+    margin: 0 !important;
+    transform: none;
+    background-position: center !important;
+    background-size: contain !important;
+    background-repeat: no-repeat;
+  }
+  #page-content [data-mobile-learning] .lesson-row > .thumb > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  #page-content
+    [data-mobile-learning]
+    .lesson-row:has(> .thumb)
+    > .lesson-main {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    width: auto !important;
+    margin: 0 !important;
+    padding-inline: 0 !important;
+    align-self: center;
+    transform: none;
+  }
+  #page-content [data-mobile-learning] .lesson-row:has(> .thumb) .lesson-top {
+    width: auto !important;
+    margin: 0 !important;
+    flex-wrap: wrap;
+  }
+  #page-content [data-mobile-learning] .lesson-row:has(> .thumb) .lesson-type {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #page-content
+    [data-mobile-learning]
+    .lesson-row:has(> .thumb)
+    .lesson-progress {
+    width: 100%;
+    max-width: 180px;
+    margin-inline: 0 !important;
+    margin-top: 6px;
+  }
+  #page-content [data-mobile-learning] .lesson-row:has(> .thumb) > .lesson-cta {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: end;
+    min-width: 0;
+    max-width: 54px;
+    margin: 0 !important;
+    text-align: end;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    transform: none;
+  }
+
+  #page-content [data-mobile-pdf] {
+    --mobile-pdf-tools: 48px;
+    --pdf-fit-height: max(
+      120px,
+      calc(
+        100dvh - var(--ml-top) - var(--mobile-pdf-tools) - var(--ml-bottom) -
+          12px
+      )
+    );
+    background: var(--ml-ground) !important;
+    padding: var(--ml-top) 0 var(--ml-bottom) !important;
+  }
+  #page-content [data-mobile-pdf] > .container {
+    box-sizing: border-box;
+    padding: 0 10px 10px !important;
+    margin: 0 auto !important;
+    min-height: 0;
+    background: transparent;
+  }
+  #page-content [data-mobile-pdf] .eyes-topbar {
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+    display: flex !important;
+    justify-content: flex-end;
+    width: 100% !important;
+    height: var(--mobile-pdf-tools) !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+  #page-content
+    [data-mobile-pdf]
+    .eyes-topbar
+    :is(.eyes-topbar__title, .menuBtn) {
+    display: none !important;
+  }
+  #page-content [data-mobile-pdf] .eyes-topbar__icons {
+    position: static !important;
+    transform: none !important;
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+  }
+  #page-content [data-mobile-pdf] .core-examination-pdf-download {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  #videos
+    [data-mobile-learning]:not([data-mobile-lesson]):not(
+      [data-mobile-listing]
+    ):not([data-mobile-pdf]),
+  [data-mobile-learning]:not([data-mobile-listing]):not([data-mobile-pdf])
+    > .container:has(> .eyes-topbar) {
+    padding-top: var(--ml-top);
+  }
+  [data-mobile-learning]:not([data-mobile-pdf])
+    .eyes-topbar
+    > .eyes-topbar__title,
+  [data-mobile-learning]:not([data-mobile-pdf]) .eyes-topbar .menuBtn,
+  [data-mobile-player] [data-video-page-actions] .menuBtn {
+    display: none !important;
+  }
+  [data-mobile-learning]:not([data-mobile-pdf])
+    .eyes-topbar:not(
+      :has(
+        .eyes-topbar__icons > :not(.menuBtn):not([hidden]),
+        > button:not(.menuBtn)
+      )
+    ) {
+    display: none !important;
+  }
+  [data-mobile-learning]:not([data-mobile-pdf])
+    .eyes-topbar:has(
+      .eyes-topbar__icons > :not(.menuBtn):not([hidden]),
+      > button:not(.menuBtn)
+    ) {
+    top: var(--ml-top) !important;
+  }
+  [data-mobile-learning].eye-care-procedure-page .eyes-topbar {
+    display: none !important;
+  }
+  #page-content
+    #visualAcuityExaminationScrollPage[data-mobile-lesson]
+    > .container {
+    padding-top: calc(var(--ml-top) + var(--ml-tabs)) !important;
+  }
+
+  [data-mobile-scrolly]:not(#visualAcuityExaminationScrollPage) {
+    --ml-scene-top: var(--ml-top);
+    padding-top: var(--ml-scene-top) !important;
+    padding-bottom: var(--ml-bottom) !important;
+  }
+  [data-mobile-scrolly][data-mobile-guide-tabs]:not(
+      #visualAcuityExaminationScrollPage
+    ) {
+    --ml-scene-top: calc(var(--ml-top) + var(--ml-tabs));
+  }
+  #page-content
+    [data-mobile-scrolly]
+    :is(
+      .childhood-qno-story__sticky,
+      .diabetic-package-story__sticky,
+      .vs-story__sticky
+    ) {
+    top: var(--ml-scene-top);
+    max-height: max(
+      160px,
+      calc(100dvh - var(--ml-scene-top) - var(--ml-bottom))
+    );
+  }
+  #page-content
+    [data-mobile-scrolly]:not(#visualAcuityExaminationScrollPage)
+    > .container {
+    padding-block-start: 0 !important;
+    margin-block-start: 0 !important;
+  }
+  [data-mobile-scrolly]
+    [data-fundal-scroll-narration-controls]:not([data-mobile-narration]) {
+    display: none !important;
+  }
+  [data-mobile-scrolly]
+    .eyes-topbar:not(
+      :has(
+        .eyes-topbar__icons
+          > :not(.menuBtn, [data-fundal-scroll-narration-controls], [hidden]),
+        > button:not(.menuBtn)
+      )
+    ) {
+    display: none !important;
+  }
+  [data-mobile-lesson-panel] [data-mobile-narration] {
+    display: grid !important;
+    position: static !important;
+    gap: 0 !important;
+    z-index: auto !important;
+  }
+  [data-mobile-lesson-panel] .mobile-lesson-guidance[role="switch"] {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 47px;
+    border-top: 1px solid var(--ml-line);
+    border-radius: 0;
+    padding: 0 45px 0 0;
+    font-size: 14px;
+  }
+  html:has([data-mobile-scrolly]) {
+    scroll-padding-top: calc(54px + env(safe-area-inset-top, 0px));
+    scroll-padding-bottom: calc(63px + env(safe-area-inset-bottom, 0px));
+  }
+  html:has([data-mobile-scrolly][data-mobile-guide-tabs]) {
+    scroll-padding-top: calc(102px + env(safe-area-inset-top, 0px));
+  }
+
+  .mobile-lesson-tabs--single {
+    grid-template-columns: 1fr;
+  }
+  html:has(
+    :is(#fullPupilAppPage, #glaucomaACDInteractive)[data-mobile-learning]
+  ) {
+    scrollbar-gutter: auto;
+    scrollbar-width: none;
+    scroll-padding-block: calc(102px + env(safe-area-inset-top, 0px))
+      calc(63px + env(safe-area-inset-bottom, 0px));
+  }
+  #videos #fullPupilAppPage[data-mobile-learning] {
+    padding: var(--ml-top) 0 var(--ml-bottom) !important;
+  }
+  #videos #fullPupilAppPage[data-mobile-learning] > .pupils-container {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0 !important;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+  }
+  #fullPupilAppPage[data-mobile-learning] .full-pupil-lesson {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+  #fullPupilAppPage[data-mobile-learning] .full-pupil-case-tabs {
+    position: sticky;
+    inset: var(--ml-top) auto auto;
+    width: 100%;
+    background: #fff;
+    border-bottom: 1px solid var(--ml-line);
+    pointer-events: auto;
+  }
+  #fullPupilAppPage[data-mobile-learning] .full-pupil-case-stack {
+    display: flex;
+    position: static;
+    height: var(--ml-tabs);
+    max-height: none;
+    gap: 0;
+    margin: 0;
+    overflow: auto hidden;
+  }
+  #fullPupilAppPage[data-mobile-learning] .full-pupil-case-tab {
+    flex: 1 0 auto;
+    width: auto;
+    margin: 0;
+    padding: 0 14px;
+    border-radius: 0;
+    color: var(--ml-muted);
+    background: transparent;
+    white-space: nowrap;
+  }
+  #fullPupilAppPage[data-mobile-learning] .full-pupil-case-tab[aria-current] {
+    color: #a12e24;
+    box-shadow: inset 0 -3px var(--ml-red);
+  }
+  #fullPupilAppPage[data-mobile-learning] .full-pupil-room {
+    border-radius: 0;
+  }
+
+  #page-content #glaucomaACDInteractive[data-mobile-learning] {
+    padding: 0 0 var(--ml-bottom) !important;
+  }
+  #page-content
+    #glaucomaACDInteractive[data-mobile-learning]
+    > .pupils-container {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: var(--ml-top) 0 0 !important;
+  }
+  #page-content #glaucomaACDInteractive[data-mobile-learning] .eyes-topbar {
+    position: fixed !important;
+    z-index: 1101;
+    inset: 0 8px auto auto !important;
+    width: auto !important;
+    min-height: 0;
+    height: var(--ml-top);
+    margin: 0 !important;
+    padding: env(safe-area-inset-top, 0px) 0 0;
+    transform: none;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  #page-content
+    #glaucomaACDInteractive[data-mobile-learning]
+    .eyes-topbar__icons {
+    position: static !important;
+    min-width: 0;
+    padding: 0;
+  }
+  #page-content
+    #glaucomaACDInteractive[data-mobile-learning]
+    .miniapp-intro-replay {
+    margin: 0;
+    color: #fff;
+    border-color: currentColor;
+    background: transparent;
+  }
+  body:has(#glaucomaACDInteractive[data-mobile-learning])
+    .mobile-learning-header {
+    padding-inline-end: 52px;
+  }
+  #page-content #glaucomaACDInteractive[data-mobile-learning] .acd-wrap {
+    padding-block-start: 0;
+  }
+  #page-content #glaucomaACDInteractive[data-mobile-learning] #acdStage {
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    aspect-ratio: 320 / 520;
+    border-radius: 0;
+  }
+  #page-content
+    #glaucomaACDInteractive[data-mobile-learning][data-acd-mode="test"]
+    #acdStage {
+    aspect-ratio: 320 / 400;
+  }
+  #page-content
+    #glaucomaACDInteractive[data-mobile-learning][data-acd-mode="test"]
+    .acd-test-instructions:not([hidden]) {
+    display: contents;
+  }
+  #page-content
+    #glaucomaACDInteractive[data-mobile-learning]
+    .acd-test__progress {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    position: sticky;
+    z-index: 2;
+    top: var(--ml-top);
+    min-height: var(--ml-tabs);
+    margin: 0;
+    background: #fff;
+    color: #a12e24;
+    box-shadow: inset 0 -3px var(--ml-red);
+    font-size: 14px;
+  }
+  #page-content
+    #glaucomaACDInteractive[data-mobile-learning]
+    .acd-test-instructions
+    p:last-child {
+    margin: 10px 16px 14px;
+    font-size: 14px;
+  }
+  #page-content #glaucomaACDInteractive[data-mobile-learning] .acd-test {
+    width: min(calc(100% - 32px), 420px);
+  }
+  #page-content
+    #glaucomaACDInteractive[data-mobile-learning]
+    .glaucoma-next-wrap {
+    position: static;
+    margin: 0 16px 16px;
+  }
+  #videos [data-mobile-lesson="playback"] {
+    padding-top: calc(var(--ml-top) + var(--ml-tabs));
+  }
+  #videos
+    [data-mobile-lesson="playback"]
+    :is([data-video-page-actions], [data-video-share-btn], .tri-toggle) {
+    display: none !important;
+  }
+  #videos [data-mobile-player] .video-header {
+    inset: auto;
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    min-height: 44px;
+    margin: 0;
+    padding: 7px 12px;
+    text-align: center;
+  }
+  #videos
+    [data-mobile-player]
+    .video-container:not(.is-app-fullscreen):not(:fullscreen) {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0 !important;
+  }
+  #videos
+    [data-mobile-player]
+    .video-container:not(.is-app-fullscreen):not(:fullscreen)
+    > :is(video, iframe) {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+  }
+  #mobileVideosIndex:not([hidden]) {
+    display: block !important;
+  }
+  #childhoodAskQuestionsObservePage[data-mobile-learning] .childhood-qno-story {
+    margin-inline: 0;
+  }
+  #mobileVideosIndex {
+    background: var(--ml-ground);
+  }
+  .mobile-video-index {
+    display: grid;
+    gap: 8px;
+    padding: 16px;
+  }
+  .mobile-video-index h2 {
+    margin: 0 0 4px;
+    font-size: 17px;
+  }
+  .mobile-video-index a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 50px;
+    padding: 0 12px;
+    background: #fff;
+    border: 1px solid var(--ml-line);
+    border-radius: 10px;
+    color: #161821;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .mobile-video-index a::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-block-start: 1px solid currentColor;
+    border-inline-end: 1px solid currentColor;
+    transform: rotate(45deg);
+    color: var(--ml-muted);
+  }
+  .mobile-lesson-quality-options {
+    display: flex;
+    border: 1px solid var(--ml-line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .mobile-lesson-quality-options button {
+    flex: 1;
+    min-height: 44px;
+    border-radius: 0;
+  }
+  .mobile-lesson-quality-options [aria-pressed="true"] {
+    background: var(--ml-red);
+    color: #fff;
+    font-weight: 700;
+  }
+  [data-mobile-lesson-panel] .mobile-lesson-share {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid var(--ml-line);
+    border-radius: 8px;
+  }
+}

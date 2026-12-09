@@ -549,6 +549,12 @@
   <div class="container unified-container">
     <!-- Greeting + search -->
     <div class="unified-top">
+      <div class="mobile-dash-brand">
+        <img src="/images/logo/1.webp" alt="" />
+        <span class="mobile-dash-wordmark">
+          <img src="/images/logo/2.webp" alt="Arclight Project" />
+        </span>
+      </div>
       <div class="hello-wrap">
         <div class="hello" data-i18n="dashboard.greeting">Hello Sujin!</div>
       </div>
@@ -601,7 +607,40 @@
           data-i18n="i18nExtra.menu_aria_label:aria-label"
           >&#9776;</span
         >
+        <button
+          class="mobile-dash-alerts"
+          type="button"
+          data-notification-inbox
+          aria-label="Notifications"
+          data-i18n="myprofile.notifications:aria-label"
+        >
+          <svg viewBox="4 3 16 18" width="18" height="18" aria-hidden="true">
+            <path
+              d="M10 20h4m-9-3h14l-2-3v-4a5 5 0 0 0-10 0v4z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            /></svg
+          ><span class="notif-dot" hidden></span>
+        </button>
+        <button
+          class="mobile-dash-profile"
+          type="button"
+          aria-label="My Profile"
+          data-i18n="myprofile.my_profile:aria-label"
+        >
+          <span data-mobile-dashboard-avatar></span>
+        </button>
       </div>
+    </div>
+
+    <div class="mobile-dash-intro">
+      <h1 data-mobile-dashboard-greeting data-i18n-skip></h1>
+      <p data-i18n="i18nLiteral.Explore a specialty or find the tool you need.">
+        Explore a specialty or find the tool you need.
+      </p>
     </div>
 
     <!-- Horizontal category slider -->
@@ -713,24 +752,36 @@
     </div>
 
     <!-- Quick actions -->
+    <h2 class="mobile-dash-quick" data-i18n="dashboard.workspace.quickAccess">
+      Quick access
+    </h2>
     <div class="quick-actions">
-      <button
-        class="pill"
-        data-action="atomscard"
-        data-i18n="dashboard.quick_action_atoms_card"
-      >
-        Atoms Card
+      <button class="pill" data-action="atomscard">
+        <svg
+          class="mobile-dash-quick-icon"
+          data-workspace-icon="dw-layers"
+          aria-hidden="true"
+        ></svg>
+        <span data-i18n="dashboard.quick_action_atoms_card">Atoms Card</span>
       </button>
-      <button class="pill" data-i18n="dashboard.quick_action_my_notes">
-        My Notes
+      <button class="pill" data-mobile-dashboard-learning>
+        <svg
+          class="mobile-dash-quick-icon"
+          data-workspace-icon="dw-book"
+          aria-hidden="true"
+        ></svg>
+        <span data-i18n="menu.my_learning_section_title">My Learning</span>
       </button>
       <button class="pill" data-i18n="dashboard.quick_action_alan">Alan</button>
-      <button
-        class="pill"
-        data-action="offline"
-        data-i18n="dashboard.quick_action_download_contents"
-      >
-        Download
+      <button class="pill" data-action="offline">
+        <svg
+          class="mobile-dash-quick-icon"
+          data-workspace-icon="dw-download"
+          aria-hidden="true"
+        ></svg>
+        <span data-i18n="dashboard.quick_action_download_contents"
+          >Download</span
+        >
       </button>
     </div>
 
@@ -740,6 +791,28 @@
       <span class="see-all" data-i18n="dashboard.see_all">See all ></span>
     </h3>
     <div class="learning-placeholder" id="recommendedPlaceholder"></div>
+
+    <section class="mobile-dash-recommended">
+      <header>
+        <h2 data-i18n="i18nLiteral.Recommended Content">Recommended Content</h2>
+      </header>
+      <div data-mobile-dashboard-recommendations></div>
+    </section>
+    <section class="mobile-dash-offline">
+      <h2 data-i18n="dashboard.workspace.offlineTitle">
+        Take Arclight with you.
+      </h2>
+      <p data-i18n="i18nLiteral.Keep learning offline.">
+        Keep learning offline.
+      </p>
+      <button
+        type="button"
+        data-mobile-dashboard-download
+        data-i18n="i18nLiteral.Download content"
+      >
+        Download content
+      </button>
+    </section>
 
     <template id="dashboardRecommendedCardTemplate">
       <button type="button" class="module-card">

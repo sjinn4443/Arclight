@@ -1,4 +1,4 @@
-/* Desktop dashboard workspace; the original phone/tablet dashboard is retained. */
+/* Dashboard workspace. Keep the layout query aligned with workspaceViewport.js. */
 .dashboard-desktop {
   display: none;
 }
@@ -22,7 +22,8 @@
   cursor: pointer;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 600px) and (min-height: 600px),
+  (min-width: 600px) and (pointer: fine) {
   #unifiedDashboard
     .dashboard-desktop
     :where(button):not(:where(.dw-route-main *, .dw-route-title *)) {
@@ -872,7 +873,8 @@
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 600px) and (min-height: 600px),
+  (min-width: 600px) and (pointer: fine) {
   #unifiedDashboard.dw-shell .dw-sidebar {
     position: sticky;
     top: 0;
@@ -1028,6 +1030,10 @@
     grid-auto-columns: calc(224 * var(--catalog-unit, 1px));
     gap: calc(96 * var(--catalog-unit, 1px));
   }
+  #unifiedDashboard .dw-route-main .eyes-carousel-divider {
+    width: calc(100% + 8px);
+    margin-inline: -4px 0;
+  }
   #unifiedDashboard
     .dw-route-main
     :is(#eyesCatalogPage, #earsCatalogPage)
@@ -1063,7 +1069,8 @@
   }
   #unifiedDashboard .dw-route-main .catalog-h2 .dot::before {
     --catalog-dot-diameter: calc(
-      var(--catalog-dot-size, 5) * var(--catalog-unit, 1px)
+      var(--catalog-dot-size, var(--catalog-inactive-dot-size, 5)) *
+        var(--catalog-unit, 1px)
     );
     width: var(--catalog-dot-diameter);
     height: var(--catalog-dot-diameter);
@@ -1442,7 +1449,7 @@
   }
 }
 
-@media (min-width: 1024px) and (max-width: 1199px) {
+@media (max-width: 1199px) {
   #unifiedDashboard .dw-route-main #atomsCardPage.active {
     grid-template-columns: minmax(0, 1fr) 240px;
     column-gap: 0;
@@ -1686,13 +1693,15 @@
     sans-serif;
   font-variant-numeric: tabular-nums;
 }
-@media (min-width: 1024px) {
+@media (min-width: 600px) and (min-height: 600px),
+  (min-width: 600px) and (pointer: fine) {
   html:has(#visualAcuityWorkspace) {
     scrollbar-gutter: auto;
   }
   body:has(#visualAcuityWorkspace) {
     --va-rail: 202px;
     --va-header: 52px;
+    --va-gutter: 30px;
     --va-title-size: 19px;
     --va-tools: clamp(232px, 20vw, 320px);
     margin: 0 !important;
@@ -1708,7 +1717,8 @@
     background: #f2f2f7 !important;
   }
   body:has(#visualAcuityWorkspace) #pwa-install-error {
-    margin: calc(var(--va-header) + 12px) 30px 0 calc(var(--va-rail) + 30px);
+    margin: calc(var(--va-header) + 12px) var(--va-gutter) 0
+      calc(var(--va-rail) + var(--va-gutter));
   }
   body:has(#pwa-install-error) #page-content .page[data-va-view] {
     padding-top: 22px !important;
@@ -1758,7 +1768,7 @@
     display: flex;
     align-items: center;
     gap: 18px;
-    padding: 0 30px;
+    padding: 0 var(--va-gutter);
     height: var(--va-header);
     background: #b4342a;
     color: white;
@@ -1813,7 +1823,8 @@
     margin: 0 !important;
     min-height: 100vh;
     background: #f2f2f7 !important;
-    padding: calc(var(--va-header) + 26px) 30px 40px calc(var(--va-rail) + 30px) !important;
+    padding: calc(var(--va-header) + 26px) var(--va-gutter) 40px
+      calc(var(--va-rail) + var(--va-gutter)) !important;
   }
   #page-content .page[data-va-view] > :is(.pupils-container, div:first-child) {
     position: relative;
@@ -1892,7 +1903,8 @@
   }
   #page-content .page[data-va-view="list"] {
     /* The reference catalog is centered on the viewport, including the rail. */
-    padding-right: calc(var(--va-rail) + 30px) !important;
+    --va-list-right: calc(var(--va-rail) + var(--va-gutter));
+    padding-right: var(--va-list-right) !important;
   }
   #page-content
     #videos
@@ -1909,7 +1921,13 @@
   #page-content #visualAcuityPage[data-va-view="list"] .pupils-levels {
     /* Scale the full 420px catalog proportionally to fit the available width. */
     zoom: calc(450 / 420);
-    zoom: calc(min(450px, 100vw - 2 * var(--va-rail) - 60px) / 420px);
+    zoom: calc(
+      min(
+          450px,
+          100vw - var(--va-rail) - var(--va-gutter) - var(--va-list-right)
+        ) /
+        420px
+    );
   }
   #page-content [data-va-view="list"] .pupil-card.module-card {
     /* The original Pupils wrapper is a button with border-box sizing. */
@@ -2335,9 +2353,265 @@
   #page-content [data-va-view="guide"] .fundal-reflex-inline-nav {
     grid-column: 1;
   }
+  #page-content #earsContentPage[data-va-view] > .container.pupils-container {
+    padding: 0 !important;
+  }
+  #page-content #earsContentPage[data-va-view] .ear-flow,
+  #page-content #earsContentPage[data-va-view] .ear-download,
+  #page-content #earsContentPage[data-va-view] .ear-source {
+    max-width: 100%;
+  }
+  #page-content
+    #earsContentPage[data-va-view="article"]
+    .diabetic-screening-lesson,
+  #page-content #earsContentPage[data-va-view="article"] .ear-learning-stack {
+    width: 100%;
+    margin-inline: 0;
+  }
+  #page-content
+    #earsContentPage[data-va-view="article"]
+    :is(.diabetic-screening-hero, .ear-learning-panel) {
+    max-width: 100%;
+  }
+  #page-content #earsContentPage[data-va-view="pdf"] .ear-reader-frame {
+    grid-column: 1;
+    grid-row: 1;
+    max-height: calc(100dvh - var(--va-header) - 52px);
+    border: 1px solid #dbdce3;
+    border-radius: 10px;
+  }
+  #page-content #earsContentPage[data-va-view="pdf"] .ear-reader-toolbar {
+    width: 100%;
+    margin: 0;
+  }
+  #page-content #earsContentPage[data-va-view="video"] .ear-video-wrap {
+    max-width: 1200px;
+  }
+  #page-content #earsContentPage[data-va-view="video"] .video-container {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  #page-content .page[data-va-view] .visualsystem-scroll-wrap {
+    width: 100%;
+    margin-inline: 0;
+  }
+  #page-content .page[data-va-view] .visualsystem-scroll-wrap .vs-scene {
+    max-width: min(100%, 430px);
+  }
+  #page-content .page[data-va-view] .vs-scroll-cue {
+    left: var(--va-rail);
+    width: auto;
+    height: calc(100dvh - var(--va-header));
+  }
+  #page-content #childhoodEyeBrainImagesPage[data-va-view] .vs-story-progress {
+    left: calc(var(--va-rail) + var(--va-gutter)) !important;
+  }
+  #page-content .glaucoma-scrolly-page[data-va-view] .glaucoma-scrolly-stack {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    margin-inline: 0;
+  }
+  #page-content
+    .glaucoma-scrolly-page[data-va-view]
+    :is(.glaucoma-scrolly-hero, .glaucoma-scrolly-panel, .glaucoma-next-wrap) {
+    max-width: 100%;
+  }
 }
-@media (min-width: 1024px) and (max-width: 1199px) {
+@media (max-width: 1199px) {
   body:has(#visualAcuityWorkspace) {
     --va-rail: 178px;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  #unifiedDashboard .dashboard-desktop {
+    grid-template-columns: 152px minmax(0, 1fr);
+  }
+  :is(#unifiedDashboard, #visualAcuityWorkspace) .dw-sidebar {
+    padding-inline: 10px;
+  }
+  :is(#unifiedDashboard, #visualAcuityWorkspace) .dw-brand {
+    margin-inline-start: 4px;
+  }
+  :is(#unifiedDashboard, #visualAcuityWorkspace) .dw-brand img {
+    height: 56px;
+  }
+  :is(#unifiedDashboard, #visualAcuityWorkspace) .dw-nav {
+    gap: 8px;
+    padding-inline: 8px;
+  }
+  #unifiedDashboard .dw-main,
+  #unifiedDashboard .dw-topbar {
+    padding-inline: 16px;
+  }
+  #unifiedDashboard .dw-topbar,
+  #unifiedDashboard .dw-top-actions {
+    gap: 8px;
+  }
+  body:has(#visualAcuityWorkspace) {
+    --va-rail: 152px;
+    --va-gutter: 16px;
+    --va-tools: 204px;
+  }
+  #visualAcuityWorkspace .va-bar {
+    gap: 10px;
+  }
+  #visualAcuityWorkspace .va-bar h1 {
+    padding-inline-start: 10px;
+  }
+  #page-content [data-va-view] .va-tools {
+    padding: 14px;
+  }
+}
+
+/* Compact workspaces and touch tablets, including wider landscape viewports. */
+@media (600px <= width < 1024px),
+  (min-width: 600px) and (min-height: 600px) and (pointer: coarse) {
+  #unifiedDashboard
+    .dw-route-main
+    :is(#eyesCatalogPage, #earsCatalogPage)
+    .eyes-carousel {
+    column-gap: 10px;
+  }
+  #unifiedDashboard .dw-route-main .catalog-h2 .carousel-dots {
+    --catalog-inactive-dot-size: 8;
+    column-gap: 0;
+  }
+  #unifiedDashboard .dw-route-main .catalog-h2 .carousel-dots .dot {
+    width: 18px;
+    height: 28px;
+    flex-basis: 18px;
+  }
+  #unifiedDashboard
+    .dw-route-main
+    #atomsCardPage.active:has(#tocDropdown:not(.hidden)) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    grid-template-areas: "toolbar" "card" "toc";
+    align-content: start;
+    row-gap: 8px;
+  }
+  #unifiedDashboard .dw-route-main #atomsCardPage .top-right-icons {
+    padding: 8px 16px 0;
+  }
+  #unifiedDashboard .dw-route-main #atomsImageContainer {
+    --atoms-preview-height: clamp(
+      112px,
+      100dvh - var(--atoms-reserved-height, 425px),
+      380px
+    );
+    min-height: 0 !important;
+    max-height: var(--atoms-preview-height);
+    padding: 0 16px;
+    align-items: safe center !important;
+  }
+  #unifiedDashboard .dw-route-main #atomsImageContainer img {
+    display: block;
+    width: auto !important;
+    max-height: calc(
+      (var(--atoms-preview-height) - 20px) * var(--atoms-zoom, 1)
+    ) !important;
+    margin: 0 auto !important;
+  }
+  body:has(#pwa-install-error)
+    #unifiedDashboard
+    .dw-route-main
+    #atomsImageContainer {
+    --atoms-reserved-height: 525px;
+  }
+  #unifiedDashboard .dw-route-main #atomsCardPage #tocDropdown {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    padding: 0 !important;
+    border-inline-start: 0 !important;
+    border-block-end: 1px solid var(--dw-line) !important;
+  }
+  #unifiedDashboard #tocDropdown .toc-tab {
+    gap: 0;
+    padding: 0;
+  }
+  #unifiedDashboard #tocDropdown .toc-tab button {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px;
+    border-radius: 0;
+  }
+  #unifiedDashboard #tocDropdown .toc-tab button:focus-visible {
+    outline-offset: -4px;
+  }
+  #unifiedDashboard .dw-route-main #tocList {
+    display: grid;
+    grid-template-rows: repeat(var(--atoms-topic-rows, 2), minmax(44px, auto));
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    max-height: none;
+    padding: 0 16px !important;
+    overflow: visible !important;
+  }
+  #unifiedDashboard .dw-route-main #tocList:has(> li:nth-child(9)) {
+    --atoms-topic-rows: 4;
+  }
+  @container (min-width: 640px) {
+    #unifiedDashboard .dw-route-main #tocList:has(> li:nth-child(9)) {
+      --atoms-topic-rows: 3;
+    }
+  }
+  #unifiedDashboard .dw-route-main #tocList li {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 7px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+    border-block-end: 1px solid var(--dw-line);
+  }
+  #unifiedDashboard #atomsCardPage #tocList li.is-selected {
+    border-inline-start: 0 !important;
+    padding-inline-start: 7px;
+  }
+  #page-content .page[data-va-view="list"] {
+    --va-list-right: var(--va-gutter);
+  }
+}
+
+@media (max-width: 899.98px) {
+  #unifiedDashboard .dw-bento {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "specialties" "tools" "recommended" "offline";
+  }
+  #unifiedDashboard .dw-specialties {
+    min-height: 290px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  #unifiedDashboard
+    .dw-topbar:has(.search-expanded)
+    :is(.dw-breadcrumb, .dw-route-title) {
+    display: none;
+  }
+  #unifiedDashboard .dw-topbar:has(.search-expanded) {
+    justify-content: flex-end;
+  }
+  #page-content [data-va-view] .va-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #page-content .page[data-va-view="video"] .va-layout {
+    max-width: 100% !important;
+  }
+  #page-content [data-va-view] .va-tools {
+    position: static;
+    grid-column: 1;
+    grid-row: auto;
+  }
+  #page-content
+    :is([data-va-view="guide"], [data-va-view="article"])
+    .va-tools {
+    grid-row: 1;
+  }
+  #page-content [data-va-view="guide"] .childhood-fundal-prep-list {
+    grid-row: auto;
   }
 }

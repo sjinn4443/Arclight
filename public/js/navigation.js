@@ -6,6 +6,7 @@ import { examinationCatalogs } from "./examinationCatalogs.js";
 import { ROUTES } from "./config.js";
 import { closeMenu } from "./menu.js";
 import { mountDesktopWorkspaceRoute } from "./desktopWorkspaceRoutes.js";
+import { workspaceViewport } from "./workspaceViewport.js";
 import { EYE_CARE_PROCEDURES } from "./eyeCareProcedureData.js";
 import { procedureScrollLessons } from "./pecProcedureScroll.js";
 import { EAR_ROUTE_PARENTS } from "./earsRoutes.js";
@@ -1250,13 +1251,6 @@ function getActivePageId() {
   return normalizeSubPageId(active?.id);
 }
 
-function isDesktopViewport() {
-  return !!(
-    typeof window !== "undefined" &&
-    window.matchMedia?.("(min-width: 1024px)")?.matches
-  );
-}
-
 function normalizeStructuralBackTarget(target) {
   if (!target) return null;
   const routeName = normalizeRouteName(target.routeName || target);
@@ -1845,7 +1839,7 @@ export function goBack(workshopReturn = null) {
 
   // Special-case: if we're on videos and pupilsPage is active, prefer explicit return route
   if (currentPageName === "videos") {
-    if (activeSubPageId === "fundalReflexPage" && isDesktopViewport()) {
+    if (activeSubPageId === "fundalReflexPage" && workspaceViewport?.matches) {
       loadPage("eyes", { replace: true, recordHistory: false });
       return;
     }

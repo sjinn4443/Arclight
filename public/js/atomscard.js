@@ -3,6 +3,7 @@
  */
 //
 import { ATOMS_CARD_OUTLINES } from "./atomsCardOutlines.js";
+import { workspaceViewport } from "./workspaceViewport.js";
 
 let currentTOCType = "eyes";
 let currentAtomsZoom = 1;
@@ -13,7 +14,7 @@ let observedRoot;
 
 function isDesktopWorkspace() {
   return (
-    innerWidth >= 1024 &&
+    workspaceViewport?.matches &&
     Boolean(
       document.getElementById("atomsCardPage")?.closest("#unifiedDashboard"),
     )
@@ -160,6 +161,7 @@ function clampAtomsZoom(value) {
 function applyAtomsZoom() {
   const container = document.getElementById("atomsImageContainer");
   if (!container) return;
+  container.style.setProperty("--atoms-zoom", String(currentAtomsZoom));
   container.querySelectorAll(".atoms-card-image-frame").forEach((frame) => {
     const isRotated = frame.classList.contains(
       "atoms-card-image-frame--rotated",
@@ -563,10 +565,14 @@ export function initializeAtomsCard() {
   initializeAtomsNavigationControls();
   window.addEventListener("resize", syncAtomsViewport, { passive: true });
 
-  // Desktop shows the first real card beside its persistent topic panel.
-  // Mobile retains the original empty image area until a topic is chosen.
-  openTOC();
-  showTOC("eyes");
+  if (isDesktopWorkspace()) {
+    openTOC();
+    showTOC("eyes");
+  } else {
+    showTOC("eyes");
+    showAtomsTopic(getCurrentAtomsItems()[0]);
+    closeTOC();
+  }
 }
 
 // Support direct navigation

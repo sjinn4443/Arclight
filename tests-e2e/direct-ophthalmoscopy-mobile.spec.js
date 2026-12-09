@@ -96,7 +96,9 @@ test("Direct PDF mobile reader preserves the source entry, zoom, focus, bookmark
       .click();
     await expect(reader.locator("h1")).toHaveText("Flight path");
   }
-  await page.locator(".va-bar a:visible, #backBtnGlobal:visible").click();
+  await page
+    .locator(".va-bar a:visible, .mobile-learning-back:visible")
+    .click();
   await expect(row).toBeVisible();
   await page
     .locator(

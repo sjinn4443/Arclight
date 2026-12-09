@@ -4985,6 +4985,8 @@ function show(id, origin = currentPageElement) {
   }
 
   // Show the new page
+  const index = document.getElementById("mobileVideosIndex");
+  if (index) index.hidden = true;
   if (origin && newPageElement !== origin) {
     newPageElement.toggleAttribute(
       "data-lesson-catalog-entry",
@@ -5287,8 +5289,8 @@ export async function initializeVideos() {
         reveal();
       });
   } else {
-    // No explicit target: keep it blank and just reveal the root shell.
-    // (No default section will be shown.)
+    const index = document.getElementById("mobileVideosIndex");
+    if (index) index.hidden = false;
     reveal();
   }
 }

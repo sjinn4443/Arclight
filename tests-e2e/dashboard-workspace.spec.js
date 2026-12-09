@@ -224,7 +224,10 @@ test("shared red topbar owns real page titles and restores them on mobile", asyn
       .evaluate((el) => getComputedStyle(el).backgroundColor),
   ).toBe("rgb(180, 52, 42)");
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.locator("#likedPage .ml-topbar")).toBeVisible();
+  await expect(page.locator(".mobile-learning-header h1")).toHaveText(
+    "My Learning",
+  );
+  await expect(page.locator("#likedPage .ml-topbar")).toBeHidden();
   await page.setViewportSize({ width: 1440, height: 1100 });
   await expect(page.locator(".dw-topbar .ml-topbar")).toBeVisible();
   await page.locator('.dw-nav[data-dashboard-route="atomscard"]').click();
@@ -744,6 +747,8 @@ test("mobile Atoms contents retain the original overlay and reopen consistently"
   await page.goto("/#/atomscard");
   const toc = page.locator("#tocDropdown"),
     toggle = page.locator("#tocToggleBtn");
+  await expect(toc).toBeHidden();
+  await toggle.click();
   await expect(toc).toBeVisible();
   await page.locator('#tocList li[data-topic="Red Eye"]').click();
   await expect(toc).toBeHidden();
@@ -751,7 +756,6 @@ test("mobile Atoms contents retain the original overlay and reopen consistently"
   await page.locator("#tocInlineCloseBtn").click();
   await expect(toc).toBeHidden();
   await toggle.click();
-  await page.waitForTimeout(350);
   await expect(toc).toBeVisible();
   await expect(page.locator(".dw-sidebar")).toHaveCount(0);
   await page.locator("#tocInlineCloseBtn").click();
@@ -862,9 +866,10 @@ test("sidebar stays mounted while real My Learning and Atoms Card routes switch"
   expect(errors).toEqual([]);
 });
 
-test("embedded routes preserve their live controls when crossing the desktop breakpoint", async ({
+test("embedded routes preserve their live controls between tablet, phone and desktop", async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 768, height: 1024 });
   await page.locator('.dw-nav[data-dashboard-route="mylearning"]').click();
   await expect(page.locator(".dw-main #likedPage")).toBeVisible();
   await page.locator('.ml-tab[data-ml-tab="notes"]').click();
@@ -1316,15 +1321,15 @@ test("category, profile, settings and tour links navigate; language picker stays
   await expect(page).toHaveURL(/#\/dashboard$/);
 });
 
-test("mobile keeps the category carousel and shares search when resizing to desktop", async ({
+test("mobile keeps the category carousel and shares search with the workspace", async ({
   page,
 }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator(".dashboard-desktop")).toBeHidden();
   await expect(page.locator("#categoryCarousel")).toBeVisible();
   await expect(
-    page.locator("#recommendedPlaceholder .module-card"),
-  ).toHaveCount(2);
+    page.locator("[data-mobile-dashboard-recommendations] .module-card"),
+  ).toHaveCount(4);
   await page.locator("#dashboardSearchToggle").click();
   const search = page.locator("#dashboardSearchInput");
   await search.fill("pupils");
@@ -1332,7 +1337,6 @@ test("mobile keeps the category carousel and shares search when resizing to desk
   await search.press("Escape");
   await expect(search).toBeHidden();
   await expect(search).toHaveValue("pupils");
-  await page.locator(".hello-wrap").click();
   await page.screenshot({
     path: testInfo.outputPath("dashboard-mobile.png"),
     fullPage: true,
@@ -1342,6 +1346,11 @@ test("mobile keeps the category carousel and shares search when resizing to desk
     "pupils",
   );
   await page.setViewportSize({ width: 768, height: 1024 });
+  await expect(page.locator(".dw-topbar #dashboardSearchInput")).toHaveValue(
+    "pupils",
+  );
+  await expect(page.locator("#categoryCarousel")).toBeHidden();
+  await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator(".unified-top #dashboardSearchInput")).toHaveCount(
     1,
   );

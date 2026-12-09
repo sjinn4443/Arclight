@@ -6534,6 +6534,13 @@ function initializeSegmentScrollMode(cfg, page, stages) {
   let hasDispatchedRouteComplete = false;
 
   const getTopbarHeight = () => {
+    const mobileBar =
+      page.hasAttribute("data-mobile-learning") &&
+      document.querySelector(".mobile-lesson-tabs, .mobile-learning-header");
+    if (mobileBar) {
+      const tabs = document.querySelector(".mobile-lesson-tabs:not([hidden])");
+      return (tabs || mobileBar).getBoundingClientRect().bottom;
+    }
     const topbar = page.querySelector(".eyes-topbar");
     const raw = topbar?.getBoundingClientRect?.().height;
     return Number.isFinite(raw) && raw > 0 ? raw : 56;
@@ -8674,6 +8681,12 @@ function initializeStageAutoplayMode(
   let boundaryTouchLastY = null;
 
   const getTopbarHeight = () => {
+    if (page.hasAttribute("data-mobile-learning")) {
+      const mobileBar =
+        document.querySelector(".mobile-lesson-tabs:not([hidden])") ||
+        document.querySelector(".mobile-learning-header");
+      if (mobileBar) return mobileBar.getBoundingClientRect().bottom;
+    }
     const topbar = page.querySelector(".eyes-topbar");
     const raw = topbar?.getBoundingClientRect?.().height;
     return Number.isFinite(raw) && raw > 0 ? raw : 56;
@@ -9614,7 +9627,12 @@ function initializeStageAutoplayMode(
 
   function handleDelegatedAdvanceControlClick(event) {
     const chapterButton = event.target.closest?.("[data-lesson-chapter]");
-    if (chapterButton && page.dataset.vaView === "guide") {
+    if (
+      chapterButton &&
+      page.contains(chapterButton) &&
+      (page.dataset.vaView === "guide" ||
+        chapterButton.closest("[data-mobile-lesson-panel]"))
+    ) {
       const section = cfg.sections.find(
         (entry) => entry.title === chapterButton.dataset.lessonChapter,
       );

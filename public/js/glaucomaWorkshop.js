@@ -2,6 +2,7 @@ import { initializeImageHandout } from "./fundalReflexPdf.js";
 import { loadPage } from "./navigation.js";
 import { initializeAcdTest, isAcdTestLaunch } from "./acdTest.js";
 import { ROUTES } from "./config.js";
+import { workspaceViewport } from "./workspaceViewport.js";
 import { showExperimentalMiniAppNoticeForPage } from "./experimentalMiniAppNotice.js";
 import {
   initializeGlaucomaWorkshopProgressInfra,
@@ -473,6 +474,10 @@ function setupVisualFieldsSubfolder(page) {
     if (titleEl) {
       const existingToggle = titleEl.querySelector(".see-all-toggle");
       if (existingToggle) existingToggle.remove();
+      if (titleEl.dataset.i18nRestore) {
+        titleEl.dataset.i18n = titleEl.dataset.i18nRestore;
+        delete titleEl.dataset.i18nRestore;
+      }
     }
 
     // ✅ 하위 카드를 원래 자리(anchor)로 되돌리기
@@ -509,6 +514,11 @@ function setupVisualFieldsSubfolder(page) {
     if (!titleEl) return;
 
     refreshWorkshopTranslations(titleEl);
+    if (!workspaceViewport.matches && titleEl.dataset.i18n) {
+      // Keep the numbered title and the Close control intact while open.
+      titleEl.dataset.i18nRestore = titleEl.dataset.i18n;
+      delete titleEl.dataset.i18n;
+    }
     titleEl.textContent = withGlaucomaSectionNumber(
       "visualFields",
       titleEl.textContent,

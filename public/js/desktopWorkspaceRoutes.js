@@ -4,6 +4,7 @@ import {
   restoreWorkspaceHeader,
 } from "./desktopWorkspaceHeader.js";
 import { watchLessonWorkspace } from "./visualAcuityWorkspace.js";
+import { workspaceViewport } from "./workspaceViewport.js";
 
 import { lessonPdfCatalogs } from "./examinationCatalogs.js";
 import { getStructuralBackTarget } from "./navigation.js";
@@ -18,7 +19,6 @@ const WORKSPACE_ROUTES = new Map([
   ["editProfile", ["myprofile.edit_profile", "Edit Profile"]],
   ["settings", ["myprofile.settings", "Settings"]],
 ]);
-const desktop = globalThis.matchMedia?.("(min-width: 1024px)");
 let shellRequest;
 
 function dashboardMarkup() {
@@ -36,11 +36,16 @@ function dashboardMarkup() {
 async function ensureShell(container, route) {
   let root = container.querySelector("#unifiedDashboard");
   if (root?.querySelector(".dashboard-desktop")) return root;
-  const markup = await dashboardMarkup();
-  if (document.body.dataset.currentRoute !== route) return null;
+  const [markup, { initializeDashboard }] = await Promise.all([
+    dashboardMarkup(),
+    import("./dashboard.js"),
+  ]);
+  if (
+    !workspaceViewport.matches ||
+    document.body.dataset.currentRoute !== route
+  )
+    return null;
   container.innerHTML = markup;
-  const { initializeDashboard } = await import("./dashboard.js");
-  if (document.body.dataset.currentRoute !== route) return null;
   initializeDashboard();
   root = container.querySelector("#unifiedDashboard");
   return root;
@@ -66,19 +71,19 @@ function setWorkspaceRoute(root, route) {
   window.I18N?.applyTranslations?.(title);
 }
 
-function isEyesLearningRoute(route) {
+function getLearningSpecialty(route) {
   if (
     ["videos", "casestudy", "quizzes"].includes(route) ||
     lessonPdfCatalogs.has(route)
   )
-    return true;
+    return "eyes";
   const visited = new Set();
   for (let parent = route; parent && !visited.has(parent); ) {
     visited.add(parent);
     parent = getStructuralBackTarget(parent)?.routeName;
-    if (parent === "eyes") return true;
+    if (parent === "eyes" || parent === "ears") return parent;
   }
-  return false;
+  return null;
 }
 
 let stopWatching;
@@ -96,28 +101,31 @@ export async function mountDesktopWorkspaceRoute(
     (previousRoute === "paediatricSurgicalEyeEarWorkshop" ||
       getActivePrimaryWorkshopRoute(route, initialPage) ===
         "paediatricSurgicalEyeEarWorkshop");
-  if (
-    !WORKSPACE_ROUTES.has(route) &&
-    (sharedEarLesson || isEyesLearningRoute(route))
-  ) {
+  const specialty = sharedEarLesson ? "eyes" : getLearningSpecialty(route);
+  if (!WORKSPACE_ROUTES.has(route) && specialty) {
     container.innerHTML = html;
     stopWatching = watchLessonWorkspace(
       container,
       route,
       initialPage,
       previousRoute,
-      desktop,
+      specialty,
+      workspaceViewport,
       dashboardMarkup,
     );
     return;
   }
-  if (!WORKSPACE_ROUTES.has(route) || !desktop?.matches) {
+  if (!WORKSPACE_ROUTES.has(route) || !workspaceViewport?.matches) {
     container.innerHTML = html;
     return;
   }
   try {
     const root = await ensureShell(container, route);
-    if (!root) return;
+    if (!root) {
+      if (document.body.dataset.currentRoute === route)
+        container.innerHTML = html;
+      return;
+    }
     restoreWorkspaceHeader(root);
     setWorkspaceRoute(root, route);
     root.querySelector(".dw-main").innerHTML = html;
@@ -131,7 +139,7 @@ export async function mountDesktopWorkspaceRoute(
 // Move existing nodes on resize so tabs, zoom and their listeners survive.
 // Coalesce transient viewport changes before tearing down the desktop shell.
 let resizeTimer;
-desktop?.addEventListener?.("change", () => {
+workspaceViewport?.addEventListener?.("change", () => {
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(syncWorkspaceLayout, 120);
 });
@@ -141,12 +149,12 @@ async function syncWorkspaceLayout() {
   const route = document.body.dataset.currentRoute;
   if (!container || !WORKSPACE_ROUTES.has(route)) return;
   const current = container.querySelector("#unifiedDashboard.dw-shell");
-  if (!desktop.matches && current) {
+  if (!workspaceViewport.matches && current) {
     restoreWorkspaceHeader(current);
     const children = [...current.querySelector(".dw-main").childNodes];
     current.dispatchEvent(new Event("dw:dispose"));
     container.replaceChildren(...children);
-  } else if (desktop.matches && !current) {
+  } else if (workspaceViewport.matches && !current) {
     const children = [...container.childNodes];
     try {
       const root = await ensureShell(container, route);

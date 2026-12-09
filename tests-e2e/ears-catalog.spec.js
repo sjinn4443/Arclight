@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 
+const backLink = (page) => page.locator(".va-bar a, #backBtnGlobal:visible");
+
 test.beforeEach(async ({ page }) => {
   await page.route("**/healthz", (route) => route.fulfill({ status: 200 }));
   await page.addInitScript(() => {
@@ -14,10 +16,8 @@ test("Dashboard opens Ears, then PEC workshop, with working Back navigation", as
   page,
 }) => {
   await page.goto("/#/dashboard");
-  await expect(
-    page.locator("#unifiedDashboard .module-card").first(),
-  ).toBeVisible();
-  await page.locator('.category-card[data-category="ears"]').click();
+  const earsTile = page.locator('.category-card[data-category="ears"]:visible');
+  await earsTile.click();
   const catalog = page.locator("#earsCatalogPage");
   await expect(catalog).toBeVisible();
   await expect(page).toHaveURL(/#\/ears$/);
@@ -53,12 +53,14 @@ test("Dashboard opens Ears, then PEC workshop, with working Back navigation", as
     .getByRole("button", { name: "PEC workshop", exact: true })
     .click();
   await expect(page.locator("#primaryEarCareWorkshopPage")).toBeVisible();
-  await page.locator("#backBtnGlobal").click();
+  await backLink(page).click();
   await expect(catalog).toBeVisible();
-  await page.locator("#backBtnGlobal").click();
-  await expect(
-    page.locator('.category-card[data-category="ears"]'),
-  ).toBeVisible();
+  await page
+    .locator(
+      '.dw-nav[data-dashboard-route="dashboard"]:visible, #backBtnGlobal:visible',
+    )
+    .click();
+  await expect(earsTile).toBeVisible();
 });
 
 test("Ears matches Eyes card geometry and its populated carousels scroll", async ({
@@ -143,7 +145,7 @@ test("topic rows open the source video and preserve time on quality changes", as
   await expect
     .poll(() => video.evaluate((v) => v.currentTime))
     .toBeGreaterThan(19);
-  await page.locator("#backBtnGlobal").click();
+  await backLink(page).click();
   await expect(
     page.locator('[data-ear-route="earsOtoscopy"][data-ear-ready="true"]'),
   ).toBeVisible();
@@ -168,7 +170,7 @@ test("procedure guide preserves its complete source range, zoom and page restore
   await expect(image).toHaveAttribute("style", /150%/);
   await page.reload();
   await expect(image).toHaveAttribute("src", /page-053.webp$/);
-  await page.locator("#backBtnGlobal").click();
+  await backLink(page).click();
   await expect(
     page.locator('[data-ear-route="earsIrrigation"] .lesson-row'),
   ).toHaveCount(1);

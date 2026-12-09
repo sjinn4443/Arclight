@@ -226,7 +226,9 @@ test("notification history opens from the profile bell and closes with focus res
       });
     return route.fulfill({ status: 204 });
   });
-  await page.goto("/#/myprofile");
+  await page.goto(
+    testInfo.project.use.isMobile ? "/#/dashboard" : "/#/myprofile",
+  );
   const bell = page.getByRole("button", { name: "Notifications", exact: true });
   await bell.click();
   const dialog = page.getByRole("dialog", {
@@ -239,9 +241,7 @@ test("notification history opens from the profile bell and closes with focus res
   await page.screenshot({
     path: testInfo.outputPath("notification-inbox.png"),
   });
-  await page
-    .getByRole("button", { name: "Close notifications", exact: true })
-    .click();
+  await dialog.getByRole("button", { name: "Close", exact: true }).click();
   await expect(dialog).not.toBeVisible();
   await expect(bell).toBeFocused();
   await page.route("**/api/reminders/history", (route) => route.abort());
@@ -257,10 +257,11 @@ test("notification history opens from the profile bell and closes with focus res
 test("notification inbox shows a helpful empty state before enabling notifications", async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.route("**/api/reminders/config", (route) =>
     route.fulfill({ json: { available: true, publicKey: "AQID" } }),
   );
-  await page.goto("/#/myprofile");
+  await page.goto("/#/dashboard");
   await page
     .getByRole("button", { name: "Notifications", exact: true })
     .click();
@@ -270,8 +271,6 @@ test("notification inbox shows a helpful empty state before enabling notificatio
   });
   await expect(dialog).toContainText("No notifications yet.");
   await expect(dialog).toContainText("Enable practice reminders in Settings");
-  await page
-    .getByRole("button", { name: "Close notifications", exact: true })
-    .click();
+  await dialog.getByRole("button", { name: "Close", exact: true }).click();
   await expect(dialog).not.toBeVisible();
 });

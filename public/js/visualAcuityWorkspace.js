@@ -46,7 +46,7 @@ function copy(tag, name) {
   return label(tag, "visualAcuityWorkspace." + name, labels[name]);
 }
 
-function videoLanguageControls(page, controls) {
+export function videoLanguageControls(page, controls) {
   const language = document.createElement("label");
   language.append(
     label("span", "videoControls.narrationLanguage", "Narration language"),
@@ -104,10 +104,11 @@ function videoLanguageControls(page, controls) {
 function decorate(page, shell, { catalog, route, previousRoute }) {
   const isList = page.id === catalog;
   const guide = !!page.querySelector(".childhood-fundal-prep-list");
-  const pdf = !!page.querySelector(".core-examination-pdf-viewer");
+  const earReader = page.querySelector(".ear-reader");
+  const pdf = earReader || page.querySelector(".core-examination-pdf-viewer");
   const list =
     isList ||
-    page.matches(".eye-care-procedure-page") ||
+    page.matches(".eye-care-procedure-page, .ears-topic-page") ||
     !!page.querySelector(":scope > .container > .pupils-levels");
   const video =
     !list && !guide && !pdf
@@ -119,7 +120,7 @@ function decorate(page, shell, { catalog, route, previousRoute }) {
     !pdf &&
     !video &&
     page.matches(
-      ".childhood-scrolly-page, .glaucoma-scrolly-page:not(:has(iframe)), .paediatric-scrolly-page, .medical-students-scroll-page:not(.medical-test-quiz-page, .medical-anterior-segment-page), .pec-eye-lesson-page, :has([data-diabetic-scroll-lesson])",
+      ".childhood-scrolly-page, .glaucoma-scrolly-page:not(:has(iframe)), .paediatric-scrolly-page, .medical-students-scroll-page:not(.medical-test-quiz-page, .medical-anterior-segment-page), .pec-eye-lesson-page, .ears-guide-page, :has([data-diabetic-scroll-lesson])",
     );
   const kind = list
     ? "list"
@@ -176,7 +177,10 @@ function decorate(page, shell, { catalog, route, previousRoute }) {
     const marker = document.createComment("lesson control");
     node.before(marker);
     into.append(node);
-    restores.push(() => marker.replaceWith(node));
+    restores.push(() => {
+      if (node.isConnected) marker.replaceWith(node);
+      else marker.remove();
+    });
   }
   const head = document.createElement("header");
   head.className = "va-bar";
@@ -189,7 +193,12 @@ function decorate(page, shell, { catalog, route, previousRoute }) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
       return;
     event.preventDefault();
-    if (useExistingBack && (!backToEyes || !list)) {
+    if (
+      page.id === "earsContentPage" ||
+      page.id === "primaryEarCareWorkshopPage"
+    ) {
+      await loadPage(destination.routeName);
+    } else if (useExistingBack && (!backToEyes || !list)) {
       const globalBack = document.getElementById("backBtnGlobal");
       if (globalBack && workshopParent) {
         globalBack.dataset.workshopReturn = workshopParent;
@@ -232,7 +241,7 @@ function decorate(page, shell, { catalog, route, previousRoute }) {
     function syncTitle() {
       const source = [
         ...page.querySelectorAll(
-          ".eye-care-procedure-cap, .video-header h3, .pupils-subtitle, .pec-eye-lesson-content h2, .pec-eye-lesson-content h3, :is(.diabetic-screening-hero, .childhood-scrolly-hero, .glaucoma-scrolly-hero) > h2",
+          ".eye-care-procedure-cap, .video-header h3, .pupils-subtitle, #primaryEarCareWorkshopHeading, .pec-eye-lesson-content h2, .pec-eye-lesson-content h3, :is(.diabetic-screening-hero, .childhood-scrolly-hero, .glaucoma-scrolly-hero) > h2",
         ),
       ].find((heading) => heading.textContent.trim());
       const catalogName =
@@ -304,6 +313,7 @@ function decorate(page, shell, { catalog, route, previousRoute }) {
   if (pdf || guide || video || article) {
     const host =
       video?.closest(".video-container")?.parentElement ||
+      earReader ||
       page.querySelector(".container") ||
       page.firstElementChild;
     host.classList.add("va-layout");
@@ -315,7 +325,9 @@ function decorate(page, shell, { catalog, route, previousRoute }) {
     );
     host.append(aside);
     extras.push(aside);
-    if (pdf) {
+    if (earReader) {
+      move(earReader.querySelector(".ear-reader-toolbar"), aside);
+    } else if (pdf) {
       move(page.querySelector(".va-pdf-zoom"), aside);
       const download = page.querySelector("a[download][href]");
       if (download) {
@@ -531,7 +543,8 @@ export function watchLessonWorkspace(
   route,
   initialPage,
   previousRoute,
-  desktop,
+  specialty,
+  workspaceViewport,
   dashboardMarkup,
 ) {
   const catalogs = new Map();
@@ -546,7 +559,11 @@ export function watchLessonWorkspace(
   }
   for (const [pdfRoute, catalog] of lessonPdfCatalogs)
     catalogs.set(pdfRoute + "Page", catalog);
-  let current = initialPage || (route === "videos" ? null : route + "Page");
+  const earContent = container.querySelector("#earsContentPage");
+  let current =
+    initialPage ||
+    earContent?.id ||
+    (route === "videos" ? null : route + "Page");
   function parentCatalog(id) {
     if (examinationCatalogs.has(id)) return id;
     try {
@@ -573,9 +590,10 @@ export function watchLessonWorkspace(
     cleanup = null;
     const page = current && document.getElementById(current);
     if (
-      !desktop?.matches ||
+      !workspaceViewport?.matches ||
       !container.contains(page) ||
-      document.body.dataset.currentRoute !== route
+      document.body.dataset.currentRoute !== route ||
+      (earContent && !earContent.dataset.earReady)
     )
       return;
     try {
@@ -598,9 +616,9 @@ export function watchLessonWorkspace(
       );
       shell.querySelectorAll("[data-dashboard-route]").forEach((button) => {
         const destination = button.dataset.dashboardRoute;
-        button.classList.toggle("active", destination === "eyes");
+        button.classList.toggle("active", destination === specialty);
         button.removeAttribute("aria-current");
-        if (destination === "eyes")
+        if (destination === specialty)
           button.setAttribute("aria-current", "location");
         button.onclick = () => {
           void loadPage(destination);
@@ -645,8 +663,10 @@ export function watchLessonWorkspace(
     if (records.some((record) => record.target.matches?.(".page[id]")))
       syncActivePage();
     if (
-      records.some((record) =>
-        record.target.matches?.(".primary-ear-lesson-content"),
+      records.some(
+        (record) =>
+          record.target.matches?.(".primary-ear-lesson-content") ||
+          record.attributeName === "data-ear-ready",
       )
     )
       void render();
@@ -655,19 +675,19 @@ export function watchLessonWorkspace(
     activePages.observe(container, {
       subtree: true,
       attributes: true,
-      attributeFilter: ["class", "style", "hidden"],
+      attributeFilter: ["class", "style", "hidden", "data-ear-ready"],
       childList: route === "primaryEarCareWorkshop",
     });
   document.addEventListener("page:shown", shown);
   window.addEventListener("page:rendered", syncActivePage);
-  desktop?.addEventListener("change", render);
+  workspaceViewport?.addEventListener("change", render);
   void render();
   return () => {
     disposed = true;
     activePages.disconnect();
     window.removeEventListener("page:rendered", syncActivePage);
     document.removeEventListener("page:shown", shown);
-    desktop?.removeEventListener("change", render);
+    workspaceViewport?.removeEventListener("change", render);
     cleanup?.();
   };
 }

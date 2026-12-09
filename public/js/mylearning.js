@@ -780,11 +780,23 @@ function renderLikedHeartIcon(heartEl) {
 }
 
 function setActiveTabUI(page, tab) {
+  page.dataset.learningTab = tab;
   page.querySelectorAll(".ml-tab").forEach((button) => {
     const buttonTab = normalizeMyLearningTab(button.dataset.mlTab);
     button.classList.toggle("active", buttonTab === tab);
     button.setAttribute("aria-selected", String(buttonTab === tab));
   });
+}
+
+export function openMyLearningTab(tab) {
+  writeMyLearningTab(tab);
+  if (
+    document.body.dataset.currentRoute === "mylearning" &&
+    document.getElementById("likedPage")
+  ) {
+    return renderMyLearnings();
+  }
+  return loadPage("mylearning");
 }
 
 function bindMyLearningControls(page) {

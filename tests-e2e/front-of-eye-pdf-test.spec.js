@@ -26,12 +26,14 @@ test("experimental PDF reader opens beneath the original and keeps all six pages
   await launcher.click();
   const reader = page.locator("#frontOfEyePdfTestPage");
   await expect(reader).toBeVisible();
-  const desktop = page.locator(".va-bar");
-  const topbar =
-    (await page.viewportSize()).width >= 1024
-      ? desktop
-      : reader.locator(".eyes-topbar");
-  await expect(topbar.locator(".menuBtn")).toBeInViewport();
+  const topbar = page.locator(
+    ".va-bar:visible, .mobile-learning-header:visible",
+  );
+  await expect(
+    page
+      .locator(".va-bar:visible, .mobile-learning-dock:visible")
+      .getByRole("button", { name: /Menu/i }),
+  ).toBeInViewport();
   const labelTop = await reader
     .locator(".foe-book__section")
     .evaluate((el) => el.getBoundingClientRect().top);
@@ -156,7 +158,9 @@ test("experimental PDF reader opens beneath the original and keeps all six pages
   await expect(page.locator(".foe-book__page-number")).toHaveText("4 / 6");
   await page.locator("#foeBookHeading").press("ArrowLeft");
   await expect(page.locator(".foe-book__page-number")).toHaveText("3 / 6");
-  await page.locator(".va-bar a:visible, #backBtnGlobal:visible").click();
+  await page
+    .locator(".va-bar a:visible, .mobile-learning-back:visible")
+    .click();
   await expect(page.locator("#frontOfEyePage")).toBeVisible();
   await original.click();
   await expect(page.locator("#frontOfEyePdfViewer img")).toHaveAttribute(
@@ -179,6 +183,6 @@ test("reader fits a narrow mobile viewport and Back works on a direct link", asy
   await expect(next).toBeInViewport();
   await next.click();
   await expect(page.locator(".foe-book__page-number")).toHaveText("2 / 6");
-  await page.locator("#backBtnGlobal").click();
+  await page.locator(".mobile-learning-back").click();
   await expect(page.locator("#frontOfEyePage")).toBeVisible();
 });
