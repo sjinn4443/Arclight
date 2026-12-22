@@ -67,7 +67,9 @@
     "web-push": "^3.6.7"
   },
   "overrides": {
-    "qs": "^6.16.1"
+    "qs": "^6.16.1",
+    "semver@>=6 <6.3.2": "6.3.2",
+    "semver@>=7 <7.8.6": "7.8.6"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
