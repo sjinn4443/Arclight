@@ -193,17 +193,33 @@ async function init() {
     await migrateLegacyProfiles(client);
 
     await client.query(`
-      UPDATE app_users
-      SET contact = COALESCE(contact, email)
-      WHERE email IS NOT NULL;
+      DO $telemetry_backfill$
+      BEGIN
+        IF EXISTS (
+          SELECT 1 FROM pg_catalog.pg_attribute
+          WHERE attrelid = 'app_users'::regclass
+            AND attname = 'email' AND NOT attisdropped
+        ) THEN
+          UPDATE app_users
+          SET contact = COALESCE(contact, email)
+          WHERE email IS NOT NULL;
+        END IF;
 
-      UPDATE ip_logs
-      SET country_name = COALESCE(
-        country_name,
-        NULLIF(geo ->> 'countryName', ''),
-        NULLIF(geo ->> 'country', '')
-      )
-      WHERE geo IS NOT NULL;
+        IF EXISTS (
+          SELECT 1 FROM pg_catalog.pg_attribute
+          WHERE attrelid = 'ip_logs'::regclass
+            AND attname = 'geo' AND NOT attisdropped
+        ) THEN
+          UPDATE ip_logs
+          SET country_name = COALESCE(
+            country_name,
+            NULLIF(geo ->> 'countryName', ''),
+            NULLIF(geo ->> 'country', '')
+          )
+          WHERE geo IS NOT NULL;
+        END IF;
+      END
+      $telemetry_backfill$;
 
       ALTER TABLE app_users DROP COLUMN IF EXISTS user_id;
       ALTER TABLE app_users DROP COLUMN IF EXISTS email;
