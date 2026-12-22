@@ -304,6 +304,8 @@ test("Front of Eye first sound click mutes, resumes at the same clock, and clean
     .poll(() => audio.evaluate((el) => el.currentTime))
     .toBeGreaterThanOrEqual(10);
   await expect(audio).toHaveJSProperty("paused", false);
+  const lessonOptions = page.getByRole("button", { name: "In this lesson" });
+  if (await lessonOptions.isVisible()) await lessonOptions.click();
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-pressed", "false");
   await expect(audio).toHaveJSProperty("paused", true);
@@ -315,9 +317,11 @@ test("Front of Eye first sound click mutes, resumes at the same clock, and clean
     .poll(() => audio.evaluate((el) => el.currentTime))
     .toBeGreaterThan(before + 0.4);
   await expect(audio).toHaveJSProperty("paused", false);
+  const done = guide.getByRole("button", { name: "Done", exact: true });
+  if (await done.isVisible()) await done.click();
   await page
     .getByRole("link", { name: "Back to Front of Eye", exact: true })
-    .or(page.getByRole("button", { name: "Go back", exact: true }))
+    .or(page.getByRole("button", { name: /^(Back to Front of Eye|Go back)$/ }))
     .click();
   await expect(page.locator("#frontOfEyePage")).toBeVisible();
   await expect(audio).toHaveCount(0);

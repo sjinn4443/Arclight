@@ -15,7 +15,7 @@ concurrency:
 jobs:
   build-and-test:
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 10
     env:
       DASHBOARD_PASSWORD: ci-quality-dashboard-password-2026
       TELEMETRY_TOKEN_SECRET: ci-quality-telemetry-secret-2026-value
@@ -61,7 +61,7 @@ jobs:
         run: >-
           npm run test:animations --
           --grep 'Front of Eye first sound click|Front of Eye opens in order|Front of Eye narration, translated'
-          --workers=1 --max-failures=1
+          --workers=2
 
       - name: Upload browser failure evidence
         if: failure()

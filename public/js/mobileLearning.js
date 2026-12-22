@@ -1,6 +1,11 @@
 import { translateLiteral } from "./i18n.js";
 import { openMenu } from "./menu.js";
-import { getStructuralBackTarget, goBack, loadPage } from "./navigation.js";
+import {
+  getRouteFromHash,
+  getStructuralBackTarget,
+  goBack,
+  loadPage,
+} from "./navigation.js";
 import {
   examinationCatalogs,
   lessonPdfCatalogs,
@@ -678,15 +683,23 @@ export function initializeMobileLearning() {
   function sync() {
     frame = 0;
     const root = document.getElementById("page-content");
+    const route = document.body.dataset.currentRoute || "";
+    const isVisible = (page) =>
+      page.getClientRects().length &&
+      getComputedStyle(page).visibility !== "hidden";
+    // Videos publishes its active lesson in the route even if another
+    // video page still has a layout box while the shell is updating.
+    const target = route === "videos" ? getRouteFromHash() : null;
+    const lesson =
+      target?.routeName === route && target.subPageId
+        ? root.querySelector("#videos .page#" + CSS.escape(target.subPageId))
+        : null;
     const shown =
       !workspaceViewport.matches &&
-      [...root.querySelectorAll(".page[id]")].findLast(
-        (page) =>
-          page.getClientRects().length &&
-          getComputedStyle(page).visibility !== "hidden",
-      );
-    const screen =
-      shown && mobilePage(shown, document.body.dataset.currentRoute || "");
+      (lesson && isVisible(lesson)
+        ? lesson
+        : [...root.querySelectorAll(".page[id]")].findLast(isVisible));
+    const screen = shown && mobilePage(shown, route);
     const next = screen ? shown : null;
     if (next === active) return;
     release?.();
