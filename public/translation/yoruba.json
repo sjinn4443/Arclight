@@ -11264,6 +11264,8 @@
   "examinationTitle": "Ayẹwo",
   "videoControls": {
     "narrationLanguage": "Èdè àlàyé ohùn",
+    "subtitleLanguage": "Èdè àkọlé abẹ́ fídíò",
+    "subtitleAuto": "Aládàáṣiṣẹ́",
     "originalAudio": "Ohùn ìpilẹ̀ṣẹ̀",
     "controls": "Àwọn ìṣàkóso fídíò",
     "enter": "Gbogbo ojú-iboju",

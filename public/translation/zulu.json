@@ -6703,6 +6703,8 @@
   "examinationTitle": "Ukuhlola",
   "videoControls": {
     "narrationLanguage": "Ulimi lokulandisa",
+    "subtitleLanguage": "Ulimi lwemibhalo engezansi",
+    "subtitleAuto": "Ngokuzenzakalelayo",
     "originalAudio": "Umsindo wokuqala",
     "controls": "Izilawuli zevidiyo",
     "enter": "Isikrini esigcwele",

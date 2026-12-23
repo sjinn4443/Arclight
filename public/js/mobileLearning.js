@@ -12,6 +12,7 @@ import {
 } from "./examinationCatalogs.js";
 import { EAR_LESSONS, EAR_TOPICS, earTitle } from "./earsContentData.js";
 import { videoLanguageControls } from "./visualAcuityWorkspace.js";
+import { createVideoDownloadControl } from "./videoDownload.js";
 import { workspaceViewport } from "./workspaceViewport.js";
 
 const guideId = "visualAcuityExaminationScrollPage";
@@ -413,7 +414,8 @@ function mountLessonTools(page, header, signal, acuity = true) {
       page.querySelector("[data-video-share-btn]")?.click();
     });
     share.className = "mobile-lesson-share";
-    contents.append(languages, quality, share);
+    const download = createVideoDownloadControl(page, signal);
+    contents.append(languages, quality, share, download);
     refreshPlayback = () => {
       refreshLanguage();
       for (const { native, choice } of choices) {
@@ -427,9 +429,6 @@ function mountLessonTools(page, header, signal, acuity = true) {
       }
       quality.hidden = choices.every(({ choice }) => choice.hidden);
       share.hidden = !page.querySelector("[data-video-share-btn]");
-      if (languages.hidden && quality.hidden && share.hidden) {
-        contents.setAttribute("hidden", "");
-      } else contents.removeAttribute("hidden");
     };
     const observer = new MutationObserver((records) => {
       if (
@@ -443,7 +442,7 @@ function mountLessonTools(page, header, signal, acuity = true) {
       childList: true,
       subtree: true,
       attributes: true,
-      attributeFilter: ["hidden", "aria-checked"],
+      attributeFilter: ["hidden", "aria-checked", "disabled"],
     });
     stopVideoObserver = () => observer.disconnect();
   }
@@ -602,11 +601,7 @@ function mountPage(page, screen) {
     } else if (screen.scrolly) {
       page.dataset.mobileLesson = "guide";
       releaseTools = mountLessonTools(page, header, controller.signal, false);
-    } else if (
-      screen.player &&
-      page.closest("#videos") &&
-      page.querySelector(".tri-toggle, [data-video-share-btn]")
-    ) {
+    } else if (screen.player && page.closest("#videos")) {
       page.dataset.mobileLesson = "playback";
       releaseTools = mountLessonTools(page, header, controller.signal, false);
     }

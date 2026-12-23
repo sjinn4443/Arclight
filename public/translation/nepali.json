@@ -11263,6 +11263,8 @@
   "examinationTitle": "परीक्षा",
   "videoControls": {
     "narrationLanguage": "वर्णनको भाषा",
+    "subtitleLanguage": "उपशीर्षकको भाषा",
+    "subtitleAuto": "स्वचालित",
     "originalAudio": "मूल अडियो",
     "controls": "भिडियो नियन्त्रण",
     "enter": "पूरा पर्दा",

@@ -6713,6 +6713,8 @@
   "examinationTitle": "పరీక్ష",
   "videoControls": {
     "narrationLanguage": "వ్యాఖ్యాన భాష",
+    "subtitleLanguage": "ఉపశీర్షికల భాష",
+    "subtitleAuto": "స్వయంచాలకం",
     "originalAudio": "అసలు ఆడియో",
     "controls": "వీడియో నియంత్రణలు",
     "enter": "పూర్తి తెర",

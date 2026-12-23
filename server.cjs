@@ -701,6 +701,11 @@ app.use(
 );
 app.use(express.json({ limit: "100kb" }));
 app.use(ensureTelemetryState);
+require("./utils/video-download.cjs").registerVideoDownloads(app, {
+  staticRoot,
+  serveSplitMedia: prod || serveDist,
+  logError: logServerError,
+});
 
 app.get(
   "/api/app/offline-assets",

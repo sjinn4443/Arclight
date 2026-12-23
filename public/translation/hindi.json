@@ -6704,6 +6704,8 @@
   "examinationTitle": "परीक्षा",
   "videoControls": {
     "narrationLanguage": "वर्णन की भाषा",
+    "subtitleLanguage": "उपशीर्षक की भाषा",
+    "subtitleAuto": "स्वचालित",
     "originalAudio": "मूल ऑडियो",
     "controls": "वीडियो नियंत्रण",
     "enter": "पूर्ण स्क्रीन",

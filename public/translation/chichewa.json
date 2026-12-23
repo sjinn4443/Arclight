@@ -6703,6 +6703,8 @@
   "examinationTitle": "Kufufuza",
   "videoControls": {
     "narrationLanguage": "Chilankhulo cha mawu ofotokozera",
+    "subtitleLanguage": "Chilankhulo cha mawu a pansi",
+    "subtitleAuto": "Zokha",
     "originalAudio": "Mawu oyambirira",
     "controls": "Zowongolera kanema",
     "enter": "Chinsalu chonse",

@@ -11259,6 +11259,8 @@
   "examinationTitle": "Nyocha",
   "videoControls": {
     "narrationLanguage": "Asụsụ nkọwa olu",
+    "subtitleLanguage": "Asụsụ ndepụta okwu vidio",
+    "subtitleAuto": "Akpaka",
     "originalAudio": "Olu mbụ",
     "controls": "Njikwa vidio",
     "enter": "Ihuenyo zuru ezu",

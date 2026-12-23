@@ -37,6 +37,47 @@ let appVideoSubtitleCatalogPromise = null;
 let appVideoSubtitleInitialized = false;
 let appVideoSubtitleResyncTimer = 0;
 const appVideoNarration = new WeakMap();
+const videoSubtitleControls = new WeakMap();
+
+export function getVideoSubtitleLanguageControl(video) {
+  return videoSubtitleControls.get(video);
+}
+
+export function syncVideoSubtitleLanguageControl(
+  video,
+  languages,
+  automaticLanguage,
+  onChange,
+) {
+  let select = getVideoSubtitleLanguageControl(video);
+  if (!languages.length) {
+    if (select) select.disabled = true;
+    return automaticLanguage;
+  }
+  if (!select) {
+    select = document.createElement("select");
+    select.hidden = true;
+    video.parentElement?.append(select);
+    videoSubtitleControls.set(video, select);
+  }
+
+  const selection = languages.includes(select.value) ? select.value : "auto";
+  select.disabled = false;
+  const auto = window.I18N?.t?.("videoControls.subtitleAuto", "Auto") || "Auto";
+  select.replaceChildren(
+    new Option(
+      `${auto} · ${getAppVideoSubtitleLabel(automaticLanguage)}`,
+      "auto",
+    ),
+    ...languages.map(
+      (lang) => new Option(getAppVideoSubtitleLabel(lang), lang),
+    ),
+  );
+  select.value = selection;
+  select.onchange = () =>
+    onChange(select.value === "auto" ? automaticLanguage : select.value);
+  return selection === "auto" ? automaticLanguage : selection;
+}
 
 const NARRATION_SELECT_COPY = {
   en: {
@@ -279,6 +320,20 @@ function applyAppVideoSubtitleTrack(video, { lang, src }) {
   showAppVideoSubtitleTrack(video, lang);
 }
 
+function syncAppVideoSubtitleTrack(video, entry, preferredLang) {
+  const automaticLanguage = resolveSubtitleSource(entry, preferredLang).lang;
+  const apply = (language) =>
+    applyAppVideoSubtitleTrack(video, resolveSubtitleSource(entry, language));
+  apply(
+    syncVideoSubtitleLanguageControl(
+      video,
+      Object.keys(entry.subtitles),
+      automaticLanguage,
+      apply,
+    ),
+  );
+}
+
 function applyAppVideoNarration(video, entry, preferredLang) {
   const existing = appVideoNarration.get(video);
   if (!Object.keys(entry.audioVariants).length && !existing)
@@ -392,10 +447,7 @@ function createAppVideoNarration(video) {
     const language = state.entry.audioVariants[state.selection]
       ? state.selection
       : state.preferredLang;
-    applyAppVideoSubtitleTrack(
-      video,
-      resolveSubtitleSource(state.entry, language),
-    );
+    syncAppVideoSubtitleTrack(video, state.entry, language);
   });
   ["play", "playing", "seeked", "ratechange"].forEach((event) => {
     video.addEventListener(event, () => play(true));
@@ -450,13 +502,14 @@ export async function syncLocalizedVideoSubtitles(root = document) {
         .find((candidate) => catalog[candidate]);
     if (!source) {
       releaseAppVideoNarration(video);
+      syncVideoSubtitleLanguageControl(video, []);
+      removeAppVideoSubtitleTracks(video);
       return;
     }
 
     const entry = catalog[source];
     const language = applyAppVideoNarration(video, entry, preferredLang);
-    const resolved = resolveSubtitleSource(entry, language);
-    applyAppVideoSubtitleTrack(video, resolved);
+    syncAppVideoSubtitleTrack(video, entry, language);
   });
 }
 

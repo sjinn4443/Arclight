@@ -6715,6 +6715,8 @@
   "examinationTitle": "Exame",
   "videoControls": {
     "narrationLanguage": "Idioma da narração",
+    "subtitleLanguage": "Idioma das legendas",
+    "subtitleAuto": "Automático",
     "originalAudio": "Áudio original",
     "controls": "Controles de vídeo",
     "enter": "Tela cheia",

@@ -6698,6 +6698,8 @@
   "examinationTitle": "Penyelidikan",
   "videoControls": {
     "narrationLanguage": "Bahasa narasi",
+    "subtitleLanguage": "Bahasa takarir",
+    "subtitleAuto": "Otomatis",
     "originalAudio": "Audio asli",
     "controls": "Kontrol video",
     "enter": "Layar penuh",

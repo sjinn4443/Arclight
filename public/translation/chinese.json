@@ -6688,6 +6688,8 @@
   "examinationTitle": "考试",
   "videoControls": {
     "narrationLanguage": "旁白语言",
+    "subtitleLanguage": "字幕语言",
+    "subtitleAuto": "自动",
     "originalAudio": "原声",
     "controls": "视频控制",
     "enter": "全屏",

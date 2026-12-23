@@ -2129,6 +2129,9 @@
   .va-tools .video-share-btn {
     order: 5;
   }
+  .va-tools .video-download {
+    order: 6;
+  }
   .va-tools label {
     display: grid;
     gap: 6px;

@@ -6739,8 +6739,26 @@
     "practice_reminders": "실습 알림",
     "reminder_time": "알림 시간"
   },
+  "videoDownload": {
+    "quality": "다운로드 화질",
+    "low": "저화질",
+    "high": "고화질",
+    "original": "원본 화질",
+    "title": "동영상 다운로드",
+    "subtitleLanguage": "자막 언어",
+    "noSubtitles": "자막 없음",
+    "save": "MP4 다운로드",
+    "loading": "다운로드 옵션 불러오는 중…",
+    "preparing": "MP4 준비 중…",
+    "started": "다운로드를 시작했습니다.",
+    "unavailable": "다운로드 옵션을 불러올 수 없습니다. 연결을 확인하고 동영상 다운로드를 다시 열어 주세요.",
+    "busy": "다운로드 요청이 많습니다. 잠시 후 다시 시도해 주세요.",
+    "failed": "MP4를 다운로드할 수 없습니다. 다시 시도해 주세요."
+  },
   "videoControls": {
     "narrationLanguage": "내레이션 언어",
+    "subtitleLanguage": "자막 언어",
+    "subtitleAuto": "자동",
     "originalAudio": "원본 오디오",
     "controls": "동영상 재생 컨트롤",
     "enter": "전체 화면",

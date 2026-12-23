@@ -11247,6 +11247,8 @@
   "examinationTitle": "ການກວດສອບ",
   "videoControls": {
     "narrationLanguage": "ພາສາສຽງບັນຍາຍ",
+    "subtitleLanguage": "ພາສາຄຳບັນຍາຍ",
+    "subtitleAuto": "ອັດຕະໂນມັດ",
     "originalAudio": "ສຽງຕົ້ນສະບັບ",
     "controls": "ຕົວຄວບຄຸມວິດີໂອ",
     "enter": "ເຕັມໜ້າຈໍ",

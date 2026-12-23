@@ -35,7 +35,8 @@ ENV HOST=0.0.0.0
 
 WORKDIR /app
 
-# Install only production dependencies for smaller, stable image
+# Install the media packager and production dependencies.
+RUN apk add --no-cache ffmpeg
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --no-audit --no-fund
 

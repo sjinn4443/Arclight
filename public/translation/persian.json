@@ -6698,6 +6698,8 @@
   "examinationTitle": "معاینه",
   "videoControls": {
     "narrationLanguage": "زبان گفتار",
+    "subtitleLanguage": "زبان زیرنویس",
+    "subtitleAuto": "خودکار",
     "originalAudio": "صدای اصلی",
     "controls": "کنترل‌های ویدیو",
     "enter": "تمام‌صفحه",

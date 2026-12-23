@@ -11254,6 +11254,8 @@
   "examinationTitle": "Examen",
   "videoControls": {
     "narrationLanguage": "Langue de la narration",
+    "subtitleLanguage": "Langue des sous-titres",
+    "subtitleAuto": "Automatique",
     "originalAudio": "Audio original",
     "controls": "Commandes vidéo",
     "enter": "Plein écran",

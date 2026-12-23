@@ -6738,8 +6738,26 @@
     "role_label": "Role(s)",
     "other": "Other"
   },
+  "videoDownload": {
+    "quality": "Download quality",
+    "low": "Low",
+    "high": "High",
+    "original": "Original quality",
+    "title": "Download video",
+    "subtitleLanguage": "Subtitle language",
+    "noSubtitles": "No subtitles",
+    "save": "Download MP4",
+    "loading": "Loading download options…",
+    "preparing": "Preparing MP4…",
+    "started": "Download started.",
+    "unavailable": "Download options are unavailable. Check your connection and reopen Download video.",
+    "busy": "The download service is busy. Try again in a moment.",
+    "failed": "Could not download the MP4. Try again."
+  },
   "videoControls": {
     "narrationLanguage": "Narration language",
+    "subtitleLanguage": "Subtitle language",
+    "subtitleAuto": "Auto",
     "originalAudio": "Original audio",
     "controls": "Video controls",
     "enter": "Full screen",

@@ -6703,6 +6703,8 @@
   "examinationTitle": "Kosala ekzamɛ",
   "videoControls": {
     "narrationLanguage": "Lokóta ya ndimbola na mongóngó",
+    "subtitleLanguage": "Lokótá ya makomi na nse ya video",
+    "subtitleAuto": "Na ndenge ya automatique",
     "originalAudio": "Mongóngó ya ebandeli",
     "controls": "Bakontrôle ya video",
     "enter": "Ekrá mobimba",

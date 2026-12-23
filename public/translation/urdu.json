@@ -11610,6 +11610,8 @@
   },
   "videoControls": {
     "narrationLanguage": "صوتی بیان کی زبان",
+    "subtitleLanguage": "ذیلی عنوانات کی زبان",
+    "subtitleAuto": "خودکار",
     "originalAudio": "اصل آواز",
     "controls": "ویڈیو کنٹرولز",
     "enter": "پوری اسکرین",

@@ -11208,6 +11208,8 @@
   "examinationTitle": "Okukeberebwa",
   "videoControls": {
     "narrationLanguage": "Olulimi lw’ennyinnyonnyola ey’amaloboozi",
+    "subtitleLanguage": "Olulimi lw’ebigambo ku vidiyo",
+    "subtitleAuto": "Mu ngeri ey’otoma",
     "originalAudio": "Amaloboozi agaasooka",
     "controls": "Ebifuga vidiyo",
     "enter": "Olutimbe lwonna",

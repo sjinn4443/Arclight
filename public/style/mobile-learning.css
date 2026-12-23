@@ -903,6 +903,10 @@
   [data-mobile-lesson-panel] .mobile-lesson-share {
     order: 3;
   }
+  [data-mobile-lesson-panel] .video-download {
+    order: 4;
+    margin-top: 8px;
+  }
 
   /* Keep the live page controls while replacing the small-screen navigation. */
   #myProfilePage[data-mobile-learning],
@@ -1651,7 +1655,8 @@
     color: #fff;
     font-weight: 700;
   }
-  [data-mobile-lesson-panel] .mobile-lesson-share {
+  [data-mobile-lesson-panel]
+    :is(.mobile-lesson-share, .video-download__button) {
     width: 100%;
     min-height: 44px;
     border: 1px solid var(--ml-line);

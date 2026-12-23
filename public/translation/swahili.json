@@ -6703,6 +6703,8 @@
   "examinationTitle": "Uchunguzi",
   "videoControls": {
     "narrationLanguage": "Lugha ya masimulizi",
+    "subtitleLanguage": "Lugha ya manukuu",
+    "subtitleAuto": "Kiotomatiki",
     "originalAudio": "Sauti asilia",
     "controls": "Vidhibiti vya video",
     "enter": "Skrini nzima",

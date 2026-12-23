@@ -6703,6 +6703,8 @@
   "examinationTitle": "فحص",
   "videoControls": {
     "narrationLanguage": "لغة السرد",
+    "subtitleLanguage": "لغة الترجمة النصية",
+    "subtitleAuto": "تلقائي",
     "originalAudio": "الصوت الأصلي",
     "controls": "عناصر التحكم في الفيديو",
     "enter": "ملء الشاشة",

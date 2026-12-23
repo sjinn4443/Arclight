@@ -9,6 +9,8 @@ import {
   isDiabeticConditionLesson,
 } from "./diabeticConditionContext.js";
 import { initializeVideoShareButtons } from "./videoplayer.js";
+import { getVideoSubtitleLanguageControl } from "./videoSubtitles.js";
+import { createVideoDownloadControl } from "./videoDownload.js";
 import { getActivePrimaryWorkshopRoute } from "./primaryWorkshopProgress.js";
 const labels = {
   back: "Back",
@@ -60,7 +62,17 @@ export function videoLanguageControls(page, controls) {
   const toggleRow = document.createElement("div");
   toggleRow.className = "va-switch-row";
   toggleRow.append(narration, toggle);
-  controls.append(language, toggleRow);
+  const subtitles = document.createElement("label");
+  const subtitleSelect = document.createElement("select");
+  subtitles.append(
+    label("span", "videoControls.subtitleLanguage", "Subtitle language"),
+    subtitleSelect,
+  );
+  controls.append(language, subtitles, toggleRow);
+  const video = page.querySelector(
+    ".video-container > video, .ear-content-body video",
+  );
+  const subtitleSource = () => getVideoSubtitleLanguageControl(video);
   const items = () => [
     ...page.querySelectorAll("[data-narration-selection][role=menuitemradio]"),
   ];
@@ -71,21 +83,43 @@ export function videoLanguageControls(page, controls) {
       (item) => item.getAttribute("aria-checked") === "true",
     );
     const native = page.querySelector("[data-video-narration-toggle]");
-    controls.hidden = !native || native.hidden || !options.length;
-    if (controls.hidden) return;
-    const enabled = current?.dataset.narrationSelection !== "off";
-    if (enabled && current) lastLanguage = current.dataset.narrationSelection;
-    select.replaceChildren(
-      ...options
-        .filter((item) => item.dataset.narrationSelection !== "off")
-        .map(
-          (item) =>
-            new Option(item.textContent, item.dataset.narrationSelection),
-        ),
+    const hasOriginal = options.some((item) =>
+      item.hasAttribute("data-narration-original"),
     );
-    select.value = lastLanguage;
-    toggle.setAttribute("aria-checked", String(enabled));
-    toggle.setAttribute("aria-label", narration.textContent);
+    language.hidden = !native || native.hidden || !options.length;
+    toggleRow.hidden = language.hidden || hasOriginal;
+    const source = subtitleSource();
+    subtitles.hidden = !source || source.disabled;
+    controls.hidden = language.hidden && subtitles.hidden;
+
+    if (!language.hidden) {
+      const enabled = current?.dataset.narrationSelection !== "off";
+      if (enabled && current) lastLanguage = current.dataset.narrationSelection;
+      select.replaceChildren(
+        ...options
+          .filter(
+            (item) => hasOriginal || item.dataset.narrationSelection !== "off",
+          )
+          .map(
+            (item) =>
+              new Option(item.textContent, item.dataset.narrationSelection),
+          ),
+      );
+      select.value = hasOriginal
+        ? current?.dataset.narrationSelection || "auto"
+        : lastLanguage;
+      toggle.setAttribute("aria-checked", String(enabled));
+      toggle.setAttribute("aria-label", narration.textContent);
+    }
+    if (!subtitles.hidden) {
+      subtitleSelect.replaceChildren(
+        ...Array.from(
+          source.options,
+          (option) => new Option(option.text, option.value),
+        ),
+      );
+      subtitleSelect.value = source.value;
+    }
   }
   function choose(value) {
     items()
@@ -94,6 +128,12 @@ export function videoLanguageControls(page, controls) {
     refresh();
   }
   select.onchange = () => choose(select.value);
+  subtitleSelect.onchange = () => {
+    const source = subtitleSource();
+    if (!source || source.disabled) return;
+    source.value = subtitleSelect.value;
+    source.dispatchEvent(new Event("change"));
+  };
   toggle.onclick = () =>
     choose(
       toggle.getAttribute("aria-checked") === "true" ? "off" : select.value,
@@ -497,6 +537,13 @@ function decorate(page, shell, { catalog, route, previousRoute }) {
       share.append(caption);
       extras.push(caption);
       initializeVideoShareButtons(aside);
+      const downloadController = new AbortController();
+      const download = createVideoDownloadControl(
+        page,
+        downloadController.signal,
+      );
+      aside.append(download);
+      restores.push(() => downloadController.abort());
       function sync() {
         const actions =
           page.querySelector("[data-video-page-actions]") ||
@@ -507,7 +554,7 @@ function decorate(page, shell, { catalog, route, previousRoute }) {
           !aside.contains(actions)
         ) {
           move(actions, aside);
-          if (share) aside.append(share);
+          aside.append(share, download);
         }
         quality.toggleAttribute(
           "hidden",
@@ -524,7 +571,7 @@ function decorate(page, shell, { catalog, route, previousRoute }) {
         childList: true,
         subtree: true,
         attributes: true,
-        attributeFilter: ["hidden", "aria-checked"],
+        attributeFilter: ["hidden", "aria-checked", "disabled"],
       });
       observers.push(observer);
     }

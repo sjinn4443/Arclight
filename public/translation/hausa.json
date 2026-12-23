@@ -11259,6 +11259,8 @@
   "examinationTitle": "jarrabawa",
   "videoControls": {
     "narrationLanguage": "Harshen bayani",
+    "subtitleLanguage": "Harshen rubutun ƙasa",
+    "subtitleAuto": "Atomatik",
     "originalAudio": "Sauti na asali",
     "controls": "Maɓallan sarrafa bidiyo",
     "enter": "Cikakken allo",

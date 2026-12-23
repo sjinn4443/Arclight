@@ -6698,6 +6698,8 @@
   "examinationTitle": "ምርመራ",
   "videoControls": {
     "narrationLanguage": "የትረካ ቋንቋ",
+    "subtitleLanguage": "የንዑስ ጽሑፍ ቋንቋ",
+    "subtitleAuto": "ራስ-ሰር",
     "originalAudio": "የመጀመሪያው ድምፅ",
     "controls": "የቪዲዮ መቆጣጠሪያዎች",
     "enter": "ሙሉ ማያ ገጽ",

@@ -6698,6 +6698,8 @@
   "examinationTitle": "পরীক্ষা",
   "videoControls": {
     "narrationLanguage": "বর্ণনার ভাষা",
+    "subtitleLanguage": "সাবটাইটেলের ভাষা",
+    "subtitleAuto": "স্বয়ংক্রিয়",
     "originalAudio": "মূল অডিও",
     "controls": "ভিডিও নিয়ন্ত্রণ",
     "enter": "পূর্ণ পর্দা",

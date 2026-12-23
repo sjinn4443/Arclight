@@ -6703,6 +6703,8 @@
   "examinationTitle": "Ikizamini",
   "videoControls": {
     "narrationLanguage": "Ururimi rw’ibisobanuro by’amajwi",
+    "subtitleLanguage": "Ururimi rw’amagambo agaragara kuri videwo",
+    "subtitleAuto": "Byikora",
     "originalAudio": "Amajwi y’umwimerere",
     "controls": "Utubuto tugenzura videwo",
     "enter": "Mugaragaza yose",

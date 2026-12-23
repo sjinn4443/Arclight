@@ -22,6 +22,7 @@ import { initializeInteractiveLearningTopicQuizzes } from "./interactiveLearning
 import {
   releaseAppVideoNarration,
   syncLocalizedVideoSubtitles,
+  syncVideoSubtitleLanguageControl,
 } from "./videoSubtitles.js";
 import { createVideoDubAudio } from "./videoDubAudio.js";
 import { initializeEyeExaminationConnectGame } from "./eyeExaminationConnect.js";
@@ -3054,6 +3055,7 @@ function getChildhoodPilotIosHlsState(video) {
   state = {
     fallbackTimer: 0,
     requestToken: 0,
+    subtitleSelection: null,
     trackList: null,
     trackListHandler: null,
   };
@@ -3084,6 +3086,8 @@ function detachChildhoodPilotIosHlsTrackList(video) {
 function resetChildhoodPilotIosHlsState(video) {
   clearChildhoodPilotIosHlsFallback(video);
   detachChildhoodPilotIosHlsTrackList(video);
+  const state = childhoodPilotIosHlsStates.get(video);
+  if (state) state.subtitleSelection = null;
 }
 
 function selectChildhoodPilotIosHlsSubtitleTrack(
@@ -3137,12 +3141,17 @@ function scheduleChildhoodPilotIosHlsSubtitleSelection(
 ) {
   if (!video) return;
 
-  const apply = () =>
+  const state = getChildhoodPilotIosHlsState(video);
+  const selection = { availableLanguages, preferredLang };
+  state.subtitleSelection = selection;
+  const apply = () => {
+    if (state.subtitleSelection !== selection) return;
     selectChildhoodPilotIosHlsSubtitleTrack(
       video,
       availableLanguages,
       preferredLang,
     );
+  };
 
   [0, 120, 500, 1200, 2500].forEach((delay) => {
     window.setTimeout(apply, delay);
@@ -3160,7 +3169,6 @@ function scheduleChildhoodPilotIosHlsSubtitleSelection(
     video.addEventListener(eventName, apply, { once: true });
   });
 
-  const state = getChildhoodPilotIosHlsState(video);
   detachChildhoodPilotIosHlsTrackList(video);
 
   if (
@@ -3606,11 +3614,11 @@ async function syncChildhoodPilotSubtitleOverlay(video, { lang, src }) {
   renderChildhoodPilotSubtitleOverlay(video);
 }
 
-function scheduleChildhoodPilotSubtitleResync(video, lang) {
-  if (!video) return;
-
+function scheduleChildhoodPilotSubtitleResync(video, track) {
   const sync = () => {
-    showChildhoodPilotSubtitleTrack(video, lang);
+    if (video.contains(track)) {
+      showChildhoodPilotSubtitleTrack(video, track.srclang);
+    }
   };
 
   [0, 120, 360, 900].forEach((delay) => {
@@ -3713,6 +3721,7 @@ function applyChildhoodPilotSubtitleTrack(video, { lang, src }) {
   trackEl.addEventListener(
     "load",
     () => {
+      if (!video.contains(trackEl)) return;
       showChildhoodPilotSubtitleTrack(video, lang);
       try {
         if (trackEl.track) {
@@ -3727,7 +3736,7 @@ function applyChildhoodPilotSubtitleTrack(video, { lang, src }) {
 
   video.appendChild(trackEl);
   showChildhoodPilotSubtitleTrack(video, lang);
-  scheduleChildhoodPilotSubtitleResync(video, lang);
+  scheduleChildhoodPilotSubtitleResync(video, trackEl);
   primeChildhoodPilotNativeTrack(video, lang);
   return syncChildhoodPilotSubtitleOverlay(video, { lang, src });
 }
@@ -3861,7 +3870,9 @@ function updateVideoNarrationButton(
       "videoControls.use_app_language",
       "Use app language",
     ),
-    off: videoControlText("videoControls.narration_off", "Narration off"),
+    off: state.entry?.replaceSourceAudio
+      ? `${getChildhoodPilotSubtitleLabel(state.entry.defaultAudioLang)} · ${videoControlText("videoControls.originalAudio", "Original audio")}`
+      : videoControlText("videoControls.narration_off", "Narration off"),
   };
   const label = state.enabled
     ? `${copy.active} · ${state.variant?.label || state.variant?.language || ""}`
@@ -3878,14 +3889,21 @@ function updateVideoNarrationButton(
   setVideoControlLabel(menu, "videoControls.narration", "Narration");
   menu.replaceChildren();
 
+  const autoVariant = getVideoNarrationVariant(state.entry.audioVariants, {
+    prefLang: uiLanguage,
+    defaultLang: state.entry.defaultAudioLang,
+  });
   const appLanguageLabel =
-    state.entry.audioVariants?.[uiBase === "es" ? "es-419" : uiBase]?.label ||
-    getChildhoodPilotSubtitleLabel(uiLanguage);
+    state.entry.replaceSourceAudio && autoVariant?.language !== uiBase
+      ? getChildhoodPilotSubtitleLabel(state.entry.defaultAudioLang)
+      : autoVariant?.label || getChildhoodPilotSubtitleLabel(uiLanguage);
+  const offOption = { label: copy.off, value: "off" };
   const options = [
     {
       label: `${copy.auto} · ${appLanguageLabel}`,
       value: "auto",
     },
+    ...(state.entry.replaceSourceAudio ? [offOption] : []),
     ...Object.entries(state.entry.audioVariants || {}).map(
       ([language, variant]) => ({
         label:
@@ -3895,7 +3913,7 @@ function updateVideoNarrationButton(
         value: normalizeVideoNarrationLanguageTag(language),
       }),
     ),
-    { label: copy.off, value: "off" },
+    ...(state.entry.replaceSourceAudio ? [] : [offOption]),
   ];
 
   options.forEach((option) => {
@@ -3908,6 +3926,9 @@ function updateVideoNarrationButton(
       state.selection === option.value ? "true" : "false",
     );
     item.dataset.narrationSelection = option.value;
+    if (option.value === "off" && state.entry.replaceSourceAudio) {
+      item.dataset.narrationOriginal = "";
+    }
     item.textContent = option.label;
     item.addEventListener("click", (event) => {
       event.preventDefault();
@@ -4131,7 +4152,7 @@ function syncVideoNarrationForPage(
 
 async function syncChildhoodPilotSubtitlesForPage(
   pageId,
-  { preferredLang, subtitlePreferredLang } = {},
+  { preferredLang, subtitlesOnly = false } = {},
 ) {
   if (!isChildhoodEyeScreeningSubtitlePilotPage(pageId)) return "";
 
@@ -4150,9 +4171,12 @@ async function syncChildhoodPilotSubtitlesForPage(
   const entry = await getChildhoodPilotCatalogEntry(pageId);
   if (!entry) return "";
 
-  const narrationLanguage = syncVideoNarrationForPage(pageId, entry, {
-    preferredLang: preferredLang || getCurrentUiLanguage(),
-  });
+  const narration = videoNarrationStates.get(video);
+  const narrationLanguage = subtitlesOnly
+    ? narration?.enabled && narration.variant?.language
+    : syncVideoNarrationForPage(pageId, entry, {
+        preferredLang: preferredLang || getCurrentUiLanguage(),
+      });
   const narrationSelection = readVideoNarrationSelection(pageId);
   const selectedSubtitleLanguage =
     narrationSelection !== "auto" && narrationSelection !== "off"
@@ -4160,26 +4184,38 @@ async function syncChildhoodPilotSubtitlesForPage(
       : "";
 
   const availableLanguages = Object.keys(entry.subtitles || {});
-  if (!availableLanguages.length) return "";
-
-  const resolvedLang = resolveChildhoodPilotSubtitleLanguage(
+  const isOnline = isVideoPageCurrentlyOnline(pageId);
+  const usesHls =
+    isOnline &&
+    shouldUseIOSChildhoodPilotHls(pageId, entry) &&
+    !resolveVideoPageOnlineSource(pageId);
+  const automaticLanguage = resolveChildhoodPilotSubtitleLanguage(
     availableLanguages,
     {
       prefLang:
-        subtitlePreferredLang ||
-        selectedSubtitleLanguage ||
-        preferredLang ||
-        getCurrentUiLanguage(),
+        selectedSubtitleLanguage || preferredLang || getCurrentUiLanguage(),
       defaultLang: entry.defaultSubtitleLang || "en",
     },
   );
+  const resolvedLang = video
+    ? syncVideoSubtitleLanguageControl(
+        video,
+        isOnline && !usesHls ? [] : availableLanguages,
+        automaticLanguage,
+        () =>
+          void syncChildhoodPilotSubtitlesForPage(pageId, {
+            subtitlesOnly: true,
+          }),
+      )
+    : automaticLanguage;
+  if (!availableLanguages.length) return "";
+
   const trackSrc =
     entry.subtitles[resolvedLang] ||
     entry.subtitles[entry.defaultSubtitleLang] ||
     entry.subtitles.en ||
     "";
 
-  const isOnline = isVideoPageCurrentlyOnline(pageId);
   const useSubtitlePanel = shouldUseChildhoodPilotSubtitlePanel(pageId);
   const useSubtitleOverlay = shouldUseChildhoodPilotSubtitleOverlay();
 
@@ -4187,19 +4223,19 @@ async function syncChildhoodPilotSubtitlesForPage(
     return resolvedLang;
   }
 
-  if (isOnline && shouldUseIOSChildhoodPilotHls(pageId, entry)) {
+  if (usesHls) {
     removeChildhoodPilotSubtitleTracks(video);
+    scheduleChildhoodPilotIosHlsSubtitleSelection(
+      video,
+      entry.iosHls?.subtitleLanguages || availableLanguages,
+      resolvedLang,
+    );
     if (trackSrc) {
       await syncChildhoodPilotSubtitleOverlay(video, {
         lang: resolvedLang,
         src: trackSrc,
       });
     }
-    scheduleChildhoodPilotIosHlsSubtitleSelection(
-      video,
-      entry.iosHls?.subtitleLanguages || availableLanguages,
-      resolvedLang,
-    );
     return resolvedLang;
   }
 

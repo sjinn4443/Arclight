@@ -6703,6 +6703,8 @@
   "examinationTitle": "Kuongorora",
   "videoControls": {
     "narrationLanguage": "Mutauro wetsananguro yezwi",
+    "subtitleLanguage": "Mutauro wemashoko epavhidhiyo",
+    "subtitleAuto": "Otomatiki",
     "originalAudio": "Ruzha rwepakutanga",
     "controls": "Zvinodzora vhidhiyo",
     "enter": "Sikirini rese",
