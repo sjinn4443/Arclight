@@ -231,6 +231,7 @@ export function initMcqUi({ questionBank, tiers }) {
   }
 
   function renderQuestions() {
+    testContainer.scrollTop = 0;
     testContainer.replaceChildren();
 
     state.selectedQuestions.forEach((question, questionIndex) => {
@@ -354,7 +355,10 @@ export function initMcqUi({ questionBank, tiers }) {
     const maxScore = state.selectedQuestions.length;
     const tier = tiers[state.activeTierIndex];
     const passThreshold = Math.ceil(maxScore * tier.passRatio);
-    const passed = score >= passThreshold;
+    const passed =
+      maxScore > 0 &&
+      results.every((answer) => answer.selectedChoiceId !== null) &&
+      score >= passThreshold;
 
     return {
       score,
@@ -408,10 +412,6 @@ export function initMcqUi({ questionBank, tiers }) {
     });
   }
 
-  function getResultMessage(passed) {
-    return passed ? "Pass recorded." : "Review the feedback and try again.";
-  }
-
   function submitCurrentTest({ autoSubmitted = false } = {}) {
     if (state.selectedQuestions.length === 0 || state.lastResult) {
       return;
@@ -437,7 +437,9 @@ export function initMcqUi({ questionBank, tiers }) {
     clearTimer();
 
     const tier = tiers[state.activeTierIndex];
-    const resultMessage = getResultMessage(result.passed);
+    if (result.passed && state.activeTierIndex === 2)
+      document.dispatchEvent(new Event("arclight:advanced-pass"));
+    testContainer.scrollTop = 0;
 
     state.lastResult = {
       ...result,
@@ -453,15 +455,8 @@ export function initMcqUi({ questionBank, tiers }) {
 
     const summary = document.createElement("p");
     summary.className = "result-summary";
-    let summaryText = `Level ${state.lastResult.tierIndex + 1} (${state.lastResult.tierName}): ${state.lastResult.score}/${state.lastResult.maxScore}. `;
-    summaryText += state.lastResult.passed ? "Pass. " : "Fail. ";
-
-    if (state.lastResult.timedOut) {
-      summaryText += "Time expired. ";
-    }
-
-    summaryText += resultMessage;
-    summary.textContent = summaryText;
+    const outcome = result.passed ? "Pass." : "Review and retry.";
+    summary.textContent = `${tier.name}: ${result.score}/${result.maxScore}. ${autoSubmitted ? "Time expired. " : ""}${outcome}`;
 
     testResult.style.color = state.lastResult.passed ? "#0f9644" : "#c4171d";
     testResult.replaceChildren(summary);
@@ -477,7 +472,7 @@ export function initMcqUi({ questionBank, tiers }) {
     }
 
     const contentLines = [
-      "Newton MCQ Result",
+      "Mires MCQ result",
       `Tier: ${state.lastResult.tierName}`,
       `Score: ${state.lastResult.score}/${state.lastResult.maxScore}`,
       `Pass Mark: ${state.lastResult.passThreshold}`,
@@ -494,7 +489,7 @@ export function initMcqUi({ questionBank, tiers }) {
       .replace(/[^a-z0-9]+/g, "-");
 
     link.href = url;
-    link.download = `newton_mcq_${safeTierName}_${Date.now()}.txt`;
+    link.download = `mires_mcq_${safeTierName}_${Date.now()}.txt`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

@@ -1,14 +1,14 @@
 const CACHE_PREFIX = "arclight-sauron-";
-const CACHE_NAME = `${CACHE_PREFIX}v1.1-20260929-logic2-info-20260929-ui20260930-fleetui2-perf1`;
+const CACHE_NAME = `${CACHE_PREFIX}v1.1-20261213b-host`;
 const SHELL = [
   "../i18n-lo.js?v=20260901-2",
   "./",
   "./index.html",
-  "./fleet-ui-refinements.css?v=20260930-ui2",
+  "./fleet-ui-refinements.css?v=20261213b",
   "./style.css?v=20260928-ui1",
   "./cup-achievement.css",
-  "./app.bundle.js?v=20260929-logic2-perf1",
-  "./cup-achievement.js?v=20260723-round1",
+  "./app.bundle.js?v=20261213b",
+  "./cup-achievement.js?v=20261213b",
   "./favicon.svg",
   "./manifest.webmanifest",
   "./assets/fonts/inter-latin-400-800.woff2",

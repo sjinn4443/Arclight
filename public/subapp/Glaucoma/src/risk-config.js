@@ -83,7 +83,7 @@ export const INFO_LOGIC_ITEMS = [
   "Disc size: Small +2 and right-shift from low C/D bands; Large -2 and left-shift except C/D 0.9-1. Measured IOP overrides palpation.",
 ];
 
-export const INFO_LOGIC_VERSION = "v1 · 30/9/2026";
+export const INFO_LOGIC_VERSION = "v1 · 13/12/2026";
 
 export const GRID_CELL_COLOURS = [
   ["orange", "red", "red", "red"],

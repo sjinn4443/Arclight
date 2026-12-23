@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
-const index = fs.readFileSync("index.html", "utf8");
+const index = fs.readFileSync("index.html", "utf8").replace(/\s+/g, " ");
 const mcq = fs.readFileSync("mcq.js", "utf8");
 const cover = fs.readFileSync("src/cover-controller.js", "utf8");
 const gaze = fs.readFileSync("src/gaze-controller.js", "utf8");
@@ -61,7 +61,7 @@ assert.match(index, /rel="manifest"/);
 assert.match(index, /id="new-session-button"/);
 assert.match(index, /RE: neutral[\s\S]*LE: neutral/);
 assert.doesNotMatch(index, /moon\/sun|reflex colour/i);
-assert.match(index, /v1 \u00b7 30\/9\/2026/);
+assert.match(index, /v1 \u00b7 13\/12\/2026/);
 assert.match(index, /id="cover-re-btn"[\s\S]*?aria-pressed="false"/);
 assert.match(index, /id="cover-le-btn"[\s\S]*?aria-pressed="false"/);
 assert.match(index, /id="gaze-trackpad"[\s\S]*?tabindex="0"/);
@@ -82,11 +82,11 @@ assert.match(index, /data-eye="left"[^>]+aria-label="RE upper eyelid ptosis"/);
 assert.match(index, /data-eye="right"[^>]+aria-label="LE upper eyelid ptosis"/);
 assert.match(
   index,
-  /Alignment:<\/strong> drag an iris\.[\s\S]*Gaze tracker:<\/strong> moves both eyes and shows muscle demand; RE is screen-left, LE screen-right\./,
+  /Alignment:<\/strong> drag an iris\.[\s\S]*Gaze tracker:<\/strong> moves both eyes and shows muscle\s+demand; RE is screen-left, LE screen-right\./,
 );
 assert.match(
   index,
-  /Muscles:<\/strong> SR superior rectus[\s\S]*IO inferior oblique\./,
+  /Muscles:<\/strong> SR superior\s+rectus[\s\S]*IO\s+inferior oblique\./,
 );
 assert.match(
   index,
@@ -127,12 +127,12 @@ assert.match(
 assert.match(index, /class="card-title gaze-title">Gaze tracker<\/h2>/);
 assert.match(
   index,
-  /id="gaze-status" class="gaze-status" aria-live="polite">Primary<\/span>/,
+  /id="gaze-status" class="gaze-status" aria-live="polite"\s*>Primary<\/span\s*>/,
 );
 assert.match(index, /id="gaze-trackpad"[\s\S]*?aria-label="Move gaze tracker"/);
 assert.match(
   style,
-  /\.gaze-thumb[\s\S]*?width: 22px[\s\S]*?radial-gradient\(circle, #111722/,
+  /\.gaze-thumb[\s\S]*?width: 22px[\s\S]*?radial-gradient\(\s*circle,\s*#111722/,
 );
 assert.match(
   style,
@@ -143,19 +143,19 @@ assert.match(
   /const returnFocus = mcqReturnFocus;[\s\S]*mcqReturnFocus = null;/,
 );
 assert.match(mcq, /requestAnimationFrame\(\(\) => returnFocus\.focus\(\)\)/);
-assert.match(cover, /setAttribute\('aria-pressed'/);
+assert.match(cover, /setAttribute\("aria-pressed"/);
 assert.match(
   gaze,
-  /activeArrowKeys\.has\('ArrowRight'\)[\s\S]*addEventListener\('keydown'/,
+  /activeArrowKeys\.has\("ArrowRight"\)[\s\S]*addEventListener\("keydown"/,
 );
-assert.match(light, /addEventListener\('keydown'[\s\S]*ArrowLeft/);
+assert.match(light, /addEventListener\("keydown"[\s\S]*ArrowLeft/);
 assert.match(light, /function setNearState\(/);
 assert.match(light, /const SWING_TRANSFER_MIN_MS = 460;/);
 assert.match(light, /const SWING_TRANSFER_MAX_MS = 880;/);
 assert.match(light, /const LIGHT_PILL_FULL_SWEEP_MS = 700;/);
 assert.match(
   analysisSource,
-  /addEventListener\('squint:outputs-updated', updateAnalysisOutput\)/,
+  /addEventListener\("squint:outputs-updated", updateAnalysisOutput\)/,
   "analysis must remain driven by the output update event",
 );
 assert.doesNotMatch(
@@ -177,11 +177,8 @@ assert.match(light, /function animatePillSweep\(targetPosition/);
 assert.match(light, /activeSideOnPress === tapSide/);
 assert.match(light, /excursion = clampNumber\(\(0\.5 - pos\) \* 2, 0, 1\)/);
 assert.match(light, /excursion = clampNumber\(\(pos - 0\.5\) \* 2, 0, 1\)/);
-assert.match(
-  light,
-  /return excursion \* excursion \* \(3 - \(2 \* excursion\)\)/,
-);
-assert.match(style, /transition: left 0\.28s ease/);
+assert.match(light, /return excursion \* excursion \* \(3 - 2 \* excursion\)/);
+assert.match(style, /transition:\s*left 0\.28s ease/);
 assert.match(style, /\.light-pill\.is-sweeping/);
 assert.match(
   style,
@@ -197,12 +194,12 @@ assert.match(cover, /Alternate cover: observe/);
 assert.match(cover, /Uncover: observe alignment/);
 assert.match(
   cover,
-  /function clearCoverObservation\(\)[\s\S]*setCoverObservation\(''\)/,
+  /function clearCoverObservation\(\)[\s\S]*setCoverObservation\(""\)/,
 );
 assert.match(cover, /clearCoverObservation,/);
 assert.match(
   gaze,
-  /directionKey !== 'primary'[\s\S]*coverEye === 'none'[\s\S]*clearCoverObservation/,
+  /directionKey !== "primary"[\s\S]*coverEye === "none"[\s\S]*clearCoverObservation/,
 );
 assert.match(
   fs.readFileSync("analysis.js", "utf8"),
@@ -244,7 +241,7 @@ assert.match(
 );
 assert.match(
   fs.readFileSync("src/eye-controller.js", "utf8"),
-  /setAttribute\('aria-pressed', String\(iris\.classList\.contains\('faded'\)\)\)/,
+  /setAttribute\(\s*"aria-pressed",\s*String\(iris\.classList\.contains\("faded"\)\),?\s*\)/,
 );
 assert.match(
   fs.readFileSync("src/eye-controller.js", "utf8"),
@@ -320,7 +317,7 @@ assert.match(mcq, /Why: \$\{question\.explanation\}/);
 assert.match(mcq, /Source: \$\{sourceMeta\?\.label/);
 assert.match(
   mcq,
-  /ui\.restartBtn\.textContent = pass \? 'New attempt' : 'Try again'/,
+  /ui\.restartBtn\.textContent = pass \? "New attempt" : "Try again"/,
 );
 assert.ok(index.indexOf('id="mcq-result"') < index.indexOf('id="mcq-submit"'));
 
@@ -459,7 +456,7 @@ const primaryCoverQuestion = bank.primary.find((item) =>
 );
 assert.equal(
   primaryCoverQuestion.options[primaryCoverQuestion.answer],
-  "A manifest deviation (tropia)",
+  "A tropia",
 );
 assert.equal(primaryCoverQuestion.id, "squint-primary-01");
 assert.equal(primaryCoverQuestion.source, "aao-cover-tests");
@@ -469,14 +466,14 @@ const intermediateRapdQuestion = bank.intermediate.find((item) =>
 );
 assert.equal(
   intermediateRapdQuestion.options[intermediateRapdQuestion.answer],
-  "Both pupils dilate relative to the previous constriction",
+  "Both pupils dilate relative to the last response",
 );
 const advancedThirdQuestion = bank.advanced.find((item) =>
-  /appears pupil-sparing/i.test(item.question),
+  /pupil appears spared/i.test(item.question),
 );
 assert.equal(
   advancedThirdQuestion.options[advancedThirdQuestion.answer],
-  "Pupil sparing does not exclude compression",
+  "Compression is still possible",
 );
 const advancedAvQuestion = bank.advanced.find((item) =>
   /^A-pattern exotropia means/i.test(item.question),
@@ -487,9 +484,9 @@ assert.equal(
 );
 const sw = fs.readFileSync("service-worker.js", "utf8");
 assert.match(index, /style\.css\?v=20260928-ui1/);
-assert.match(sw, /squint-v1-1-20260929-logic2/);
+assert.match(sw, /squint-v1-1-20261213/);
 assert.match(
   sw,
-  /event\.request\.mode === 'navigate'[\s\S]*fetch\(event\.request\)[\s\S]*matchAppCache\('\.\/index\.html'\)/,
+  /event\.request\.mode === "navigate"[\s\S]*fetch\(event\.request\)[\s\S]*matchAppCache\("\.\/index\.html"\)/,
 );
 console.log("Squint contracts passed (run parity separately)");

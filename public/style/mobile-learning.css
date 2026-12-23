@@ -1416,6 +1416,31 @@
     scroll-padding-block: calc(102px + env(safe-area-inset-top, 0px))
       calc(63px + env(safe-area-inset-bottom, 0px));
   }
+  /* Keep mini-app controls between the fixed mobile header and dock. */
+  #videos
+    .page.interactive-subapp-page[data-mobile-learning]:not(
+      .interactive-subapp-page--host-topbar
+    ) {
+    padding: var(--ml-top) 0 var(--ml-bottom) !important;
+  }
+
+  #videos
+    .page.interactive-subapp-page[data-mobile-learning]:not(
+      .interactive-subapp-page--host-topbar
+    )
+    > div {
+    min-height: 0;
+  }
+
+  #videos
+    .page.interactive-subapp-page[data-mobile-learning]:not(
+      .interactive-subapp-page--host-topbar
+    )
+    .interactive-subapp-container {
+    height: calc(100dvh - var(--ml-top) - var(--ml-bottom));
+    min-height: 0;
+  }
+
   #videos #fullPupilAppPage[data-mobile-learning] {
     padding: var(--ml-top) 0 var(--ml-bottom) !important;
   }

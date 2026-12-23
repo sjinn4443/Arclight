@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "arclight-fields-";
-const CACHE_NAME = `${CACHE_PREFIX}20261208-guide-four-cases`;
+const CACHE_NAME = `${CACHE_PREFIX}20261213b-host`;
 const APP_SHELL = [
   "../i18n-lo.js?v=20260901-2",
   "./",
@@ -12,7 +12,7 @@ const APP_SHELL = [
   "./assets/guide/result.webp",
   "../../guide-previews/fields-teaching.webp",
   "./assets/images/eye-field.webp",
-  "./fleet-ui-refinements.css?v=20261204-demo",
+  "./fleet-ui-refinements.css?v=20261213b",
   "./home.html",
   "./manifest.webmanifest?v=20260722-3",
   "./styles.css?v=20261208-fields-portrait",
@@ -20,7 +20,6 @@ const APP_SHELL = [
   "./favicon.svg",
   "./assets/fonts/inter-latin-400-800.woff2",
   "./assets/fonts/quicksand-latin-700.woff2",
-  "./assets/images/eye-field.webp",
   "./assets/images/JCIS-11-19-g001.webp",
   "./src/field-core.js?v=20260722-3",
   "./src/assessment-state.js?v=20260928-logic1",
@@ -34,16 +33,18 @@ const APP_SHELL = [
   "./src/pathway.js?v=20260928-logic1",
   "./src/output-text-rules.js?v=20260928-logic1",
   "./src/output-lesion-map.js?v=20260928-logic1",
-  "./src/output.js?v=20260928-logic1",
+  "./src/output.js?v=20261213b",
   "./src/popup.js?v=20260722-3",
   "./src/mcq-data/core.js?v=20260726-mcq2",
-  "./src/mcq-data/library.js?v=20260726-mcq2",
+  "./src/mcq-data/library.js?v=20261213b",
   "./src/mcq-data/sets.js?v=20260726-mcq2",
   "./src/mcq-data.js?v=20260726-mcq2",
-  "./src/mcq.js?v=20260930-ui1",
-  "./src/main.js?v=20261208-guide-four-cases",
-  "./cup-achievement.js?v=20260723-round1",
+  "./src/mcq.js?v=20261213b",
+  "./src/main.js?v=20261213b",
+  "./cup-achievement.js?v=20261213b",
   "./pwa-register.js?v=20260722-3",
+  "./compact-note.js?v=20261213b",
+  "./compact-note.css?v=20261213b",
 ];
 
 self.addEventListener("install", (event) => {

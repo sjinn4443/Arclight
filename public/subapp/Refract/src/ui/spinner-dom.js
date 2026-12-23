@@ -29,22 +29,42 @@ export function ensureSpinnerButtons(wrapper) {
     downButton.classList.add("spinner-btn", "spinner-down");
     downButton.textContent = "-";
 
-    container.appendChild(upButton);
-    container.appendChild(downButton);
+    const clearButton = document.createElement("button");
+    clearButton.type = "button";
+    clearButton.className = "spinner-btn spinner-clear";
+    clearButton.textContent = "×";
+    const input = wrapper.querySelector("input");
+    const label = input.getAttribute("aria-label");
+    if (/-(sph|cyl)$/.test(input.id)) {
+      const sign = document.createElement("button");
+      sign.type = "button";
+      sign.className = "spinner-btn spinner-sign";
+      sign.textContent = "±";
+      sign.tabIndex = -1;
+      sign.title = "Change sign of " + label;
+      sign.setAttribute("aria-label", sign.title);
+      container.append(sign);
+    }
+    for (const [button, action] of [
+      [downButton, "Decrease"],
+      [upButton, "Increase"],
+      [clearButton, "Clear"],
+    ]) {
+      button.setAttribute("aria-label", action + " " + label);
+      button.title = action + " " + label;
+      button.tabIndex = -1;
+    }
+    container.append(downButton, upButton, clearButton);
     wrapper.appendChild(container);
   }
 
   return {
     container,
+    signButton: container.querySelector(".spinner-sign"),
+    clearButton: container.querySelector(".spinner-clear"),
     upButton: container.querySelector(".spinner-up"),
     downButton: container.querySelector(".spinner-down"),
   };
-}
-
-export function disableKeyboardInput(input) {
-  input.addEventListener("keydown", (event) => {
-    event.preventDefault();
-  });
 }
 
 export function createSpinnerVisibilityController(activeButtons) {
@@ -58,6 +78,10 @@ export function createSpinnerVisibilityController(activeButtons) {
     });
 
     activeButtons.style.display = "flex";
+    activeButtons.style.left = "0";
+    const rect = activeButtons.getBoundingClientRect();
+    activeButtons.style.left =
+      Math.min(0, window.innerWidth - rect.right - 10) + "px";
     if (hideTimer) {
       window.clearTimeout(hideTimer);
     }
@@ -76,5 +100,19 @@ export function attachVisibilityHandlers(
   wrapper.addEventListener("focusin", showSpinners);
   wrapper.addEventListener("mousedown", showSpinners);
   wrapper.addEventListener("touchstart", showSpinners);
-  spinnerButtons.addEventListener("click", showSpinners);
+  document.addEventListener(
+    "pointerdown",
+    (event) => {
+      if (!wrapper.contains(event.target))
+        spinnerButtons.style.display = "none";
+    },
+    true,
+  );
+  spinnerButtons.addEventListener("mousedown", (event) =>
+    event.preventDefault(),
+  );
+  wrapper.addEventListener("focusout", (event) => {
+    if (!wrapper.contains(event.relatedTarget))
+      spinnerButtons.style.display = "none";
+  });
 }

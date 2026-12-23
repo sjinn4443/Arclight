@@ -1,5 +1,5 @@
 import { $ } from "./dom-utils.js";
-import { buildGlaucomaReport } from "./report.js";
+import { buildGlaucomaReport, compactGlaucoma } from "./report.js";
 
 function copyWithFallback(text, root) {
   const doc = root.ownerDocument ?? root;
@@ -50,6 +50,10 @@ export function initReportController(riskController, root = document) {
 
     returnFocus = root.activeElement;
     reportText.textContent = text;
+    const compact = $("#compactTrigger", root);
+    if (compact)
+      compact.onclick = () =>
+        window.ArclightNote.open(compactGlaucoma(reportData));
     if (copyStatus) copyStatus.textContent = "";
     reportModal.classList.add("open");
     reportModal.setAttribute("aria-hidden", "false");

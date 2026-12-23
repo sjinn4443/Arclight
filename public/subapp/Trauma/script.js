@@ -114,6 +114,7 @@ const RAW_MCQ_LEVELS = [
     passCount: 3,
     questions: [
       {
+        scope: "acuity",
         prompt:
           "Which information must be recorded before an OTS-style score can be calculated?",
         choices: [
@@ -136,8 +137,14 @@ const RAW_MCQ_LEVELS = [
         answerIndex: 1,
       },
       {
-        prompt: "Which one below is one of the listed trauma risk factors?",
-        choices: ["Pinguecula", "Dry eye", "Retinal detachment", "Blepharitis"],
+        prompt:
+          "Which finding contributes a penalty in the Ocular Trauma Score?",
+        choices: [
+          "Traumatic iris sphincter damage",
+          "Corneal epithelial defect",
+          "Retinal detachment",
+          "Subconjunctival haemorrhage",
+        ],
         answerIndex: 2,
       },
       {
@@ -168,10 +175,10 @@ const RAW_MCQ_LEVELS = [
       {
         prompt: "What does the category number summarise?",
         choices: [
-          "Estimated visual outcome group",
-          "Eye pressure only",
-          "Age group",
-          "Injury location only",
+          "Visual prognosis group",
+          "Anatomical injury zone",
+          "Presenting acuity band alone",
+          "Timing of surgical review",
         ],
         answerIndex: 0,
       },
@@ -189,10 +196,10 @@ const RAW_MCQ_LEVELS = [
       {
         prompt: "What does the outcome table show?",
         choices: [
-          "Estimated 6-month VA probabilities",
-          "A list of treatments",
-          "A diagnosis checklist",
-          "A surgical consent form",
+          "Six-month VA probabilities",
+          "The chance of each type of injury",
+          "The order of treatment options",
+          "The timing of surgical repair",
         ],
         answerIndex: 0,
       },
@@ -317,12 +324,14 @@ const RAW_MCQ_LEVELS = [
         answerIndex: 0,
       },
       {
-        prompt: "Which use best fits this tool?",
+        scope: "prognosis",
+        prompt:
+          "A family asks what a trauma score means for future vision. How should it be used?",
         choices: [
-          "Definitive diagnosis and treatment mandate",
-          "Adjunct prognostic stratification for counselling and planning",
-          "Replacement for full trauma examination",
-          "Standalone legal-medical decision engine",
+          "To choose treatment using the category alone",
+          "To discuss the range of likely outcomes",
+          "To decide whether examination is needed",
+          "To predict the exact final acuity",
         ],
         answerIndex: 1,
       },
@@ -343,7 +352,7 @@ const RAW_MCQ_LEVELS = [
         choices: [
           "An increase in base VA",
           "A reduction in penalty burden",
-          "A larger cumulative negative penalty",
+          "A larger combined deduction",
           "Automatic category escalation rule",
         ],
         answerIndex: 2,
@@ -371,12 +380,13 @@ const RAW_MCQ_LEVELS = [
         answerIndex: 0,
       },
       {
-        prompt: "Which statement best describes OTS category boundaries?",
+        prompt:
+          "A score lands exactly on the upper boundary of a category. How are the ranges defined?",
         choices: [
-          "They are score ranges with inclusive endpoints",
-          "They are selected by the user",
-          "They depend only on retinal detachment",
-          "They ignore presenting VA",
+          "They include both listed endpoints",
+          "Open score intervals",
+          "Ranges based on VA alone",
+          "Age-adjusted intervals",
         ],
         answerIndex: 0,
       },
@@ -392,13 +402,14 @@ const RAW_MCQ_LEVELS = [
         answerIndex: 0,
       },
       {
+        scope: "export",
         prompt:
           "Why should the exported result summary still be interpreted carefully?",
         choices: [
-          "OTS is prognostic support, not a diagnosis",
-          "The score ignores all risk factors",
-          "The category is randomised",
-          "The table always predicts perfect vision",
+          "It estimates prognosis only",
+          "The category describes the injury mechanism",
+          "The score estimates treatment urgency",
+          "The final acuity is predetermined",
         ],
         answerIndex: 0,
       },
@@ -407,25 +418,18 @@ const RAW_MCQ_LEVELS = [
 ];
 
 function getMcqSource(question) {
-  if (
-    /best fits this tool|exported result summary|must be recorded before/i.test(
-      question.prompt,
-    )
-  ) {
-    return "trauma-app-scope-v1";
-  }
-  return "kuhn-ots-2002";
+  return question.scope ? "trauma-app-scope-v1" : "kuhn-ots-2002";
 }
 
 function getMcqExplanation(question) {
   const correctAnswer = question.choices[question.answerIndex];
-  if (/must be recorded before/i.test(question.prompt)) {
+  if (question.scope === "acuity") {
     return "Presenting visual acuity supplies the OTS-style starting score before any listed prognostic penalties are subtracted.";
   }
-  if (/best fits this tool/i.test(question.prompt)) {
+  if (question.scope === "prognosis") {
     return "OTS supports probabilistic prognostic discussion and planning. It does not replace examination, diagnosis or treatment decisions.";
   }
-  if (/exported result summary/i.test(question.prompt)) {
+  if (question.scope === "export") {
     return "An exported OTS-style result remains prognostic support rather than a diagnosis or a guarantee of an individual outcome.";
   }
   if (
@@ -603,6 +607,8 @@ function openMcqModal(levelIndex) {
   });
 
   mcqForm.replaceChildren(...questionNodes);
+  mcqForm.scrollTop = 0;
+  submitMcqButton.hidden = false;
 
   mcqResult.className = "mcq-result";
   mcqResult.textContent = "";
@@ -672,7 +678,7 @@ function submitMcqAnswers() {
   const resultSummary = createNode(
     "p",
     "mcq-result-summary",
-    `${levelConfig.name}: ${correctCount}/${totalCount} (${percentScore}%). ${passed ? "Pass" : "Not yet pass"}.`,
+    `${levelConfig.name}: ${correctCount}/${totalCount} (${percentScore}%). ${passed ? "Pass" : "Review and retry"}.`,
   );
   const incorrectDetails = answerDetails.filter((detail) => !detail.correct);
 
@@ -699,19 +705,15 @@ function submitMcqAnswers() {
   });
 
   if (incorrectDetails.length) {
-    const feedbackList = createNode("ul", "mcq-feedback-list");
-    incorrectDetails.forEach((detail) => {
-      const question = activeMcqQuestions[detail.questionIndex];
-      const correctAnswer = question.choices[question.answerIndex];
-      feedbackList.appendChild(
-        createNode(
-          "li",
-          "",
-          `Q${detail.questionIndex + 1}: correct answer is "${correctAnswer}"`,
-        ),
-      );
-    });
-    mcqResult.replaceChildren(resultSummary, feedbackList);
+    const missed = incorrectDetails.map((detail) => detail.questionIndex + 1);
+    mcqResult.replaceChildren(
+      resultSummary,
+      createNode(
+        "p",
+        "mcq-feedback-list",
+        `Review questions: ${missed.join(", ")}.`,
+      ),
+    );
   } else {
     mcqResult.replaceChildren(
       resultSummary,
@@ -720,6 +722,11 @@ function submitMcqAnswers() {
   }
 
   submitMcqButton.disabled = true;
+  submitMcqButton.hidden = true;
+  if (passed && levelConfig.key === "advanced")
+    document.dispatchEvent(new Event("arclight:advanced-pass"));
+  mcqForm.scrollTop = 0;
+  mcqResult.focus({ preventScroll: true });
   newMcqButton.hidden = false;
   newMcqButton.textContent = passed ? "New attempt" : "Try again";
 }
@@ -1133,6 +1140,18 @@ acuitySelect.addEventListener("change", calculateOTS);
 calculationToggle.addEventListener("click", () => {
   setCalculationCollapsed(!calculationCollapsed);
 });
+document.getElementById("compactTrigger")?.addEventListener("click", () => {
+  if (!latestResult) return;
+  window.ArclightNote.open([
+    "Trauma OTS " +
+      latestResult.finalScore +
+      ", category " +
+      latestResult.category,
+    "Presenting VA " + latestResult.acuityName,
+    latestResult.appliedPenalties.map((item) => item.name).join(", "),
+    "Prognosis only, not urgency",
+  ]);
+});
 copyResultButton.addEventListener("click", copyResultSummary);
 exportResultButton.addEventListener("click", exportResultSummary);
 mcqLevelButtons.forEach((button) => {
@@ -1174,6 +1193,12 @@ calculateOTS();
 const resetCaseButton = document.getElementById("resetCaseButton");
 const resetCaseStatus = document.getElementById("resetCaseStatus");
 let resetConfirmationExpiresAt = 0;
+window.ArclightNote?.cancelOnLeave(resetCaseButton, () => {
+  if (!resetConfirmationExpiresAt) return;
+  resetConfirmationExpiresAt = 0;
+  resetCaseButton.textContent = "Reset case";
+  resetCaseStatus.textContent = "";
+});
 resetCaseButton.addEventListener("click", () => {
   const now = Date.now();
   if (now <= resetConfirmationExpiresAt) {

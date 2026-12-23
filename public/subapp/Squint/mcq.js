@@ -80,7 +80,10 @@ function resetResultUI(ui) {
   if (!ui.result) return;
   ui.result.textContent = "";
   ui.result.classList.remove("pass", "fail");
-  if (ui.submitBtn) ui.submitBtn.disabled = false;
+  if (ui.submitBtn) {
+    ui.submitBtn.disabled = false;
+    ui.submitBtn.hidden = false;
+  }
   if (ui.restartBtn) {
     ui.restartBtn.hidden = true;
     ui.restartBtn.textContent = "Try again";
@@ -89,14 +92,16 @@ function resetResultUI(ui) {
 
 function renderMeta(ui) {
   const label = MCQ_LEVEL_LABELS[MCQ_STATE.level] || MCQ_LEVEL_LABELS.primary;
-  if (ui.title) ui.title.textContent = `MCQ - ${label}`;
+  const total = MCQ_STATE.questions.length;
+  if (ui.title) ui.title.textContent = `${label} MCQ`;
   if (ui.meta)
-    ui.meta.textContent = `${label} | ${MCQ_STATE.questions.length} questions`;
+    ui.meta.textContent = `Pass mark ${getPassMark(MCQ_STATE.level, total)}/${total}`;
 }
 
 function renderQuestions(ui) {
   if (!ui.form) return;
-  ui.form.innerHTML = "";
+  ui.form.scrollTop = 0;
+  ui.form.replaceChildren();
 
   MCQ_STATE.questions.forEach((question, index) => {
     const fieldset = document.createElement("fieldset");
@@ -223,7 +228,14 @@ function handleSubmit() {
   ui.form.querySelectorAll('input[type="radio"]').forEach((input) => {
     input.disabled = true;
   });
-  if (ui.submitBtn) ui.submitBtn.disabled = true;
+  if (pass && MCQ_STATE.level === "advanced")
+    document.dispatchEvent(new Event("arclight:advanced-pass"));
+  if (ui.submitBtn) {
+    ui.submitBtn.disabled = true;
+    ui.submitBtn.hidden = true;
+  }
+  ui.form.scrollTop = 0;
+  ui.result.focus({ preventScroll: true });
   if (ui.restartBtn) {
     ui.restartBtn.hidden = false;
     ui.restartBtn.textContent = pass ? "New attempt" : "Try again";

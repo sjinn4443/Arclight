@@ -28,5 +28,17 @@ export function initCaseReset({
       "Press again to clear all entered prescription values and context.";
     timer = window.setTimeout(disarm, timeoutMs);
   });
+  document.addEventListener(
+    "click",
+    (event) => {
+      if (timer && !button.contains(event.target)) disarm();
+    },
+    true,
+  );
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") disarm();
+  });
+  document.addEventListener("visibilitychange", disarm);
+  window.addEventListener("pagehide", disarm);
   return { disarm };
 }

@@ -53,7 +53,7 @@ const RAW_QUESTION_BANK = [
     prompt: "Goldmann applanation tonometry mainly estimates:",
     choices: [
       { id: "a", text: "Corneal curvature only" },
-      { id: "b", text: "IOP from force needed to flatten cornea" },
+      { id: "b", text: "Intraocular pressure" },
       { id: "c", text: "Axial length" },
       { id: "d", text: "Retinal thickness" },
     ],
@@ -76,10 +76,7 @@ const RAW_QUESTION_BANK = [
     choices: [
       { id: "a", text: "No drops are needed" },
       { id: "b", text: "Cycloplegic only" },
-      {
-        id: "c",
-        text: "Topical anaesthetic and a small amount of fluorescein",
-      },
+      { id: "c", text: "Topical anaesthetic and fluorescein" },
       { id: "d", text: "Topical steroid and antibiotic ointment" },
     ],
     correctId: "c",
@@ -90,7 +87,7 @@ const RAW_QUESTION_BANK = [
     choices: [
       { id: "a", text: "Thin and faint" },
       { id: "b", text: "No change to mire appearance" },
-      { id: "c", text: "Too wide for a reliable endpoint" },
+      { id: "c", text: "Too wide to judge reliably" },
       { id: "d", text: "Immediate corneal oedema" },
     ],
     correctId: "c",
@@ -99,7 +96,7 @@ const RAW_QUESTION_BANK = [
     id: "p5",
     prompt: "Mires become too narrow as the tear film dries. What next?",
     choices: [
-      { id: "a", text: "Withdraw, let the patient blink then repeat" },
+      { id: "a", text: "Withdraw, allow a blink and repeat" },
       { id: "b", text: "Accept the reading without repeating" },
       { id: "c", text: "No need for anaesthetic" },
       { id: "d", text: "An exact reading despite a poor endpoint" },
@@ -123,12 +120,9 @@ const RAW_QUESTION_BANK = [
       "If the eyelids are squeezing during applanation, the best immediate action is:",
     choices: [
       { id: "a", text: "Press harder on the lid to stabilise the eye" },
-      {
-        id: "b",
-        text: "Ask the patient to relax and hold lids gently without globe pressure",
-      },
+      { id: "b", text: "Relax the lids and avoid globe pressure" },
       { id: "c", text: "Increase fluorescein until rings are very thick" },
-      { id: "d", text: "Ignore it and take the reading anyway" },
+      { id: "d", text: "Record the first visible endpoint" },
     ],
     correctId: "b",
   },
@@ -148,7 +142,7 @@ const RAW_QUESTION_BANK = [
     id: "i2",
     prompt: "For routine Goldmann technique, the prism should applanate on:",
     choices: [
-      { id: "a", text: "The central cornea with the prism perpendicular" },
+      { id: "a", text: "Perpendicular to the central cornea" },
       { id: "b", text: "The limbus to avoid the pupil" },
       { id: "c", text: "The superior conjunctiva" },
       { id: "d", text: "The cornea through a soft contact lens" },
@@ -173,7 +167,7 @@ const RAW_QUESTION_BANK = [
       "Markedly irregular or distorted mires are commonly associated with:",
     choices: [
       { id: "a", text: "A smooth healthy tear film" },
-      { id: "b", text: "Corneal surface disease or scarring" },
+      { id: "b", text: "Corneal surface changes" },
       { id: "c", text: "A perfectly aligned prism" },
       { id: "d", text: "A naturally low IOP" },
     ],
@@ -207,10 +201,7 @@ const RAW_QUESTION_BANK = [
     prompt: "After each patient, the Goldmann prism should be:",
     choices: [
       { id: "a", text: "Reused immediately if the cornea looked clear" },
-      {
-        id: "b",
-        text: "Disinfected per local protocol, then rinsed if required",
-      },
+      { id: "b", text: "Disinfected as directed by local protocol" },
       { id: "c", text: "Wiped only with dry tissue" },
       { id: "d", text: "Flamed briefly and cooled" },
     ],
@@ -221,10 +212,7 @@ const RAW_QUESTION_BANK = [
     prompt: "Why is 3.06 mm used in Goldmann applanation?",
     choices: [
       { id: "a", text: "It maximises slit-lamp magnification" },
-      {
-        id: "b",
-        text: "At this diameter, corneal rigidity and tear surface tension roughly cancel",
-      },
+      { id: "b", text: "Tear tension roughly offsets corneal rigidity" },
       { id: "c", text: "It removes the need for anaesthetic" },
       { id: "d", text: "It corrects all corneal thickness errors" },
       { id: "e", text: "It converts readings directly to Pascal units" },
@@ -252,20 +240,23 @@ const RAW_QUESTION_BANK = [
       { id: "b", text: "Underestimates true IOP in many cases" },
       { id: "c", text: "Becomes unaffected by corneal biomechanics" },
       { id: "d", text: "Cannot be performed at all" },
-      { id: "e", text: "Always reads exactly 20 mmHg" },
+      { id: "e", text: "Gives a fixed correction independent of the cornea" },
     ],
     correctId: "b",
   },
   {
     id: "a4",
     prompt:
-      "With regular astigmatism greater than about 3D, a recommended approach is to:",
+      "A patient has marked regular astigmatism. Which approach accounts for this in applanation?",
     choices: [
-      { id: "a", text: "Ignore astigmatism and read as normal" },
+      {
+        id: "a",
+        text: "Apply a single spherical correction regardless of axis",
+      },
       { id: "b", text: "Subtract a fixed 3 mmHg from every reading" },
       {
         id: "c",
-        text: "Rotate prism appropriately (commonly about 43 deg) or average principal meridians",
+        text: "Orient the prism appropriately or average the two principal meridians",
       },
       { id: "d", text: "Use only non-contact tonometry" },
       { id: "e", text: "Increase fluorescein until rings overlap" },
@@ -279,10 +270,7 @@ const RAW_QUESTION_BANK = [
     choices: [
       { id: "a", text: "Excess fluorescein makes mires thinner" },
       { id: "b", text: "Deficiency makes mires thicker and broader" },
-      {
-        id: "c",
-        text: "Excess gives thicker mires; deficiency gives thinner mires",
-      },
+      { id: "c", text: "More dye thickens mires; less dye thins them" },
       { id: "d", text: "Fluorescein changes colour only, not interpretation" },
       { id: "e", text: "Mire width is unrelated to fluorescein amount" },
     ],
@@ -294,10 +282,7 @@ const RAW_QUESTION_BANK = [
     choices: [
       { id: "a", text: "Press directly on the superior globe" },
       { id: "b", text: "Ask the patient to squeeze eyelids harder" },
-      {
-        id: "c",
-        text: "Support lids/lashes against orbital rim and avoid globe pressure",
-      },
+      { id: "c", text: "Support at the rim without globe pressure" },
       { id: "d", text: "Use no anaesthetic to preserve reflexes" },
       { id: "e", text: "Keep moving the prism while adjusting lids" },
     ],
@@ -308,8 +293,8 @@ const RAW_QUESTION_BANK = [
     prompt:
       "Which scenario is a caution for contact applanation with a Goldmann prism?",
     choices: [
-      { id: "a", text: "Active corneal abrasion or infectious keratitis" },
-      { id: "b", text: "Stable pseudophakia" },
+      { id: "a", text: "Abrasion or infectious keratitis" },
+      { id: "b", text: "A stable lens implant after cataract surgery" },
       { id: "c", text: "Mild hyperopia" },
       { id: "d", text: "Physiological anisocoria" },
       { id: "e", text: "History of presbyopia" },
@@ -323,10 +308,7 @@ const RAW_QUESTION_BANK = [
     choices: [
       { id: "a", text: "Record only the lowest value" },
       { id: "b", text: "Average all values regardless of quality" },
-      {
-        id: "c",
-        text: "Re-check technique and ocular surface, then repeat carefully",
-      },
+      { id: "c", text: "Check technique and surface, then repeat" },
       { id: "d", text: "Stop measurement and accept first reading" },
       { id: "e", text: "Increase fluorescein and read immediately" },
     ],
@@ -368,12 +350,12 @@ const RAW_QUESTION_BANK = [
   {
     id: "i8",
     prompt:
-      "Before judging horizontal mire overlap, a large vertical offset should be:",
+      "The mires are vertically displaced. What should you do before judging overlap?",
     choices: [
-      { id: "a", text: "Corrected" },
-      { id: "b", text: "Ignored" },
-      { id: "c", text: "Made larger" },
-      { id: "d", text: "Recorded as a pressure value" },
+      { id: "a", text: "Correct the alignment" },
+      { id: "b", text: "Change the dial setting" },
+      { id: "c", text: "Estimate the horizontal gap" },
+      { id: "d", text: "Record the current pressure" },
     ],
     correctId: "a",
   },
@@ -382,23 +364,20 @@ const RAW_QUESTION_BANK = [
     prompt:
       "Broken or irregular fluorescein semicircles most strongly suggest:",
     choices: [
-      { id: "a", text: "An unstable tear film or irregular corneal surface" },
-      { id: "b", text: "A perfectly aligned prism" },
-      { id: "c", text: "A definitive low IOP" },
-      { id: "d", text: "An exact endpoint" },
+      { id: "a", text: "Tear film or corneal irregularity" },
+      { id: "b", text: "Low pressure with a smooth, stable tear film" },
+      { id: "c", text: "An unusually low pressure reading" },
+      { id: "d", text: "A precise applanation endpoint" },
     ],
     correctId: "a",
   },
   {
     id: "i10",
     prompt:
-      "When repeated Goldmann readings are inconsistent, the most useful response is to:",
+      "Readings vary on repeat testing. Which checks should precede another attempt?",
     choices: [
-      {
-        id: "a",
-        text: "Review alignment, tear film and lid pressure, then repeat",
-      },
-      { id: "b", text: "Keep only the most favourable value" },
+      { id: "a", text: "Review prism alignment, tear film and lid pressure" },
+      { id: "b", text: "Average the readings without checking alignment" },
       { id: "c", text: "Average every value regardless of quality" },
       { id: "d", text: "Skip the endpoint check" },
     ],
@@ -407,16 +386,16 @@ const RAW_QUESTION_BANK = [
   {
     id: "a9",
     prompt:
-      "Why must a good simulator result not be treated as a patient measurement?",
+      "The simulator gives a repeatable reading. Why is this not evidence of accuracy in a patient?",
     choices: [
       {
         id: "a",
-        text: "The trainer does not include calibration, ocular surface and patient factors",
+        text: "Real corneal, tear film and calibration factors are absent",
       },
-      { id: "b", text: "The mires are always perfectly aligned" },
-      { id: "c", text: "The pressure scale is a prescription scale" },
-      { id: "d", text: "The Cup code is a clinical identifier" },
-      { id: "e", text: "The timer changes corneal thickness" },
+      { id: "b", text: "The dial shows refraction" },
+      { id: "c", text: "The target measures corneal thickness" },
+      { id: "d", text: "Ring width gives the calibration" },
+      { id: "e", text: "The marker shows the patient’s pulse" },
     ],
     correctId: "a",
   },
@@ -424,14 +403,11 @@ const RAW_QUESTION_BANK = [
     id: "a10",
     prompt: "Which sequence best supports reliable Goldmann applanation?",
     choices: [
-      {
-        id: "a",
-        text: "Centre, correct vertical offset, judge overlap, then record",
-      },
-      { id: "b", text: "Confirm first, then move the mires" },
-      { id: "c", text: "Ignore centring and use the timer alone" },
-      { id: "d", text: "Maximise overlap regardless of endpoint" },
-      { id: "e", text: "Use only the first visible ring position" },
+      { id: "a", text: "Centre, align, judge overlap, record" },
+      { id: "b", text: "Record the first view, then centre" },
+      { id: "c", text: "Judge overlap before centring" },
+      { id: "d", text: "Centre then maximise overlap" },
+      { id: "e", text: "Read pressure before correcting vertical offset" },
     ],
     correctId: "a",
   },

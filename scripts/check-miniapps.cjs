@@ -39,7 +39,7 @@ async function check() {
         : html;
     assert.match(
       footerSource,
-      /30\/9\/2026/,
+      /(?:30\/9|13\/12)\/2026/,
       `${app.title}: updated information footer missing`,
     );
     for (const match of html.matchAll(

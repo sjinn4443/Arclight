@@ -137,7 +137,7 @@ export function initMcqController() {
     const secs = mcqRemainingSeconds % 60;
     const level = MCQ_LEVELS[activeMcqLevelIndex];
     const passText = level
-      ? `Pass ${level.passScore}/${level.totalQuestions}`
+      ? `Pass mark ${level.passScore}/${level.totalQuestions}`
       : "";
     mcqTimer.textContent = `${passText} · ${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
   }
@@ -176,6 +176,8 @@ export function initMcqController() {
     if (passed) {
       markLevelComplete(activeMcqLevelIndex);
       renderMcqLevelButtons();
+      if (activeMcqLevelIndex === 2)
+        document.dispatchEvent(new Event("arclight:advanced-pass"));
     }
 
     mcqResult.textContent = `${level.name}: ${evaluation.score}/${evaluation.total}. ${passed ? "Pass." : "Review and retry."}`;
@@ -205,6 +207,8 @@ export function initMcqController() {
       }
     });
     isMcqGraded = true;
+    if (mcqContainer) mcqContainer.scrollTop = 0;
+    mcqResult.focus({ preventScroll: true });
     if (submitMcqButton) {
       submitMcqButton.disabled = false;
       submitMcqButton.textContent = passed ? "New attempt" : "Try again";
@@ -271,7 +275,8 @@ export function initMcqController() {
     if (!mcqContainer) {
       return;
     }
-    mcqContainer.innerHTML = "";
+    mcqContainer.scrollTop = 0;
+    mcqContainer.replaceChildren();
     questions.forEach((question, questionIndex) => {
       const fieldset = document.createElement("fieldset");
       fieldset.className = "mcq-question";

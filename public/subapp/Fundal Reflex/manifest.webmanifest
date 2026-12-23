@@ -1,13 +1,19 @@
 {
   "name": "Fundal Reflex",
   "short_name": "Fundal Reflex",
+  "lang": "en-GB",
   "description": "Teaching simulator for fundal reflex findings.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f6f8fc",
-  "theme_color": "#111111",
+  "theme_color": "#000000",
   "icons": [
-    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
   ]
 }

@@ -1,16 +1,16 @@
 const CACHE_PREFIX = "arclight-trauma-";
-const CACHE_NAME = `${CACHE_PREFIX}v1.1-20260929-ots1-info-20260929-ui20260930-fleetui2`;
+const CACHE_NAME = `${CACHE_PREFIX}v1.1-20261213b-host`;
 const SHELL = [
   "../i18n-lo.js?v=20260901-2",
   "./",
   "./index.html",
-  "./fleet-ui-refinements.css?v=20260930-ui2",
+  "./fleet-ui-refinements.css?v=20261213b",
   "./styles.css?v=20260928-ui1",
   "./cup-achievement.css",
   "./scoring-engine.js?v=20260929-ots1",
-  "./script.js?v=20260929-ots1",
+  "./script.js?v=20261213b",
   "./shell-controller.js?v=20260726-refactor1",
-  "./cup-achievement.js?v=20260723-round1",
+  "./cup-achievement.js?v=20261213b",
   "./pwa.js",
   "./favicon.svg",
   "./manifest.webmanifest",
@@ -21,6 +21,8 @@ const SHELL = [
   "./assets/images/hook.webp",
   "./assets/images/retd.webp",
   "./assets/images/rapd.webp",
+  "./compact-note.js?v=20261213b",
+  "./compact-note.css?v=20261213b",
 ];
 self.addEventListener("install", (event) =>
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL))),

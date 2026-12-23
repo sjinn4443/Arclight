@@ -1,5 +1,24 @@
 /* base.css - Provides foundational styles, CSS variables, global tag resets, layout primitives, and keyframe animations for the Arclight application. */
 
+/* The hosted mini-app heading uses the same local fonts as the iframe. */
+@font-face {
+  font-family: Quicksand;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../subapp/Amsler/assets/fonts/quicksand-latin-700.woff2")
+    format("woff2");
+}
+
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../subapp/Amsler/assets/fonts/inter-latin-400-800.woff2")
+    format("woff2");
+}
+
 /* ============================================= Variables ============================================= */
 :root {
   --primary-color: #b4342a;

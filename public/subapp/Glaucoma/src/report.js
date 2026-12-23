@@ -61,3 +61,24 @@ export function buildGlaucomaReport({ inputs, outcome, date = new Date() }) {
     "Painful red eye with sudden visual loss: emergency assessment. Do not use routine grid timescales.",
   ].join("\n");
 }
+
+export function compactGlaucoma({ inputs, outcome }) {
+  const flags = [
+    inputs.thinRim && "rim/disc sign",
+    inputs.suspiciousFields && "suspicious fields",
+    inputs.suspiciousPupils && "suspicious pupils",
+  ].filter(Boolean);
+  return [
+    "Glaucoma " + (inputs.eye || "eye not recorded"),
+    outcome.urgencyMessage,
+    inputs.iop || inputs.palpation
+      ? formatPressure(inputs)
+      : "IOP not recorded",
+    inputs.cupDiscRatio && "C/D " + inputs.cupDiscRatio,
+    inputs.discSize && "Grid disc size " + inputs.discSize,
+    inputs.vision && "VA " + inputs.vision,
+    flags.join(", "),
+    inputs.riskFactors?.length && "Risks: " + inputs.riskFactors.join(", "),
+    outcome.gridNote,
+  ];
+}

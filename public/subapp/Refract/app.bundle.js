@@ -1,6 +1,6 @@
 "use strict";
 (() => {
-  var Ut = [
+  var Ht = [
       { min: 40, max: 43, add: 0.75 },
       { min: 44, max: 47, add: 1.25 },
       { min: 48, max: 51, add: 1.25 },
@@ -11,7 +11,7 @@
       { min: 69, max: 77, add: 2.5 },
       { min: 78, max: Number.POSITIVE_INFINITY, add: 2.75 },
     ],
-    V = {
+    G = {
       confidence: {
         currentBase: 1,
         currentPrecise: 2,
@@ -49,29 +49,242 @@
         objectiveFollowRatio: 0.5,
         nonPreciseFollowGap: 15,
       },
-      add: { bands: Ut, healthBoost: 0.25, ageGate: 46 },
+      add: { bands: Ht, healthBoost: 0.25, ageGate: 46 },
     };
-  function j(e = {}) {
+  function k(e = {}) {
     var t, n;
     return {
-      confidence: { ...V.confidence, ...e.confidence },
-      sphere: { ...V.sphere, ...e.sphere },
-      cylinder: { ...V.cylinder, ...e.cylinder },
-      axis: { ...V.axis, ...e.axis },
+      confidence: { ...G.confidence, ...e.confidence },
+      sphere: { ...G.sphere, ...e.sphere },
+      cylinder: { ...G.cylinder, ...e.cylinder },
+      axis: { ...G.axis, ...e.axis },
       add: {
-        ...V.add,
+        ...G.add,
         ...e.add,
         bands:
           (n = (t = e.add) == null ? void 0 : t.bands) != null
             ? n
-            : V.add.bands,
+            : G.add.bands,
       },
     };
   }
-  function he(e) {
-    return typeof e == "number" && Number.isFinite(e) && e > -0.5 && e < 0.75;
+  function he(e, t) {
+    return e.toFixed(t);
+  }
+  var B = "+",
+    C = "-";
+  function R(e) {
+    return ((e == null ? void 0 : e.placeholder) || "").trim().toLowerCase();
+  }
+  function pe(e) {
+    return ((e == null ? void 0 : e.id) || "").trim().toLowerCase();
+  }
+  function L(e) {
+    return parseFloat(e.getAttribute("step")) || 0.25;
+  }
+  function me(e) {
+    let t = R(e),
+      n = pe(e);
+    return t === "axis" || n.includes("axis");
+  }
+  function ye(e) {
+    return pe(e) === "age";
+  }
+  function ge(e) {
+    let t = R(e),
+      n = pe(e);
+    return t === "add" || n.includes("add");
+  }
+  function Ne(e) {
+    return R(e) === "cyl";
+  }
+  function be(e) {
+    return R(e) === "sph";
+  }
+  function J(e, t) {
+    let n = parseFloat(e) || 0,
+      r = Math.round(n / t) * t;
+    return t < 1 ? r.toFixed(2) : String(Math.round(r));
+  }
+  function Yt(e) {
+    var t;
+    return (t = e == null ? void 0 : e.closest(".spinner-container")) != null
+      ? t
+      : null;
+  }
+  function qe(e) {
+    return ((e == null ? void 0 : e.getAttribute("placeholder")) || "").trim();
+  }
+  function S(e) {
+    let t = Yt(e),
+      n = qe(e);
+    !t ||
+      !n ||
+      (t.classList.add("has-visual-placeholder"),
+      (t.dataset.placeholder = n),
+      (t.dataset.empty =
+        e.value.trim() === "" && !e.validity.badInput ? "true" : "false"));
+  }
+  function ke(e) {
+    qe(e) &&
+      (S(e),
+      e.addEventListener("input", () => {
+        S(e);
+      }),
+      e.addEventListener("change", () => {
+        S(e);
+      }));
+  }
+  var He = ".field-sign";
+  function Ye(e) {
+    return typeof HTMLElement != "undefined" && e instanceof HTMLElement;
+  }
+  function Ee(e, t) {
+    t && e.dispatchEvent(new Event("change"));
   }
   function Z(e) {
+    return typeof e == "string" ? document.getElementById(e) : Ye(e) ? e : null;
+  }
+  function xe(e) {
+    var n;
+    if (Ye(e) && e.classList.contains("spinner-container")) return e;
+    let t = Z(e);
+    return (n = t == null ? void 0 : t.closest(".spinner-container")) != null
+      ? n
+      : null;
+  }
+  function je(e) {
+    return e === C || e === B ? e : "";
+  }
+  function jt(e) {
+    let t = xe(e);
+    if (!t) return null;
+    let n = t.querySelector(He);
+    return (
+      n ||
+      ((n = document.createElement("span")),
+      n.classList.add("field-sign"),
+      n.setAttribute("aria-hidden", "true"),
+      t.insertBefore(n, t.firstChild),
+      n)
+    );
+  }
+  function Ut(e) {
+    let t = xe(e);
+    return je((t == null ? void 0 : t.dataset.sign) || "");
+  }
+  function w(e, t) {
+    let n = xe(e);
+    if (!n) return;
+    let r = je(t),
+      i = n.querySelector(He);
+    (r
+      ? ((n.dataset.sign = r), (i = i != null ? i : jt(n)))
+      : delete n.dataset.sign,
+      i && (i.textContent = r));
+  }
+  function Ue(e, t, n = {}) {
+    let { unsigned: r = !1 } = n;
+    if (r || t === null || Number.isNaN(t) || t === 0) {
+      w(e, "");
+      return;
+    }
+    w(e, t > 0 ? B : C);
+  }
+  function H(e, t = {}) {
+    let { unsigned: n = !1 } = t,
+      r = Z(e);
+    if (!r || !r.value.trim()) return Number.NaN;
+    let i = parseFloat(r.value);
+    return Number.isNaN(i) || n ? i : i * (Ut(r) === C ? -1 : 1);
+  }
+  function Ae(e, t = {}) {
+    let { dispatch: n = !0, unsigned: r = !1 } = t,
+      i = Z(e);
+    i && ((i.value = ""), Ue(i, 0, { unsigned: r }), S(i), Ee(i, n));
+  }
+  function Y(e, t, n = {}) {
+    let { dispatch: r = !0, step: i, unsigned: s = !1, formatMagnitude: a } = n,
+      l = Z(e);
+    if (!l) return;
+    if (t === null || Number.isNaN(t)) {
+      Ae(l, { dispatch: r, unsigned: s });
+      return;
+    }
+    let c = typeof a == "function" ? a : (h) => J(h, i != null ? i : L(l));
+    ((l.value = c(Math.abs(t))), Ue(l, t, { unsigned: s }), S(l), Ee(l, r));
+  }
+  function j(e) {
+    return H(e);
+  }
+  function ee(e, t, n = {}) {
+    Y(e, t, n);
+  }
+  function F(e, t, n = 2) {
+    Y(e, t, { dispatch: !1, formatMagnitude: (r) => he(r, n) });
+  }
+  function ze(e) {
+    let t = document.getElementById(e),
+      n = t == null ? void 0 : t.value.trim();
+    return n ? parseFloat(n) : Number.NaN;
+  }
+  function Qe(e, t, n = {}) {
+    let { dispatch: r = !0 } = n,
+      i = document.getElementById(e);
+    i &&
+      ((i.value = t === null || Number.isNaN(t) ? "" : String(Math.round(t))),
+      S(i),
+      Ee(i, r));
+  }
+  function te(e) {
+    return e
+      .getAttribute("aria-label")
+      .replace("right eye", "RE")
+      .replace("left eye", "LE");
+  }
+  function ne(e = document, t = e.getElementById("toggle-simple").checked) {
+    let n = [],
+      r = e.querySelectorAll('main input[type="number"]:not([readonly])');
+    function i(s, a) {
+      (s.setAttribute("aria-invalid", "true"),
+        s.setAttribute("aria-describedby", "entry-issue"),
+        n.push({ input: s, message: a }));
+    }
+    for (let s of r) {
+      if (
+        (s.removeAttribute("aria-invalid"),
+        s.removeAttribute("aria-describedby"),
+        !t && /-(cyl|axis)$/.test(s.id))
+      )
+        continue;
+      let { validity: a } = s;
+      if (!a.valid) {
+        let l =
+          s.id === "age"
+            ? "enter 1 to 130 years"
+            : s.id.endsWith("-axis")
+              ? "enter 1 to 180 degrees"
+              : s.id.endsWith("-add")
+                ? "use zero or positive 0.25 D steps"
+                : "use 0.25 D steps";
+        i(s, te(s) + ": " + l + ".");
+      }
+    }
+    if (t)
+      for (let s of e.querySelectorAll(".top-section .rx-row")) {
+        let [a, l, c] = s.querySelectorAll('input[type="number"]');
+        [a, l, c].every((h) => h.validity.valid) &&
+          (Number(l.value) !== 0
+            ? (a.value === "" && i(a, te(a) + " required. Enter 0 for plano."),
+              c.value === "" && i(c, te(c) + " required."))
+            : c.value !== "" && i(l, te(l) + " required or clear the axis."));
+      }
+    return n;
+  }
+  function Se(e) {
+    return typeof e == "number" && Number.isFinite(e) && e > -0.5 && e < 0.75;
+  }
+  function Xe(e) {
     if ([e.sph, e.cyl, e.axis].some((r) => Number.isNaN(r))) return e;
     let n = e.axis + 90;
     return (
@@ -79,241 +292,241 @@
       { sph: e.sph + e.cyl, cyl: -e.cyl, axis: n }
     );
   }
-  var P = 0.25,
-    ke = 0.5,
-    _ = 0.001;
-  function Ue(e, t, n) {
+  var T = 0.25,
+    $e = 0.5,
+    I = 0.001;
+  function Re(e, t, n) {
     return Math.min(n, Math.max(t, e));
   }
-  function jt(e, t) {
+  function zt(e, t) {
     let n = Math.round(e / t) * t;
     return n < 1 || n > 180 ? 180 : n;
   }
-  function v(e) {
-    return Math.round(e / P) * P;
+  function P(e) {
+    return Math.round(e / T) * T;
   }
-  function B(e, t, n) {
+  function W(e, t, n) {
     let i = Math.abs(t) < n.axis.highCylCutoff ? n.axis.lowCylRounding : 1;
-    return jt(e, i);
+    return zt(e, i);
   }
-  function zt(e, t) {
+  function Qt(e, t) {
     return e === null || t === null
       ? e === t
       : Number.isNaN(e) || Number.isNaN(t)
         ? !1
-        : Math.abs(e - t) < _;
+        : Math.abs(e - t) < I;
   }
-  function je(e, t) {
+  function Je(e, t) {
     if (Number.isNaN(e)) return Number.NaN;
     let n = Math.abs(e),
       r = Math.max(0, n - t);
     return Math.sign(e) * r;
   }
-  function $t(e, t) {
+  function Xt(e, t) {
     let n = Math.abs(e - t);
     return (n > 90 && (n = 180 - n), n);
   }
-  function W(e) {
+  function V(e) {
     return e === 180 ? 0 : e;
   }
-  function ze(e) {
+  function Ze(e) {
     let t = e;
     for (; t <= 0; ) t += 180;
     for (; t > 180; ) t -= 180;
-    return Math.abs(t) < _ ? 180 : t;
+    return Math.abs(t) < I ? 180 : t;
   }
-  function z(e, t) {
-    let n = W(e),
-      r = W(t);
+  function U(e, t) {
+    let n = V(e),
+      r = V(t);
     return (n <= 15 && r >= 165) || (r <= 15 && n >= 165);
   }
-  function Ye(e, t) {
-    let n = W(e),
-      i = W(t) - n;
-    return (i > 90 && (i -= 180), i < -90 && (i += 180), ze(n + i / 2));
+  function Ke(e, t) {
+    let n = V(e),
+      i = V(t) - n;
+    return (i > 90 && (i -= 180), i < -90 && (i += 180), Ze(n + i / 2));
   }
-  function Xt(e, t, n) {
-    let r = W(e),
-      a = W(t) - r;
-    return (a > 90 && (a -= 180), a < -90 && (a += 180), ze(r + a * n));
+  function $t(e, t, n) {
+    let r = V(e),
+      s = V(t) - r;
+    return (s > 90 && (s -= 180), s < -90 && (s += 180), Ze(r + s * n));
   }
-  function Qt(e, t, n, r, i) {
-    let a = Number.isNaN(e.sph),
-      o =
+  function Kt(e, t, n, r, i) {
+    let s = Number.isNaN(e.sph),
+      a =
         i.confidence.currentBase +
         (n ? i.confidence.currentPrecise : 0) +
         (t ? i.confidence.currentVaGood : 0),
-      c =
+      l =
         i.confidence.objectiveBase +
         (r ? i.confidence.objectiveAccurate : 0) +
-        (a ? i.confidence.objectiveNoCurrent : 0);
-    return { current: o, objective: c, signal: c - o, noCurrent: a };
+        (s ? i.confidence.objectiveNoCurrent : 0);
+    return { current: a, objective: l, signal: l - a, noCurrent: s };
   }
-  function me(e, t) {
-    return Ue((e + t.pullOffset) / t.pullScale, 0, 1);
+  function Me(e, t) {
+    return Re((e + t.pullOffset) / t.pullScale, 0, 1);
   }
-  function Kt(e, t, n) {
+  function Rt(e, t, n) {
     let r = Math.abs(e);
-    if (r < _) return 0;
-    let i = v(r * t);
+    if (r < I) return 0;
+    let i = P(r * t);
     return (
-      i < P && r >= P && t >= n.quarterPull && (i = P),
+      i < T && r >= T && t >= n.quarterPull && (i = T),
       n.maxStep != null && (i = Math.min(i, n.maxStep)),
       Math.min(i, r)
     );
   }
-  function R(e, t, n, r) {
-    if (Number.isNaN(e)) return Number.isNaN(t) ? Number.NaN : v(t);
-    if (Number.isNaN(t)) return v(e);
+  function ie(e, t, n, r) {
+    if (Number.isNaN(e)) return Number.isNaN(t) ? Number.NaN : P(t);
+    if (Number.isNaN(t)) return P(e);
     let i = t - e,
-      a = Kt(i, n, r);
-    return a < _ ? v(e) : v(e + Math.sign(i) * a);
+      s = Rt(i, n, r);
+    return s < I ? P(e) : P(e + Math.sign(i) * s);
   }
   function Jt(e, t, n) {
-    let r = !Number.isNaN(e.cyl) && !Number.isNaN(t.cyl) && zt(e.cyl, t.cyl),
+    let r = !Number.isNaN(e.cyl) && !Number.isNaN(t.cyl) && Qt(e.cyl, t.cyl),
       i = Number.isNaN(t.sph)
         ? Number.NaN
-        : v(
+        : P(
             t.sph -
               Math.sign(t.sph) *
                 Math.min(Math.abs(t.sph), n.sphere.objectiveBias),
           ),
-      a = r ? t.cyl : je(t.cyl, n.cylinder.objectiveReduction),
-      o = Number.isNaN(a) ? Number.NaN : v(a),
-      c =
-        Number.isNaN(t.axis) || Number.isNaN(o) || Math.abs(o) < _
+      s = r ? t.cyl : Je(t.cyl, n.cylinder.objectiveReduction),
+      a = Number.isNaN(s) ? Number.NaN : P(s),
+      l =
+        Number.isNaN(t.axis) || Number.isNaN(a) || Math.abs(a) < I
           ? Number.NaN
-          : B(t.axis, o, n);
-    return { sphere: i, cyl: o, axis: c, corroboratedCylinder: r };
+          : W(t.axis, a, n);
+    return { sphere: i, cyl: a, axis: l, corroboratedCylinder: r };
   }
-  function ee(e, t, n, r, i, a) {
-    let o = j(a),
-      c = Qt(e, n, r, i, o),
-      d = Jt(e, t, o),
-      m = me(c.signal, o.sphere),
-      N = me(c.signal, o.cylinder),
-      S = me(c.signal, o.axis),
-      l = { sph: null, cyl: null, axis: null },
-      E = !Number.isNaN(t.cyl) && Math.abs(t.cyl) < _;
-    if (c.noCurrent)
+  function re(e, t, n, r, i, s) {
+    let a = k(s),
+      l = Kt(e, n, r, i, a),
+      c = Jt(e, t, a),
+      h = Me(l.signal, a.sphere),
+      m = Me(l.signal, a.cylinder),
+      N = Me(l.signal, a.axis),
+      u = { sph: null, cyl: null, axis: null },
+      b = !Number.isNaN(t.cyl) && Math.abs(t.cyl) < I;
+    if (l.noCurrent)
       return (
-        (l.sph = d.sphere),
-        Number.isNaN(d.cyl) || Math.abs(d.cyl) < o.cylinder.dropMagnitude
-          ? ((l.cyl = null), (l.axis = null), l)
-          : ((l.cyl = d.cyl), (l.axis = d.axis), l)
+        (u.sph = c.sphere),
+        Number.isNaN(c.cyl) || Math.abs(c.cyl) < a.cylinder.dropMagnitude
+          ? ((u.cyl = null), (u.axis = null), u)
+          : ((u.cyl = c.cyl), (u.axis = c.axis), u)
       );
-    if (((l.sph = R(e.sph, d.sphere, m, o.sphere)), Number.isNaN(e.cyl))) {
-      let b = R(0, d.cyl, N, o.cylinder);
-      return Number.isNaN(d.cyl) || Math.abs(b) < o.cylinder.introduceMagnitude
-        ? ((l.cyl = null), (l.axis = null), l)
-        : ((l.cyl = b), (l.axis = d.axis), l);
+    if (((u.sph = ie(e.sph, c.sphere, h, a.sphere)), Number.isNaN(e.cyl))) {
+      let M = ie(0, c.cyl, m, a.cylinder);
+      return Number.isNaN(c.cyl) || Math.abs(M) < a.cylinder.introduceMagnitude
+        ? ((u.cyl = null), (u.axis = null), u)
+        : ((u.cyl = M), (u.axis = c.axis), u);
     }
-    if (i && !n && E && Math.abs(e.cyl) <= o.cylinder.tokenCurrentDrop)
+    if (i && !n && b && Math.abs(e.cyl) <= a.cylinder.tokenCurrentDrop)
       return (
-        (l.sph = R(
+        (u.sph = ie(
           e.sph,
-          d.sphere,
-          Math.max(m, o.sphere.quarterPull),
-          o.sphere,
+          c.sphere,
+          Math.max(h, a.sphere.quarterPull),
+          a.sphere,
         )),
-        (l.cyl = null),
-        (l.axis = null),
-        l
+        (u.cyl = null),
+        (u.axis = null),
+        u
       );
-    l.cyl = R(e.cyl, d.cyl, N, o.cylinder);
-    let u =
+    u.cyl = ie(e.cyl, c.cyl, m, a.cylinder);
+    let d =
         Number.isNaN(e.sph) || Number.isNaN(t.sph)
           ? Number.POSITIVE_INFINITY
           : Math.abs(e.sph - t.sph),
-      s =
+      o =
         Number.isNaN(e.axis) || Number.isNaN(t.axis)
           ? Number.POSITIVE_INFINITY
-          : $t(e.axis, t.axis),
+          : Xt(e.axis, t.axis),
       f =
         i &&
         r &&
-        d.corroboratedCylinder &&
-        u <= P &&
-        s < o.cylinder.corroboratedKeepGap,
+        c.corroboratedCylinder &&
+        d <= T &&
+        o < a.cylinder.corroboratedKeepGap,
       p =
         i &&
         r &&
-        d.corroboratedCylinder &&
-        u <= P &&
-        s >= o.cylinder.corroboratedKeepGap &&
-        s <= o.cylinder.corroboratedBlendGap;
+        c.corroboratedCylinder &&
+        d <= T &&
+        o >= a.cylinder.corroboratedKeepGap &&
+        o <= a.cylinder.corroboratedBlendGap;
     if (
-      (u < _ && (l.sph = e.sph),
+      (d < I && (u.sph = e.sph),
       f
-        ? (l.cyl = e.cyl)
+        ? (u.cyl = e.cyl)
         : p &&
-          (l.cyl =
+          (u.cyl =
             Math.abs(e.cyl) >= 0.75 && Math.abs(e.cyl) < 1
-              ? je(e.cyl, o.cylinder.objectiveReduction)
+              ? Je(e.cyl, a.cylinder.objectiveReduction)
               : e.cyl),
-      l.cyl !== null &&
-        !Number.isNaN(l.cyl) &&
-        Math.abs(l.cyl) < o.cylinder.dropMagnitude)
+      u.cyl !== null &&
+        !Number.isNaN(u.cyl) &&
+        Math.abs(u.cyl) < a.cylinder.dropMagnitude)
     )
-      return ((l.cyl = null), (l.axis = null), l);
-    if (Number.isNaN(e.axis)) return ((l.axis = d.axis), l);
-    if (Number.isNaN(d.axis)) return ((l.axis = e.axis), l);
-    if (f) return ((l.axis = s < _ ? e.axis : B(e.axis, l.cyl, o)), l);
+      return ((u.cyl = null), (u.axis = null), u);
+    if (Number.isNaN(e.axis)) return ((u.axis = c.axis), u);
+    if (Number.isNaN(c.axis)) return ((u.axis = e.axis), u);
+    if (f) return ((u.axis = o < I ? e.axis : W(e.axis, u.cyl, a)), u);
     if (p)
-      return !z(e.axis, t.axis) &&
-        Math.abs(l.cyl) <= ke &&
-        s >= o.cylinder.lowCylHoldGap
-        ? ((l.axis = e.axis), l)
-        : ((l.axis = z(e.axis, t.axis)
-            ? B(t.axis, l.cyl, o)
-            : B(Ye(e.axis, t.axis), l.cyl, o)),
-          l);
-    let h = d.axis,
+      return !U(e.axis, t.axis) &&
+        Math.abs(u.cyl) <= $e &&
+        o >= a.cylinder.lowCylHoldGap
+        ? ((u.axis = e.axis), u)
+        : ((u.axis = U(e.axis, t.axis)
+            ? W(t.axis, u.cyl, a)
+            : W(Ke(e.axis, t.axis), u.cyl, a)),
+          u);
+    let g = c.axis,
       y =
-        Number.isNaN(d.cyl) || Number.isNaN(e.cyl)
+        Number.isNaN(c.cyl) || Number.isNaN(e.cyl)
           ? 0
-          : Math.abs(d.cyl - e.cyl),
-      x =
-        l.cyl === null || Number.isNaN(l.cyl)
+          : Math.abs(c.cyl - e.cyl),
+      E =
+        u.cyl === null || Number.isNaN(u.cyl)
           ? Math.abs(e.cyl)
-          : Math.abs(l.cyl - e.cyl),
-      M = y < _ ? 0 : Ue(x / y, 0, 1);
+          : Math.abs(u.cyl - e.cyl),
+      A = y < I ? 0 : Re(E / y, 0, 1);
     if (
-      !z(e.axis, t.axis) &&
-      Math.abs(l.cyl) <= ke &&
-      s >= o.cylinder.lowCylHoldGap &&
-      M < o.axis.objectiveFollowRatio
+      !U(e.axis, t.axis) &&
+      Math.abs(u.cyl) <= $e &&
+      o >= a.cylinder.lowCylHoldGap &&
+      A < a.axis.objectiveFollowRatio
     )
-      return ((l.axis = e.axis), l);
+      return ((u.axis = e.axis), u);
     if (
-      M >= o.axis.objectiveFollowRatio ||
-      (!r && i && s <= o.axis.nonPreciseFollowGap)
+      A >= a.axis.objectiveFollowRatio ||
+      (!r && i && o <= a.axis.nonPreciseFollowGap)
     ) {
-      let b = Math.max(S, M),
-        O = z(e.axis, t.axis) ? t.axis : Xt(e.axis, h, b);
-      return ((l.axis = B(O, l.cyl, o)), l);
+      let M = Math.max(N, A),
+        $ = U(e.axis, t.axis) ? t.axis : $t(e.axis, g, M);
+      return ((u.axis = W($, u.cyl, a)), u);
     }
-    if (S >= o.axis.compromisePull && s <= o.cylinder.corroboratedBlendGap) {
-      let b = z(e.axis, t.axis) ? t.axis : Ye(e.axis, h);
-      return ((l.axis = B(b, l.cyl, o)), l);
+    if (N >= a.axis.compromisePull && o <= a.cylinder.corroboratedBlendGap) {
+      let M = U(e.axis, t.axis) ? t.axis : Ke(e.axis, g);
+      return ((u.axis = W(M, u.cyl, a)), u);
     }
-    return ((l.axis = e.axis), l);
+    return ((u.axis = e.axis), u);
   }
   function Zt(e, t, n) {
-    let r = j(n),
+    let r = k(n),
       i = Math.floor(parseFloat(e));
     if (!Number.isFinite(i) || i < r.add.ageGate) return Number.NaN;
-    let a = r.add.bands.find((o) => i >= o.min && i <= o.max);
-    return a ? a.add + (t ? r.add.healthBoost : 0) : null;
+    let s = r.add.bands.find((a) => i >= a.min && i <= a.max);
+    return s ? s.add + (t ? r.add.healthBoost : 0) : null;
   }
-  function ye(e, t, n, r, i) {
+  function _e(e, t, n, r, i) {
     return typeof n == "number" && Number.isFinite(n)
       ? n
       : typeof r == "number" && Number.isFinite(r)
         ? r
         : Zt(e, t, i);
   }
-  function $e(e) {
+  function et(e) {
     if ([e.sph, e.cyl, e.axis].some((r) => Number.isNaN(r))) return e;
     let n = e.axis + 90;
     return (
@@ -321,7 +534,7 @@
       { sph: e.sph + e.cyl, cyl: -e.cyl, axis: n }
     );
   }
-  var L = Object.freeze({
+  var v = Object.freeze({
     youngerAge: 40,
     meaningfulSphereGap: 0.5,
     youngerPull: 0.5,
@@ -334,18 +547,18 @@
     discordantCylinder: 2,
     discordantAxis: 60,
   });
-  var Rt = () => ({ sph: null, cyl: null, axis: null }),
-    Ne = (e) => typeof e == "number" && Number.isFinite(e);
-  function Xe(e = {}) {
-    if (!Ne(e.sph)) return Rt();
-    let t = Ne(e.cyl) ? e.cyl : 0;
+  var en = () => ({ sph: null, cyl: null, axis: null }),
+    Ie = (e) => typeof e == "number" && Number.isFinite(e);
+  function se(e = {}) {
+    if (!Ie(e.sph)) return en();
+    let t = Ie(e.cyl) ? e.cyl : 0;
     if (Math.abs(t) < 0.001)
       return { sph: e.sph, cyl: e.cyl === 0 ? 0 : null, axis: null };
-    if (!Ne(e.axis) || e.axis < 0 || e.axis > 180) return null;
+    if (!Ie(e.axis) || e.axis < 0 || e.axis > 180) return null;
     let n = { sph: e.sph, cyl: t, axis: e.axis === 0 ? 180 : e.axis };
-    return t > 0 ? $e(n) : n;
+    return t > 0 ? et(n) : n;
   }
-  var Ze = Object.freeze({
+  var rt = Object.freeze({
       qualityFloor: 5,
       qualityCeiling: 8,
       unknownQuality: 0.25,
@@ -370,7 +583,7 @@
       firstCylinderReduction: 0.25,
       cylinderQuarterPull: 0.25,
     }),
-    en = Object.freeze(
+    tn = Object.freeze(
       [
         [
           "W0_VALIDATE",
@@ -427,7 +640,7 @@
         ],
       ].map(([e, t]) => Object.freeze({ id: e, description: t })),
     ),
-    tn = {
+    nn = {
       W0_VALIDATE:
         "Non-zero cylinder requires a finite axis within 0\u2013180\xB0; plus cylinder is transposed",
       W1_LARGE_DISCREPANCY:
@@ -452,11 +665,11 @@
       WA_ADD:
         "Finite current add, otherwise finite measured add, otherwise existing age bands",
     },
-    be = Object.freeze([
-      ...en.map((e) =>
+    Hn = Object.freeze([
+      ...tn.map((e) =>
         Object.freeze([
           e.id,
-          tn[e.id],
+          nn[e.id],
           e.description,
           e.id === "WA_ADD"
             ? "Age-only addition is a provisional estimate; near tasks and working distance remain unmeasured."
@@ -488,230 +701,230 @@
         "This is an authored heuristic pending independent clinical review, not an override of a supplied addition.",
       ]),
     ]),
-    A = (e) => typeof e == "number" && Number.isFinite(e),
-    ne = (e, t, n) => Math.max(t, Math.min(n, e)),
-    T = (e) => Math.round(e * 4) / 4,
-    ge = () => ({ sph: null, cyl: null, axis: null }),
-    Re = (e, t) => Math.min(Math.abs(e - t), 180 - Math.abs(e - t)),
-    te = (e) =>
+    x = (e) => typeof e == "number" && Number.isFinite(e),
+    oe = (e, t, n) => Math.max(t, Math.min(n, e)),
+    D = (e) => Math.round(e * 4) / 4,
+    Ce = () => ({ sph: null, cyl: null, axis: null }),
+    st = (e, t) => Math.min(Math.abs(e - t), 180 - Math.abs(e - t)),
+    ae = (e) =>
       Object.fromEntries(
         Object.entries(e).map(([t, n]) => [t, n === null ? NaN : n]),
       ),
     q = (e) => (e === !0 || e === 1 ? !0 : e === !1 || e === 0 ? !1 : null);
-  function Qe(e, t, n = Ze) {
-    var u, s, f, p, h, y, x;
-    let r = (u = e.context) != null ? u : {},
+  function tt(e, t, n = rt) {
+    var d, o, f, p, g, y, E;
+    let r = (d = e.context) != null ? d : {},
       i =
-        (s = r[`${t}Quality`]) != null
-          ? s
+        (o = r[`${t}Quality`]) != null
+          ? o
           : e[`quality${t === "right" ? "Right" : "Left"}`],
-      a,
-      o;
-    if (A(i) && i >= 0 && i <= 10)
-      ((a = ne(
+      s,
+      a;
+    if (x(i) && i >= 0 && i <= 10)
+      ((s = oe(
         (i - n.qualityFloor) / (n.qualityCeiling - n.qualityFloor),
         0,
         1,
       )),
-        (o = "recorded quality"));
+        (a = "recorded quality"));
     else {
-      let M = (f = r[`${t}Accurate`]) != null ? f : r.accurate;
-      ((a = M === !0 ? 1 : M === !1 ? 0 : n.unknownQuality),
-        (o =
-          M === !0 || M === !1 ? "accuracy flag fallback" : "quality missing"));
+      let A = (f = r[`${t}Accurate`]) != null ? f : r.accurate;
+      ((s = A === !0 ? 1 : A === !1 ? 0 : n.unknownQuality),
+        (a =
+          A === !0 || A === !1 ? "accuracy flag fallback" : "quality missing"));
     }
-    let c = q((p = r.precise) != null ? p : e.precise),
-      d = q((h = r.calm) != null ? h : e.calm),
-      m = q((y = r.health) != null ? y : e.health),
-      N = q((x = r.repeat) != null ? x : e.repeat),
-      S = e.age === "" || e.age == null ? NaN : Number(e.age),
-      l =
-        (d === !0 ? n.calmBonus : 0) -
-        (m === !0 ? n.frailtyPenalty : 0) -
-        (A(S) && S >= 65 ? n.olderPenalty : 0) +
+    let l = q((p = r.precise) != null ? p : e.precise),
+      c = q((g = r.calm) != null ? g : e.calm),
+      h = q((y = r.health) != null ? y : e.health),
+      m = q((E = r.repeat) != null ? E : e.repeat),
+      N = e.age === "" || e.age == null ? NaN : Number(e.age),
+      u =
+        (c === !0 ? n.calmBonus : 0) -
+        (h === !0 ? n.frailtyPenalty : 0) -
+        (x(N) && N >= 65 ? n.olderPenalty : 0) +
         (n.repeatEnabled
-          ? N === !0
+          ? m === !0
             ? n.returningBonus
-            : N === !1
+            : m === !1
               ? -n.newPatientPenalty
               : 0
           : 0),
-      E = ne(
+      b = oe(
         n.basePull +
-          a * n.qualityPull -
-          (c === !0 ? n.preciseResistance : 0) +
-          l,
+          s * n.qualityPull -
+          (l === !0 ? n.preciseResistance : 0) +
+          u,
         0,
         1,
       );
     return {
-      rawQuality: A(i) ? i : null,
-      quality: a,
-      basis: o,
-      precise: c,
-      calm: d,
-      health: m,
-      repeat: N,
-      age: S,
-      modifier: l,
-      pull: E,
+      rawQuality: x(i) ? i : null,
+      quality: s,
+      basis: a,
+      precise: l,
+      calm: c,
+      health: h,
+      repeat: m,
+      age: N,
+      modifier: u,
+      pull: b,
     };
   }
-  function Ke(e, t) {
-    var n, r, i, a;
-    return !A(e.sph) || !A(t.sph)
+  function nt(e, t) {
+    var n, r, i, s;
+    return !x(e.sph) || !x(t.sph)
       ? !1
-      : Math.abs(e.sph - t.sph) >= L.discordantSphere ||
+      : Math.abs(e.sph - t.sph) >= v.discordantSphere ||
           Math.abs(
             ((n = e.cyl) != null ? n : 0) - ((r = t.cyl) != null ? r : 0),
-          ) >= L.discordantCylinder ||
+          ) >= v.discordantCylinder ||
           (Math.min(
             Math.abs((i = e.cyl) != null ? i : 0),
-            Math.abs((a = t.cyl) != null ? a : 0),
+            Math.abs((s = t.cyl) != null ? s : 0),
           ) >= 1 &&
-            Re(e.axis, t.axis) >= L.discordantAxis);
+            st(e.axis, t.axis) >= v.discordantAxis);
   }
-  function Je(e, t, n, r, i, a, o = {}) {
-    var m, N, S, l, E, u, s, f, p, h, y;
-    if (!A(t.sph)) return (a.push("W3_NO_OBJECTIVE"), { ...e });
-    if (!A(e.sph))
+  function it(e, t, n, r, i, s, a = {}) {
+    var h, m, N, u, b, d, o, f, p, g, y;
+    if (!x(t.sph)) return (s.push("W3_NO_OBJECTIVE"), { ...e });
+    if (!x(e.sph))
       return (
-        a.push("W4_NO_ANCHOR"),
+        s.push("W4_NO_ANCHOR"),
         n.precise !== !0
-          ? { ...t, sph: T(t.sph), cyl: t.cyl === null ? null : T(t.cyl) }
-          : ee(te(e), te(t), !1, !0, n.quality > 0, {
-              ...o,
-              sphere: { objectiveBias: i.firstSphereBias, ...o.sphere },
+          ? { ...t, sph: D(t.sph), cyl: t.cyl === null ? null : D(t.cyl) }
+          : re(ae(e), ae(t), !1, !0, n.quality > 0, {
+              ...a,
+              sphere: { objectiveBias: i.firstSphereBias, ...a.sphere },
               cylinder: {
                 objectiveReduction: i.firstCylinderReduction,
-                ...o.cylinder,
+                ...a.cylinder,
               },
             })
       );
-    if (r.vaGood === !0) return (a.push("W5_GOOD_VA"), { ...e });
-    if (n.quality <= 0) return (a.push("W6_LOW_CONFIDENCE"), { ...e });
-    a.push("W7_WEIGHTED_COMPONENTS");
-    let c = ee(te(e), te(t), !1, n.precise === !0, !0, {
-        ...o,
+    if (r.vaGood === !0) return (s.push("W5_GOOD_VA"), { ...e });
+    if (n.quality <= 0) return (s.push("W6_LOW_CONFIDENCE"), { ...e });
+    s.push("W7_WEIGHTED_COMPONENTS");
+    let l = re(ae(e), ae(t), !1, n.precise === !0, !0, {
+        ...a,
         confidence: {
-          ...o.confidence,
+          ...a.confidence,
           objectiveAccurate:
-            ((N = (m = o.confidence) == null ? void 0 : m.objectiveAccurate) !=
+            ((m = (h = a.confidence) == null ? void 0 : h.objectiveAccurate) !=
             null
-              ? N
+              ? m
               : i.cylinderSignalScale) *
               n.quality +
             n.modifier,
           currentPrecise:
-            (l = (S = o.confidence) == null ? void 0 : S.currentPrecise) != null
-              ? l
+            (u = (N = a.confidence) == null ? void 0 : N.currentPrecise) != null
+              ? u
               : i.cylinderPreciseResistance,
         },
-        sphere: { maxStep: n.precise === !0 ? 0.25 : 0.5, ...o.sphere },
-        cylinder: { quarterPull: i.cylinderQuarterPull, ...o.cylinder },
+        sphere: { maxStep: n.precise === !0 ? 0.25 : 0.5, ...a.sphere },
+        cylinder: { quarterPull: i.cylinderQuarterPull, ...a.cylinder },
       }),
-      d = t.sph - e.sph;
-    if (Math.abs(d) <= i.smallChangeDeadband)
-      ((c.sph = e.sph), a.push("W8_SMALL_SPHERE"));
-    else if (Math.abs(d) >= i.largeChangeStart) {
-      let x = ne((n.pull + i.largeChangeBonus) * n.quality, 0, 1),
-        M = n.age < 40 || n.precise !== !0 ? 0.5 : 0.25,
-        K = Math.min(
+      c = t.sph - e.sph;
+    if (Math.abs(c) <= i.smallChangeDeadband)
+      ((l.sph = e.sph), s.push("W8_SMALL_SPHERE"));
+    else if (Math.abs(c) >= i.largeChangeStart) {
+      let E = oe((n.pull + i.largeChangeBonus) * n.quality, 0, 1),
+        A = n.age < 40 || n.precise !== !0 ? 0.5 : 0.25,
+        X = Math.min(
           i.maxSphereStep,
-          M + Math.max(0, Math.abs(d) - i.largeChangeStart) * i.largeStepRamp,
+          A + Math.max(0, Math.abs(c) - i.largeChangeStart) * i.largeStepRamp,
         ),
-        b =
-          (u = (E = o.sphere) == null ? void 0 : E.maxStep) != null
-            ? u
-            : Math.max(Math.abs(e.sph), Math.abs(t.sph)) >= L.highSphere
+        M =
+          (d = (b = a.sphere) == null ? void 0 : b.maxStep) != null
+            ? d
+            : Math.max(Math.abs(e.sph), Math.abs(t.sph)) >= v.highSphere
               ? i.highSphereStep
-              : K,
-        O = Math.min(Math.abs(d), b, T(Math.abs(d) * x));
-      ((c.sph = T(e.sph + Math.sign(d) * O)), a.push("W9_LARGE_SPHERE"));
-    } else if (n.age < 40 && Math.abs(d) >= 0.5) {
-      let x =
-        (f = (s = o.sphere) == null ? void 0 : s.maxStep) != null
+              : X,
+        $ = Math.min(Math.abs(c), M, D(Math.abs(c) * E));
+      ((l.sph = D(e.sph + Math.sign(c) * $)), s.push("W9_LARGE_SPHERE"));
+    } else if (n.age < 40 && Math.abs(c) >= 0.5) {
+      let E =
+        (f = (o = a.sphere) == null ? void 0 : o.maxStep) != null
           ? f
-          : Math.max(Math.abs(e.sph), Math.abs(t.sph)) >= L.highSphere
+          : Math.max(Math.abs(e.sph), Math.abs(t.sph)) >= v.highSphere
             ? i.highSphereStep
             : 0.5;
-      ((c.sph = T(
+      ((l.sph = D(
         e.sph +
-          Math.sign(d) *
+          Math.sign(c) *
             Math.min(
-              x,
-              T(Math.abs(d) * 0.5 * n.quality * ne(1 + n.modifier, 0, 1.2)),
+              E,
+              D(Math.abs(c) * 0.5 * n.quality * oe(1 + n.modifier, 0, 1.2)),
             ),
       )),
-        a.push("W10_YOUNGER_SPHERE"));
+        s.push("W10_YOUNGER_SPHERE"));
     }
     return (
       n.age < 40 &&
         e.cyl === null &&
         Math.abs((p = t.cyl) != null ? p : 0) >= 0.5 &&
-        c.cyl === null &&
-        ((c.cyl = -0.25),
-        (c.axis = Math.round(t.axis / 5) * 5 || 180),
-        a.push("W11_YOUNGER_CYLINDER")),
-      Math.abs((h = e.cyl) != null ? h : 0) >= L.highCylinder &&
-        Math.abs(((y = c.cyl) != null ? y : 0) - e.cyl) < 0.001 &&
-        A(t.axis) &&
-        Re(e.axis, t.axis) <= L.smallAxisGap &&
-        ((c.axis = e.axis), a.push("W12_HIGH_CYLINDER_AXIS")),
-      c
+        l.cyl === null &&
+        ((l.cyl = -0.25),
+        (l.axis = Math.round(t.axis / 5) * 5 || 180),
+        s.push("W11_YOUNGER_CYLINDER")),
+      Math.abs((g = e.cyl) != null ? g : 0) >= v.highCylinder &&
+        Math.abs(((y = l.cyl) != null ? y : 0) - e.cyl) < 0.001 &&
+        x(t.axis) &&
+        st(e.axis, t.axis) <= v.smallAxisGap &&
+        ((l.axis = e.axis), s.push("W12_HIGH_CYLINDER_AXIS")),
+      l
     );
   }
-  function et(e, t = {}) {
-    var f, p, h;
-    let n = { ...Ze, ...t },
+  function le(e, t = {}) {
+    var f, p, g;
+    let n = { ...rt, ...t },
       r = (f = e.context) != null ? f : {},
       i = { right: ["W0_VALIDATE"], left: ["W0_VALIDATE"], add: [] },
-      a = [],
-      o = [
+      s = [],
+      a = [
         "currentRightEye",
         "currentLeftEye",
         "objectiveRightEye",
         "objectiveLeftEye",
-      ].map((y) => Xe(e[y]));
-    if (o.some((y) => y === null))
+      ].map((y) => se(e[y]));
+    if (a.some((y) => y === null))
       return {
-        rightEye: ge(),
-        leftEye: ge(),
+        rightEye: Ce(),
+        leftEye: Ce(),
         readingAdd: null,
         trace: i,
         review: ["Invalid non-zero cylinder axis."],
       };
-    let [c, d, m, N] = o,
-      S = Ke(c, m) || Ke(d, N);
+    let [l, c, h, m] = a,
+      N = nt(l, h) || nt(c, m);
     if (r.simple === !0) {
-      let y = (x) => {
-        var M;
-        return A(x.sph)
+      let y = (E) => {
+        var A;
+        return x(E.sph)
           ? {
-              sph: T(x.sph + ((M = x.cyl) != null ? M : 0) / 2),
+              sph: D(E.sph + ((A = E.cyl) != null ? A : 0) / 2),
               cyl: null,
               axis: null,
             }
-          : ge();
+          : Ce();
       };
-      (([c, d, m, N] = [c, d, m, N].map(y)),
+      (([l, c, h, m] = [l, c, h, m].map(y)),
         i.right.push("W2_SIMPLE"),
         i.left.push("W2_SIMPLE"));
     }
-    let l = { right: Qe(e, "right", n), left: Qe(e, "left", n) },
-      E,
-      u;
-    S
-      ? ((E = { ...c }),
-        (u = { ...d }),
+    let u = { right: tt(e, "right", n), left: tt(e, "left", n) },
+      b,
+      d;
+    N
+      ? ((b = { ...l }),
+        (d = { ...c }),
         i.right.push("W1_LARGE_DISCREPANCY"),
         i.left.push("W1_LARGE_DISCREPANCY"),
-        a.push(
+        s.push(
           "Large change: verify measurements before changing the current prescription.",
         ))
-      : ((E = Je(c, m, l.right, r, n, i.right, e.config)),
-        (u = Je(d, N, l.left, r, n, i.left, e.config)));
-    let s = ye(
+      : ((b = it(l, h, u.right, r, n, i.right, e.config)),
+        (d = it(c, m, u.left, r, n, i.left, e.config)));
+    let o = _e(
       e.age,
       q((p = r.health) != null ? p : e.health) === !0,
       e.currentAdd,
@@ -719,260 +932,351 @@
       e.config,
     );
     return (
-      A(s) || (s = null),
+      x(o) || (o = null),
       i.add.push(
         "WA_ADD",
-        A(e.currentAdd)
+        x(e.currentAdd)
           ? "RETAIN_ENTERED_ADD"
-          : A(e.objectiveAdd)
+          : x(e.objectiveAdd)
             ? "MEASURED_ADD"
             : "AGE_ESTIMATE",
       ),
-      !A(e.currentAdd) &&
-        !A(e.objectiveAdd) &&
-        s !== null &&
-        q((h = r.health) != null ? h : e.health) === !0 &&
+      !x(e.currentAdd) &&
+        !x(e.objectiveAdd) &&
+        o !== null &&
+        q((g = r.health) != null ? g : e.health) === !0 &&
         i.add.push("FRAILTY_INCREMENT"),
-      l.right.age < 18 &&
-        a.push(
+      u.right.age < 18 &&
+        s.push(
           "Child: confirm the refraction and clinical context before prescribing.",
         ),
-      (l.right.quality < 1 || l.left.quality < 1) &&
-        a.push("Unconfirmed measurement: provisional suggestion only."),
-      ((!A(c.sph) && A(m.sph)) || (!A(d.sph) && A(N.sph))) &&
-        a.push(
+      (u.right.quality < 1 || u.left.quality < 1) &&
+        s.push("Unconfirmed measurement: provisional suggestion only."),
+      ((!x(l.sph) && x(h.sph)) || (!x(c.sph) && x(m.sph))) &&
+        s.push(
           "No current prescription recorded: provisional suggestion without an established prescription anchor.",
         ),
       {
-        rightEye: E,
-        leftEye: u,
-        readingAdd: s,
+        rightEye: b,
+        leftEye: d,
+        readingAdd: o,
         trace: i,
-        review: a,
-        confidence: l,
+        review: s,
+        confidence: u,
       }
     );
   }
-  function tt({
+  function at({
     age: e,
     context: t,
     currentRightEye: n,
     currentLeftEye: r,
     objectiveRightEye: i,
-    objectiveLeftEye: a,
-    currentAdd: o,
-    objectiveAdd: c,
-    config: d,
+    objectiveLeftEye: s,
+    currentAdd: a,
+    objectiveAdd: l,
+    config: c,
   }) {
-    return et({
+    return le({
       age: e,
       context: t,
       currentRightEye: n,
       currentLeftEye: r,
       objectiveRightEye: i,
-      objectiveLeftEye: a,
-      currentAdd: o,
-      objectiveAdd: c,
-      config: d,
+      objectiveLeftEye: s,
+      currentAdd: a,
+      objectiveAdd: l,
+      config: c,
     });
   }
-  function Ee(e, t) {
-    return e.toFixed(t);
+  function ot({
+    age: e,
+    context: t,
+    currentRightEye: n,
+    currentLeftEye: r,
+    objectiveRightEye: i,
+    objectiveLeftEye: s,
+    currentAdd: a,
+    objectiveAdd: l,
+    config: c,
+  }) {
+    return le({
+      age: e,
+      context: t,
+      currentRightEye: n,
+      currentLeftEye: r,
+      objectiveRightEye: i,
+      objectiveLeftEye: s,
+      currentAdd: a,
+      objectiveAdd: l,
+      config: c,
+    });
   }
-  var H = "+",
-    F = "-";
-  function ie(e) {
-    return ((e == null ? void 0 : e.placeholder) || "").trim().toLowerCase();
-  }
-  function xe(e) {
-    return ((e == null ? void 0 : e.id) || "").trim().toLowerCase();
-  }
-  function w(e) {
-    return parseFloat(e.getAttribute("step")) || 0.25;
-  }
-  function Ae(e) {
-    let t = ie(e),
-      n = xe(e);
-    return t === "axis" || n.includes("axis");
-  }
-  function Se(e) {
-    return xe(e) === "age";
-  }
-  function Me(e) {
-    let t = ie(e),
-      n = xe(e);
-    return t === "add" || n.includes("add");
-  }
-  function Ie(e) {
-    return ie(e) === "cyl";
-  }
-  function _e(e) {
-    return ie(e) === "sph";
-  }
-  function I(e, t) {
-    let n = parseFloat(e) || 0,
-      r = Math.round(n / t) * t;
-    return t < 1 ? r.toFixed(2) : String(Math.round(r));
-  }
-  function Ce(e) {
-    return e.closest(".results-section")
-      ? "1.5px solid #2c3038"
-      : "1.5px solid var(--input-border)";
-  }
-  function nn(e) {
-    var t;
-    return (t = e == null ? void 0 : e.closest(".spinner-container")) != null
-      ? t
-      : null;
-  }
-  function nt(e) {
-    return ((e == null ? void 0 : e.getAttribute("placeholder")) || "").trim();
-  }
-  function g(e) {
-    let t = nn(e),
-      n = nt(e);
-    !t ||
-      !n ||
-      (t.classList.add("has-visual-placeholder"),
-      (t.dataset.placeholder = n),
-      (t.dataset.empty = e.value.trim() === "" ? "true" : "false"));
-  }
-  function it(e) {
-    nt(e) &&
-      (g(e),
-      e.addEventListener("input", () => {
-        g(e);
-      }),
-      e.addEventListener("change", () => {
-        g(e);
-      }));
-  }
-  var st = ".field-sign";
-  function at(e) {
-    return typeof HTMLElement != "undefined" && e instanceof HTMLElement;
-  }
-  function Le(e, t) {
-    t && e.dispatchEvent(new Event("change"));
-  }
-  function re(e) {
-    return typeof e == "string" ? document.getElementById(e) : at(e) ? e : null;
-  }
-  function Fe(e) {
-    var n;
-    if (at(e) && e.classList.contains("spinner-container")) return e;
-    let t = re(e);
-    return (n = t == null ? void 0 : t.closest(".spinner-container")) != null
+  var O = Number.isFinite,
+    dt = (e) => (e > 0 ? "+" : "") + e.toFixed(2),
+    ft = (e) => dt(e) + " D",
+    lt = (e, t) => dt(e) + " to " + ft(t),
+    ve = (e, t) =>
+      e.sph !== t.sph ||
+      (e.cyl || 0) !== (t.cyl || 0) ||
+      !!(e.cyl && e.axis !== t.axis);
+  function ct(e, t) {
+    let n = se(e);
+    return !t || !O(n.sph)
       ? n
-      : null;
+      : {
+          sph: Math.round((n.sph + (n.cyl || 0) / 2) * 4) / 4,
+          cyl: null,
+          axis: null,
+        };
   }
-  function ot(e) {
-    return e === F || e === H ? e : "";
-  }
-  function rn(e) {
-    let t = Fe(e);
-    if (!t) return null;
-    let n = t.querySelector(st);
+  function ut(e, t) {
+    let n = [];
     return (
-      n ||
-      ((n = document.createElement("span")),
-      n.classList.add("field-sign"),
-      n.setAttribute("aria-hidden", "true"),
-      t.insertBefore(n, t.firstChild),
-      n)
+      t.sph !== e.sph && n.push("sphere " + lt(e.sph, t.sph)),
+      (t.cyl || 0) !== (e.cyl || 0) &&
+        n.push(t.cyl ? "cyl " + lt(e.cyl || 0, t.cyl) : "remove cyl"),
+      t.cyl &&
+        t.axis !== e.axis &&
+        n.push("axis " + (e.axis ? e.axis + "\xB0 to " : "") + t.axis + "\xB0"),
+      n.join(", ")
     );
   }
-  function sn(e) {
-    let t = Fe(e);
-    return ot((t == null ? void 0 : t.dataset.sign) || "");
+  function rn(e) {
+    return e.rawQuality !== null
+      ? "Quality " + e.rawQuality + "/10."
+      : e.quality === 1
+        ? "Marked reliable."
+        : "Reliability not confirmed.";
   }
-  function rt(e, t) {
-    let n = Fe(e);
-    if (!n) return;
-    let r = ot(t),
-      i = n.querySelector(st);
-    (r
-      ? ((n.dataset.sign = r), (i = i != null ? i : rn(n)))
-      : delete n.dataset.sign,
-      i && (i.textContent = r));
-  }
-  function lt(e, t, n = {}) {
-    let { unsigned: r = !1 } = n;
-    if (r || t === null || Number.isNaN(t) || t === 0) {
-      rt(e, "");
-      return;
+  function sn(e, t, n, r, i) {
+    let s = (h) => r.includes(h),
+      a = rn(i);
+    if (s("W1_LARGE_DISCREPANCY"))
+      return {
+        action: O(e.sph) ? "Hold current" : "No estimate",
+        reason: "Both eyes held for a measurement check.",
+      };
+    if (s("W3_NO_OBJECTIVE"))
+      return {
+        action: "Current only",
+        reason: "No measured sphere to compare.",
+      };
+    if (s("W4_NO_ANCHOR")) {
+      let h = ut(t, n);
+      return {
+        action: "Provisional only",
+        reason:
+          "No current power recorded. " +
+          a +
+          (h
+            ? " From the measurement: " + h + "."
+            : " Matches the measurement."),
+      };
     }
-    rt(e, t > 0 ? H : F);
+    if (s("W5_GOOD_VA"))
+      return {
+        action: "Keep current",
+        reason: "Good vision with current glasses is marked.",
+      };
+    if (s("W6_LOW_CONFIDENCE"))
+      return { action: "Recheck", reason: a + " Current power held." };
+    let l = ut(e, n),
+      c = [a];
+    return (
+      ve(e, t)
+        ? (s("W8_SMALL_SPHERE")
+            ? c.push(
+                t.sph === e.sph
+                  ? "Sphere unchanged."
+                  : "Only 0.25 D between spheres.",
+              )
+            : s("W9_LARGE_SPHERE")
+              ? c.push(
+                  "A larger sphere gap allows a bigger step, within limits.",
+                )
+              : s("W10_YOUNGER_SPHERE")
+                ? c.push(
+                    "Under 40: start halfway towards the measured sphere, then limit the step.",
+                  )
+                : c.push(
+                    n.sph === e.sph
+                      ? "The weighted sphere change rounds to zero."
+                      : "A partial sphere change, rounded to 0.25 D.",
+                  ),
+          s("W11_YOUNGER_CYLINDER") &&
+            c.push("A small first cylinder is included."),
+          s("W12_HIGH_CYLINDER_AXIS") &&
+            c.push(
+              "High cylinder: keep the established axis for a small difference.",
+            ),
+          l &&
+            e.sph === n.sph &&
+            (s("W9_LARGE_SPHERE") || s("W10_YOUNGER_SPHERE")) &&
+            c.push("Sphere retained."),
+          l &&
+            e.cyl &&
+            n.cyl === e.cyl &&
+            n.axis === e.axis &&
+            c.push("Cylinder and axis retained."),
+          !l &&
+            !s("W12_HIGH_CYLINDER_AXIS") &&
+            (e.cyl || t.cyl) &&
+            c.push("No cylinder or axis change after weighting and rounding."))
+        : c.push("Current and measured powers agree."),
+      { action: l ? "Trial: " + l : "Keep current", reason: c.join(" ") }
+    );
   }
-  function an(e, t = {}) {
-    let { unsigned: n = !1 } = t,
-      r = re(e);
-    if (!r || !r.value.trim()) return Number.NaN;
-    let i = parseFloat(r.value);
-    return Number.isNaN(i) || n ? i : i * (sn(r) === F ? -1 : 1);
-  }
-  function on(e, t = {}) {
-    let { dispatch: n = !0, unsigned: r = !1 } = t,
-      i = re(e);
-    i && ((i.value = ""), lt(i, 0, { unsigned: r }), g(i), Le(i, n));
-  }
-  function ct(e, t, n = {}) {
-    let { dispatch: r = !0, step: i, unsigned: a = !1, formatMagnitude: o } = n,
-      c = re(e);
-    if (!c) return;
-    if (t === null || Number.isNaN(t)) {
-      on(c, { dispatch: r, unsigned: a });
-      return;
+  function an(e, t) {
+    let n = t.readingAdd,
+      r = t.trace.add;
+    if (r.includes("RETAIN_ENTERED_ADD")) {
+      let i = O(e.objectiveAdd) && e.objectiveAdd !== n;
+      return {
+        label: "Near",
+        action: i ? "Check difference" : "Keep current",
+        reason:
+          "Current add retained" +
+          (n === 0 ? " (explicit zero)" : "") +
+          "." +
+          (i
+            ? " Measured add " +
+              ft(e.objectiveAdd) +
+              " differs. Check at the usual working distance."
+            : ""),
+      };
     }
-    let d = typeof o == "function" ? o : (m) => I(m, i != null ? i : w(c));
-    ((c.value = d(Math.abs(t))), lt(c, t, { unsigned: a }), g(c), Le(c, r));
+    return r.includes("MEASURED_ADD")
+      ? {
+          label: "Near",
+          action: "Measured add",
+          reason:
+            "No current add entered. Check this value at the usual working distance.",
+        }
+      : O(n)
+        ? {
+            label: "Near",
+            action: "Age estimate only",
+            reason:
+              "Neither add was entered." +
+              (r.includes("FRAILTY_INCREMENT")
+                ? " Frail adds 0.25 D in this model."
+                : "") +
+              " Check near tasks and working distance.",
+          }
+        : null;
   }
-  function $(e) {
-    return an(e);
+  function on(e, t) {
+    let n = [];
+    for (let [r, i] of [
+      ["precise", "Exacting"],
+      ["health", "Frail"],
+      ["calm", "Relaxed"],
+      ["repeat", "Returning patient"],
+    ]) {
+      let s = e.context[r];
+      if (s !== !0 && !(r === "repeat" && s === !1)) continue;
+      let a = ot({ ...e, context: { ...e.context, [r]: null } }),
+        l = [];
+      (ve(t.rightEye, a.rightEye) && l.push("RE"),
+        ve(t.leftEye, a.leftEye) && l.push("LE"),
+        t.readingAdd !== a.readingAdd && l.push("near"),
+        l.length &&
+          n.push(
+            i +
+              (r === "repeat" ? (s ? " (yes)" : " (no)") : "") +
+              " affects " +
+              (l.length === 3 ? "both eyes and near" : l.join(" and ")) +
+              ".",
+          ));
+    }
+    return n;
   }
-  function se(e, t, n = {}) {
-    ct(e, t, n);
+  function ht(e, t) {
+    let n = [],
+      r = [];
+    if (!t.confidence) return { rows: n, warnings: t.review, notes: [] };
+    let i = e.context.simple,
+      s = t.trace.right.includes("W1_LARGE_DISCREPANCY"),
+      a = !1,
+      l = !1,
+      c = !1;
+    for (let [N, u, b] of [
+      ["Right", "right", "RE"],
+      ["Left", "left", "LE"],
+    ]) {
+      let d = e["current" + N + "Eye"],
+        o = e["objective" + N + "Eye"],
+        f = ct(d, i),
+        p = ct(o, i);
+      if (!O(f.sph) && !O(p.sph)) continue;
+      (l || (l = !!((d != null && d.cyl) || (o != null && o.cyl))),
+        c ||
+          (c =
+            (d == null ? void 0 : d.cyl) > 0 ||
+            (o == null ? void 0 : o.cyl) > 0));
+      let g = t.confidence[u];
+      (O(p.sph) && g.quality < 1 && (a = !0),
+        n.push({ label: b, ...sn(f, p, t[u + "Eye"], t.trace[u], g) }));
+    }
+    let h = an(e, t);
+    if ((h && n.push(h), !n.length)) return { rows: n, warnings: r, notes: [] };
+    (s
+      ? r.push("Large difference: recheck both eyes before any change.")
+      : a && r.push("Confirm the measurement before relying on this estimate."),
+      t.confidence.right.age < 18 &&
+        r.push("Child: confirm refraction and clinical context."));
+    let m = on(e, t);
+    return (
+      i && l
+        ? m.unshift(
+            "Rounded spherical equivalents. The full measurements still count for the large difference check.",
+          )
+        : c && r.push("Changes shown in minus cylinder notation."),
+      n.some((N) => N.action.startsWith("Trial:")) &&
+        m.push("Compare vision and comfort with the current glasses."),
+      { rows: n, warnings: r, notes: m }
+    );
   }
-  function k(e, t, n = 2) {
-    ct(e, t, { dispatch: !1, formatMagnitude: (r) => Ee(r, n) });
-  }
-  function ut(e) {
-    let t = document.getElementById(e),
-      n = t == null ? void 0 : t.value.trim();
-    return n ? parseFloat(n) : Number.NaN;
-  }
-  function dt(e, t, n = {}) {
-    let { dispatch: r = !0 } = n,
-      i = document.getElementById(e);
-    i &&
-      ((i.value = t === null || Number.isNaN(t) ? "" : String(Math.round(t))),
-      g(i),
-      Le(i, r));
-  }
-  var ve = ["current", "objective"],
-    ft = ["re", "le"];
-  function ln(e, t = be) {
-    return e
-      .map((n) => {
-        let r = t.find((a) => a[0] === n),
-          i = (r ? r[2] : n).trim();
-        return /[.!?]$/.test(i) ? i : `${i}.`;
-      })
-      .join(" ");
+  var pt = ["current", "objective"],
+    mt = ["re", "le"];
+  function ln(e, t) {
+    let { rows: n, warnings: r, notes: i } = ht(e, t),
+      s = document.getElementById("prescribing-review"),
+      a = document.getElementById("prescribing-rules"),
+      l = document.getElementById("prescribing-rule-list");
+    ((s.hidden = !n.length && !r.length),
+      (a.hidden = !n.length),
+      s.replaceChildren(),
+      l.replaceChildren());
+    function c(h, m, N, u) {
+      let b = document.createElement("p");
+      if ((u && (b.className = u), m)) {
+        let d = document.createElement("strong");
+        ((d.textContent = m), b.append(d, " "));
+      }
+      (b.append(N), h.append(b));
+    }
+    for (let h of r) c(s, "", h, "estimate-warning");
+    for (let { label: h, action: m, reason: N } of n)
+      (c(s, h, m), c(l, h + ":", N));
+    for (let h of i) c(l, "", h);
   }
   function cn(e = document) {
     return JSON.stringify(
       [...e.querySelectorAll("main input:not([readonly]), main select")].map(
         (t) => {
-          var n, r;
+          var n, r, i;
           return [
             t.id,
             t.value,
+            !!((n = t.validity) != null && n.badInput),
             !!t.checked,
-            (r =
-              (n = t.closest(".spinner-container")) == null
+            (i =
+              (r = t.closest(".spinner-container")) == null
                 ? void 0
-                : n.dataset.sign) != null
-              ? r
+                : r.dataset.sign) != null
+              ? i
               : "",
           ];
         },
@@ -981,20 +1285,20 @@
   }
   function un(e = document) {
     let t = (i) => {
-        var a;
-        return !!((a = e.getElementById(i)) != null && a.checked);
+        var s;
+        return !!((s = e.getElementById(i)) != null && s.checked);
       },
       n = (i) => {
-        var o;
-        let a = (o = e.getElementById(i)) == null ? void 0 : o.value;
-        return a === "1" ? !0 : a === "0" ? !1 : null;
+        var a;
+        let s = (a = e.getElementById(i)) == null ? void 0 : a.value;
+        return s === "1" ? !0 : s === "0" ? !1 : null;
       },
       r = (i) => {
-        var c;
-        let a = (c = e.getElementById(i)) == null ? void 0 : c.value;
-        if (a === "" || a === void 0 || a === null) return null;
-        let o = Number(a);
-        return Number.isInteger(o) && o >= 0 && o <= 10 ? o : null;
+        var l;
+        let s = (l = e.getElementById(i)) == null ? void 0 : l.value;
+        if (s === "" || s === void 0 || s === null) return null;
+        let a = Number(s);
+        return Number.isInteger(a) && a >= 0 && a <= 10 ? a : null;
       };
     return {
       simple: !t("toggle-simple"),
@@ -1008,262 +1312,270 @@
       leftQuality: r("quality-left"),
     };
   }
-  function pt() {
+  function yt() {
     let e = new Map(),
       t = null;
     function n() {
-      (r(), i(), N());
+      (r(), i(), m());
     }
     function r() {
-      document.querySelectorAll("input, select").forEach((u) => {
-        (u.tagName !== "SELECT" && u.addEventListener("input", N),
-          u.addEventListener("change", N));
+      document.querySelectorAll("input, select").forEach((d) => {
+        (d.tagName !== "SELECT" &&
+          d.id !== "toggle-simple" &&
+          d.addEventListener("input", m),
+          d.addEventListener("change", m));
       });
     }
     function i() {
-      let u = document.getElementById("transpose-btn");
-      u &&
-        u.addEventListener("click", () => {
-          a();
+      let d = document.getElementById("transpose-btn");
+      d &&
+        d.addEventListener("click", () => {
+          s();
         });
     }
-    function a() {
-      (ve.forEach((u) => {
-        ft.forEach((s) => {
-          o(u, s);
-        });
-      }),
-        ve.forEach((u) => {
-          c(u);
+    function s() {
+      ne().length ||
+        (pt.forEach((d) => {
+          mt.forEach((o) => {
+            a(d, o);
+          });
         }),
-        N());
+        m());
     }
-    function o(u, s) {
-      let f = m(u, s);
-      if ([f.sph, f.cyl, f.axis].some((h) => Number.isNaN(h))) return;
-      let p = Z(f);
-      d(u, s, p);
+    function a(d, o) {
+      let f = c(d, o);
+      if ([f.sph, f.cyl, f.axis].some((g) => Number.isNaN(g))) return;
+      let p = Xe(f);
+      l(d, o, p);
     }
-    function c(u) {
-      let s = m(u, "re"),
-        f = m(u, "le");
-      if (Number.isNaN(s.cyl) || Number.isNaN(f.cyl) || s.cyl * f.cyl >= 0)
-        return;
-      let p = s.cyl > 0 ? Z(s) : s,
-        h = f.cyl > 0 ? Z(f) : f;
-      (d(u, "re", p), d(u, "le", h));
+    function l(d, o, f) {
+      (ee(`${d}-${o}-sph`, f.sph, { dispatch: !1 }),
+        ee(`${d}-${o}-cyl`, f.cyl, { dispatch: !1 }),
+        Qe(`${d}-${o}-axis`, f.axis, { dispatch: !1 }));
     }
-    function d(u, s, f) {
-      (se(`${u}-${s}-sph`, f.sph, { dispatch: !1 }),
-        se(`${u}-${s}-cyl`, f.cyl, { dispatch: !1 }),
-        dt(`${u}-${s}-axis`, f.axis, { dispatch: !1 }));
-    }
-    function m(u, s) {
+    function c(d, o) {
       return {
-        sph: $(`${u}-${s}-sph`),
-        cyl: $(`${u}-${s}-cyl`),
-        axis: ut(`${u}-${s}-axis`),
+        sph: j(`${d}-${o}-sph`),
+        cyl: j(`${d}-${o}-cyl`),
+        axis: ze(`${d}-${o}-axis`),
       };
     }
-    function N() {
-      var We, qe, He;
-      let u = cn();
-      if (u === t) return;
-      t = u;
-      let s = un(),
-        f = document.getElementById("measurement-quality-state");
-      f &&
-        (f.textContent =
-          s.rightQuality === null && s.leftQuality === null
-            ? ""
-            : `RE ${(We = s.rightQuality) != null ? We : "switch"} \xB7 LE ${(qe = s.leftQuality) != null ? qe : "switch"}`);
-      let p = (G, pe) => {
-          let U = m(G, pe);
-          return s.simple ? { sph: U.sph, cyl: NaN, axis: NaN } : U;
-        },
-        h = p("current", "re"),
-        y = p("current", "le"),
-        x = p("objective", "re"),
-        M = p("objective", "le"),
-        K = (He = document.getElementById("age")) == null ? void 0 : He.value,
-        b = tt({
-          age: K,
-          context: s,
-          currentRightEye: h,
-          currentLeftEye: y,
-          objectiveRightEye: x,
-          objectiveLeftEye: M,
-          currentAdd: $("current-le-add"),
-          objectiveAdd: $("objective-le-add"),
-        });
-      (k("output-re-sph", b.rightEye.sph),
-        k("output-re-cyl", b.rightEye.cyl),
-        k("output-le-sph", b.leftEye.sph),
-        k("output-le-cyl", b.leftEye.cyl),
-        k("output-le-add", b.readingAdd),
-        S("output-re-axis", b.rightEye.axis),
-        S("output-le-axis", b.leftEye.axis),
-        l(b.rightEye.sph, b.leftEye.sph, s.precise));
-      let O = [h, y, x, M].some((G) => Number.isFinite(G.sph)),
-        J = document.getElementById("prescribing-review");
-      J &&
-        ((J.textContent = O ? b.review.join(" ") : ""),
-        (J.hidden = !J.textContent));
-      let Be = document.getElementById("prescribing-rules"),
-        fe = document.getElementById("prescribing-rule-list");
-      if (Be && fe) {
-        ((Be.hidden = !O), fe.replaceChildren());
-        for (let [G, pe] of Object.entries(b.trace)) {
-          let U = document.createElement("p");
-          ((U.textContent = `${G === "right" ? "RE" : G === "left" ? "LE" : "Add"}: ${ln(pe)}`),
-            fe.append(U));
-        }
+    function h() {
+      for (let o of document.querySelectorAll(
+        ".results-section input[readonly]",
+      ))
+        (F(o.id, null), o.classList.remove("orange-bg"));
+      let d = document.getElementById("prescribing-review");
+      ((d.hidden = !0),
+        (d.textContent = ""),
+        (document.getElementById("prescribing-rules").hidden = !0),
+        document.getElementById("prescribing-rule-list").replaceChildren());
+    }
+    function m() {
+      var Ge, Be, We;
+      let d = cn();
+      if (d === t) return;
+      t = d;
+      let o = un(),
+        f = ne(),
+        p = document.getElementById("entry-issue");
+      ((p.textContent = f.map((K) => K.message).join(" ")),
+        (p.hidden = !f.length),
+        (document.getElementById("transpose-btn").disabled =
+          o.simple || f.length > 0));
+      let g = document.getElementById("measurement-quality-state");
+      if (
+        (g &&
+          (g.textContent =
+            o.rightQuality === null && o.leftQuality === null
+              ? ""
+              : `RE ${(Ge = o.rightQuality) != null ? Ge : "switch"} \xB7 LE ${(Be = o.leftQuality) != null ? Be : "switch"}`),
+        f.length)
+      ) {
+        h();
+        return;
       }
+      let y = (K, Ve) => {
+          let de = c(K, Ve);
+          if (!o.simple) return de;
+          let fe = e.get(K + "-" + Ve);
+          return fe && fe.projected === de.sph
+            ? fe.rx
+            : { sph: de.sph, cyl: NaN, axis: NaN };
+        },
+        E = y("current", "re"),
+        A = y("current", "le"),
+        X = y("objective", "re"),
+        M = y("objective", "le"),
+        Oe = {
+          age:
+            (We = document.getElementById("age")) == null ? void 0 : We.value,
+          context: o,
+          currentRightEye: E,
+          currentLeftEye: A,
+          objectiveRightEye: X,
+          objectiveLeftEye: M,
+          currentAdd: j("current-le-add"),
+          objectiveAdd: j("objective-le-add"),
+        },
+        _ = at(Oe);
+      (F("output-re-sph", _.rightEye.sph),
+        F("output-re-cyl", _.rightEye.cyl),
+        F("output-le-sph", _.leftEye.sph),
+        F("output-le-cyl", _.leftEye.cyl),
+        F("output-le-add", _.readingAdd),
+        N("output-re-axis", _.rightEye.axis),
+        N("output-le-axis", _.leftEye.axis),
+        u(_.rightEye.sph, _.leftEye.sph, o.precise),
+        ln(Oe, _));
     }
-    function S(u, s) {
-      let f = document.getElementById(u);
+    function N(d, o) {
+      let f = document.getElementById(d);
       f &&
-        ((f.value = s === null || Number.isNaN(s) ? "" : String(Math.round(s))),
-        g(f));
+        ((f.value = o === null || Number.isNaN(o) ? "" : String(Math.round(o))),
+        S(f));
     }
-    function l(u, s, f) {
+    function u(d, o, f) {
       let p = document.querySelectorAll(".results-section input[readonly]"),
-        h = !f && he(u) && he(s);
+        g = !f && Se(d) && Se(o);
       p.forEach((y) => {
-        y.classList.toggle("orange-bg", h);
+        y.classList.toggle("orange-bg", g);
       });
     }
-    function E(u) {
-      (ve.forEach((s) => {
-        ft.forEach((f) => {
-          let p = `${s}-${f}`,
-            h = m(s, f);
-          if (u) {
-            if (e.has(p)) {
-              let y = e.get(p),
-                x = Object.is(h.sph, y.projected) || h.sph === y.projected;
-              (d(s, f, x ? y.rx : { sph: h.sph, cyl: NaN, axis: NaN }),
-                e.delete(p));
-            }
-          } else {
-            let y = Number.isFinite(h.sph)
-              ? Math.round(
-                  (h.sph + (Number.isFinite(h.cyl) ? h.cyl / 2 : 0)) * 4,
-                ) / 4
-              : NaN;
-            (e.set(p, { rx: h, projected: y }),
-              se(`${p}-sph`, y, { dispatch: !1 }));
-          }
-        });
-      }),
-        N());
+    function b(d) {
+      let o = ne(document, !d);
+      return o.length
+        ? (o[0].input.focus(), !1)
+        : (pt.forEach((f) => {
+            mt.forEach((p) => {
+              let g = `${f}-${p}`,
+                y = c(f, p);
+              if (d) {
+                if (e.has(g)) {
+                  let E = e.get(g),
+                    A = Object.is(y.sph, E.projected) || y.sph === E.projected;
+                  (l(f, p, A ? E.rx : { sph: y.sph, cyl: NaN, axis: NaN }),
+                    e.delete(g));
+                }
+              } else {
+                let E = Number.isFinite(y.sph)
+                  ? Math.round(
+                      (y.sph + (Number.isFinite(y.cyl) ? y.cyl / 2 : 0)) * 4,
+                    ) / 4
+                  : NaN;
+                (e.set(g, { rx: y, projected: E }),
+                  ee(`${g}-sph`, E, { dispatch: !1 }));
+              }
+            });
+          }),
+          !0);
     }
-    return { init: n, recalcPrescription: N, changeEntryMode: E };
+    return { init: n, recalcPrescription: m, changeEntryMode: b };
   }
-  function ht() {
+  function gt() {
     let e = document.getElementById("info-icon"),
       t = document.getElementById("info-popup"),
       n = document.getElementById("close-popup"),
       r = document.getElementById("burger-icon"),
       i = document.getElementById("sideMenu"),
-      a = document.getElementById("sidebar-backdrop"),
-      o = document.querySelectorAll(".mcq-level-button"),
-      c =
+      s = document.getElementById("sidebar-backdrop"),
+      a = document.querySelectorAll(".mcq-level-button"),
+      l =
         'button:not([disabled]), input:not([disabled]), select:not([disabled]), [href], [tabindex]:not([tabindex="-1"])',
-      d = null,
-      m = null;
-    function N(s, f) {
+      c = null,
+      h = null;
+    function m(o, f) {
       window.requestAnimationFrame(() => {
         var p;
-        (p = f || (s == null ? void 0 : s.querySelector(c))) == null ||
+        (p = f || (o == null ? void 0 : o.querySelector(l))) == null ||
           p.focus();
       });
     }
-    function S(s) {
-      s != null &&
-        s.isConnected &&
-        window.requestAnimationFrame(() => s.focus());
+    function N(o) {
+      o != null &&
+        o.isConnected &&
+        window.requestAnimationFrame(() => o.focus());
     }
-    function l(s, f) {
-      if (s.key !== "Tab" || !f) return;
-      let p = [...f.querySelectorAll(c)].filter((x) => x.offsetParent !== null);
+    function u(o, f) {
+      if (o.key !== "Tab" || !f) return;
+      let p = [...f.querySelectorAll(l)].filter((E) => E.offsetParent !== null);
       if (!p.length) return;
-      let h = p[0],
+      let g = p[0],
         y = p[p.length - 1];
-      s.shiftKey && document.activeElement === h
-        ? (s.preventDefault(), y.focus())
-        : !s.shiftKey &&
+      o.shiftKey && document.activeElement === g
+        ? (o.preventDefault(), y.focus())
+        : !o.shiftKey &&
           document.activeElement === y &&
-          (s.preventDefault(), h.focus());
+          (o.preventDefault(), g.focus());
     }
-    function E(s) {
+    function b(o) {
       t &&
-        (t.classList.toggle("active", s),
-        t.setAttribute("aria-hidden", String(!s)),
-        e && e.setAttribute("aria-expanded", String(s)),
-        s
-          ? ((d = document.activeElement), N(t, n))
-          : d && t.contains(document.activeElement) && (S(d), (d = null)));
+        (t.classList.toggle("active", o),
+        t.setAttribute("aria-hidden", String(!o)),
+        e && e.setAttribute("aria-expanded", String(o)),
+        o
+          ? ((c = document.activeElement), m(t, n))
+          : c && t.contains(document.activeElement) && (N(c), (c = null)));
     }
-    function u(s) {
-      if (!i || !a || !r) return;
+    function d(o) {
+      if (!i || !s || !r) return;
       let f = i.contains(document.activeElement);
-      (i.classList.toggle("open", s),
-        i.setAttribute("aria-hidden", String(!s)),
-        (i.inert = !s),
-        a.classList.toggle("open", s),
-        r.setAttribute("aria-expanded", String(s)),
-        document.body.classList.toggle("menu-open", s),
-        s
-          ? ((m = document.activeElement), N(i))
-          : m && f && (S(m), (m = null)));
+      (i.classList.toggle("open", o),
+        i.setAttribute("aria-hidden", String(!o)),
+        (i.inert = !o),
+        s.classList.toggle("open", o),
+        r.setAttribute("aria-expanded", String(o)),
+        document.body.classList.toggle("menu-open", o),
+        o
+          ? ((h = document.activeElement), m(i))
+          : h && f && (N(h), (h = null)));
     }
     (e == null ||
-      e.addEventListener("click", (s) => {
-        (s.stopPropagation(),
-          u(!1),
-          E(!(t != null && t.classList.contains("active"))));
+      e.addEventListener("click", (o) => {
+        (o.stopPropagation(),
+          d(!1),
+          b(!(t != null && t.classList.contains("active"))));
       }),
       n == null ||
-        n.addEventListener("click", (s) => {
-          (s.stopPropagation(), E(!1));
+        n.addEventListener("click", (o) => {
+          (o.stopPropagation(), b(!1));
         }),
       t == null ||
-        t.addEventListener("click", (s) => {
-          s.stopPropagation();
+        t.addEventListener("click", (o) => {
+          o.stopPropagation();
         }),
       r == null ||
-        r.addEventListener("click", (s) => {
-          (s.stopPropagation(),
-            E(!1),
-            u(!(i != null && i.classList.contains("open"))));
+        r.addEventListener("click", (o) => {
+          (o.stopPropagation(),
+            b(!1),
+            d(!(i != null && i.classList.contains("open"))));
         }),
       i == null ||
-        i.addEventListener("click", (s) => {
-          s.stopPropagation();
+        i.addEventListener("click", (o) => {
+          o.stopPropagation();
         }),
-      a == null ||
-        a.addEventListener("click", () => {
-          u(!1);
-        }),
-      o.forEach((s) => {
+      s == null ||
         s.addEventListener("click", () => {
-          u(!1);
+          d(!1);
+        }),
+      a.forEach((o) => {
+        o.addEventListener("click", () => {
+          d(!1);
         });
       }),
       document.addEventListener("click", () => {
-        E(!1);
+        b(!1);
       }),
-      document.addEventListener("keydown", (s) => {
+      document.addEventListener("keydown", (o) => {
         (t != null && t.classList.contains("active")
-          ? l(s, t)
-          : i != null && i.classList.contains("open") && l(s, i),
-          s.key === "Escape" && (E(!1), u(!1)));
+          ? u(o, t)
+          : i != null && i.classList.contains("open") && u(o, i),
+          o.key === "Escape" && (b(!1), d(!1)));
       }),
-      u(!1),
-      E(!1));
+      d(!1),
+      b(!1));
   }
-  function mt(e) {
+  function Nt(e) {
     let t = e.parentElement;
     if (t != null && t.classList.contains("spinner-container")) return t;
     let n = document.createElement("div");
@@ -1274,7 +1586,7 @@
       n
     );
   }
-  function yt(e) {
+  function bt(e) {
     let t = e.querySelector(".spinner-buttons");
     if (!t) {
       ((t = document.createElement("div")), t.classList.add("spinner-buttons"));
@@ -1285,66 +1597,98 @@
       let r = document.createElement("button");
       ((r.type = "button"),
         r.classList.add("spinner-btn", "spinner-down"),
-        (r.textContent = "-"),
-        t.appendChild(n),
-        t.appendChild(r),
-        e.appendChild(t));
+        (r.textContent = "-"));
+      let i = document.createElement("button");
+      ((i.type = "button"),
+        (i.className = "spinner-btn spinner-clear"),
+        (i.textContent = "\xD7"));
+      let s = e.querySelector("input"),
+        a = s.getAttribute("aria-label");
+      if (/-(sph|cyl)$/.test(s.id)) {
+        let l = document.createElement("button");
+        ((l.type = "button"),
+          (l.className = "spinner-btn spinner-sign"),
+          (l.textContent = "\xB1"),
+          (l.tabIndex = -1),
+          (l.title = "Change sign of " + a),
+          l.setAttribute("aria-label", l.title),
+          t.append(l));
+      }
+      for (let [l, c] of [
+        [r, "Decrease"],
+        [n, "Increase"],
+        [i, "Clear"],
+      ])
+        (l.setAttribute("aria-label", c + " " + a),
+          (l.title = c + " " + a),
+          (l.tabIndex = -1));
+      (t.append(r, n, i), e.appendChild(t));
     }
     return {
       container: t,
+      signButton: t.querySelector(".spinner-sign"),
+      clearButton: t.querySelector(".spinner-clear"),
       upButton: t.querySelector(".spinner-up"),
       downButton: t.querySelector(".spinner-down"),
     };
   }
-  function Nt(e) {
-    e.addEventListener("keydown", (t) => {
-      t.preventDefault();
-    });
-  }
-  function gt(e) {
+  function Et(e) {
     let t = null;
     return function () {
-      (document.querySelectorAll(".spinner-buttons").forEach((r) => {
-        r !== e && (r.style.display = "none");
+      (document.querySelectorAll(".spinner-buttons").forEach((i) => {
+        i !== e && (i.style.display = "none");
       }),
         (e.style.display = "flex"),
+        (e.style.left = "0"));
+      let r = e.getBoundingClientRect();
+      ((e.style.left = Math.min(0, window.innerWidth - r.right - 10) + "px"),
         t && window.clearTimeout(t),
         (t = window.setTimeout(() => {
           e.style.display = "none";
-        }, 1500)));
+        }, 3200)));
     };
   }
-  function bt(e, t, n) {
+  function xt(e, t, n) {
     (e.addEventListener("focusin", n),
       e.addEventListener("mousedown", n),
       e.addEventListener("touchstart", n),
-      t.addEventListener("click", n));
+      document.addEventListener(
+        "pointerdown",
+        (r) => {
+          e.contains(r.target) || (t.style.display = "none");
+        },
+        !0,
+      ),
+      t.addEventListener("mousedown", (r) => r.preventDefault()),
+      e.addEventListener("focusout", (r) => {
+        e.contains(r.relatedTarget) || (t.style.display = "none");
+      }));
   }
-  var xt = ".field-sign";
-  function At(e) {
+  var At = ".field-sign";
+  function St(e) {
     return typeof HTMLElement != "undefined" && e instanceof HTMLElement;
   }
-  function St(e, t) {
+  function Mt(e, t) {
     t && e.dispatchEvent(new Event("change"));
   }
-  function ae(e) {
-    return typeof e == "string" ? document.getElementById(e) : At(e) ? e : null;
+  function ce(e) {
+    return typeof e == "string" ? document.getElementById(e) : St(e) ? e : null;
   }
-  function Pe(e) {
+  function Le(e) {
     var n;
-    if (At(e) && e.classList.contains("spinner-container")) return e;
-    let t = ae(e);
+    if (St(e) && e.classList.contains("spinner-container")) return e;
+    let t = ce(e);
     return (n = t == null ? void 0 : t.closest(".spinner-container")) != null
       ? n
       : null;
   }
-  function Mt(e) {
-    return e === F || e === H ? e : "";
+  function _t(e) {
+    return e === C || e === B ? e : "";
   }
-  function Te(e) {
-    let t = Pe(e);
+  function we(e) {
+    let t = Le(e);
     if (!t) return null;
-    let n = t.querySelector(xt);
+    let n = t.querySelector(At);
     return (
       n ||
       ((n = document.createElement("span")),
@@ -1355,165 +1699,154 @@
     );
   }
   function fn(e) {
-    let t = Pe(e);
-    return Mt((t == null ? void 0 : t.dataset.sign) || "");
+    let t = Le(e);
+    return _t((t == null ? void 0 : t.dataset.sign) || "");
   }
-  function Et(e, t) {
-    let n = Pe(e);
+  function z(e, t) {
+    let n = Le(e);
     if (!n) return;
-    let r = Mt(t),
-      i = n.querySelector(xt);
+    let r = _t(t),
+      i = n.querySelector(At);
     (r
-      ? ((n.dataset.sign = r), (i = i != null ? i : Te(n)))
+      ? ((n.dataset.sign = r), (i = i != null ? i : we(n)))
       : delete n.dataset.sign,
       i && (i.textContent = r));
   }
-  function C(e, t, n = {}) {
+  function Q(e, t, n = {}) {
     let { unsigned: r = !1 } = n;
     if (r || t === null || Number.isNaN(t) || t === 0) {
-      Et(e, "");
+      z(e, "");
       return;
     }
-    Et(e, t > 0 ? H : F);
+    z(e, t > 0 ? B : C);
   }
-  function oe(e, t = {}) {
+  function Fe(e, t = {}) {
     let { unsigned: n = !1 } = t,
-      r = ae(e);
+      r = ce(e);
     if (!r || !r.value.trim()) return Number.NaN;
     let i = parseFloat(r.value);
-    return Number.isNaN(i) || n ? i : i * (fn(r) === F ? -1 : 1);
+    return Number.isNaN(i) || n ? i : i * (fn(r) === C ? -1 : 1);
   }
-  function le(e, t = {}) {
+  function hn(e, t = {}) {
     let { dispatch: n = !0, unsigned: r = !1 } = t,
-      i = ae(e);
-    i && ((i.value = ""), C(i, 0, { unsigned: r }), g(i), St(i, n));
+      i = ce(e);
+    i && ((i.value = ""), Q(i, 0, { unsigned: r }), S(i), Mt(i, n));
   }
-  function we(e, t, n = {}) {
-    let { dispatch: r = !0, step: i, unsigned: a = !1, formatMagnitude: o } = n,
-      c = ae(e);
-    if (!c) return;
+  function Pe(e, t, n = {}) {
+    let { dispatch: r = !0, step: i, unsigned: s = !1, formatMagnitude: a } = n,
+      l = ce(e);
+    if (!l) return;
     if (t === null || Number.isNaN(t)) {
-      le(c, { dispatch: r, unsigned: a });
+      hn(l, { dispatch: r, unsigned: s });
       return;
     }
-    let d = typeof o == "function" ? o : (m) => I(m, i != null ? i : w(c));
-    ((c.value = d(Math.abs(t))), C(c, t, { unsigned: a }), g(c), St(c, r));
+    let c = typeof a == "function" ? a : (h) => J(h, i != null ? i : L(l));
+    ((l.value = c(Math.abs(t))), Q(l, t, { unsigned: s }), S(l), Mt(l, r));
   }
-  function Ge(e, t) {
+  function Te(e, t) {
     let n = parseFloat(e.value) || 0;
     if (t.isAxis || t.isAge) return n;
-    let r = oe(e);
+    let r = Fe(e);
     return Number.isNaN(r) ? n : r;
   }
-  function _t(e, t, n, r = {}) {
-    we(e, n, { ...r, step: t.step, unsigned: t.isAxis || t.isAge });
+  function De(e, t, n, r = {}) {
+    if (document.activeElement === e && (t.isSphere || t.isCylinder)) {
+      (z(e, ""),
+        (e.value = String(n)),
+        r.dispatch !== !1 && e.dispatchEvent(new Event("change")));
+      return;
+    }
+    Pe(e, n, { ...r, step: t.step, unsigned: t.isAxis || t.isAge });
   }
-  function X(e, t) {
-    return (((parseFloat(e.value) || 0) - 1 + t + 180) % 180) + 1;
+  function vt(e, t) {
+    let n = parseFloat(e.value) || 0;
+    return n ? ((n - 1 + t + 180) % 180) + 1 : t < 0 ? 180 : 1;
   }
-  function Q(e, t) {
+  function Lt(e, t) {
     let n = parseFloat(e.value) || 0;
     return Math.max(1, Math.min(130, n + t));
   }
-  function Ft(e, t, n, r) {
-    let i = (a) => {
-      (_t(e, t, a, { dispatch: !0 }), r());
-    };
-    if (t.isAxis) {
-      (Y(
-        n.upButton,
-        () => {
-          i(X(e, 1));
-        },
-        () => {
-          i(X(e, 5));
-        },
-      ),
-        Y(
-          n.downButton,
-          () => {
-            i(X(e, -1));
-          },
-          () => {
-            i(X(e, -5));
-          },
-        ));
-      return;
+  function wt(e, t, n, r) {
+    var s;
+    function i(a, l = !1) {
+      let c;
+      (t.isAge
+        ? (c = Lt(e, a * (l ? 5 : 1)))
+        : t.isAxis
+          ? (c = vt(e, a * (l ? 5 : 1)))
+          : ((c = Te(e, t) + a * t.step), t.isAdd && (c = Math.max(0, c))),
+        De(e, t, c, { dispatch: !0 }),
+        r());
     }
-    if (t.isAge) {
-      (Y(
-        n.upButton,
-        () => {
-          i(Q(e, 1));
-        },
-        () => {
-          i(Q(e, 5));
-        },
-      ),
-        Y(
-          n.downButton,
-          () => {
-            i(Q(e, -1));
-          },
-          () => {
-            i(Q(e, -5));
-          },
-        ));
-      return;
-    }
-    (Y(n.upButton, () => {
-      i(Ge(e, t) + t.step);
-    }),
-      Y(n.downButton, () => {
-        let a = Ge(e, t) - t.step;
-        (t.isAdd && a < 0 && (a = 0), i(a));
+    for (let [a, l] of [
+      [n.upButton, 1],
+      [n.downButton, -1],
+    ])
+      Nn(a, (c) => i(l, c));
+    ((s = n.signButton) == null ||
+      s.addEventListener("click", () => {
+        !e.value || !e.validity.valid || (De(e, t, -Te(e, t)), r());
+      }),
+      n.clearButton.addEventListener("click", () => {
+        (Ae(e), e.focus({ preventScroll: !0 }), r());
+      }),
+      e.addEventListener("keydown", (a) => {
+        a.key === "ArrowUp" || a.key === "ArrowDown"
+          ? (a.preventDefault(), i(a.key === "ArrowUp" ? 1 : -1))
+          : (a.key === "Enter" || a.key === "Escape") && e.blur();
       }));
   }
-  function Y(e, t, n = t) {
-    let r = null,
-      i = null,
-      a = () => {
-        (r && (window.clearTimeout(r), (r = null)),
-          i && (window.clearInterval(i), (i = null)));
-      },
-      o = (c) => {
-        (c.preventDefault(),
-          t(),
-          (r = window.setTimeout(() => {
-            (n(), (i = window.setInterval(n, 100)));
-          }, 500)));
+  function Nn(e, t) {
+    let n,
+      r = () => window.clearTimeout(n),
+      i = () => {
+        (t(!0), (n = window.setTimeout(i, 100)));
       };
-    (e.addEventListener("mousedown", o),
-      e.addEventListener("touchstart", o),
-      e.addEventListener("mouseup", a),
-      e.addEventListener("mouseleave", a),
-      e.addEventListener("touchend", a),
-      e.addEventListener("touchcancel", a));
+    e.addEventListener("pointerdown", (s) => {
+      !s.isPrimary ||
+        s.button !== 0 ||
+        (s.preventDefault(),
+        r(),
+        e.setPointerCapture(s.pointerId),
+        t(!1),
+        (n = window.setTimeout(i, 500)));
+    });
+    for (let s of ["pointerup", "pointercancel", "lostpointercapture"])
+      e.addEventListener(s, r);
+    (window.addEventListener("blur", r),
+      document.addEventListener("visibilitychange", r),
+      e.addEventListener("click", (s) => {
+        s.detail === 0 && t(!1);
+      }));
   }
-  function vt(e) {
+  function Ft(e) {
     return ((e == null ? void 0 : e.placeholder) || "").trim().toLowerCase();
   }
-  function mn(e) {
+  function bn(e) {
     return ((e == null ? void 0 : e.id) || "").trim().toLowerCase();
   }
   function Pt(e) {
-    let t = vt(e),
-      n = mn(e);
+    let t = Ft(e),
+      n = bn(e);
     return t === "axis" || n.includes("axis");
   }
   function Tt(e) {
-    return vt(e) === "cyl";
+    return Ft(e) === "cyl";
   }
-  function Dt(e) {
+  function Ot(e) {
     let t = document.getElementById("toggle-simple");
     t &&
       ((t.checked = !1),
-      wt(t.checked),
+      Dt(t.checked),
       t.addEventListener("change", () => {
-        (wt(t.checked), typeof e == "function" && e(t.checked));
+        if (e && !e(t.checked)) {
+          t.checked = !t.checked;
+          return;
+        }
+        Dt(t.checked);
       }));
   }
-  function wt(e) {
+  function Dt(e) {
     document.body.classList.toggle("advanced-mode", e);
     let t = document.getElementById("transpose-btn");
     (t && (t.disabled = !e),
@@ -1523,155 +1856,64 @@
         r && (r.style.display = e ? "inline-flex" : "none");
       }));
   }
-  function Ot(e) {
+  function Gt(e) {
     return {
-      step: w(e),
-      isAxis: Ae(e),
-      isAge: Se(e),
-      isAdd: Me(e),
-      isCylinder: Ie(e),
-      isSphere: _e(e),
+      step: L(e),
+      isAxis: me(e),
+      isAge: ye(e),
+      isAdd: ge(e),
+      isCylinder: Ne(e),
+      isSphere: be(e),
     };
   }
-  function yn(e, t) {
-    let n = parseFloat(e.value) || 0;
-    if (t.isAxis || t.isAge) return n;
-    let r = oe(e);
-    return Number.isNaN(r) ? n : r;
-  }
-  function ue(e, t, n = {}) {
-    le(e, { ...n, unsigned: t.isAxis || t.isAge });
-  }
-  function Gt(e, t) {
-    let n = parseFloat(e.value) || 0;
-    if (t.isAxis) {
-      ((e.value = I(Math.max(1, Math.min(180, n)), t.step)),
-        C(e, 0, { unsigned: !0 }),
-        g(e));
-      return;
-    }
-    if (t.isAge) {
-      ((e.value = I(Math.max(1, Math.min(130, n)), t.step)),
-        C(e, 0, { unsigned: !0 }),
-        g(e));
-      return;
-    }
-    if (t.isAdd) {
-      if (n < 0.25) {
-        ue(e, t);
-        return;
-      }
-      ((e.value = I(n, t.step)), C(e, n), g(e));
-      return;
-    }
-    let r = yn(e, t);
-    ((e.value = I(Math.abs(r), t.step)), C(e, r), g(e));
-  }
-  function Vt(e, t, n) {
-    C(e, n, { unsigned: t.isAxis || t.isAge });
+  function Bt(e, t, n) {
+    Q(e, n, { unsigned: t.isAxis || t.isAge });
   }
   function Wt(e, t) {
-    let n = null,
-      r = () => e.closest(".form-row");
-    (e.addEventListener("blur", () => {
-      (Gt(e, t),
-        t.isCylinder && parseFloat(e.value) === 0 && i(),
-        t.isAxis && Bt(r(), e),
-        (t.isSphere || t.isCylinder || t.isAxis) && de(r()),
-        Ve(r()));
-    }),
-      t.isCylinder &&
-        e.addEventListener("input", () => {
-          (parseFloat(e.value) === 0 ? i() : n && window.clearTimeout(n),
-            de(r()),
-            Ve(r()));
-        }),
-      t.isAxis &&
-        e.addEventListener("input", () => {
-          (Bt(r(), e), de(r()), Ve(r()));
-        }),
-      t.isAdd &&
-        e.addEventListener("input", () => {
-          (parseFloat(e.value) || 0) < 0.25 && ue(e, t);
-        }),
-      t.isSphere &&
-        e.addEventListener("blur", () => {
-          de(r());
-        }));
-    function i() {
-      (n && window.clearTimeout(n),
-        (n = window.setTimeout(() => {
-          parseFloat(e.value) === 0 && gn(r(), e, t);
-        }, 1e3)));
+    let n = t.isSphere || t.isCylinder;
+    function r() {
+      if (!n || !e.value) return;
+      let i = H(e);
+      (w(e, ""), (e.value = String(i)));
     }
+    (e.addEventListener("focus", r),
+      e.addEventListener("beforeinput", () => {
+        e.parentElement.dataset.sign && r();
+      }),
+      e.addEventListener("input", (i) => {
+        i.isTrusted && w(e, "");
+      }),
+      e.addEventListener("blur", () => {
+        e.value !== "" && e.validity.valid
+          ? Y(e, H(e), { step: t.step, unsigned: t.isAge || t.isAxis })
+          : (e.value || w(e, ""), S(e), e.dispatchEvent(new Event("change")));
+      }));
   }
-  function Bt(e, t) {
-    if (!e || !t) return;
-    let n = D(e, "cyl");
-    qt(n) || ((t.value = ""), g(t), t.dispatchEvent(new Event("change")));
-  }
-  function gn(e, t, n) {
-    ue(t, n, { dispatch: !1 });
-    let r = D(e, "axis");
-    (r &&
-      ((r.value = ""),
-      (r.style.border = Ce(r)),
-      g(r),
-      r.dispatchEvent(new Event("change"))),
-      t.dispatchEvent(new Event("change")));
-  }
-  function Ve(e) {
-    if (!e) return;
-    let t = D(e, "cyl"),
-      n = D(e, "axis");
-    if (!t || !n) return;
-    let r = n.value.trim() !== "";
-    n.style.border = qt(t) !== r ? "2px solid red" : Ce(n);
-  }
-  function de(e) {
-    if (!e) return;
-    let t = D(e, "sph"),
-      n = D(e, "cyl"),
-      r = D(e, "axis");
-    !t ||
-      !n ||
-      !r ||
-      (t.value.trim() === "" &&
-        n.value.trim() !== "" &&
-        r.value.trim() !== "" &&
-        ((t.value = "0.00"), g(t), t.dispatchEvent(new Event("change"))));
-  }
-  function qt(e) {
-    return !!(e != null && e.value.trim()) && parseFloat(e.value) >= 0.25;
-  }
-  function D(e, t) {
-    return e.querySelector(`input[placeholder="${t}"]`);
-  }
-  function Ht(e = {}) {
+  function Vt(e = {}) {
     let { onModeChange: t } = e,
       n = document.querySelectorAll('input[type="number"]:not([readonly])'),
       r = document.querySelectorAll('input[type="number"]');
     (n.forEach((i) => {
-      bn(i);
+      En(i);
     }),
       r.forEach((i) => {
-        it(i);
+        ke(i);
       }),
-      Dt(t));
+      Ot(t));
   }
-  function bn(e) {
-    let t = Ot(e),
-      n = mt(e),
-      r = yt(n),
-      i = gt(r.container);
-    (!t.isAxis && !t.isAge && Te(e),
-      Nt(e),
-      Vt(e, t, 0),
-      Ft(e, t, r, i),
+  function En(e) {
+    let t = Gt(e),
+      n = Nt(e),
+      r = bt(n),
+      i = Et(r.container);
+    (!t.isAxis && !t.isAge && we(e),
+      (e.inputMode = t.isAge || t.isAxis ? "numeric" : "decimal"),
+      Bt(e, t, 0),
+      wt(e, t, r, i),
       Wt(e, t),
-      bt(n, r.container, i));
+      xt(n, r.container, i));
   }
-  function kt({
+  function qt({
     reload: e = () => window.location.reload(),
     timeoutMs: t = 5e3,
   } = {}) {
@@ -1679,7 +1921,7 @@
       r = document.getElementById("new-case-status");
     if (!n || !r) return null;
     let i = null;
-    function a() {
+    function s() {
       (window.clearTimeout(i),
         (n.dataset.armed = "false"),
         (n.textContent = "New case"),
@@ -1695,12 +1937,24 @@
           (n.textContent = "Clear case?"),
           (r.textContent =
             "Press again to clear all entered prescription values and context."),
-          (i = window.setTimeout(a, t)));
+          (i = window.setTimeout(s, t)));
       }),
-      { disarm: a }
+      document.addEventListener(
+        "click",
+        (a) => {
+          i && !n.contains(a.target) && s();
+        },
+        !0,
+      ),
+      document.addEventListener("keydown", (a) => {
+        a.key === "Escape" && s();
+      }),
+      document.addEventListener("visibilitychange", s),
+      window.addEventListener("pagehide", s),
+      { disarm: s }
     );
   }
-  function Yt() {
+  function kt() {
     !("serviceWorker" in navigator) ||
       !/^https?:$/.test(window.location.protocol) ||
       window.addEventListener(
@@ -1712,9 +1966,9 @@
         { once: !0 },
       );
   }
-  function En() {
-    let e = pt();
-    (Ht({ onModeChange: e.changeEntryMode }), e.init(), ht(), kt(), Yt());
+  function xn() {
+    let e = yt();
+    (Vt({ onModeChange: e.changeEntryMode }), e.init(), gt(), qt(), kt());
   }
-  document.addEventListener("DOMContentLoaded", En);
+  document.addEventListener("DOMContentLoaded", xn);
 })();

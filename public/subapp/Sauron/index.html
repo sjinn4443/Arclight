@@ -8,7 +8,7 @@
       content="Sauron is a retinoscopy simulator for reflex movement, streak control, refractive patterns and media findings."
     />
     <meta name="author" content="WJW" />
-    <meta name="date" content="18/5/2026" />
+    <meta name="date" content="2026-12-13" />
     <meta name="application-name" content="Sauron" />
     <meta name="theme-color" content="#000000" />
     <title>Sauron</title>
@@ -18,7 +18,7 @@
     <!-- Static app: open index.html directly for handover builds. -->
     <link rel="stylesheet" href="style.css?v=20260928-ui1" />
     <link rel="stylesheet" href="cup-achievement.css" />
-    <link rel="stylesheet" href="fleet-ui-refinements.css?v=20260930-ui2" />
+    <link rel="stylesheet" href="fleet-ui-refinements.css?v=20261213b" />
   </head>
   <body>
     <!-- App Bar -->
@@ -80,9 +80,7 @@
         >
           <span class="cup-achievement-icon" aria-hidden="true">&#9733;</span>
           <span class="cup-achievement-details">
-            <span id="cupAchievementLabel"
-              >Cup locked: complete Advanced MCQ</span
-            >
+            <span id="cupAchievementLabel">Cup locked: pass Advanced MCQ</span>
             <span
               id="cupAchievementCode"
               class="cup-achievement-code"
@@ -141,9 +139,9 @@
         </div>
         <div class="info-popup-body">
           <p class="info-purpose-copy">
-            Explore retinoscopy reflexes: select a teaching case, then sweep and
-            rotate the streak across the pupil. Cases are illustrative, not a
-            trial-lens calculation or a measurement of a patient's refraction.
+            Select a case, then sweep and rotate the streak across the pupil.
+            Practise reading the reflex. The simulator does not measure a
+            patient’s refraction or calculate trial lenses.
           </p>
           <section
             class="info-look-section"
@@ -199,7 +197,7 @@
               white-space: nowrap;
             "
           >
-            v1 · 30/9/2026
+            v1 · 13/12/2026
           </p>
         </div>
       </div>
@@ -233,6 +231,7 @@
           role="status"
           aria-live="polite"
           hidden
+          tabindex="-1"
         ></div>
         <button id="submitMcqButton" class="button-pass">Submit answers</button>
       </div>
@@ -706,8 +705,8 @@
     </main>
 
     <!-- Main JS -->
-    <script src="app.bundle.js?v=20260929-logic2-perf1"></script>
-    <script src="cup-achievement.js?v=20260723-round1"></script>
+    <script src="app.bundle.js?v=20261213b"></script>
+    <script src="cup-achievement.js?v=20261213b"></script>
     <script src="../i18n-lo.js?v=20260901-2" defer></script>
   </body>
 </html>

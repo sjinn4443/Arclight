@@ -49,10 +49,10 @@
       }
     if (!a || !i) return "rgb(255, 0, 0)";
     let c = (e - a.value) / (i.value - a.value),
-      u = Math.round(a.color.r + (i.color.r - a.color.r) * c),
+      d = Math.round(a.color.r + (i.color.r - a.color.r) * c),
       x = Math.round(a.color.g + (i.color.g - a.color.g) * c),
-      d = Math.round(a.color.b + (i.color.b - a.color.b) * c);
-    return `rgb(${u}, ${x}, ${d})`;
+      u = Math.round(a.color.b + (i.color.b - a.color.b) * c);
+    return `rgb(${d}, ${x}, ${u})`;
   }
   var Wa = {
       r: Math.round(152.6),
@@ -227,7 +227,7 @@
         {
           question: "Why should working distance stay steady?",
           options: [
-            "It changes the working distance allowance",
+            "It affects the distance correction",
             "It sets the streak angle",
             "It keeps the reflex centred on the pupil",
             "It fixes the pupil size",
@@ -259,8 +259,8 @@
         {
           question: "As plus lenses are added, neutrality lies:",
           options: [
-            'At the first clearly "against" lens',
-            'Between the last clearly "with" lens and the first clearly "against" lens',
+            "At the first clear \u201Cagainst\u201D movement alone",
+            "Between last \u201Cwith\u201D and first \u201Cagainst\u201D",
             'At the last clearly "with" lens',
             "At plano (0.00 D)",
           ],
@@ -283,10 +283,11 @@
           answer: 2,
         },
         {
-          question: "Which endpoint method is most reliable in practice?",
+          question:
+            "The reflex switches direction between adjacent lenses. How should you refine the endpoint?",
           options: [
-            "Stop at the first bright reflex",
-            "Bracket neutrality with small lens steps such as +/- 0.25 D",
+            "Stop at the first increase in brightness",
+            "Bracket the reversal with smaller lens steps",
             "Use whole-dioptre steps only",
             "Rely on brightness alone",
           ],
@@ -294,9 +295,9 @@
         },
         {
           question:
-            "If a small pupil makes the reflex difficult to judge, the safest next step is:",
+            "The pupil is small and the reflex is difficult to see. Which conditions should you improve first?",
           options: [
-            "Optimise fixation, illumination and viewing conditions, then dilate only when appropriate and authorised",
+            "Fixation, illumination and the examiner\u2019s view",
             "Move farther back and accept a dimmer view",
             "Judge neutrality from brightness alone",
             "Rotate to 0 degrees and continue",
@@ -318,7 +319,7 @@
           question:
             "A practical sign that the streak is not aligned with a principal meridian is:",
           options: [
-            "Break or skew of the reflex relative to the streak",
+            "A break or skew relative to the streak",
             "A brighter reflex without any change in axis",
             "Equal speed in every meridian",
             "A wider pupil than expected",
@@ -357,9 +358,9 @@
         },
         {
           question:
-            "Axis refinement is most accurate when the streak is oriented so that the reflex:",
+            "You rotate the streak either side of a suspected axis. At the best alignment the reflex:",
           options: [
-            "Appears as the narrowest, least broken band",
+            "Is narrowest with least break",
             "Looks circular and diffuse",
             "Shows the greatest shimmer",
             "Becomes equally broad at every axis",
@@ -367,20 +368,21 @@
           answer: 0,
         },
         {
-          question: "For high astigmatism, the best sequence is:",
+          question:
+            "Two principal meridians show different neutral points. How should the final result be obtained?",
           options: [
-            "Estimate sphere first then refine axis later",
+            "Estimate the sphere from brightness before checking the meridians",
             "Neutralise one meridian then infer the second",
-            "Neutralise each principal meridian, apply working distance correction and convert to sphere and cylinder form",
+            "Neutralise both meridians, correct for distance and convert",
             "Apply working distance correction before neutralising",
           ],
           answer: 2,
         },
         {
           question:
-            "In this simulator, which cue represents partial retinal detachment?",
+            "A fixed shadow covers part of the pupil in the simulator. Which pattern represents partial retinal detachment?",
           options: [
-            "A fixed dark sector with reflex confined to the remaining pupil",
+            "A fixed dark sector with reflex in the remaining pupil",
             "A uniformly bright reflex in all meridians",
             "A pure central dark spot only",
             "A scissoring reflex that changes axis",
@@ -411,9 +413,9 @@
         },
         {
           question:
-            "In this simulator, posterior pole cataract is represented by:",
+            "During a simulated reflex check, what suggests a posterior pole cataract?",
           options: [
-            "A very dull reflex with a dense irregular central defect",
+            "A dull reflex with a dense central defect",
             "A uniformly bright reflex in every meridian",
             "A pure scissoring reflex",
             "A mild diffuse haze with no central opacity",
@@ -423,7 +425,7 @@
         {
           question: "Aphakia is most likely to show:",
           options: [
-            "Slow with movement requiring large plus to neutralise",
+            "Slow \u201Cwith\u201D needing strong plus",
             "Against movement requiring large minus to neutralise",
             "Immediate neutrality with no lens",
             "A fixed scissoring reflex",
@@ -466,7 +468,7 @@
         "Without the crystalline lens, the eye is markedly hyperopic and typically requires substantial plus power to neutralise.",
       ],
     };
-  function ua(e, t) {
+  function da(e, t) {
     return e === "advanced" && t >= 5 && t <= 8
       ? "sauron-pathology-visuals-v1"
       : /working distance|gross|net|meridian neutralises|Cylinder power/i.test(
@@ -479,7 +481,7 @@
     Object.entries(st).map(([e, t]) => [
       e,
       t.map((a, i) => {
-        let c = ua(e, i);
+        let c = da(e, i);
         return {
           ...a,
           id: `sauron-${e}-${String(i + 1).padStart(2, "0")}`,
@@ -505,7 +507,7 @@
       nystagmusLevel: 0,
       activeRetEye: "left",
     },
-    da = [
+    ua = [
       {
         label: "Sphere",
         category: "sphere",
@@ -586,13 +588,13 @@
         ],
       },
     ],
-    he = da.flatMap(({ category: e, options: t }) =>
+    he = ua.flatMap(({ category: e, options: t }) =>
       t.map((a) => ({ ...a, category: e })),
     ),
-    Oe = he.filter(({ value: e }) => e !== "anisometropia"),
-    ut = new Set(he.map(({ value: e }) => e)),
-    _e = new Set(["low-cylinder", "high-cylinder"]),
-    dt = new Set([..._e, "small-scissors", "keratoconus", "corneal-scar"]),
+    _e = he.filter(({ value: e }) => e !== "anisometropia"),
+    dt = new Set(he.map(({ value: e }) => e)),
+    Oe = new Set(["low-cylinder", "high-cylinder"]),
+    ut = new Set([...Oe, "small-scissors", "keratoconus", "corneal-scar"]),
     Pe = {
       primary: { title: "Primary", passMark: 3, questionCount: 5 },
       intermediate: { title: "Intermediate", passMark: 4, questionCount: 6 },
@@ -678,7 +680,7 @@
         {
           question: "Why should working distance stay steady?",
           options: [
-            "It changes the working distance allowance",
+            "It affects the distance correction",
             "It sets the streak angle",
             "It keeps the reflex centred on the pupil",
             "It fixes the pupil size",
@@ -710,8 +712,8 @@
         {
           question: "As plus lenses are added, neutrality lies:",
           options: [
-            'At the first clearly "against" lens',
-            'Between the last clearly "with" lens and the first clearly "against" lens',
+            "At the first clear \u201Cagainst\u201D movement alone",
+            "Between last \u201Cwith\u201D and first \u201Cagainst\u201D",
             'At the last clearly "with" lens',
             "At plano (0.00 D)",
           ],
@@ -734,10 +736,11 @@
           answer: 2,
         },
         {
-          question: "Which endpoint method is most reliable in practice?",
+          question:
+            "The reflex switches direction between adjacent lenses. How should you refine the endpoint?",
           options: [
-            "Stop at the first bright reflex",
-            "Bracket neutrality with small lens steps such as +/- 0.25 D",
+            "Stop at the first increase in brightness",
+            "Bracket the reversal with smaller lens steps",
             "Use whole-dioptre steps only",
             "Rely on brightness alone",
           ],
@@ -745,9 +748,9 @@
         },
         {
           question:
-            "If a small pupil makes the reflex difficult to judge, the safest next step is:",
+            "The pupil is small and the reflex is difficult to see. Which conditions should you improve first?",
           options: [
-            "Optimise fixation, illumination and viewing conditions, then dilate only when appropriate and authorised",
+            "Fixation, illumination and the examiner\u2019s view",
             "Move farther back and accept a dimmer view",
             "Judge neutrality from brightness alone",
             "Rotate to 0 degrees and continue",
@@ -769,7 +772,7 @@
           question:
             "A practical sign that the streak is not aligned with a principal meridian is:",
           options: [
-            "Break or skew of the reflex relative to the streak",
+            "A break or skew relative to the streak",
             "A brighter reflex without any change in axis",
             "Equal speed in every meridian",
             "A wider pupil than expected",
@@ -808,9 +811,9 @@
         },
         {
           question:
-            "Axis refinement is most accurate when the streak is oriented so that the reflex:",
+            "You rotate the streak either side of a suspected axis. At the best alignment the reflex:",
           options: [
-            "Appears as the narrowest, least broken band",
+            "Is narrowest with least break",
             "Looks circular and diffuse",
             "Shows the greatest shimmer",
             "Becomes equally broad at every axis",
@@ -818,20 +821,21 @@
           answer: 0,
         },
         {
-          question: "For high astigmatism, the best sequence is:",
+          question:
+            "Two principal meridians show different neutral points. How should the final result be obtained?",
           options: [
-            "Estimate sphere first then refine axis later",
+            "Estimate the sphere from brightness before checking the meridians",
             "Neutralise one meridian then infer the second",
-            "Neutralise each principal meridian, apply working distance correction and convert to sphere and cylinder form",
+            "Neutralise both meridians, correct for distance and convert",
             "Apply working distance correction before neutralising",
           ],
           answer: 2,
         },
         {
           question:
-            "In this simulator, which cue represents partial retinal detachment?",
+            "A fixed shadow covers part of the pupil in the simulator. Which pattern represents partial retinal detachment?",
           options: [
-            "A fixed dark sector with reflex confined to the remaining pupil",
+            "A fixed dark sector with reflex in the remaining pupil",
             "A uniformly bright reflex in all meridians",
             "A pure central dark spot only",
             "A scissoring reflex that changes axis",
@@ -862,9 +866,9 @@
         },
         {
           question:
-            "In this simulator, posterior pole cataract is represented by:",
+            "During a simulated reflex check, what suggests a posterior pole cataract?",
           options: [
-            "A very dull reflex with a dense irregular central defect",
+            "A dull reflex with a dense central defect",
             "A uniformly bright reflex in every meridian",
             "A pure scissoring reflex",
             "A mild diffuse haze with no central opacity",
@@ -874,7 +878,7 @@
         {
           question: "Aphakia is most likely to show:",
           options: [
-            "Slow with movement requiring large plus to neutralise",
+            "Slow \u201Cwith\u201D needing strong plus",
             "Against movement requiring large minus to neutralise",
             "Immediate neutrality with no lens",
             "A fixed scissoring reflex",
@@ -941,7 +945,7 @@
       }),
     ]),
   );
-  var Be = {
+  var Ne = {
       primary: {
         label: "Primary cases",
         shortLabel: "Primary",
@@ -1097,8 +1101,8 @@
           ...e,
           order: (a = xa.get(e.value)) != null ? a : Number.MAX_SAFE_INTEGER,
           level: t,
-          levelLabel: Be[t].shortLabel,
-          levelMarker: Be[t].marker,
+          levelLabel: Ne[t].shortLabel,
+          levelMarker: Ne[t].marker,
           summary: ha[e.value] || e.label,
           safetyNote: fa[e.value] || null,
           thumbnailSrc: `assets/case-thumbnails/${e.value}.webp?v=20260507-fellow-corneal`,
@@ -1107,7 +1111,7 @@
       })
       .sort((e, t) => e.order - t.order || e.label.localeCompare(t.label))
       .map((e, t) => ({ ...e, index: t + 1 })),
-    mt = Object.entries(Be)
+    mt = Object.entries(Ne)
       .map(([e, t]) => ({ value: e, ...t }))
       .sort((e, t) => e.order - t.order);
   function we(e) {
@@ -1225,7 +1229,7 @@
         r.classList.toggle("is-manual-drag-enabled", e.isManualEyeMoveEnabled);
       });
     }
-    function u(r) {
+    function d(r) {
       let o = Math.max(0, Math.min(100, r)) / 100,
         n = 1 - o * 0.72,
         g = 1 - o * 0.64,
@@ -1233,7 +1237,7 @@
       return `brightness(${n.toFixed(2)}) saturate(${g.toFixed(2)}) contrast(${l.toFixed(2)})`;
     }
     function x() {
-      let r = u(e.cataractLevel);
+      let r = d(e.cataractLevel);
       t.irises.forEach((o) => {
         let n = o.querySelector(".pupil");
         n && (n.style.filter = r);
@@ -1243,11 +1247,11 @@
         l && (l.style.filter = r);
       });
     }
-    function d(r = !0) {
+    function u(r = !0) {
       typeof a == "function" && a({ includePosition: r });
     }
     function E(r = e.nystagmusLevel === 0) {
-      d(e.isGazeMode ? !1 : r);
+      u(e.isGazeMode ? !1 : r);
     }
     function S({ x: r = 0, y: o = 0, tilt: n = 0 } = {}) {
       t.eyesContainer &&
@@ -1296,16 +1300,16 @@
       });
     }
     function A(r) {
-      var l, w, m, f, O, D, _, W;
+      var l, w, m, f, _, D, O, W;
       let o =
           (((l = r.microOffset) == null ? void 0 : l.x) || 0) +
           (((w = r.backgroundOffset) == null ? void 0 : w.x) || 0) +
           (((m = r.gazeOffset) == null ? void 0 : m.x) || 0) +
           (((f = r.nystagmusOffset) == null ? void 0 : f.x) || 0),
         n =
-          (((O = r.microOffset) == null ? void 0 : O.y) || 0) +
+          (((_ = r.microOffset) == null ? void 0 : _.y) || 0) +
           (((D = r.backgroundOffset) == null ? void 0 : D.y) || 0) +
-          (((_ = r.gazeOffset) == null ? void 0 : _.y) || 0) +
+          (((O = r.gazeOffset) == null ? void 0 : O.y) || 0) +
           (((W = r.nystagmusOffset) == null ? void 0 : W.y) || 0);
       r.style.transform = `translate(${o}px, ${n}px)`;
       let g = r.closest(".eye");
@@ -1359,7 +1363,7 @@
             (l.gazeStartTimerId = 0)));
         let m = r(l, w),
           f = l.gazeOffset || { x: 0, y: 0 },
-          O = (W) => {
+          _ = (W) => {
             ((l.gazeOffset = {
               x: parseFloat(W.x.toFixed(2)),
               y: parseFloat(W.y.toFixed(2)),
@@ -1368,20 +1372,20 @@
           },
           D = () => {
             if (o > 0 && n > 0) {
-              (O({ x: m.x + (m.x - f.x) * o, y: m.y + (m.y - f.y) * o }),
+              (_({ x: m.x + (m.x - f.x) * o, y: m.y + (m.y - f.y) * o }),
                 E(!1),
                 (l.gazeSettleTimerId = window.setTimeout(() => {
-                  (O(m), (l.gazeSettleTimerId = 0), E(!1));
+                  (_(m), (l.gazeSettleTimerId = 0), E(!1));
                 }, n)));
               return;
             }
-            (O(m), E(!1));
+            (_(m), E(!1));
           },
-          _ = w * g;
-        _ > 0
+          O = w * g;
+        O > 0
           ? (l.gazeStartTimerId = window.setTimeout(() => {
               ((l.gazeStartTimerId = 0), D());
-            }, _))
+            }, O))
           : D();
       });
     }
@@ -1389,7 +1393,7 @@
       (t.irises.forEach((r) => {
         ((r.gazeOffset = { x: 0, y: 0 }), A(r));
       }),
-        d(!1));
+        u(!1));
     }
     function z() {
       if ((H(), !e.isGazeMode || be())) return;
@@ -1420,10 +1424,10 @@
             let f = m.querySelector(".upper-eyelid");
             if (!f) return;
             f.gazeLidDroopTimerId && window.clearTimeout(f.gazeLidDroopTimerId);
-            let O = parseFloat(v(f)) || 0,
-              _ = `${Math.max(O, m.clientHeight * w)}px`;
-            ((f.dataset.gazeLidDroopHeightPx = _),
-              f.dataset.isBlinking !== "true" && (f.style.height = _),
+            let _ = parseFloat(v(f)) || 0,
+              O = `${Math.max(_, m.clientHeight * w)}px`;
+            ((f.dataset.gazeLidDroopHeightPx = O),
+              f.dataset.isBlinking !== "true" && (f.style.height = O),
               (f.gazeLidDroopTimerId = window.setTimeout(() => {
                 (delete f.dataset.gazeLidDroopHeightPx,
                   (f.gazeLidDroopTimerId = 0),
@@ -1452,28 +1456,28 @@
                   : l
                     ? 620 + Math.random() * 640
                     : 1100 + Math.random() * 800,
-                O = Math.random() < 0.5 ? -1 : 1,
+                _ = Math.random() < 0.5 ? -1 : 1,
                 D = parseFloat(
                   m
-                    ? (O * (15 + Math.random() * 6)).toFixed(2)
-                    : (O * (8.5 + Math.random() * 5.5)).toFixed(2),
+                    ? (_ * (15 + Math.random() * 6)).toFixed(2)
+                    : (_ * (8.5 + Math.random() * 5.5)).toFixed(2),
                 ),
-                _ = parseFloat(
+                O = parseFloat(
                   m
                     ? (7.5 + Math.random() * 4.5).toFixed(2)
                     : (Math.random() * 7 - 3.5).toFixed(2),
                 ),
                 W =
-                  O *
+                  _ *
                   (m ? 2.4 + Math.random() * 1.2 : 1.4 + Math.random() * 0.9),
                 Y = m
                   ? 1.8 + Math.random() * 1.1
-                  : Math.max(-0.8, Math.min(1.2, _ * 0.2)),
-                N = Math.random(),
-                ie = m && N < 0.16,
-                ne = m && N < 0.42,
+                  : Math.max(-0.8, Math.min(1.2, O * 0.2)),
+                B = Math.random(),
+                ie = m && B < 0.16,
+                ne = m && B < 0.42,
                 re =
-                  O *
+                  _ *
                   (ie
                     ? 1.02 + Math.random() * 0.34
                     : ne
@@ -1493,7 +1497,7 @@
                   () => ({
                     x: D + (Math.random() * (l ? 1.2 : 0.8) - (l ? 0.6 : 0.4)),
                     y:
-                      _ +
+                      O +
                       (Math.random() * (l ? 0.75 : 0.5) - (l ? 0.38 : 0.25)),
                   }),
                   {
@@ -1520,7 +1524,7 @@
         w,
         m,
         f;
-      function O() {
+      function _() {
         (document.removeEventListener("touchmove", W),
           document.removeEventListener("touchend", Y),
           document.removeEventListener("touchcancel", Y),
@@ -1528,12 +1532,12 @@
           document.removeEventListener("mouseup", Y));
       }
       function D() {
-        ((o = !1), (r.isDragging = !1), O());
+        ((o = !1), (r.isDragging = !1), _());
       }
-      function _(N) {
+      function O(B) {
         !e.isManualEyeMoveEnabled ||
           e.isTestMode ||
-          (N.preventDefault(),
+          (B.preventDefault(),
           (o = !0),
           (r.isDragging = !0),
           (g = n.getBoundingClientRect()),
@@ -1541,23 +1545,23 @@
           (w = g.top + g.height / 2),
           (m = (g.width / 2 - r.offsetWidth / 2) * 0.8),
           (f = 30 * 0.8),
-          N.type === "touchstart"
+          B.type === "touchstart"
             ? (document.addEventListener("touchmove", W, { passive: !1 }),
               document.addEventListener("touchend", Y),
               document.addEventListener("touchcancel", Y))
             : (document.addEventListener("mousemove", W),
               document.addEventListener("mouseup", Y)));
       }
-      function W(N) {
+      function W(B) {
         if (!o) return;
         if (!e.isManualEyeMoveEnabled || e.isTestMode) {
           D();
           return;
         }
         let ie, ne;
-        N.type === "touchmove"
-          ? ((ie = N.touches[0].clientX), (ne = N.touches[0].clientY))
-          : ((ie = N.clientX), (ne = N.clientY));
+        B.type === "touchmove"
+          ? ((ie = B.touches[0].clientX), (ne = B.touches[0].clientY))
+          : ((ie = B.clientX), (ne = B.clientY));
         let re = ie - l,
           F = ne - w;
         if (
@@ -1570,17 +1574,17 @@
           let ce = Math.sqrt(re * re + F * F),
             V = Math.sqrt(m ** 2 + f ** 2),
             se = 1 + Math.min(ce / V, 1),
-            de = rt(e.baseReflexColor, se);
-          i(r, `rgb(${de.r}, ${de.g}, ${de.b})`);
+            ue = rt(e.baseReflexColor, se);
+          i(r, `rgb(${ue.r}, ${ue.g}, ${ue.b})`);
         }
-        d();
+        u();
       }
       function Y() {
         D();
       }
       ((r.cancelManualDrag = D),
-        r.addEventListener("mousedown", _),
-        r.addEventListener("touchstart", _, { passive: !1 }));
+        r.addEventListener("mousedown", O),
+        r.addEventListener("touchstart", O, { passive: !1 }));
     }
     function j(r) {
       function o() {
@@ -1594,7 +1598,7 @@
           (w.style.height = `${m}px`),
           (w.style.left = `calc(50% - ${m / 2}px)`),
           (w.style.top = `calc(50% - ${m / 2}px)`),
-          d(!1));
+          u(!1));
       }
       function n() {
         let w = parseInt(r.value, 10);
@@ -1620,7 +1624,7 @@
                 !g.dataset.gazeLidDroopHeightPx &&
                 (g.style.height = l));
           }
-          d(!1);
+          u(!1);
         });
       });
     }
@@ -1636,11 +1640,11 @@
             m = Math.random() * l - l / 2;
           (t.irises.forEach((f) => {
             if (!f.isDragging) {
-              let O = parseFloat(
+              let _ = parseFloat(
                   (w + (Math.random() * 0.28 - 0.14)).toFixed(2),
                 ),
                 D = parseFloat((m + (Math.random() * 0.22 - 0.11)).toFixed(2));
-              ((f.microOffset = { x: O, y: D }), A(f));
+              ((f.microOffset = { x: _, y: D }), A(f));
             }
           }),
             E(),
@@ -1684,24 +1688,24 @@
         l = 0.45 + o * 3.9,
         w = (r / 1e3) * Math.PI * 2 * l,
         m = !1;
-      (t.irises.forEach((f, O) => {
+      (t.irises.forEach((f, _) => {
         if (f.isDragging) return;
-        let D = O * 0.22,
-          _ = w + D,
-          W = Math.sin(_),
-          Y = Math.sin(_ * 0.5),
-          N = n * (0.82 * W + 0.18 * Math.sign(W) * Y),
-          ie = g * Math.sin(_ * 2 + 0.8),
+        let D = _ * 0.22,
+          O = w + D,
+          W = Math.sin(O),
+          Y = Math.sin(O * 0.5),
+          B = n * (0.82 * W + 0.18 * Math.sign(W) * Y),
+          ie = g * Math.sin(O * 2 + 0.8),
           ne = f.nystagmusOffset || { x: 0, y: 0 };
-        (Math.abs(ne.x - N) > 0.02 || Math.abs(ne.y - ie) > 0.02) &&
+        (Math.abs(ne.x - B) > 0.02 || Math.abs(ne.y - ie) > 0.02) &&
           ((f.nystagmusOffset = {
-            x: parseFloat(N.toFixed(2)),
+            x: parseFloat(B.toFixed(2)),
             y: parseFloat(ie.toFixed(2)),
           }),
           A(f),
           (m = !0));
       }),
-        m && d(!1));
+        m && u(!1));
     }
     function Q() {
       if (e.nystagmusRafId) return;
@@ -1722,16 +1726,16 @@
         w = n ? 560 + Math.random() * 520 : o ? 190 + Math.random() * 130 : 115;
       (t.eyes.forEach((m) => {
         let f = m.querySelector(".upper-eyelid"),
-          O = m.querySelector(".lower-eyelid");
+          _ = m.querySelector(".lower-eyelid");
         (f &&
           (f.blinkTimerId && window.clearTimeout(f.blinkTimerId),
           (f.dataset.isBlinking = "true"),
           (f.style.transition = g),
           (f.style.height = `${m.clientHeight * 0.7}px`)),
-          O &&
-            (O.blinkTimerId && window.clearTimeout(O.blinkTimerId),
-            (O.style.transition = g),
-            (O.style.height = `${m.clientHeight * 0.3}px`)));
+          _ &&
+            (_.blinkTimerId && window.clearTimeout(_.blinkTimerId),
+            (_.style.transition = g),
+            (_.style.height = `${m.clientHeight * 0.3}px`)));
         let D = window.setTimeout(() => {
           (f &&
             (delete f.dataset.isBlinking,
@@ -1744,18 +1748,18 @@
               },
               o ? 440 : 0,
             )),
-            O &&
-              ((O.blinkTimerId = 0),
-              (O.style.transition = l),
-              (O.style.height = "0px"),
+            _ &&
+              ((_.blinkTimerId = 0),
+              (_.style.transition = l),
+              (_.style.height = "0px"),
               window.setTimeout(
                 () => {
-                  O.blinkTimerId || (O.style.transition = "");
+                  _.blinkTimerId || (_.style.transition = "");
                 },
                 o ? 440 : 0,
               )));
         }, w);
-        (f && (f.blinkTimerId = D), O && (O.blinkTimerId = D));
+        (f && (f.blinkTimerId = D), _ && (_.blinkTimerId = D));
       }),
         r &&
           !n &&
@@ -1797,7 +1801,7 @@
       if (
         !Number.isNaN(o) &&
         ((e.nystagmusLevel = Math.max(0, Math.min(100, o))),
-        e.nystagmusLevel > 0 && (Q(), d(!1)),
+        e.nystagmusLevel > 0 && (Q(), u(!1)),
         e.nystagmusLevel === 0)
       ) {
         let n = !1;
@@ -1806,10 +1810,10 @@
           (Math.abs(l.x) > 0.02 || Math.abs(l.y) > 0.02) &&
             ((g.nystagmusOffset = { x: 0, y: 0 }), A(g), (n = !0));
         }),
-          n && d(!0));
+          n && u(!0));
       }
     }
-    function B(r) {
+    function N(r) {
       ((e.isManualEyeMoveEnabled = !!r),
         (!e.isManualEyeMoveEnabled || e.isTestMode) &&
           t.irises.forEach((o) => {
@@ -1840,7 +1844,7 @@
               (e.dilatedPreviousPupilValues = null))
             : k([32, 32]),
         (e.isDilatedMode = o),
-        d(!1));
+        u(!1));
     }
     function M(r) {
       let o = !!r,
@@ -1849,7 +1853,7 @@
         t.eyesWrapper &&
           t.eyesWrapper.classList.toggle("is-baby-mode", e.isBabyMode),
         n !== o && (I(), K()),
-        d(!0));
+        u(!0));
     }
     function P() {
       (t.irises.forEach((r) => {
@@ -1873,7 +1877,7 @@
       setBabyMode: M,
       setDilatedMode: y,
       setGazeMode: s,
-      setManualEyeMoveEnabled: B,
+      setManualEyeMoveEnabled: N,
       setNystagmusLevel: T,
       startAmbientAnimations: le,
     };
@@ -1909,7 +1913,7 @@
     focusRoot: a,
     initialFocusElement: i,
     onAfterClose: c,
-    onAfterOpen: u,
+    onAfterOpen: d,
   }) {
     if (!t)
       return {
@@ -1922,7 +1926,7 @@
       };
     a && !a.hasAttribute("tabindex") && a.setAttribute("tabindex", "-1");
     let x = !1,
-      d = null;
+      u = null;
     function E() {
       let h = xt(a || t),
         C = a || t,
@@ -1936,11 +1940,11 @@
         t.setAttribute("aria-hidden", "true"),
         yt(e, !1),
         typeof c == "function" && c(),
-        h && d instanceof HTMLElement && document.contains(d) && d.focus());
+        h && u instanceof HTMLElement && document.contains(u) && u.focus());
     }
     function p({ triggerElement: h } = {}) {
       x ||
-        ((d =
+        ((u =
           h instanceof HTMLElement
             ? h
             : document.activeElement instanceof HTMLElement
@@ -1950,7 +1954,7 @@
         (t.style.display = "block"),
         t.setAttribute("aria-hidden", "false"),
         yt(e, !0),
-        typeof u == "function" && u(),
+        typeof d == "function" && d(),
         requestAnimationFrame(() => {
           E();
         }));
@@ -2001,22 +2005,22 @@
       infoIcon: a,
       infoModal: i,
       infoModalContent: c,
-      closeModal: u,
+      closeModal: d,
     } = e;
-    if (!t || !a || !i || !c || !u) return;
-    let x = pe({ body: t, focusRoot: c, initialFocusElement: u, modal: i });
+    if (!t || !a || !i || !c || !d) return;
+    let x = pe({ body: t, focusRoot: c, initialFocusElement: d, modal: i });
     (a.addEventListener("click", () => {
       (x.toggle({ triggerElement: a }),
         a.setAttribute("aria-expanded", String(x.isOpen())));
     }),
-      u.addEventListener("click", () => {
+      d.addEventListener("click", () => {
         (x.close(), a.setAttribute("aria-expanded", "false"));
       }),
-      i.addEventListener("click", (d) => {
-        d.target === i && (x.close(), a.setAttribute("aria-expanded", "false"));
+      i.addEventListener("click", (u) => {
+        u.target === i && (x.close(), a.setAttribute("aria-expanded", "false"));
       }),
-      i.addEventListener("keydown", (d) => {
-        d.key === "Escape" && a.setAttribute("aria-expanded", "false");
+      i.addEventListener("keydown", (u) => {
+        u.key === "Escape" && a.setAttribute("aria-expanded", "false");
       }));
   }
   function St(e) {
@@ -2039,12 +2043,12 @@
     if (!e) return;
     let a = document.createDocumentFragment();
     (t.forEach((i, c) => {
-      let u = document.createElement("fieldset");
-      ((u.className = "question"), (u.dataset.questionId = i.id));
+      let d = document.createElement("fieldset");
+      ((d.className = "question"), (d.dataset.questionId = i.id));
       let x = document.createElement("legend");
-      ((x.textContent = `${c + 1}. ${i.question}`), u.appendChild(x));
-      let d = document.createElement("div");
-      ((d.className = "options"),
+      ((x.textContent = `${c + 1}. ${i.question}`), d.appendChild(x));
+      let u = document.createElement("div");
+      ((u.className = "options"),
         i.options.forEach((h, C) => {
           let I = document.createElement("label"),
             A = document.createElement("input");
@@ -2052,9 +2056,9 @@
             (A.name = `mcq_q_${c}`),
             (A.value = String(C)),
             I.append(A, document.createTextNode(` ${h}`)),
-            d.appendChild(I));
+            u.appendChild(I));
         }),
-        u.appendChild(d));
+        d.appendChild(u));
       let E = document.createElement("div");
       ((E.className = "mcq-item-review"), (E.hidden = !0));
       let S = document.createElement("p");
@@ -2065,8 +2069,8 @@
       let v = De[i.source];
       ((p.textContent = `Source: ${(v == null ? void 0 : v.label) || i.source}. Status: ${i.reviewStatus}.`),
         E.append(S, p),
-        u.appendChild(E),
-        a.appendChild(u));
+        d.appendChild(E),
+        a.appendChild(d));
     }),
       e.replaceChildren(a));
   }
@@ -2090,18 +2094,18 @@
   }
   function At(e, t, a) {
     if (!e || !Array.isArray(t) || !Array.isArray(a)) return;
-    Array.from(e.querySelectorAll("fieldset.question")).forEach((c, u) => {
+    Array.from(e.querySelectorAll("fieldset.question")).forEach((c, d) => {
       var v;
       let x = Array.from(c.querySelectorAll(".options label"));
       x.forEach((h) => {
         h.classList.remove("correct-answer-label", "wrong-answer-label");
       });
-      let d = (v = t[u]) == null ? void 0 : v.answer,
-        E = a[u],
-        S = x[d];
+      let u = (v = t[d]) == null ? void 0 : v.answer,
+        E = a[d],
+        S = x[u];
       if (
         (S && S.classList.add("correct-answer-label"),
-        Number.isInteger(E) && E !== d)
+        Number.isInteger(E) && E !== u)
       ) {
         let h = x[E];
         h && h.classList.add("wrong-answer-label");
@@ -2117,9 +2121,9 @@
     let {
       body: i,
       burgerIcon: c,
-      sideMenu: u,
+      sideMenu: d,
       mcqModal: x,
-      mcqModalContent: d,
+      mcqModalContent: u,
       closeMcqModalButton: E,
       mcqTitle: S,
       mcqIntro: p,
@@ -2128,20 +2132,20 @@
       mcqResult: C,
       mcqLevelButtons: I,
     } = t;
-    if (!i || !c || !u || !x || !d || !E || !S || !p || !v || !h || !C) return;
+    if (!i || !c || !d || !x || !u || !E || !S || !p || !v || !h || !C) return;
     let A = (R) => {
         var q;
-        (u.classList.toggle("open", R),
-          u.setAttribute("aria-hidden", String(!R)),
+        (d.classList.toggle("open", R),
+          d.setAttribute("aria-hidden", String(!R)),
           R
-            ? (u.removeAttribute("inert"),
-              (q = u.querySelector("button:not([disabled])")) == null ||
+            ? (d.removeAttribute("inert"),
+              (q = d.querySelector("button:not([disabled])")) == null ||
                 q.focus({ preventScroll: !0 }))
-            : u.setAttribute("inert", ""),
+            : d.setAttribute("inert", ""),
           c.setAttribute("aria-expanded", String(R)),
           c.setAttribute("aria-label", R ? "Close menu" : "Open menu"));
       },
-      b = pe({ body: i, focusRoot: d, initialFocusElement: E, modal: x }),
+      b = pe({ body: i, focusRoot: u, initialFocusElement: E, modal: x }),
       k = !1,
       H = (R, q) => {
         let z = Pe[R];
@@ -2152,6 +2156,7 @@
           (S.textContent = `${z.title} MCQ`),
           (p.textContent = `${e.activeMcqQuestions.length} questions. Pass mark ${z.passMark}.`),
           Ct(v, e.activeMcqQuestions),
+          (v.scrollTop = 0),
           (C.textContent = ""),
           (C.className = "result-text"),
           (C.hidden = !0),
@@ -2162,7 +2167,7 @@
           b.open({ triggerElement: c }));
       };
     (c.addEventListener("click", () => {
-      A(!u.classList.contains("open"));
+      A(!d.classList.contains("open"));
     }),
       I.forEach((R) => {
         R.addEventListener("click", () => {
@@ -2197,6 +2202,8 @@
         let z = Pe[e.activeMcqLevel].passMark,
           $ = q >= z;
         if ($) {
+          e.activeMcqLevel === "advanced" &&
+            document.dispatchEvent(new Event("arclight:advanced-pass"));
           let X = document.createElement("span");
           ((X.className = "result-star"),
             X.setAttribute("aria-label", "star earned"),
@@ -2212,6 +2219,8 @@
           ((C.textContent = `Score ${q}/${e.activeMcqQuestions.length} - Review and retry`),
             (C.className = "result-text is-review"));
         ((k = !0),
+          (v.scrollTop = 0),
+          C.focus({ preventScroll: !0 }),
           (h.textContent = $ ? "New attempt" : "Try again"),
           (h.disabled = !1));
       }),
@@ -2221,15 +2230,15 @@
           b.close();
           return;
         }
-        if (u.classList.contains("open") && q instanceof Node) {
-          let z = u.contains(q),
+        if (d.classList.contains("open") && q instanceof Node) {
+          let z = d.contains(q),
             $ = c.contains(q);
           !z && !$ && A(!1);
         }
       }),
       document.addEventListener("keydown", (R) => {
         if (R.key !== "Escape") return;
-        let q = u.classList.contains("open");
+        let q = d.classList.contains("open");
         (A(!1), q && c.focus({ preventScroll: !0 }), b.close());
       }));
   }
@@ -2241,7 +2250,7 @@
     let a = e.findIndex((i) => i.value === t);
     return a >= 0 ? a : 0;
   }
-  function Ne(e) {
+  function Be(e) {
     e instanceof HTMLElement &&
       requestAnimationFrame(() => {
         e.scrollIntoView({ block: "nearest", inline: "nearest" });
@@ -2257,9 +2266,9 @@
   function It({ state: e, dom: t, onSelectCase: a, onBeforeOpen: i } = {}) {
     let {
       body: c,
-      caseModal: u,
+      caseModal: d,
       caseModalContent: x,
-      closeCaseModalButton: d,
+      closeCaseModalButton: u,
       caseSectionsContainer: E,
       caseSimilarTool: S,
       caseSimilarList: p,
@@ -2278,9 +2287,9 @@
     } = t;
     if (
       !c ||
-      !u ||
-      !x ||
       !d ||
+      !x ||
+      !u ||
       !E ||
       !v ||
       !h ||
@@ -2301,11 +2310,11 @@
         selectNextCase() {},
         selectPreviousCase() {},
       };
-    let G = pe({ body: c, focusRoot: x, initialFocusElement: d, modal: u });
+    let G = pe({ body: c, focusRoot: x, initialFocusElement: u, modal: d });
     function j(T) {
       G.isOpen() &&
-        (u.toggleAttribute("inert", T),
-        u.setAttribute("aria-hidden", String(T)));
+        (d.toggleAttribute("inert", T),
+        d.setAttribute("aria-hidden", String(T)));
     }
     let X = pe({
       body: c,
@@ -2318,32 +2327,32 @@
     function te() {
       return Ae({ babyOnly: e.isBabyMode });
     }
-    function Z(T, B) {
+    function Z(T, N) {
       let s = we(T);
       !s ||
         typeof a != "function" ||
         (a(s.value),
         G.close({ restoreFocus: !1 }),
         le(),
-        B instanceof HTMLElement && B.focus());
+        N instanceof HTMLElement && N.focus());
     }
     function U(T) {
-      let B = te();
-      if (!B.length || e.isTestMode) return;
-      let y = (Lt(B, e.currentRefraction) + T + B.length) % B.length;
-      Z(B[y].value);
+      let N = te();
+      if (!N.length || e.isTestMode) return;
+      let y = (Lt(N, e.currentRefraction) + T + N.length) % N.length;
+      Z(N[y].value);
     }
-    function Q(T, B) {
+    function Q(T, N) {
       T != null &&
         T.safetyNote &&
         ((I.textContent = T.safetyNote.title),
         (A.textContent = T.safetyNote.body),
-        X.open({ triggerElement: B }));
+        X.open({ triggerElement: N }));
     }
     function ee(T) {
-      let B = J("div", "case-card-shell");
-      ((B.dataset.caseValue = T.value),
-        T.safetyNote && B.classList.add("has-safety-note"));
+      let N = J("div", "case-card-shell");
+      ((N.dataset.caseValue = T.value),
+        T.safetyNote && N.classList.add("has-safety-note"));
       let s = J("button", "case-card");
       ((s.type = "button"),
         (s.dataset.caseValue = T.value),
@@ -2374,8 +2383,8 @@
         n.appendChild(g),
         s.append(y, n),
         s.addEventListener("click", () => Z(T.value, s)),
-        s.addEventListener("focus", () => Ne(s)),
-        B.appendChild(s),
+        s.addEventListener("focus", () => Be(s)),
+        N.appendChild(s),
         T.safetyNote)
       ) {
         let l = J("button", "case-safety-button");
@@ -2388,23 +2397,23 @@
         (w.setAttribute("aria-hidden", "true"),
           l.appendChild(w),
           l.addEventListener("click", () => Q(T, l)),
-          l.addEventListener("focus", () => Ne(B)),
-          B.appendChild(l));
+          l.addEventListener("focus", () => Be(N)),
+          N.appendChild(l));
       }
-      return B;
+      return N;
     }
     function ae() {
       if (!S || !p) return;
       let T = te(),
-        B = Lt(T, e.currentRefraction),
-        s = T[B];
+        N = Lt(T, e.currentRefraction),
+        s = T[N];
       if (!s) {
         ((S.hidden = !0), p.replaceChildren());
         return;
       }
       let y = [-1, 1]
         .map((P) => {
-          let r = B + P;
+          let r = N + P;
           return T[r] || null;
         })
         .filter((P) => P && P.level === s.level);
@@ -2426,7 +2435,7 @@
     }
     function K() {
       let T = te(),
-        B = document.createDocumentFragment();
+        N = document.createDocumentFragment();
       (mt.forEach((s) => {
         let y = T.filter((g) => g.level === s.value);
         if (!y.length) return;
@@ -2443,9 +2452,9 @@
           n.appendChild(ee(g));
         }),
           M.append(P, n),
-          B.appendChild(M));
+          N.appendChild(M));
       }),
-        E.replaceChildren(B));
+        E.replaceChildren(N));
     }
     function le() {
       let T = we(e.currentRefraction);
@@ -2469,19 +2478,19 @@
     function oe(T) {
       if (e.isTestMode) return;
       (typeof i == "function" && i(), K(), ae(), G.open({ triggerElement: T }));
-      let B = E.querySelector(
+      let N = E.querySelector(
         `.case-card[data-case-value="${CSS.escape(e.currentRefraction)}"]`,
       );
-      Ne(B);
+      Be(N);
     }
     function ge() {
       (k.addEventListener("click", () => U(-1)),
         H.addEventListener("click", () => U(1)),
         R.addEventListener("click", () => oe(R)),
-        d.addEventListener("click", () => G.close()),
+        u.addEventListener("click", () => G.close()),
         C.addEventListener("click", () => X.close()),
-        u.addEventListener("click", (T) => {
-          T.target === u && G.close();
+        d.addEventListener("click", (T) => {
+          T.target === d && G.close();
         }),
         v.addEventListener("click", (T) => {
           T.target === v && X.close();
@@ -2802,7 +2811,7 @@
       blurBoostPx: 0.5,
       opacityFloor: 0.25,
     }),
-    Ot =
+    _t =
       "radial-gradient(ellipse 72% 62% at 50% 50%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.52) 28%, rgba(255, 255, 255, 0.16) 56%, rgba(255, 255, 255, 0.04) 72%, rgba(255, 255, 255, 0) 84%)";
   function Se(e, t) {
     return Math.floor(Math.random() * (t - e + 1)) + e;
@@ -2821,11 +2830,11 @@
     profile: i = kt,
   }) {
     let c = Math.hypot(e, t),
-      u = a,
-      { minimumFactor: x, fadeDistanceRatio: d, softness: E } = i;
-    if (c <= u) return 1;
-    let S = Math.max(1.5, a * d),
-      p = c - u,
+      d = a,
+      { minimumFactor: x, fadeDistanceRatio: u, softness: E } = i;
+    if (c <= d) return 1;
+    let S = Math.max(1.5, a * u),
+      p = c - d,
       v = Math.max(0, Math.min(1, p / S)),
       h = v * v * (3 - 2 * v);
     return 1 - Math.pow(h, E) * (1 - Math.max(0, x));
@@ -2834,10 +2843,10 @@
     let t = e === L.ACG,
       a = e === L.ANIRIDIA,
       i = e === L.APHAKIA,
-      c = _e.has(e),
-      u = e === L.SMALL_SCISSORS,
+      c = Oe.has(e),
+      d = e === L.SMALL_SCISSORS,
       x = e === L.KERATOCONUS,
-      d = e === L.CORNEAL_SCAR,
+      u = e === L.CORNEAL_SCAR,
       E = e === L.DENSE_CATARACT,
       S = e === L.FLOATERS,
       p = e === L.ANISOMETROPIA,
@@ -2860,7 +2869,7 @@
       anisometropiaCase: p,
       bigCorticalCataractCase: R,
       centralSubCorticalCataractCase: q,
-      cornealScarCase: d,
+      cornealScarCase: u,
       corticalCataractCase: k || R,
       cylinderCase: c,
       denseCataractCase: E,
@@ -2873,14 +2882,14 @@
       posteriorCapsularThickeningCase: A,
       posteriorPoleCataractCase: z,
       poorTearFilmCase: b,
-      scissorsCase: u,
+      scissorsCase: d,
       smallCorticalCataractCase: k,
       smallPupilsCase: H,
       vitreousHaemorrhageCase: $,
     };
   }
-  function _t(e) {
-    return dt.has(e);
+  function Ot(e) {
+    return ut.has(e);
   }
   function qe(e, t) {
     return e === L.ANISOMETROPIA
@@ -2910,13 +2919,13 @@
       i = [],
       c = 0;
     for (; i.length < t && c < 500; ) {
-      let u = Se(0, 359);
-      (i.some((d) => Ia(d, u) < a) || i.push(u), (c += 1));
+      let d = Se(0, 359);
+      (i.some((u) => Ia(u, d) < a) || i.push(d), (c += 1));
     }
     for (; i.length < t; ) i.push(Se(0, 359));
     return {
-      wedges: i.map((u) => ({
-        angleDeg: u,
+      wedges: i.map((d) => ({
+        angleDeg: d,
         opacity: e ? Te(0.82, 0.93) : Te(0.72, 0.86),
         widthDeg: e ? Te(28, 40) : Te(20, 30),
       })),
@@ -2926,7 +2935,7 @@
     let t = e % 360;
     return t < 0 ? t + 360 : t;
   }
-  function Bt(e) {
+  function Nt(e) {
     return e.wedges.map((t) => {
       let a = ka(t.angleDeg - t.widthDeg * 0.5),
         i = t.widthDeg.toFixed(1),
@@ -2942,7 +2951,7 @@
     }).join(`,
 `);
   }
-  function Nt() {
+  function Bt() {
     let e = [
         { min: 20, max: 70, weight: 4 },
         { min: 110, max: 160, weight: 4 },
@@ -2985,10 +2994,10 @@
   }) {
     if (a === L.ZERO) return "Neutral (0)";
     if (i.anisometropiaCase) {
-      let u = e === "left" ? "RE" : "LE";
+      let d = e === "left" ? "RE" : "LE";
       return t.includes(L.PLUS)
-        ? `<em>${u}</em> Fast With movement`
-        : `<em>${u}</em> Fast Against movement`;
+        ? `<em>${d}</em> Fast With movement`
+        : `<em>${d}</em> Fast Against movement`;
     }
     if (i.aphakiaCase) return "<em>Very slow</em> With movement (aphakia)";
     if (i.acgCase) return "<em>Stylised</em> Vertical oval pupil (ACG)";
@@ -3019,14 +3028,14 @@
     if (i.nasalColobomaCase) return "<em>Normal</em> Nasal coloboma pupil";
     if (i.cylinderCase) {
       if (Math.abs(c) < 0.08) return "Transition in stylised reflex";
-      let u = a === L.HIGH_CYLINDER,
-        d =
-          Math.pow(Math.abs(c), 0.9) * (u ? 0.75 : 0.58) >= 0.38
+      let d = a === L.HIGH_CYLINDER,
+        u =
+          Math.pow(Math.abs(c), 0.9) * (d ? 0.75 : 0.58) >= 0.38
             ? "Fast"
             : "Slow";
       return c > 0
-        ? `<em>${d}</em> With movement (astigmatism)`
-        : `<em>${d}</em> Against movement (astigmatism)`;
+        ? `<em>${u}</em> With movement (astigmatism)`
+        : `<em>${u}</em> Against movement (astigmatism)`;
     }
     return t === L.HIGH_PLUS
       ? "<em>Slow</em> With movement (+)"
@@ -3316,19 +3325,19 @@
     cataractLevel: a,
     cylinderAxisDeg: i,
     currentRefraction: c,
-    flags: u,
+    flags: d,
     movementSign: x,
-    retStreakOffset: d,
+    retStreakOffset: u,
     timeSec: E,
   }) {
-    let S = Ot,
+    let S = _t,
       p = 0,
-      v = Math.abs(d) < 1 ? 1 : 0.6,
+      v = Math.abs(u) < 1 ? 1 : 0.6,
       h = "",
       C = 0;
-    if (u.scissorsCase) {
-      let I = Math.min(25, 10 + Math.abs(d) * 0.4),
-        A = Math.max(-16, Math.min(16, d * 0.22)),
+    if (d.scissorsCase) {
+      let I = Math.min(25, 10 + Math.abs(u) * 0.4),
+        A = Math.max(-16, Math.min(16, u * 0.22)),
         b = (50 - I + A).toFixed(1),
         k = (50 + I + A).toFixed(1),
         H = (37 - A * 0.35).toFixed(1),
@@ -3349,11 +3358,11 @@
         rgba(255, 255, 255, 0) 76%
       )
     `),
-        (p = d * 0.05),
+        (p = u * 0.05),
         (h = " scale(1.06, 1.02)"),
         (C = 0.62),
-        (v = Math.abs(d) < 1 ? 0.8 : 0.74));
-    } else if (u.keratoconusCase) {
+        (v = Math.abs(u) < 1 ? 0.8 : 0.74));
+    } else if (d.keratoconusCase) {
       let I = Math.sin(E * 3.2 + t * 1.35),
         A = 12 + 3.4 * Math.sin(E * 0.65),
         b = (50 - A).toFixed(1),
@@ -3382,11 +3391,11 @@
         rgba(0, 0, 0, 0) 72%
       )
     `),
-        (p = d * x * 0.18 + Math.sin(E * 5.9 + t) * 1.3),
+        (p = u * x * 0.18 + Math.sin(E * 5.9 + t) * 1.3),
         (h = " scale(1.26, 1.14)"),
         (C = 1.12 + (1 - Math.abs(x)) * 1.22),
-        (v = Math.abs(d) < 1 ? 0.84 : 0.7));
-    } else if (u.aphakiaCase)
+        (v = Math.abs(u) < 1 ? 0.84 : 0.7));
+    } else if (d.aphakiaCase)
       ((S = `
       radial-gradient(
         ellipse 40% 48% at 50% 50%,
@@ -3404,11 +3413,11 @@
         rgba(255, 255, 255, 0) 88%
       )
     `),
-        (p = d * 0.06),
+        (p = u * 0.06),
         (h = " scale(1.02, 1.06)"),
         (C = 0.08),
-        (v = Math.abs(d) < 1 ? 1 : 0.96));
-    else if (u.cornealScarCase)
+        (v = Math.abs(u) < 1 ? 1 : 0.96));
+    else if (d.cornealScarCase)
       ((S = `
       conic-gradient(
         from ${(((i + 22) % 180) * 2).toFixed(1)}deg at 50% 50%,
@@ -3433,11 +3442,11 @@
         rgba(255, 255, 255, 0) 82%
       )
     `),
-        (p = d * 0.12),
+        (p = u * 0.12),
         (h = " scale(1.09, 1.05)"),
         (C = 1.35),
-        (v = Math.abs(d) < 1 ? 0.84 : 0.72));
-    else if (u.vitreousHaemorrhageCase)
+        (v = Math.abs(u) < 1 ? 0.84 : 0.72));
+    else if (d.vitreousHaemorrhageCase)
       ((S = `
       radial-gradient(
         ellipse 82% 70% at 50% 50%,
@@ -3447,11 +3456,11 @@
         rgba(255, 255, 255, 0) 86%
       )
     `),
-        (p = d * 0.08),
+        (p = u * 0.08),
         (h = " scale(1.04, 1.02)"),
         (C = 0.58),
-        (v = Math.abs(d) < 1 ? 0.8 : 0.68));
-    else if (u.floatersCase)
+        (v = Math.abs(u) < 1 ? 0.8 : 0.68));
+    else if (d.floatersCase)
       ((S = `
       radial-gradient(
         ellipse 78% 66% at 50% 50%,
@@ -3461,12 +3470,12 @@
         rgba(255, 255, 255, 0) 84%
       )
     `),
-        (p = d * 0.16),
+        (p = u * 0.16),
         (h = " scale(1.03, 1.02)"),
         (C = 0.08),
-        (v = Math.abs(d) < 1 ? 1 : 0.92));
-    else if (u.partialRetinalDetachmentCase) {
-      let I = Math.abs(d);
+        (v = Math.abs(u) < 1 ? 1 : 0.92));
+    else if (d.partialRetinalDetachmentCase) {
+      let I = Math.abs(u);
       if (
         ((S = `
       radial-gradient(
@@ -3488,7 +3497,7 @@
         let A = (I - 20) / 22;
         v = 0.88 - A * A * (3 - 2 * A) * 0.83;
       }
-    } else if (u.poorTearFilmCase) {
+    } else if (d.poorTearFilmCase) {
       let I =
           50 +
           Math.sin(E * 2.2) * 6 +
@@ -3508,23 +3517,23 @@
       )
     `),
         (p =
-          d * 0.18 +
+          u * 0.18 +
           Math.sin(E * 3.8 + 0.6) * 1.2 +
           Math.sin(E * 7.1 + 2.1) * 0.55),
         (C = 0.45 + k * 1.35),
         (v = 0.34 + k * 0.5));
-    } else if (u.corticalCataractCase)
-      ((p = d * 0.2),
-        (C = u.bigCorticalCataractCase ? 0.65 : 0.4),
+    } else if (d.corticalCataractCase)
+      ((p = u * 0.2),
+        (C = d.bigCorticalCataractCase ? 0.65 : 0.4),
         (v =
-          Math.abs(d) < 1
-            ? u.bigCorticalCataractCase
+          Math.abs(u) < 1
+            ? d.bigCorticalCataractCase
               ? 0.82
               : 0.88
-            : u.bigCorticalCataractCase
+            : d.bigCorticalCataractCase
               ? 0.7
               : 0.78));
-    else if (u.centralSubCorticalCataractCase)
+    else if (d.centralSubCorticalCataractCase)
       ((S = `
       radial-gradient(
         ellipse 74% 68% at 50% 50%,
@@ -3534,10 +3543,10 @@
         rgba(255, 255, 255, 0) 80%
       )
     `),
-        (p = d * 0.2),
+        (p = u * 0.2),
         (C = 0.88 + a * 0.005),
-        (v = Math.abs(d) < 1 ? 0.64 : 0.5));
-    else if (u.posteriorPoleCataractCase)
+        (v = Math.abs(u) < 1 ? 0.64 : 0.5));
+    else if (d.posteriorPoleCataractCase)
       ((S = `
       radial-gradient(
         ellipse 74% 68% at 50% 50%,
@@ -3547,10 +3556,10 @@
         rgba(255, 255, 255, 0) 76%
       )
     `),
-        (p = d * 0.18),
+        (p = u * 0.18),
         (C = 1),
-        (v = Math.abs(d) < 1 ? 0.54 : 0.44));
-    else if (u.posteriorCapsularThickeningCase)
+        (v = Math.abs(u) < 1 ? 0.54 : 0.44));
+    else if (d.posteriorCapsularThickeningCase)
       ((S = `
       radial-gradient(
         ellipse 104% 86% at 50% 50%,
@@ -3590,10 +3599,10 @@
         rgba(255, 255, 255, 0) 68%
       )
     `),
-        (p = d * 0.08),
+        (p = u * 0.08),
         (C = 0.24),
-        (v = Math.abs(d) < 1 ? 0.82 : 0.7));
-    else if (u.denseCataractCase)
+        (v = Math.abs(u) < 1 ? 0.82 : 0.7));
+    else if (d.denseCataractCase)
       ((S = `
       radial-gradient(
         ellipse 96% 88% at 50% 50%,
@@ -3650,11 +3659,11 @@
         rgba(0, 0, 0, 0) 72%
       )
     `),
-        (p = d * 0.08),
+        (p = u * 0.08),
         (h = " scale(1.02, 1.02)"),
         (C = 1.16),
         (v = 0.82));
-    else if (u.leucocoriaCase)
+    else if (d.leucocoriaCase)
       ((S = `
       radial-gradient(
         ellipse 58% 52% at 51% 50%,
@@ -3672,15 +3681,15 @@
         rgba(255, 245, 228, 0) 90%
       )
     `),
-        (p = d * 0.03),
+        (p = u * 0.03),
         (h = " scale(1.1, 1.08)"),
         (C = 0.12),
-        (v = Math.abs(d) < 1 ? 0.9 : 0.74));
+        (v = Math.abs(u) < 1 ? 0.9 : 0.74));
     else if (c === L.HIGH_PLUS || c === L.HIGH_MINUS) {
       let I = c === L.HIGH_PLUS ? 28 : 72;
       S = `
       radial-gradient(
-        ellipse 46% 30% at ${(50 + Math.max(-8, Math.min(8, d * 0.06))).toFixed(1)}% ${I}%,
+        ellipse 46% 30% at ${(50 + Math.max(-8, Math.min(8, u * 0.06))).toFixed(1)}% ${I}%,
         rgba(255, 255, 255, 1) 0%,
         rgba(255, 255, 255, 0.64) 24%,
         rgba(255, 255, 255, 0.18) 52%,
@@ -3694,15 +3703,15 @@
         rgba(255, 255, 255, 0) 84%
       )
     `;
-      let b = d * Vt(e),
+      let b = u * Vt(e),
         k = Ht(e);
       ((p = k === !0 ? b : k === !1 ? -b : 0),
         (C = 0.12),
-        (v = Math.abs(d) < 1 ? 1 : 0.76));
-    } else if (u.cylinderCase) {
+        (v = Math.abs(u) < 1 ? 1 : 0.76));
+    } else if (d.cylinderCase) {
       let I = c === L.HIGH_CYLINDER,
         A = Math.pow(Math.abs(x), 0.9) * (I ? 0.75 : 0.58);
-      p = d * x * A;
+      p = u * x * A;
       let b = Math.abs(Math.cos(t)),
         k = I ? 0.34 : 0.52,
         H = I ? 1.45 : 1.24,
@@ -3710,9 +3719,9 @@
         q = I ? 1.08 + (1 - b) * 0.24 : 1.04 + (1 - b) * 0.14;
       ((h = ` scale(${R.toFixed(3)}, ${q.toFixed(3)})`),
         (C = (1 - b) * (I ? 1.6 : 1.05)),
-        (v = Math.abs(d) < 1 ? 1 : (I ? 0.28 : 0.38) + b * (I ? 0.62 : 0.46)));
+        (v = Math.abs(u) < 1 ? 1 : (I ? 0.28 : 0.38) + b * (I ? 0.62 : 0.46)));
     } else {
-      let I = d * Vt(e),
+      let I = u * Vt(e),
         A = Ht(e);
       p = A === !0 ? I : A === !1 ? -I : 0;
     }
@@ -3737,28 +3746,28 @@
     shouldShow: a,
     reflexBackground: i,
     reflexTransform: c,
-    reflexOpacity: u,
+    reflexOpacity: d,
     reflexFilter: x,
   }) {
-    let d = e == null ? void 0 : e.querySelector(t);
-    if (d) {
+    let u = e == null ? void 0 : e.querySelector(t);
+    if (u) {
       if (!a) {
-        $e(d);
+        $e(u);
         return;
       }
-      ((d.style.background = i),
-        (d.style.transform = c),
-        (d.style.opacity = u),
-        (d.style.filter = x));
+      ((u.style.background = i),
+        (u.style.transform = c),
+        (u.style.opacity = d),
+        (u.style.filter = x));
     }
   }
   function Ut({ eye: e, eyeType: t, flags: a, isActiveEye: i }) {
     if (!e) return;
     e.classList.toggle("is-corneal-scar", a.cornealScarCase && i);
     let c = e.querySelector(".pupil"),
-      u = e.querySelector(".coloboma-extension"),
+      d = e.querySelector(".coloboma-extension"),
       x = e.querySelector(".coloboma-extension-reflex"),
-      d = e.querySelector(".iris-transillumination-patch"),
+      u = e.querySelector(".iris-transillumination-patch"),
       E = e.querySelector(".iris-transillumination-reflex"),
       S = Math.max(
         10,
@@ -3789,15 +3798,15 @@
         (c.style.left = `calc(50% - ${A / 2}px)`),
         (c.style.top = `calc(50% - ${b / 2}px)`));
     }
-    (u &&
-      (u.classList.toggle("is-visible", C),
-      u.classList.toggle("is-screen-left", C && t === "left"),
-      u.classList.toggle("is-screen-right", C && t === "right")),
+    (d &&
+      (d.classList.toggle("is-visible", C),
+      d.classList.toggle("is-screen-left", C && t === "left"),
+      d.classList.toggle("is-screen-right", C && t === "right")),
       C || $e(x),
-      d &&
-        (d.classList.toggle("is-visible", h),
-        d.classList.toggle("is-screen-left", h && t === "left"),
-        d.classList.toggle("is-screen-right", h && t === "right")),
+      u &&
+        (u.classList.toggle("is-visible", h),
+        u.classList.toggle("is-screen-left", h && t === "left"),
+        u.classList.toggle("is-screen-right", h && t === "right")),
       h || $e(E));
   }
   function Gt({
@@ -3806,7 +3815,7 @@
     reflexBackground: a,
     reflexTransform: i,
     reflexOpacity: c,
-    reflexFilter: u,
+    reflexFilter: d,
   }) {
     ($t({
       eye: e,
@@ -3815,7 +3824,7 @@
       reflexBackground: a,
       reflexTransform: i,
       reflexOpacity: c,
-      reflexFilter: u,
+      reflexFilter: d,
     }),
       $t({
         eye: e,
@@ -3824,7 +3833,7 @@
         reflexBackground: a,
         reflexTransform: i,
         reflexOpacity: c,
-        reflexFilter: u,
+        reflexFilter: d,
       }));
   }
   function Wt({
@@ -3833,18 +3842,18 @@
     isActiveEye: a,
     pupilRadiusPx: i,
     sweepX: c,
-    sweepY: u,
+    sweepY: d,
     maxConstriction: x = 0.075,
-    isDilated: d = !1,
+    isDilated: u = !1,
     consensualScale: E = 1,
   }) {
     let S = e == null ? void 0 : e.querySelector(".iris");
     if (!S) return;
-    if (d || t.aniridiaCase || (t.acgCase && a)) {
+    if (u || t.aniridiaCase || (t.acgCase && a)) {
       S.style.setProperty("--light-pupil-scale", "1");
       return;
     }
-    let p = Ue({ pupilRadiusPx: i, sweepX: c, sweepY: u, maxConstriction: x });
+    let p = Ue({ pupilRadiusPx: i, sweepX: c, sweepY: d, maxConstriction: x });
     S.style.setProperty("--light-pupil-scale", Math.min(p, E).toFixed(3));
   }
   function Ue({
@@ -3854,8 +3863,8 @@
     maxConstriction: i = 0.075,
   }) {
     let c = Math.hypot(t, a),
-      u = Math.max(1, e * 1.18),
-      x = Math.max(0, Math.min(1, c / u));
+      d = Math.max(1, e * 1.18),
+      x = Math.max(0, Math.min(1, c / d));
     return 1 - (1 - x * x * (3 - 2 * x)) * i;
   }
   function Xt({ state: e, dom: t }) {
@@ -3909,8 +3918,8 @@
         w = s && l ? Math.hypot(s.x - l.x, s.y - l.y) : n,
         m = Math.max(0, n - w),
         f = Math.max(72, M * 4.8),
-        O = Math.max(0, Math.min(1, m / f)),
-        D = O * O * (3 - 2 * O);
+        _ = Math.max(0, Math.min(1, m / f)),
+        D = _ * _ * (3 - 2 * _);
       return { currentDistancePx: n, fellowDistancePx: w, smoothT: D };
     }
     function H({
@@ -3934,10 +3943,10 @@
           wrapperRect: l,
         }),
         f = Math.max(72, o * 4.8),
-        O = m - w,
-        D = Math.max(0, Math.min(1, Math.abs(O) / f)),
-        _ = D * D * (3 - 2 * D),
-        W = O > 0 ? 1 + _ * 0.2 : 1 - _ * 0.14;
+        _ = m - w,
+        D = Math.max(0, Math.min(1, Math.abs(_) / f)),
+        O = D * D * (3 - 2 * D),
+        W = _ > 0 ? 1 + O * 0.2 : 1 - O * 0.14;
       (y.style.setProperty("--corneal-reflex-scale", W.toFixed(3)),
         y.style.setProperty(
           "--corneal-reflex-light-x",
@@ -3997,7 +4006,7 @@
       }
       let r = M.bigCorticalCataractCase,
         o = e.corticalCataractPattern || ze(r);
-      ((e.corticalCataractPattern = o), (s.style.background = Bt(o)));
+      ((e.corticalCataractPattern = o), (s.style.background = Nt(o)));
       let n = r
         ? `radial-gradient(
           circle at 50% 50%,
@@ -4030,13 +4039,13 @@
     function X({ flags: s, pupilRadiusPx: y, sweepX: M, sweepY: P }) {
       if (s.partialRetinalDetachmentCase) return 1;
       if (s.leucocoriaCase) {
-        let O = Math.hypot(M, P),
+        let _ = Math.hypot(M, P),
           D = y * 0.55,
-          _ = y * 2.8,
-          W = Math.max(1, _ - D),
-          Y = Math.max(0, Math.min(1, (O - D) / W)),
-          N = Y * Y * (3 - 2 * Y);
-        return 0.8 + (1 - Math.pow(N, 1.45)) * 0.16;
+          O = y * 2.8,
+          W = Math.max(1, O - D),
+          Y = Math.max(0, Math.min(1, (_ - D) / W)),
+          B = Y * Y * (3 - 2 * Y);
+        return 0.8 + (1 - Math.pow(B, 1.45)) * 0.16;
       }
       if (!s.floatersCase && !s.vitreousHaemorrhageCase) return 0;
       let r = Math.hypot(M, P),
@@ -4093,18 +4102,18 @@
         m = Math.max(1, w - l),
         f = Math.max(0, Math.min(1, (g - l) / m)),
         D = 1 - f * f * (3 - 2 * f),
-        _ = Math.pow(D, 2.6),
+        O = Math.pow(D, 2.6),
         W = Math.pow(D, 2.15);
       ((M.style.background = c),
         (M.style.transform = `translate(${-P}px, ${-r}px) rotate(${e.retStreakRotation}deg)`),
         (M.style.opacity = Math.min(
           1,
-          0.085 * _ * s.opacityScale * 1.1 * 0.12,
+          0.085 * O * s.opacityScale * 1.1 * 0.12,
         )));
       let Y = W * s.brightnessScale * 1.12 * 0.22,
-        N = [`blur(${(0.5).toFixed(2)}px)`];
-      (Math.abs(Y - 1) > 0.01 && N.push(`brightness(${Y.toFixed(2)})`),
-        (M.style.filter = N.join(" ")));
+        B = [`blur(${(0.5).toFixed(2)}px)`];
+      (Math.abs(Y - 1) > 0.01 && B.push(`brightness(${Y.toFixed(2)})`),
+        (M.style.filter = B.join(" ")));
     }
     function U({
       angleRad: s,
@@ -4119,10 +4128,10 @@
       pupilRadiusPx: w,
       reflex: m,
       reflexCompX: f,
-      reflexCompY: O,
+      reflexCompY: _,
       timeSec: D,
     }) {
-      let _ = Ve({
+      let O = Ve({
         activeRefraction: qe(e.currentRefraction, e.activeRetEye),
         axisDeltaRad: y,
         cataractLevel: e.cataractLevel,
@@ -4133,29 +4142,29 @@
         retStreakOffset: e.retStreakOffset,
         timeSec: D,
       });
-      m.style.background = _.background;
-      let W = _.shift * Math.cos(s) - f,
-        Y = _.shift * Math.sin(s) - O,
-        N = Number.isFinite(M) ? M : e.retStreakOffset * Math.cos(s) - f,
-        ie = Number.isFinite(P) ? P : e.retStreakOffset * Math.sin(s) - O,
+      m.style.background = O.background;
+      let W = O.shift * Math.cos(s) - f,
+        Y = O.shift * Math.sin(s) - _,
+        B = Number.isFinite(M) ? M : e.retStreakOffset * Math.cos(s) - f,
+        ie = Number.isFinite(P) ? P : e.retStreakOffset * Math.sin(s) - _,
         {
           edgeBlurBoostPx: ne,
           edgeBrightnessScale: re,
           edgeOpacityScale: F,
-        } = qt({ probeOffsetX: N, probeOffsetY: ie, pupilRadiusPx: w }),
-        ue = `translate(${W}px, ${Y}px) rotate(${e.retStreakRotation}deg)`;
+        } = qt({ probeOffsetX: B, probeOffsetY: ie, pupilRadiusPx: w }),
+        de = `translate(${W}px, ${Y}px) rotate(${e.retStreakRotation}deg)`;
       ((e.currentRefraction === L.HIGH_MINUS ||
         e.currentRefraction === L.HIGH_PLUS) &&
-        (ue += " scale(0.6)"),
-        (ue += _.extraTransform),
-        (m.style.transform = ue));
-      let ce = _.opacity * F * r.opacityScale * 1.1;
+        (de += " scale(0.6)"),
+        (de += O.extraTransform),
+        (m.style.transform = de));
+      let ce = O.opacity * F * r.opacityScale * 1.1;
       m.style.opacity = Math.max(0.015, Math.min(ce, 1));
-      let V = _.blurPx + r.blurBoostPx + ne,
+      let V = O.blurPx + r.blurBoostPx + ne,
         se = [];
       V > 0.01 && se.push(`blur(${V.toFixed(2)}px)`);
-      let de = r.brightnessScale * re * 1.12;
-      (Math.abs(de - 1) > 0.01 && se.push(`brightness(${de.toFixed(2)})`),
+      let ue = r.brightnessScale * re * 1.12;
+      (Math.abs(ue - 1) > 0.01 && se.push(`brightness(${ue.toFixed(2)})`),
         (m.style.filter = se.length ? se.join(" ") : "none"),
         Gt({
           eye: n,
@@ -4182,17 +4191,17 @@
           ((ne = t.eyesWrapper) == null
             ? void 0
             : ne.getBoundingClientRect()) || null,
-        O = e.activeRetEye === "left" ? t.leftEye : t.rightEye,
-        D = (O == null ? void 0 : O.querySelector(".pupil")) || null,
-        _ = z(D, f),
+        _ = e.activeRetEye === "left" ? t.leftEye : t.rightEye,
+        D = (_ == null ? void 0 : _.querySelector(".pupil")) || null,
+        O = z(D, f),
         W = $(f),
-        Y = _
+        Y = O
           ? {
-              x: _.x + e.retStreakOffset * Math.cos(w),
-              y: _.y + e.retStreakOffset * Math.sin(w),
+              x: O.x + e.retStreakOffset * Math.cos(w),
+              y: O.y + e.retStreakOffset * Math.sin(w),
             }
           : null,
-        N = W || Y;
+        B = W || Y;
       (C(l),
         I(
           zt({
@@ -4208,18 +4217,18 @@
           8,
           ((D == null ? void 0 : D.clientWidth) || 32) * 0.5,
         ),
-        sweepX: N && _ ? N.x - _.x : e.retStreakOffset,
-        sweepY: N && _ ? N.y - _.y : 0,
+        sweepX: B && O ? B.x - O.x : e.retStreakOffset,
+        sweepY: B && O ? B.y - O.y : 0,
       });
       t.retReflexElements.forEach((re) => {
         var Ye, je, Qe, Ke, Je, Ze, et, tt;
         let F = re.closest(".eye"),
-          ue = F == null ? void 0 : F.dataset.eye,
-          ce = ue === e.activeRetEye;
-        Ut({ eye: F, eyeType: ue, flags: y, isActiveEye: ce });
+          de = F == null ? void 0 : F.dataset.eye,
+          ce = de === e.activeRetEye;
+        Ut({ eye: F, eyeType: de, flags: y, isActiveEye: ce });
         let V = F == null ? void 0 : F.querySelector(".iris"),
           se = F == null ? void 0 : F.querySelector(".pupil"),
-          de = F == null ? void 0 : F.querySelector(".cortical-cataract-mask"),
+          ue = F == null ? void 0 : F.querySelector(".cortical-cataract-mask"),
           ra =
             F == null ? void 0 : F.querySelector(".central-subcortical-mask"),
           ia = F == null ? void 0 : F.querySelector(".pathology-overlay"),
@@ -4257,8 +4266,8 @@
           Xe = e.nystagmusLevel > 0 || e.isGazeMode,
           Le = Xe ? na : 0,
           Ie = Xe ? oa : 0,
-          me = N && Ee ? N.x - Ee.x : e.retStreakOffset * Math.cos(w) - Le,
-          fe = N && Ee ? N.y - Ee.y : e.retStreakOffset * Math.sin(w) - Ie;
+          me = B && Ee ? B.x - Ee.x : e.retStreakOffset * Math.cos(w) - Le,
+          fe = B && Ee ? B.y - Ee.y : e.retStreakOffset * Math.sin(w) - Ie;
         if (
           (Wt({
             isDilated: e.isDilatedMode,
@@ -4271,9 +4280,9 @@
             sweepY: fe,
           }),
           H({
-            beamCentre: N,
+            beamCentre: B,
             eye: F,
-            eyeType: ue,
+            eyeType: de,
             lightOffsetX: me,
             lightOffsetY: fe,
             pupilRadiusPx: xe,
@@ -4282,7 +4291,7 @@
             wrapperRect: f,
           }),
           Rt({ maskElement: ra, flags: y, isActiveEye: ce }),
-          G(de, ce, y),
+          G(ue, ce, y),
           te({
             flags: y,
             isActiveEye: ce,
@@ -4358,13 +4367,13 @@
       ((e.retStreakRotation = s), K(!1));
     }
     function T(s) {
-      if (!ut.has(s)) return;
+      if (!dt.has(s)) return;
       ((e.currentRefraction = s),
         Fe(s).corticalCataractCase
           ? (e.corticalCataractPattern = ze(s === L.BIG_CORTICAL_CATARACT))
           : (e.corticalCataractPattern = null),
-        _t(s)
-          ? ((e.cylinderAxisDeg = Nt()),
+        Ot(s)
+          ? ((e.cylinderAxisDeg = Bt()),
             (e.retStreakRotation =
               e.cylinderAxisDeg > 90
                 ? e.cylinderAxisDeg - 180
@@ -4378,7 +4387,7 @@
         C(!1),
         K(!0));
     }
-    function B(s) {
+    function N(s) {
       let y = Number.isFinite(s) ? s : parseInt(s, 10);
       Number.isNaN(y) ||
         ((e.cataractLevel = Math.max(0, Math.min(100, y))), K(!1));
@@ -4390,7 +4399,7 @@
       setRetStreakOffset: oe,
       setRetStreakRotation: ge,
       setRefraction: T,
-      setCataractLevel: B,
+      setCataractLevel: N,
     };
   }
   function Yt() {
@@ -4430,9 +4439,9 @@
     return Math.max(t, Math.min(a, e));
   }
   function jt({ state: e, dom: t, retinoscopyController: a }) {
-    let { retStreak: i, retStreakRotateHandle: c, retStreakSweepHandle: u } = t,
+    let { retStreak: i, retStreakRotateHandle: c, retStreakSweepHandle: d } = t,
       x = 50,
-      d = 90,
+      u = 90,
       E = 2,
       S = 1.15,
       p = 0;
@@ -4508,8 +4517,8 @@
     function A() {
       !i ||
         !c ||
-        !u ||
-        (C(u, {
+        !d ||
+        (C(d, {
           getValue: () => e.retStreakOffset,
           max: x,
           min: -x,
@@ -4525,12 +4534,12 @@
         }),
         C(c, {
           getValue: () => e.retStreakRotation,
-          max: d,
-          min: -d,
+          max: u,
+          min: -u,
           pixelsPerUnit: S,
           setValue: (b) => a.setRetStreakRotation(b),
         }),
-        I(u, {
+        I(d, {
           step: 5,
           setNextValue: (b, k) => {
             if (b === "Home") {
@@ -4553,11 +4562,11 @@
               return;
             }
             if (b === "End") {
-              a.setRetStreakRotation(d);
+              a.setRetStreakRotation(u);
               return;
             }
             let H = b === "ArrowLeft" ? -k : k;
-            a.setRetStreakRotation(Ge(e.retStreakRotation + H, -d, d));
+            a.setRetStreakRotation(Ge(e.retStreakRotation + H, -u, u));
           },
         }),
         h());
@@ -4584,7 +4593,7 @@
         order: 3,
       },
     },
-    Oa = {
+    _a = {
       "high-minus": "primary",
       minus: "primary",
       zero: "primary",
@@ -4614,7 +4623,7 @@
       "partial-retinal-detachment": "advanced",
       "posterior-capsular-thickening": "advanced",
     },
-    _a = Object.freeze({
+    Oa = Object.freeze({
       acg: Object.freeze({
         title: "Acute angle-closure warning",
         body: "The exaggerated oval is a stylised teaching cue, not a diagnostic pupil shape. A painful red eye with a fixed or poorly reactive mid-dilated pupil is an ocular emergency. This simulation does not diagnose angle closure; arrange urgent ophthalmic assessment.",
@@ -4681,7 +4690,7 @@
       "dense-cataract",
       "leucocoria",
     ]),
-    Ba = [
+    Na = [
       "zero",
       "minus",
       "plus",
@@ -4711,19 +4720,19 @@
       "partial-retinal-detachment",
       "posterior-capsular-thickening",
     ],
-    Na = new Map(Ba.map((e, t) => [e, t])),
+    Ba = new Map(Na.map((e, t) => [e, t])),
     Qt = he
       .map((e) => {
         var a;
-        let t = Oa[e.value] || "advanced";
+        let t = _a[e.value] || "advanced";
         return {
           ...e,
-          order: (a = Na.get(e.value)) != null ? a : Number.MAX_SAFE_INTEGER,
+          order: (a = Ba.get(e.value)) != null ? a : Number.MAX_SAFE_INTEGER,
           level: t,
           levelLabel: We[t].shortLabel,
           levelMarker: We[t].marker,
           summary: Pa[e.value] || e.label,
-          safetyNote: _a[e.value] || null,
+          safetyNote: Oa[e.value] || null,
           thumbnailSrc: `assets/case-thumbnails/${e.value}.webp?v=20260507-fellow-corneal`,
           isBabyCase: Da.has(e.value),
         };
@@ -4740,9 +4749,9 @@
     e && e.dispatchEvent(new Event("input", { bubbles: !0 }));
   }
   function Fa({ babyOnly: e = !1 } = {}) {
-    if (!e) return Oe;
+    if (!e) return _e;
     let t = new Set(Kt({ babyOnly: !0 }).map((a) => a.value));
-    return Oe.filter((a) => t.has(a.value));
+    return _e.filter((a) => t.has(a.value));
   }
   function qa(e) {
     let t = Number(e);
@@ -4753,8 +4762,8 @@
       i = a.length > 1 ? a.filter((x) => x.value !== e) : a,
       c = i.length ? i : a;
     if (!c.length) return null;
-    let u = Math.floor(Math.random() * c.length);
-    return c[u];
+    let d = Math.floor(Math.random() * c.length);
+    return c[d];
   }
   function Ha(e) {
     let t = Math.max(0, Math.min(e, Ce.length - 1));
@@ -4763,9 +4772,9 @@
   function Jt({ state: e, dom: t, retinoscopyController: a, onCaseChange: i }) {
     let {
         sideMenu: c,
-        testModeButton: u,
+        testModeButton: d,
         testStatusBanner: x,
-        testCountdownValue: d,
+        testCountdownValue: u,
         testAnswerText: E,
         testNextButton: S,
         reflexColorSlider: p,
@@ -4805,7 +4814,7 @@
           )));
     }
     function ae() {
-      u && (u.textContent = "Test me");
+      d && (d.textContent = "Test me");
     }
     function K(n) {
       !R ||
@@ -4821,8 +4830,8 @@
       });
     }
     function oe() {
-      if (!(!x || !d || !E) && ((x.hidden = !e.isTestMode), !!e.isTestMode)) {
-        if (((d.textContent = String(e.testCountdown)), e.isTestRevealed)) {
+      if (!(!x || !u || !E) && ((x.hidden = !e.isTestMode), !!e.isTestMode)) {
+        if (((u.textContent = String(e.testCountdown)), e.isTestRevealed)) {
           ((E.hidden = !1),
             (E.textContent = e.testRevealLabel),
             S && (S.hidden = !1));
@@ -4891,7 +4900,7 @@
         Z && (Z.value = String(n.retStreakRotation)),
         a.setRetStreakRotation(n.retStreakRotation));
     }
-    function B(n) {
+    function N(n) {
       return typeof e.cylinderAxisDeg == "number"
         ? n.value === "low-cylinder" || n.value === "high-cylinder"
           ? `${n.label}, - cyl axis ${e.cylinderAxisDeg} deg`
@@ -4938,7 +4947,7 @@
           : (a.setRefraction(g.value), z && (z.value = g.value)),
         Z && (Z.value = String(n)),
         a.setRetStreakRotation(n),
-        (e.testRevealLabel = B(g)),
+        (e.testRevealLabel = N(g)),
         oe(),
         ae(),
         ee(!1),
@@ -4964,7 +4973,7 @@
       M();
     }
     function o() {
-      (u && u.addEventListener("click", r),
+      (d && d.addEventListener("click", r),
         S && S.addEventListener("click", M),
         oe(),
         ae());
@@ -4994,12 +5003,12 @@
     if (!a || !i) return;
     let c = 0;
     a.addEventListener("click", () => {
-      let u = Date.now();
-      if (u <= c) {
+      let d = Date.now();
+      if (d <= c) {
         t();
         return;
       }
-      ((c = u + 8e3),
+      ((c = d + 8e3),
         (a.textContent = "Confirm reset"),
         (i.textContent =
           "Press again within 8 seconds to restore the starting simulator state."),
@@ -5044,15 +5053,15 @@
         (e.refractionStateSelect.value = t.currentRefraction));
     let a = Xt({ state: t, dom: e }),
       i = jt({ state: t, dom: e, retinoscopyController: a }),
-      c = Jt({ state: t, dom: e, retinoscopyController: a, onCaseChange: d }),
-      u = bt({
+      c = Jt({ state: t, dom: e, retinoscopyController: a, onCaseChange: u }),
+      d = bt({
         state: t,
         dom: e,
         onEyeGeometryChange: ({ includePosition: p = !0 } = {}) =>
           a.scheduleRetinoscopy(p),
       }),
       x = null;
-    function d(p) {
+    function u(p) {
       (a.setRefraction(p),
         e.refractionStateSelect && (e.refractionStateSelect.value = p),
         x && x.update());
@@ -5065,7 +5074,7 @@
         E(e.dilatedToggle, t.isDilatedMode),
         E(e.babyToggle, t.isBabyMode));
     }
-    (u.init(),
+    (d.init(),
       vt(e),
       i.init(),
       c.init(),
@@ -5075,7 +5084,7 @@
         state: t,
         dom: e,
         onBeforeOpen: () => c.closeTestMode(),
-        onSelectCase: d,
+        onSelectCase: u,
       })),
       x.init(),
       e.retEyeButtons.forEach((p) => {
@@ -5088,37 +5097,37 @@
         (e.reflexColorSlider.addEventListener("input", (p) => {
           let v = parseInt(p.target.value, 10),
             h = it(v);
-          (u.applyReflexColor(h), (t.baseReflexColor = at(h)));
+          (d.applyReflexColor(h), (t.baseReflexColor = at(h)));
         }),
         e.reflexColorSlider.dispatchEvent(new Event("input"))),
       e.manualEyeMoveToggle &&
         (e.manualEyeMoveToggle.addEventListener("change", (p) => {
-          u.setManualEyeMoveEnabled(p.target.checked);
+          d.setManualEyeMoveEnabled(p.target.checked);
         }),
         (e.manualEyeMoveToggle.checked = t.isManualEyeMoveEnabled),
-        u.setManualEyeMoveEnabled(t.isManualEyeMoveEnabled)),
+        d.setManualEyeMoveEnabled(t.isManualEyeMoveEnabled)),
       e.refractionStateSelect &&
         e.refractionStateSelect.addEventListener("change", (p) => {
-          d(p.target.value);
+          u(p.target.value);
         }),
       e.gazeToggle &&
         e.gazeToggle.addEventListener("change", (p) => {
-          (u.setGazeMode(p.target.checked), S());
+          (d.setGazeMode(p.target.checked), S());
         }),
       e.dilatedToggle &&
         e.dilatedToggle.addEventListener("change", (p) => {
-          (u.setDilatedMode(p.target.checked), S());
+          (d.setDilatedMode(p.target.checked), S());
         }),
       e.babyToggle &&
         e.babyToggle.addEventListener("change", (p) => {
           if (
-            (u.setBabyMode(p.target.checked),
+            (d.setBabyMode(p.target.checked),
             !Ae({ babyOnly: t.isBabyMode }).some(
               (C) => C.value === t.currentRefraction,
             ))
           ) {
             let C = ft();
-            C && d(C.value);
+            C && u(C.value);
           }
           (S(), x.update());
         }),
@@ -5133,15 +5142,15 @@
       e.cataractSlider &&
         (e.cataractSlider.addEventListener("input", (p) => {
           let v = parseInt(p.target.value, 10);
-          (u.setCataractLevel(v), a.setCataractLevel(v));
+          (d.setCataractLevel(v), a.setCataractLevel(v));
         }),
         e.cataractSlider.dispatchEvent(new Event("input"))),
       e.nystagmusSlider &&
         (e.nystagmusSlider.addEventListener("input", (p) => {
-          u.setNystagmusLevel(parseInt(p.target.value, 10));
+          d.setNystagmusLevel(parseInt(p.target.value, 10));
         }),
         e.nystagmusSlider.dispatchEvent(new Event("input"))),
-      Ua({ dom: e, eyesController: u, retinoscopyController: a }),
+      Ua({ dom: e, eyesController: d, retinoscopyController: a }),
       S(),
       window.addEventListener("resize", () => {
         a.scheduleRetinoscopy(!0);

@@ -1,6 +1,7 @@
 {
   "name": "Amsler",
   "short_name": "Amsler",
+  "lang": "en-GB",
   "description": "A central-vision drawing, analysis and teaching tool.",
   "start_url": "./index.html",
   "scope": "./",

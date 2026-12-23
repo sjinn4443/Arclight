@@ -5,6 +5,7 @@ import {
   getStructuralBackTarget,
   goBack,
   loadPage,
+  syncEmbeddedMiniAppHeading,
 } from "./navigation.js";
 import {
   examinationCatalogs,
@@ -578,10 +579,11 @@ function mountPage(page, screen) {
     back.className = "mobile-learning-back";
     back.setAttribute("aria-label", tr(parent ? "Back to " + parent : "Back"));
     const title = document.createElement("h1");
-    title.textContent = tr(name);
+    if (!syncEmbeddedMiniAppHeading(page, title)) title.textContent = tr(name);
     if (screen.dynamicTitle) {
       const route = document.body.dataset.currentRoute;
       const observer = new MutationObserver(() => {
+        if (syncEmbeddedMiniAppHeading(page, title)) return;
         const label = tr(screenName(page, route));
         if (label !== title.textContent) title.textContent = label;
       });
@@ -589,6 +591,8 @@ function mountPage(page, screen) {
         childList: true,
         subtree: true,
         characterData: true,
+        attributes: true,
+        attributeFilter: ["data-embedded-miniapp-title"],
       });
       controller.signal.addEventListener("abort", () => observer.disconnect());
     }

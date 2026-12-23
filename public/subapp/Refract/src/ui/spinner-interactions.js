@@ -10,109 +10,68 @@ import {
   getCurrentFieldValue,
   writeSignedValue,
 } from "./spinner-values.js";
+import { clearFieldValue } from "./sign-fields.js?v=20260310-16";
 
-export function attachSpinnerHandlers(
-  input,
-  meta,
-  spinnerButtons,
-  showSpinners,
-) {
-  const applyValue = (nextValue) => {
-    writeSignedValue(input, meta, nextValue, { dispatch: true });
-    showSpinners();
-  };
-
-  if (meta.isAxis) {
-    addLongPress(
-      spinnerButtons.upButton,
-      () => {
-        applyValue(cycleAxis(input, 1));
-      },
-      () => {
-        applyValue(cycleAxis(input, AXIS_REPEAT_STEP));
-      },
-    );
-
-    addLongPress(
-      spinnerButtons.downButton,
-      () => {
-        applyValue(cycleAxis(input, -1));
-      },
-      () => {
-        applyValue(cycleAxis(input, -AXIS_REPEAT_STEP));
-      },
-    );
-
-    return;
-  }
-
-  if (meta.isAge) {
-    addLongPress(
-      spinnerButtons.upButton,
-      () => {
-        applyValue(adjustAge(input, 1));
-      },
-      () => {
-        applyValue(adjustAge(input, AGE_REPEAT_STEP));
-      },
-    );
-
-    addLongPress(
-      spinnerButtons.downButton,
-      () => {
-        applyValue(adjustAge(input, -1));
-      },
-      () => {
-        applyValue(adjustAge(input, -AGE_REPEAT_STEP));
-      },
-    );
-
-    return;
-  }
-
-  addLongPress(spinnerButtons.upButton, () => {
-    applyValue(getCurrentFieldValue(input, meta) + meta.step);
-  });
-
-  addLongPress(spinnerButtons.downButton, () => {
-    let nextValue = getCurrentFieldValue(input, meta) - meta.step;
-    if (meta.isAdd && nextValue < 0) {
-      nextValue = 0;
+export function attachSpinnerHandlers(input, meta, buttons, show) {
+  function step(direction, repeating = false) {
+    let value;
+    if (meta.isAge)
+      value = adjustAge(input, direction * (repeating ? AGE_REPEAT_STEP : 1));
+    else if (meta.isAxis)
+      value = cycleAxis(input, direction * (repeating ? AXIS_REPEAT_STEP : 1));
+    else {
+      value = getCurrentFieldValue(input, meta) + direction * meta.step;
+      if (meta.isAdd) value = Math.max(0, value);
     }
-
-    applyValue(nextValue);
+    writeSignedValue(input, meta, value, { dispatch: true });
+    show();
+  }
+  for (const [button, direction] of [
+    [buttons.upButton, 1],
+    [buttons.downButton, -1],
+  ]) {
+    addLongPress(button, (repeat) => step(direction, repeat));
+  }
+  buttons.signButton?.addEventListener("click", () => {
+    if (!input.value || !input.validity.valid) return;
+    writeSignedValue(input, meta, -getCurrentFieldValue(input, meta));
+    show();
+  });
+  buttons.clearButton.addEventListener("click", () => {
+    clearFieldValue(input);
+    input.focus({ preventScroll: true });
+    show();
+  });
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+      event.preventDefault();
+      step(event.key === "ArrowUp" ? 1 : -1);
+    } else if (event.key === "Enter" || event.key === "Escape") {
+      input.blur();
+    }
   });
 }
 
-function addLongPress(button, normalCallback, repeatCallback = normalCallback) {
-  let repeatTimeout = null;
-  let repeatInterval = null;
-
-  const stop = () => {
-    if (repeatTimeout) {
-      window.clearTimeout(repeatTimeout);
-      repeatTimeout = null;
-    }
-
-    if (repeatInterval) {
-      window.clearInterval(repeatInterval);
-      repeatInterval = null;
-    }
+function addLongPress(button, apply) {
+  let timer;
+  const stop = () => window.clearTimeout(timer);
+  const repeat = () => {
+    apply(true);
+    timer = window.setTimeout(repeat, REPEAT_RATE);
   };
-
-  const start = (event) => {
+  button.addEventListener("pointerdown", (event) => {
+    if (!event.isPrimary || event.button !== 0) return;
     event.preventDefault();
-    normalCallback();
-    repeatTimeout = window.setTimeout(() => {
-      repeatCallback();
-      repeatInterval = window.setInterval(repeatCallback, REPEAT_RATE);
-    }, INITIAL_REPEAT_DELAY);
-  };
-
-  button.addEventListener("mousedown", start);
-  button.addEventListener("touchstart", start);
-  button.addEventListener("mouseup", stop);
-  button.addEventListener("mouseleave", stop);
-  button.addEventListener("touchend", stop);
-  button.addEventListener("touchcancel", stop);
+    stop();
+    button.setPointerCapture(event.pointerId);
+    apply(false);
+    timer = window.setTimeout(repeat, INITIAL_REPEAT_DELAY);
+  });
+  for (const event of ["pointerup", "pointercancel", "lostpointercapture"])
+    button.addEventListener(event, stop);
+  window.addEventListener("blur", stop);
+  document.addEventListener("visibilitychange", stop);
+  button.addEventListener("click", (event) => {
+    if (event.detail === 0) apply(false);
+  });
 }

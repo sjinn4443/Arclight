@@ -1,5 +1,7 @@
 import {
   FINDING_GROUPS,
+  getVaLabel,
+  getFindingLabels,
   MODE_LABELS,
   VA_OPTIONS,
 } from "./src/findings.js?v=20260518-findingdropdown";
@@ -43,8 +45,6 @@ const state = createInitialState();
 let currentTriage = evaluateTriage(state);
 let actionExpanded = false;
 let examExpanded = false;
-let openFindingsEye = null;
-let openFindingDetailKey = null;
 let activeFindingMode = "general";
 let resetConfirmationTimerId = 0;
 
@@ -113,8 +113,6 @@ function resetOperationalAssessment() {
   resetOperationalState(state);
   actionExpanded = false;
   examExpanded = false;
-  openFindingsEye = null;
-  openFindingDetailKey = null;
   elements.referralText.value = "";
   elements.copyStatus.textContent = "";
   $$("[data-systemic]").forEach((input) => {
@@ -534,15 +532,14 @@ function setFindingDetailPresentation(button, isOpen) {
   item?.classList.toggle("is-open", isOpen);
 }
 
-function toggleFindingDetail(button, detailKey) {
-  const shouldOpen = openFindingDetailKey !== detailKey;
+function toggleFindingDetail(button) {
+  const shouldOpen = button.getAttribute("aria-expanded") !== "true";
   elements.findingsContainer
     .querySelectorAll('.finding-detail-toggle[aria-expanded="true"]')
     .forEach((openButton) => {
       if (openButton !== button)
         setFindingDetailPresentation(openButton, false);
     });
-  openFindingDetailKey = shouldOpen ? detailKey : null;
   setFindingDetailPresentation(button, shouldOpen);
 }
 
@@ -563,7 +560,7 @@ function renderFindings() {
   ["right", "left"].forEach((eyeKey) => {
     const details = makeElement("details", "finding-dropdown");
     details.dataset.eye = eyeKey;
-    details.open = openFindingsEye === eyeKey;
+    details.setAttribute("name", "eye-findings");
 
     const summary = makeElement("summary", "finding-dropdown-summary");
     summary.append(
@@ -580,13 +577,8 @@ function renderFindings() {
       groupWrap.append(makeElement("h3", "", group.title));
       const options = makeElement("div", "finding-dropdown-options");
       group.findings.forEach((finding) => {
-        const detailKey = `${eyeKey}:${finding.key}`;
         const detailId = `findingDetail-${eyeKey}-${finding.key}`;
-        const isDetailOpen = openFindingDetailKey === detailKey;
-        const optionWrap = makeElement(
-          "div",
-          `finding-detail-item${isDetailOpen ? " is-open" : ""}`,
-        );
+        const optionWrap = makeElement("div", "finding-detail-item");
         const optionSummary = makeElement("div", "finding-detail-summary");
         const label = makeElement("label", "finding-dropdown-option");
         const input = document.createElement("input");
@@ -602,8 +594,20 @@ function renderFindings() {
         label.classList.toggle("is-selected", input.checked);
         input.addEventListener("change", () => {
           setFinding(state, eyeKey, finding.key, input.checked);
-          openFindingsEye = eyeKey;
-          render();
+          // Update dependent choices without replacing the focused input or reopening a closed menu.
+          details
+            .querySelectorAll('input[type="checkbox"]')
+            .forEach((choice) => {
+              choice.checked = Boolean(
+                state.eyes[eyeKey].findings[choice.value],
+              );
+              choice
+                .closest("label")
+                .classList.toggle("is-selected", choice.checked);
+            });
+          summary.querySelector(".finding-dropdown-value").textContent =
+            getFindingSummary(eyeKey);
+          renderAction();
         });
         label.append(
           input,
@@ -613,23 +617,22 @@ function renderFindings() {
         const detailToggle = makeElement("button", "finding-detail-toggle");
         detailToggle.type = "button";
         detailToggle.dataset.findingLabel = finding.shortLabel || finding.label;
-        detailToggle.setAttribute("aria-expanded", String(isDetailOpen));
+        detailToggle.setAttribute("aria-expanded", "false");
         detailToggle.setAttribute("aria-controls", detailId);
         detailToggle.setAttribute(
           "aria-label",
-          `${isDetailOpen ? "Hide" : "Show"} ${finding.shortLabel || finding.label} explanation`,
+          `Show ${finding.shortLabel || finding.label} explanation`,
         );
         detailToggle.append(
           makeElement("span", "finding-detail-toggle-icon", "⌄"),
         );
-        detailToggle.addEventListener("click", () => {
-          openFindingsEye = eyeKey;
-          toggleFindingDetail(detailToggle, detailKey);
-        });
+        detailToggle.addEventListener("click", () =>
+          toggleFindingDetail(detailToggle),
+        );
 
         const detail = makeElement("div", "finding-detail-panel");
         detail.id = detailId;
-        detail.hidden = !isDetailOpen;
+        detail.hidden = true;
         const detailText = makeElement("p");
         detailText.append(
           makeElement("strong", "", `${finding.label}.`),
@@ -646,26 +649,17 @@ function renderFindings() {
     });
 
     details.addEventListener("toggle", () => {
+      if (!details.isConnected) return;
       if (details.open) {
-        openFindingsEye = eyeKey;
         dropdowns
           .querySelectorAll(".finding-dropdown[open]")
           .forEach((item) => {
             if (item !== details) item.open = false;
           });
-      } else if (openFindingsEye === eyeKey) {
-        openFindingsEye = null;
-        openFindingDetailKey = null;
+      } else {
         details
           .querySelectorAll('.finding-detail-toggle[aria-expanded="true"]')
-          .forEach((button) => {
-            const detail = document.getElementById(
-              button.getAttribute("aria-controls") || "",
-            );
-            button.setAttribute("aria-expanded", "false");
-            detail?.setAttribute("hidden", "");
-            button.closest(".finding-detail-item")?.classList.remove("is-open");
-          });
+          .forEach((button) => setFindingDetailPresentation(button, false));
       }
     });
 
@@ -999,7 +993,43 @@ function openPracticeCase(caseIndex) {
   closeModal(elements.practiceModal);
 }
 
+function compactEye(label, eye) {
+  const findings = getFindingLabels(eye.findings);
+  const area = {
+    "disc-macula": "disc + macula",
+    "posterior-pole": "posterior pole",
+    "four-quadrants": "4 quadrants",
+  }[eye.areaSeen];
+  const view =
+    eye.viewQuality === "clear" && area
+      ? "clear view of " + area
+      : eye.viewQuality + " view";
+  const parts = [
+    eye.distanceVA ? "VA " + getVaLabel(eye.distanceVA) : "VA not recorded",
+    eye.viewQuality ? view : "view not recorded",
+    ...findings,
+  ];
+  if (!findings.length && !eye.distanceVA && !eye.viewQuality)
+    return label + " unrecorded";
+  if (!findings.length) parts.push("findings not recorded");
+  return label + " " + parts.join(", ");
+}
+
 function openReferralNote() {
+  document.getElementById("compactTrigger").onclick = () => {
+    const context = currentTriage.systemic?.checked || [];
+    window.ArclightNote.open([
+      "Disc assessment: " + currentTriage.title,
+      currentTriage.next,
+      compactEye("RE", state.eyes.right),
+      compactEye("LE", state.eyes.left),
+      state.dilation && "Dilated: " + state.dilation,
+      ...currentTriage.limitations.filter(
+        (note) => !(state.dilation === "no" && note === "Not dilated."),
+      ),
+      context.length && "Context: " + context.join(", "),
+    ]);
+  };
   elements.referralText.value = buildReferralNote(state, currentTriage);
   elements.copyStatus.textContent = "";
   elements.shareReferralButton.hidden = !navigator.share;
@@ -1012,8 +1042,15 @@ async function copyReferralNote() {
     await navigator.clipboard.writeText(elements.referralText.value);
     elements.copyStatus.textContent = "Copied.";
   } catch {
-    document.execCommand("copy");
-    elements.copyStatus.textContent = "Copied.";
+    let copied = false;
+    try {
+      copied = document.execCommand("copy");
+    } catch {
+      /* The note stays selected. */
+    }
+    elements.copyStatus.textContent = copied
+      ? "Copied."
+      : "Select and copy the note.";
   }
 }
 
@@ -1068,6 +1105,24 @@ function prefetchViewerImages() {
 }
 
 function setupEventHandlers() {
+  const openMenu = () =>
+    elements.findingsContainer.querySelector(".finding-dropdown[open]");
+  document.addEventListener(
+    "click",
+    (event) => {
+      const menu = openMenu();
+      if (menu && !menu.contains(event.target)) menu.open = false;
+    },
+    true,
+  );
+  elements.findingsContainer.addEventListener("keydown", (event) => {
+    const menu = openMenu();
+    if (menu && event.key === "Escape") {
+      event.stopPropagation();
+      menu.open = false;
+      menu.querySelector("summary").focus();
+    }
+  });
   const drawerController = setupDrawer({
     menuButton: $("#menuButton"),
     closeButton: $("#closeDrawerButton"),
@@ -1099,8 +1154,6 @@ function setupEventHandlers() {
         item.tabIndex = isActive ? 0 : -1;
       });
       elements.findingsContainer.setAttribute("aria-labelledby", tab.id);
-      openFindingsEye = null;
-      openFindingDetailKey = null;
       renderFindings();
     };
     tab.addEventListener("click", activateFindingTab);
@@ -1197,23 +1250,24 @@ function setupEventHandlers() {
     renderAction();
   });
   const newAssessmentButton = $("#newAssessmentButton");
-  newAssessmentButton.addEventListener("click", () => {
-    if (newAssessmentButton.dataset.confirm !== "true") {
-      newAssessmentButton.dataset.confirm = "true";
-      newAssessmentButton.querySelector("span:last-child").textContent =
-        "Press again to clear";
-      window.clearTimeout(resetConfirmationTimerId);
-      resetConfirmationTimerId = window.setTimeout(() => {
-        delete newAssessmentButton.dataset.confirm;
-        newAssessmentButton.querySelector("span:last-child").textContent =
-          "New assessment";
-      }, 5000);
-      return;
-    }
+  function cancelPendingReset() {
+    if (newAssessmentButton.dataset.confirm !== "true") return;
     window.clearTimeout(resetConfirmationTimerId);
     delete newAssessmentButton.dataset.confirm;
     newAssessmentButton.querySelector("span:last-child").textContent =
       "New assessment";
+  }
+  window.ArclightNote.cancelOnLeave(newAssessmentButton, cancelPendingReset);
+
+  newAssessmentButton.addEventListener("click", () => {
+    if (newAssessmentButton.dataset.confirm !== "true") {
+      newAssessmentButton.dataset.confirm = "true";
+      newAssessmentButton.querySelector("span:last-child").textContent =
+        "Clear assessment?";
+      resetConfirmationTimerId = window.setTimeout(cancelPendingReset, 8000);
+      return;
+    }
+    cancelPendingReset();
     resetOperationalAssessment();
     drawerController.close();
   });

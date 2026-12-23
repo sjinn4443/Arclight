@@ -1,8 +1,8 @@
 "use strict";
 (() => {
-  var vt = { right: "RE", left: "LE" },
-    Di = { "arclight-do": "Arclight (DO)", "holo-bio": "Holo (BIO)" },
-    Wt = {
+  var wt = { right: "RE", left: "LE" },
+    ki = { "arclight-do": "Arclight (DO)", "holo-bio": "Holo (BIO)" },
+    Ft = {
       "arclight-do": [
         {
           value: "posterior-pole",
@@ -43,7 +43,7 @@
         },
       ],
     };
-  var zt = [
+  var Bt = [
     { value: "", label: "" },
     { value: "6/6", label: "6/6" },
     { value: "6/12", label: "6/12" },
@@ -54,7 +54,7 @@
     { value: "fix_follow_good", label: "Fix/follow" },
     { value: "fix_follow_poor", label: "No fix" },
   ];
-  var Ri = [
+  var Ti = [
       { key: "bp", label: "IOP checked", note: "record IOP if possible" },
       {
         key: "lipids",
@@ -67,7 +67,7 @@
         note: "record high myopia if present",
       },
     ],
-    St = [
+    vt = [
       {
         key: "clear",
         title: "No referable signs",
@@ -272,131 +272,131 @@
         ],
       },
     ],
-    ve = St.flatMap((e) => e.findings),
-    Yt = Object.fromEntries(ve.map((e) => [e.key, e])),
-    Ni = ve.map((e) => e.key),
-    Pi = Ni.filter((e) => e !== "noReferableSignsSeen"),
-    Oi = ve.filter((e) => e.group === "npdr").map((e) => e.key),
-    _i = ve.filter((e) => e.group === "macula").map((e) => e.key),
-    qi = ve.filter((e) => e.group === "context").map((e) => e.key),
-    Gt = ve.filter((e) => e.group === "urgent").map((e) => e.key),
-    Ht = ve.filter((e) => e.group === "glaucomaHigh").map((e) => e.key),
-    ks = [...Gt, ...Ht];
-  function Vi() {
-    return Object.fromEntries(Ni.map((e) => [e, !1]));
+    ve = vt.flatMap((e) => e.findings),
+    zt = Object.fromEntries(ve.map((e) => [e.key, e])),
+    Di = ve.map((e) => e.key),
+    Ri = Di.filter((e) => e !== "noReferableSignsSeen"),
+    Ni = ve.filter((e) => e.group === "npdr").map((e) => e.key),
+    Pi = ve.filter((e) => e.group === "macula").map((e) => e.key),
+    Oi = ve.filter((e) => e.group === "context").map((e) => e.key),
+    Yt = ve.filter((e) => e.group === "urgent").map((e) => e.key),
+    Gt = ve.filter((e) => e.group === "glaucomaHigh").map((e) => e.key),
+    ks = [...Yt, ...Gt];
+  function _i() {
+    return Object.fromEntries(Di.map((e) => [e, !1]));
   }
-  function Ct(e) {
+  function ze(e) {
     return ve.filter((t) => !!e[t.key]).map((t) => t.label);
   }
-  function $i(e, t) {
-    var n, a;
+  function qi(e, t) {
+    var a, n;
     return (
-      ((a = (n = Wt[e]) == null ? void 0 : n.find((r) => r.value === t)) == null
+      ((n = (a = Ft[e]) == null ? void 0 : a.find((l) => l.value === t)) == null
         ? void 0
-        : a.label) || "Not recorded"
+        : n.label) || "Not recorded"
     );
   }
-  function tt(e) {
+  function Pe(e) {
     var t;
     return (
-      ((t = zt.find((n) => n.value === e)) == null ? void 0 : t.label) ||
+      ((t = Bt.find((a) => a.value === e)) == null ? void 0 : t.label) ||
       "Not recorded"
     );
   }
-  function Bi({
+  function $i({
     canvasWidth: e,
     canvasHeight: t,
-    imageNaturalWidth: n,
-    imageNaturalHeight: a,
-    imageScale: r,
-    zoomFactor: d,
-    bgOffsetX: p,
+    imageNaturalWidth: a,
+    imageNaturalHeight: n,
+    imageScale: l,
+    zoomFactor: r,
+    bgOffsetX: d,
     bgOffsetY: h,
-    circleRadius: A,
+    circleRadius: v,
     circleX: g,
     isRightEye: w,
   }) {
-    let v = t / a,
-      b = n * v,
-      T = t,
-      L = (e - b) / 2,
-      M = 0,
-      E = r * d,
-      N = b * E,
-      k = T * E,
-      _ = L + (b - N) / 2 + p,
-      l = M + (T - k) / 2 + h,
-      ce = d,
-      ee = A * ce * v,
+    let S = t / n,
+      y = a * S,
+      D = t,
+      E = (e - y) / 2,
+      I = 0,
+      k = l * r,
+      O = y * k,
+      T = D * k,
+      $ = E + (y - O) / 2 + d,
+      c = I + (D - T) / 2 + h,
+      ce = r,
+      te = v * ce * S,
       de = w ? g : e - g;
     return {
-      scaleFactor: v,
-      drawnImageWidth: b,
-      imageDrawOffsetX: L,
-      scaledWidth: N,
-      scaledHeight: k,
-      offsetXPos: _,
-      offsetYPos: l,
+      scaleFactor: S,
+      drawnImageWidth: y,
+      imageDrawOffsetX: E,
+      scaledWidth: O,
+      scaledHeight: T,
+      offsetXPos: $,
+      offsetYPos: c,
       windowScale: ce,
-      effectiveCircleRadius: ee,
+      effectiveCircleRadius: te,
       flippedCircleX: de,
     };
   }
-  function Fi(e, t) {
+  function Vi(e, t) {
     if (e <= t) return { min: e, max: t };
-    let n = (e + t) / 2;
-    return { min: n, max: n };
+    let a = (e + t) / 2;
+    return { min: a, max: a };
   }
   function Wi({
     canvasWidth: e,
     canvasHeight: t,
-    imageNaturalWidth: n,
-    imageNaturalHeight: a,
-    imageScale: r = 1,
-    circleRadius: d,
-    zoomFactor: p,
+    imageNaturalWidth: a,
+    imageNaturalHeight: n,
+    imageScale: l = 1,
+    circleRadius: r,
+    zoomFactor: d,
   }) {
-    let h = t / a,
-      A = n * h,
-      g = (e - A) / 2,
+    let h = t / n,
+      v = a * h,
+      g = (e - v) / 2,
       w = 0,
-      v = r * p,
-      b = A * v,
-      T = t * v,
-      L = g + (A - b) / 2,
-      M = w + (t - T) / 2,
-      E = d * p * h,
-      N = L + E,
-      k = L + b - E,
-      _ = M + E,
-      l = M + T - E,
-      ce = Fi(N, k),
-      ee = Fi(_, l);
-    return { minX: ce.min, maxX: ce.max, minY: ee.min, maxY: ee.max };
+      S = l * d,
+      y = v * S,
+      D = t * S,
+      E = g + (v - y) / 2,
+      I = w + (t - D) / 2,
+      k = r * d * h,
+      O = E + k,
+      T = E + y - k,
+      $ = I + k,
+      c = I + D - k,
+      ce = Vi(O, T),
+      te = Vi($, c);
+    return { minX: ce.min, maxX: ce.max, minY: te.min, maxY: te.max };
   }
-  function zi({
+  function Fi({
     circleX: e,
     circleY: t,
-    velocityX: n,
-    velocityY: a,
-    bounds: r,
+    velocityX: a,
+    velocityY: n,
+    bounds: l,
   }) {
-    let d = e,
-      p = t,
-      h = n,
-      A = a;
+    let r = e,
+      d = t,
+      h = a,
+      v = n;
     return (
-      d < r.minX && ((d = r.minX), (h *= -0.5)),
-      d > r.maxX && ((d = r.maxX), (h *= -0.5)),
-      p < r.minY && ((p = r.minY), (A *= -0.5)),
-      p > r.maxY && ((p = r.maxY), (A *= -0.5)),
-      { circleX: d, circleY: p, velocityX: h, velocityY: A }
+      r < l.minX && ((r = l.minX), (h *= -0.5)),
+      r > l.maxX && ((r = l.maxX), (h *= -0.5)),
+      d < l.minY && ((d = l.minY), (v *= -0.5)),
+      d > l.maxY && ((d = l.maxY), (v *= -0.5)),
+      { circleX: r, circleY: d, velocityX: h, velocityY: v }
     );
   }
-  function Yi({ cataractLevel: e, darkTint: t, yellowTint: n }) {
-    let a = e === 3 ? 0.3 : 0.55,
-      r = 1 - t * 2.8 - n * 1.2;
-    return Math.max(a, r);
+  function Bi({ cataractLevel: e, darkTint: t, yellowTint: a }) {
+    let n = e === 3 ? 0.3 : 0.55,
+      l = 1 - t * 2.8 - a * 1.2;
+    return Math.max(n, l);
   }
   var re = Object.freeze({
       rotateDegrees: 0,
@@ -416,7 +416,7 @@
       contrast: { min: 0.78, max: 1.22 },
       saturation: { min: 0.78, max: 1.22 },
     }),
-    ze = Object.freeze({
+    Ye = Object.freeze({
       jitterMultiplier: 1,
       shiftDistanceMultiplier: 1,
       shiftDurationMs: 600,
@@ -427,61 +427,61 @@
       shiftDurationMs: { min: 250, max: 2500 },
     }),
     On = Object.freeze(["horizontal", "vertical", "mixed"]),
-    Gi = Object.freeze({ slow: 1.05, med: 1.75, fast: 2.45 }),
-    Hi = Object.freeze({ enabled: !1, direction: "horizontal", rate: "slow" });
+    zi = Object.freeze({ slow: 1.05, med: 1.75, fast: 2.45 }),
+    Yi = Object.freeze({ enabled: !1, direction: "horizontal", rate: "slow" });
   function _n() {
     let e = typeof window != "undefined",
       t =
         e && typeof window.matchMedia == "function"
           ? window.matchMedia("(pointer: coarse)").matches
           : !1,
-      n = e ? Math.max(window.innerWidth || 0, window.innerHeight || 0) : 0,
-      a = t || n <= 1100;
+      a = e ? Math.max(window.innerWidth || 0, window.innerHeight || 0) : 0,
+      n = t || a <= 1100;
     return {
-      isMobileLike: a,
-      canvasScale: a ? 0.5 : 1,
-      cataractBlurScale: a ? 0.42 : 1,
+      isMobileLike: n,
+      canvasScale: n ? 0.5 : 1,
+      cataractBlurScale: n ? 0.42 : 1,
       occlusionSpotRatio: 1,
-      occlusionBlurScale: a ? 0.45 : 1,
-      baseJitterIntervalMs: a ? 24 : 16,
-      cataractJitterIntervalMs: a ? 72 : 16,
+      occlusionBlurScale: n ? 0.45 : 1,
+      baseJitterIntervalMs: n ? 24 : 16,
+      cataractJitterIntervalMs: n ? 72 : 16,
     };
   }
-  function Ui(e) {
+  function Gi(e) {
     return typeof e != "string" || e.length === 0
       ? ""
       : e.split("?")[0].split("/").pop() || "";
   }
-  function ji(e) {
+  function Ui(e) {
     return null;
   }
   function qn(e, t) {
-    return typeof e != "string" ? "" : (t && ji(e)) || e;
+    return typeof e != "string" ? "" : (t && Ui(e)) || e;
   }
-  function J(e, t, n, a) {
-    let r = Number(e);
-    return Number.isFinite(r) ? Math.max(t, Math.min(n, r)) : a;
+  function Z(e, t, a, n) {
+    let l = Number(e);
+    return Number.isFinite(l) ? Math.max(t, Math.min(a, l)) : n;
   }
   function Vn(e) {
     let t = e && typeof e == "object" ? e : {};
     return {
-      rotateDegrees: J(
+      rotateDegrees: Z(
         t.rotateDegrees,
         Y.rotateDegrees.min,
         Y.rotateDegrees.max,
         re.rotateDegrees,
       ),
-      scale: J(t.scale, Y.scale.min, Y.scale.max, re.scale),
-      panXRatio: J(t.panXRatio, Y.panRatio.min, Y.panRatio.max, re.panXRatio),
-      panYRatio: J(t.panYRatio, Y.panRatio.min, Y.panRatio.max, re.panYRatio),
-      brightness: J(
+      scale: Z(t.scale, Y.scale.min, Y.scale.max, re.scale),
+      panXRatio: Z(t.panXRatio, Y.panRatio.min, Y.panRatio.max, re.panXRatio),
+      panYRatio: Z(t.panYRatio, Y.panRatio.min, Y.panRatio.max, re.panYRatio),
+      brightness: Z(
         t.brightness,
         Y.brightness.min,
         Y.brightness.max,
         re.brightness,
       ),
-      contrast: J(t.contrast, Y.contrast.min, Y.contrast.max, re.contrast),
-      saturation: J(
+      contrast: Z(t.contrast, Y.contrast.min, Y.contrast.max, re.contrast),
+      saturation: Z(
         t.saturation,
         Y.saturation.min,
         Y.saturation.max,
@@ -493,51 +493,51 @@
   function $n(e) {
     let t = e && typeof e == "object" ? e : {};
     return {
-      jitterMultiplier: J(
+      jitterMultiplier: Z(
         t.jitterMultiplier,
         Se.jitterMultiplier.min,
         Se.jitterMultiplier.max,
-        ze.jitterMultiplier,
+        Ye.jitterMultiplier,
       ),
-      shiftDistanceMultiplier: J(
+      shiftDistanceMultiplier: Z(
         t.shiftDistanceMultiplier,
         Se.shiftDistanceMultiplier.min,
         Se.shiftDistanceMultiplier.max,
-        ze.shiftDistanceMultiplier,
+        Ye.shiftDistanceMultiplier,
       ),
-      shiftDurationMs: J(
+      shiftDurationMs: Z(
         t.shiftDurationMs,
         Se.shiftDurationMs.min,
         Se.shiftDurationMs.max,
-        ze.shiftDurationMs,
+        Ye.shiftDurationMs,
       ),
     };
   }
-  function Xi({
+  function ji({
     state: e,
     canvas: t,
-    fovToggleCheckbox: n,
-    fovLabelSmall: a,
-    fovLabelLeft: r,
-    fovLabelRight: d,
-    eyeToggleCheckbox: p,
+    fovToggleCheckbox: a,
+    fovLabelSmall: n,
+    fovLabelLeft: l,
+    fovLabelRight: r,
+    eyeToggleCheckbox: d,
     eyeLabelRight: h,
-    eyeLabelLeft: A,
+    eyeLabelLeft: v,
     cataractSlider: g,
     cataractStops: w,
-    viewSummary: v,
-    explanation: b,
-    conditionButtons: T,
-    defaultImageSrc: L,
-    explanationTemplates: M,
-    cataractPresets: E,
-    cataractOcclusionSpots: N,
-    onDilationChange: k = null,
-    onViewerCaseChange: _ = null,
+    viewSummary: S,
+    explanation: y,
+    conditionButtons: D,
+    defaultImageSrc: E,
+    explanationTemplates: I,
+    cataractPresets: k,
+    cataractOcclusionSpots: O,
+    onDilationChange: T = null,
+    onViewerCaseChange: $ = null,
   }) {
-    let l = t.getContext("2d"),
+    let c = t.getContext("2d"),
       ce = 5,
-      ee = 80,
+      te = 80,
       de = Object.freeze({
         "arclight-do": Object.freeze({
           levels: Object.freeze([4, 8, 15]),
@@ -566,473 +566,473 @@
         }),
       }),
       fe = "arclight-do",
-      $e = (8 / 5) * ee,
-      ye = fe,
-      G = 0,
-      H = 0,
+      $e = (8 / 5) * te,
+      be = fe,
+      U = 0,
+      j = 0,
+      We = 0,
       Fe = 0,
-      Be = 0,
       ue = !1,
-      ct = null,
+      lt = null,
       ae = 0,
       ne = 0,
-      Ie = { x: 0, y: 0 },
-      dt = { x: 0, y: 0 },
-      te = null,
-      Me = 0,
+      Ee = { x: 0, y: 0 },
+      ct = { x: 0, y: 0 },
+      ie = null,
+      Ie = 0,
       Lt = 0,
       Oa = 1,
-      Ue = 3,
+      je = 3,
       z = _n(),
-      B = { ...re },
-      Le = { ...ze },
+      F = { ...re },
+      Le = { ...Ye },
       _a = 400,
-      be = null,
-      U = null,
+      ye = null,
+      H = null,
       pe = null,
-      ci = 0,
-      di = 0,
-      ke = null,
+      oi = 0,
+      li = 0,
+      Me = null,
       me = { x: 0, y: 0 },
-      Te = 0,
+      ke = 0,
       qa = 2,
+      Te = new Map(),
       De = new Map(),
-      Re = new Map(),
-      We = new Map(),
-      je = 640,
-      ui = [],
-      pi = !1,
+      Be = new Map(),
+      He = 640,
+      ci = [],
+      di = !1,
       R = new Image(),
-      kt = !0,
-      j = document.createElement("button");
-    ((j.type = "button"),
-      (j.className = "viewer-image-status"),
-      (j.textContent = "Loading image\u2026"),
-      t.parentElement.append(j),
-      j.addEventListener("click", () => Xe(e.viewer.activeImageSrc)),
+      Mt = !0,
+      X = document.createElement("button");
+    ((X.type = "button"),
+      (X.className = "viewer-image-status"),
+      (X.textContent = "Loading image\u2026"),
+      t.parentElement.append(X),
+      X.addEventListener("click", () => Xe(e.viewer.activeImageSrc)),
       (R.onload = () => {
-        ((kt = !1),
-          (j.hidden = !0),
-          ft(),
-          U === null && (U = requestAnimationFrame(Ke)));
+        ((Mt = !1),
+          (X.hidden = !0),
+          gt(),
+          H === null && (H = requestAnimationFrame(Ke)));
       }),
       (R.onerror = () => {
-        let i = ji(e.viewer.activeImageSrc);
+        let i = Ui(e.viewer.activeImageSrc);
         if (!i || i === e.viewer.activeImageSrc) {
-          ((j.textContent = "Image unavailable \u2014 retry"),
-            (j.hidden = !1),
-            (j.disabled = !1));
+          ((X.textContent = "Image unavailable \u2014 retry"),
+            (X.hidden = !1),
+            (X.disabled = !1));
           return;
         }
-        ((pi = !0),
+        ((di = !0),
           e.viewer.conditionImageSrc === e.viewer.activeImageSrc &&
             (e.viewer.conditionImageSrc = i),
           (e.viewer.activeImageSrc = i),
           (R.src = i));
       }));
-    function K(i, s, c, u) {
-      (i.addEventListener(s, c, u),
-        ui.push(() => {
-          i.removeEventListener(s, c, u);
+    function J(i, s, u, p) {
+      (i.addEventListener(s, u, p),
+        ci.push(() => {
+          i.removeEventListener(s, u, p);
         }));
     }
-    function q() {
+    function _() {
       pe === null &&
         (pe = requestAnimationFrame((i) => {
           pe = null;
           let s = z.isMobileLike && e.viewer.cataractLevel > 0 ? 34 : 0,
-            c =
+            u =
               typeof i == "number"
                 ? i
                 : typeof window != "undefined" && window.performance
                   ? window.performance.now()
                   : Date.now();
-          if (s > 0 && c - di < s) {
-            q();
+          if (s > 0 && u - li < s) {
+            _();
             return;
           }
-          ((di = c), cn());
+          ((li = u), cn());
         }));
     }
-    function mi(i, s, c = 0.25) {
-      if (ye !== "holo-bio") return;
-      let u = Math.hypot(i, s);
-      u > 0.5 && (Lt = Math.atan2(s, i));
-      let f = Math.min(1, u / 70),
-        y = Math.min(1, c * 0.35 + f * 0.8);
-      Me = Math.max(Me * 0.7, y);
+    function ui(i, s, u = 0.25) {
+      if (be !== "holo-bio") return;
+      let p = Math.hypot(i, s);
+      p > 0.5 && (Lt = Math.atan2(s, i));
+      let f = Math.min(1, p / 70),
+        b = Math.min(1, u * 0.35 + f * 0.8);
+      Ie = Math.max(Ie * 0.7, b);
     }
     function Va() {
-      Me <= 0 ||
-        ((Me *= e.viewer.shiftInProgress ? 0.9 : 0.84), Me < 0.025 && (Me = 0));
+      Ie <= 0 ||
+        ((Ie *= e.viewer.shiftInProgress ? 0.9 : 0.84), Ie < 0.025 && (Ie = 0));
     }
     function $a() {
       var s;
       let i =
-        ((s = T[0]) == null ? void 0 : s.getAttribute("data-condition")) ||
+        ((s = D[0]) == null ? void 0 : s.getAttribute("data-condition")) ||
         e.viewer.activeCondition ||
         "normal";
-      ((e.viewer.activeImageSrc = L),
-        (e.viewer.conditionImageSrc = L),
+      ((e.viewer.activeImageSrc = E),
+        (e.viewer.conditionImageSrc = E),
         (e.viewer.activeCondition = i),
         (e.viewer.isRightEye = !0),
         (e.viewer.isDiscVisible = !0),
         (e.viewer.cataractLevel = 0),
         (e.viewer.nystagmusEnabled = !!e.viewer.nystagmusEnabled),
-        (e.viewer.nystagmusDirection = pt(e.viewer.nystagmusDirection)),
-        (e.viewer.nystagmusRate = mt(e.viewer.nystagmusRate)),
+        (e.viewer.nystagmusDirection = ut(e.viewer.nystagmusDirection)),
+        (e.viewer.nystagmusRate = pt(e.viewer.nystagmusRate)),
         (e.viewer.shiftInProgress = !1),
-        (ye = e.mode || fe),
-        (B = { ...re }),
-        (Le = { ...ze }),
-        fi(),
-        (n.value = String(W().defaultIndex)),
-        ($e = vi(Ne())),
+        (be = e.mode || fe),
+        (F = { ...re }),
+        (Le = { ...Ye }),
+        hi(),
+        (a.value = String(B().defaultIndex)),
+        ($e = yi(Re())),
+        kt(i),
         Tt(i),
-        Dt(i),
-        Xe(L),
-        bi(),
+        Xe(E),
+        fi(),
+        Nt(),
         Pt(),
-        Ot(),
-        Fa(),
-        Ba());
+        Wa(),
+        Fa());
     }
-    function Fa() {
+    function Wa() {
       let i = () => {
-        Si(Nt());
+        wi(Rt());
       };
-      (K(n, "input", i),
-        K(n, "change", i),
-        K(p, "change", () => {
-          ((e.viewer.isRightEye = !p.checked), ft(), Pt());
+      (J(a, "input", i),
+        J(a, "change", i),
+        J(d, "change", () => {
+          ((e.viewer.isRightEye = !d.checked), gt(), Nt());
         }),
-        K(g, "input", () => {
-          ((e.viewer.cataractLevel = Number(g.value)), Ot(), q());
+        J(g, "input", () => {
+          ((e.viewer.cataractLevel = Number(g.value)), Pt(), _());
         }),
-        T.forEach((u) => {
-          K(u, "click", () => {
-            if (u.disabled) return;
-            let y = u.getAttribute("data-condition") || "normal",
-              C = u.getAttribute("data-image") || L;
-            (Tt(y),
-              (e.viewer.activeCondition = y),
-              (e.viewer.conditionImageSrc = C),
+        D.forEach((p) => {
+          J(p, "click", () => {
+            if (p.disabled) return;
+            let b = p.getAttribute("data-condition") || "normal",
+              A = p.getAttribute("data-image") || E;
+            (kt(b),
+              (e.viewer.activeCondition = b),
+              (e.viewer.conditionImageSrc = A),
               (e.viewer.isDiscVisible = !0),
-              Xe(C),
-              Dt(y),
-              _ == null || _({ condition: y, imagePath: C }));
+              Xe(A),
+              Tt(b),
+              $ == null || $({ condition: b, imagePath: A }));
           });
         }));
     }
-    function Tt(i) {
-      T.forEach((s) => {
-        let u = (s.getAttribute("data-condition") || "normal") === i;
-        (s.classList.toggle("active", u),
-          s.setAttribute("aria-pressed", u ? "true" : "false"));
+    function kt(i) {
+      D.forEach((s) => {
+        let p = (s.getAttribute("data-condition") || "normal") === i;
+        (s.classList.toggle("active", p),
+          s.setAttribute("aria-pressed", p ? "true" : "false"));
       });
     }
-    function Ba() {
-      (K(t, "pointerdown", za),
-        K(t, "pointermove", Ya),
-        K(t, "pointerup", ut),
-        K(t, "pointercancel", ut),
-        K(t, "pointerleave", (s) => {
-          s.pointerType === "mouse" && ut(s);
+    function Fa() {
+      (J(t, "pointerdown", za),
+        J(t, "pointermove", Ya),
+        J(t, "pointerup", dt),
+        J(t, "pointercancel", dt),
+        J(t, "pointerleave", (s) => {
+          s.pointerType === "mouse" && dt(s);
         }),
-        K(window, "pointerup", ut),
-        typeof document != "undefined" && K(document, "visibilitychange", Wa));
+        J(window, "pointerup", dt),
+        typeof document != "undefined" && J(document, "visibilitychange", Ba));
     }
-    function Wa() {
+    function Ba() {
       if (typeof document != "undefined") {
         if (document.hidden) {
-          (U !== null && (cancelAnimationFrame(U), (U = null)),
+          (H !== null && (cancelAnimationFrame(H), (H = null)),
             pe !== null && (cancelAnimationFrame(pe), (pe = null)),
-            te !== null && (cancelAnimationFrame(te), (te = null)));
+            ie !== null && (cancelAnimationFrame(ie), (ie = null)));
           return;
         }
-        (R.complete && U === null && (U = requestAnimationFrame(Ke)), q());
+        (R.complete && H === null && (H = requestAnimationFrame(Ke)), _());
       }
     }
     function za(i) {
       (i.button !== void 0 && i.button !== 0) ||
         ((ue = !0),
-        (ct = i.pointerId),
+        (lt = i.pointerId),
         (ae = 0),
         (ne = 0),
         t.setPointerCapture(i.pointerId),
         (t.style.cursor = "none"),
-        hi(i),
+        pi(i),
         on());
     }
     function Ya(i) {
-      !ue || i.pointerId !== ct || hi(i);
+      !ue || i.pointerId !== lt || pi(i);
     }
-    function ut(i) {
+    function dt(i) {
       ue &&
-        ((typeof i.pointerId == "number" && i.pointerId !== ct) ||
+        ((typeof i.pointerId == "number" && i.pointerId !== lt) ||
           (typeof i.pointerId == "number" &&
             t.hasPointerCapture(i.pointerId) &&
             t.releasePointerCapture(i.pointerId),
           (ue = !1),
-          (ct = null),
+          (lt = null),
           (t.style.cursor = "crosshair"),
           ln()));
     }
-    function hi(i) {
+    function pi(i) {
       let s = t.getBoundingClientRect();
       if (s.width === 0 || s.height === 0) return;
-      let c = t.width / s.width,
-        u = t.height / s.height,
-        f = (i.clientX - s.left) * c,
-        y = (i.clientY - s.top) * u,
-        C = Ga(),
-        I = Math.max(18, Math.min(64, C * 0.12)),
-        x = G,
-        O = H;
-      ((G = f), (H = y - C - I), mi(G - x, H - O, 0.55), Je(), q());
+      let u = t.width / s.width,
+        p = t.height / s.height,
+        f = (i.clientX - s.left) * u,
+        b = (i.clientY - s.top) * p,
+        A = Ga(),
+        L = Math.max(18, Math.min(64, A * 0.12)),
+        x = U,
+        P = j;
+      ((U = f), (j = b - A - L), ui(U - x, j - P, 0.55), Je(), _());
     }
     function Ga() {
-      if (!R.naturalHeight || t.height <= 0) return $e * Ue;
+      if (!R.naturalHeight || t.height <= 0) return $e * je;
       let i = t.height / R.naturalHeight;
-      return $e * Ue * i;
+      return $e * je * i;
     }
     function Xe(i) {
-      let s = qn(i, pi);
+      let s = qn(i, di);
       e.viewer.activeImageSrc = s;
-      let c = Ui(R.src),
-        u = Ui(s);
-      if (R.complete && R.naturalWidth > 0 && c === u) {
-        ft();
+      let u = Gi(R.src),
+        p = Gi(s);
+      if (R.complete && R.naturalWidth > 0 && u === p) {
+        gt();
         return;
       }
-      ((kt = !0),
-        (j.hidden = !1),
-        (j.disabled = !0),
-        (j.textContent = "Loading image\u2026"),
-        l.clearRect(0, 0, t.width, t.height),
+      ((Mt = !0),
+        (X.hidden = !1),
+        (X.disabled = !0),
+        (X.textContent = "Loading image\u2026"),
+        c.clearRect(0, 0, t.width, t.height),
         (R.src = s));
     }
-    function Ha({ condition: i, imagePath: s, imageScale: c } = {}) {
-      let u = i || e.viewer.activeCondition || "normal",
-        f = s || L,
-        y = Number(c);
-      (Tt(u),
-        (e.viewer.activeCondition = u),
+    function Ua({ condition: i, imagePath: s, imageScale: u } = {}) {
+      let p = i || e.viewer.activeCondition || "normal",
+        f = s || E,
+        b = Number(u);
+      (kt(p),
+        (e.viewer.activeCondition = p),
         (e.viewer.conditionImageSrc = f),
-        (e.viewer.caseImageScale = Number.isFinite(y) && y > 0 ? y : 1),
+        (e.viewer.caseImageScale = Number.isFinite(b) && b > 0 ? b : 1),
         (e.viewer.isDiscVisible = !0),
         Xe(f),
-        Dt(u),
-        _ == null ||
-          _({
-            condition: u,
+        Tt(p),
+        $ == null ||
+          $({
+            condition: p,
             imagePath: f,
             imageScale: e.viewer.caseImageScale,
           }));
     }
-    function Ua(i) {
-      let s = B.panXRatio * i.scaledWidth,
-        c = B.panYRatio * i.scaledHeight,
-        u = i.offsetXPos + s,
-        f = i.offsetYPos + c;
+    function ja(i) {
+      let s = F.panXRatio * i.scaledWidth,
+        u = F.panYRatio * i.scaledHeight,
+        p = i.offsetXPos + s,
+        f = i.offsetYPos + u;
       return {
-        offsetXPos: u,
+        offsetXPos: p,
         offsetYPos: f,
         scaledWidth: i.scaledWidth,
         scaledHeight: i.scaledHeight,
-        centreX: u + i.scaledWidth / 2,
+        centreX: p + i.scaledWidth / 2,
         centreY: f + i.scaledHeight / 2,
       };
     }
-    function gi(i) {
-      let s = (B.rotateDegrees * Math.PI) / 180,
-        c = B.flipVertical === !0;
-      if (!(s === 0 && B.scale === 1 && !c)) {
+    function mi(i) {
+      let s = (F.rotateDegrees * Math.PI) / 180,
+        u = F.flipVertical === !0;
+      if (!(s === 0 && F.scale === 1 && !u)) {
         if (
-          (l.translate(i.centreX, i.centreY),
-          s !== 0 && l.rotate(s),
-          B.scale !== 1 || c)
+          (c.translate(i.centreX, i.centreY),
+          s !== 0 && c.rotate(s),
+          F.scale !== 1 || u)
         ) {
-          let u = c ? B.scale * -1 : B.scale;
-          l.scale(B.scale, u);
+          let p = u ? F.scale * -1 : F.scale;
+          c.scale(F.scale, p);
         }
-        l.translate(-i.centreX, -i.centreY);
+        c.translate(-i.centreX, -i.centreY);
       }
     }
-    function ja(i) {
-      let s = i.brightness * B.brightness,
-        c = i.contrast * B.contrast,
-        u = i.saturation * B.saturation;
-      return `blur(${Math.max(0, Math.min(6, i.blurPx))}px) brightness(${s}) contrast(${c}) saturate(${u})`;
+    function Ha(i) {
+      let s = i.brightness * F.brightness,
+        u = i.contrast * F.contrast,
+        p = i.saturation * F.saturation;
+      return `blur(${Math.max(0, Math.min(6, i.blurPx))}px) brightness(${s}) contrast(${u}) saturate(${p})`;
     }
     function Xa(i) {
-      B = Vn(i);
+      F = Vn(i);
     }
     function Qa() {
-      B = { ...re };
+      F = { ...re };
     }
     function Ka(i) {
       Le = $n(i);
     }
     function Ja() {
-      Le = { ...ze };
+      Le = { ...Ye };
     }
-    function Dt(i) {
-      b && (b.innerHTML = M[i] || M.normal);
+    function Tt(i) {
+      y && (y.innerHTML = I[i] || I.normal);
     }
-    function W() {
-      return de[ye] || de[fe];
+    function B() {
+      return de[be] || de[fe];
     }
-    function fi() {
-      let i = W().levels;
-      ((n.min = "0"),
-        (n.max = String(Math.max(0, i.length - 1))),
-        (n.step = "1"));
+    function hi() {
+      let i = B().levels;
+      ((a.min = "0"),
+        (a.max = String(Math.max(0, i.length - 1))),
+        (a.step = "1"));
     }
-    function Rt() {
-      return W().dilatedDegrees;
+    function Dt() {
+      return B().dilatedDegrees;
     }
     function Qe() {
-      return W().undilatedDegrees;
+      return B().undilatedDegrees;
     }
-    function yi() {
+    function gi() {
       let i = Number.isFinite(e.viewer.caseImageScale)
         ? e.viewer.caseImageScale
         : 1;
-      return Oa * i * (W().backgroundImageScale || 1);
+      return Oa * i * (B().backgroundImageScale || 1);
+    }
+    function ut(i) {
+      return On.includes(i) ? i : Yi.direction;
     }
     function pt(i) {
-      return On.includes(i) ? i : Hi.direction;
+      return Object.prototype.hasOwnProperty.call(zi, i) ? i : Yi.rate;
     }
-    function mt(i) {
-      return Object.prototype.hasOwnProperty.call(Gi, i) ? i : Hi.rate;
+    function fi() {
+      let i = Rt(),
+        s = B().levels;
+      (n &&
+        (n.classList.toggle("active", i === 0),
+        (n.textContent = s.length > 2 ? "Small" : "")),
+        (l.textContent = s.length > 2 ? "Norm" : "Undilated"),
+        (r.textContent = "Dilated"),
+        l.classList.toggle("active", s.length > 2 ? i === 1 : i === 0),
+        r.classList.toggle("active", s.length > 2 ? i === 2 : i === 1),
+        a.setAttribute("aria-valuetext", `${Re()} degrees`),
+        Ot());
     }
-    function bi() {
-      let i = Nt(),
-        s = W().levels;
-      (a &&
-        (a.classList.toggle("active", i === 0),
-        (a.textContent = s.length > 2 ? "Small" : "")),
-        (r.textContent = s.length > 2 ? "Norm" : "Undilated"),
-        (d.textContent = "Dilated"),
-        r.classList.toggle("active", s.length > 2 ? i === 1 : i === 0),
-        d.classList.toggle("active", s.length > 2 ? i === 2 : i === 1),
-        n.setAttribute("aria-valuetext", `${Ne()} degrees`),
-        _t());
+    function bi(i) {
+      let s = B().levels,
+        u = Number(i);
+      return Number.isFinite(u)
+        ? Math.max(0, Math.min(s.length - 1, Math.round(u)))
+        : B().defaultIndex;
     }
-    function wi(i) {
-      let s = W().levels,
-        c = Number(i);
-      return Number.isFinite(c)
-        ? Math.max(0, Math.min(s.length - 1, Math.round(c)))
-        : W().defaultIndex;
+    function Rt() {
+      return bi(a.value);
     }
-    function Nt() {
-      return wi(n.value);
-    }
-    function Ne() {
-      let i = W();
-      return i.levels[Nt()] || i.undilatedDegrees;
+    function Re() {
+      let i = B();
+      return i.levels[Rt()] || i.undilatedDegrees;
     }
     function Za(i) {
       let s = Number(i);
-      if (!Number.isFinite(s)) return W().defaultIndex;
-      let c = W().defaultIndex,
-        u = 1 / 0;
+      if (!Number.isFinite(s)) return B().defaultIndex;
+      let u = B().defaultIndex,
+        p = 1 / 0;
       return (
-        W().levels.forEach((f, y) => {
-          let C = Math.abs(f - s);
-          C < u && ((u = C), (c = y));
+        B().levels.forEach((f, b) => {
+          let A = Math.abs(f - s);
+          A < p && ((p = A), (u = b));
         }),
-        c
+        u
       );
     }
-    function vi(i) {
-      return (i / ce) * ee;
+    function yi(i) {
+      return (i / ce) * te;
     }
-    function Si(i) {
-      let s = wi(i),
-        c = W().levels[s] || Qe();
-      ((n.value = String(s)),
-        ($e = vi(c)),
+    function wi(i) {
+      let s = bi(i),
+        u = B().levels[s] || Qe();
+      ((a.value = String(s)),
+        ($e = yi(u)),
         Je(),
-        q(),
-        bi(),
-        k == null || k(yt(), Ne()));
+        _(),
+        fi(),
+        T == null || T(ft(), Re()));
     }
-    function ht(i) {
-      Si(Za(i));
+    function mt(i) {
+      wi(Za(i));
     }
     function en() {
-      return Ne();
+      return Re();
+    }
+    function Nt() {
+      (h.classList.toggle("active", e.viewer.isRightEye),
+        v.classList.toggle("active", !e.viewer.isRightEye),
+        Ot());
     }
     function Pt() {
-      (h.classList.toggle("active", e.viewer.isRightEye),
-        A.classList.toggle("active", !e.viewer.isRightEye),
-        _t());
-    }
-    function Ot() {
-      let i = E.length - 1,
+      let i = k.length - 1,
         s = Math.max(0, Math.min(i, Number(g.value) || 0));
       ((e.viewer.cataractLevel = s), (g.value = String(s)));
-      let c = E[e.viewer.cataractLevel];
-      (g.setAttribute("aria-valuetext", c.label),
-        w.forEach((u, f) => {
-          u.classList.toggle("active", f === s);
+      let u = k[e.viewer.cataractLevel];
+      (g.setAttribute("aria-valuetext", u.label),
+        w.forEach((p, f) => {
+          p.classList.toggle("active", f === s);
         }),
-        _t());
+        Ot());
     }
-    function _t() {
-      if (!v) return;
+    function Ot() {
+      if (!S) return;
       let i = e.viewer.isRightEye ? "RE" : "LE",
-        s = Ne(),
-        c = W().labels[s] || `${s} degrees`,
-        u = E[e.viewer.cataractLevel] || E[0],
-        f = u.label === "None" ? "No cataract" : u.label,
-        y = `${i} - ${c} - ${f}`;
-      ((v.textContent = y),
-        v.setAttribute("aria-label", `Current viewing setup: ${y}`));
+        s = Re(),
+        u = B().labels[s] || `${s} degrees`,
+        p = k[e.viewer.cataractLevel] || k[0],
+        f = p.label === "None" ? "No cataract" : p.label,
+        b = `${i} - ${u} - ${f}`;
+      ((S.textContent = b),
+        S.setAttribute("aria-label", `Current viewing setup: ${b}`));
     }
-    function qt(i, s) {
-      let c = i === 3,
-        u = i === 3 ? 2 : i,
-        f = N[u];
+    function _t(i, s) {
+      let u = i === 3,
+        p = i === 3 ? 2 : i,
+        f = O[p];
       if (!f || f.length === 0) return null;
-      let y = Math.max(0.2, Math.min(1, z.occlusionSpotRatio)),
-        C = Math.max(1, Math.round(f.length * y)),
-        I = y >= 1 ? f : f.slice(0, C);
+      let b = Math.max(0.2, Math.min(1, z.occlusionSpotRatio)),
+        A = Math.max(1, Math.round(f.length * b)),
+        L = b >= 1 ? f : f.slice(0, A);
       return {
-        isDenseLevel: c,
-        patchProfileLevel: u,
-        spotsToRender: I,
+        isDenseLevel: u,
+        patchProfileLevel: p,
+        spotsToRender: L,
         minDimension: s,
-        levelBoost: [1, 1.3, 1.75][u] || 1,
-        blurMultiplier: [1, 1, 0.68][u] || 1,
-        blurCap: [14, 14, 11][u] || 14,
-        outerAlphaCap: [0.72, 0.76, 0.8][u] || 0.72,
-        coreAlphaCap: [0.8, 0.84, 0.88][u] || 0.8,
-        coreBoost: [1.7, 1.9, 2.25][u] || 1.7,
-        hardCoreStrengthBase: [0, 0, 0.36][u] || 0,
-        hardCoreRadiusX: [0, 0, 0.3][u] || 0,
-        hardCoreRadiusY: [0, 0, 0.2][u] || 0,
-        coreBlurMultiplier: [0.45, 0.45, 0.28][u] || 0.45,
+        levelBoost: [1, 1.3, 1.75][p] || 1,
+        blurMultiplier: [1, 1, 0.68][p] || 1,
+        blurCap: [14, 14, 11][p] || 14,
+        outerAlphaCap: [0.72, 0.76, 0.8][p] || 0.72,
+        coreAlphaCap: [0.8, 0.84, 0.88][p] || 0.8,
+        coreBoost: [1.7, 1.9, 2.25][p] || 1.7,
+        hardCoreStrengthBase: [0, 0, 0.36][p] || 0,
+        hardCoreRadiusX: [0, 0, 0.3][p] || 0,
+        hardCoreRadiusY: [0, 0, 0.2][p] || 0,
+        coreBlurMultiplier: [0.45, 0.45, 0.28][p] || 0.45,
       };
     }
-    function Vt(i, s, c, u, f, y) {
-      let C = s.radiusBoost || 1,
-        I =
+    function qt(i, s, u, p, f, b) {
+      let A = s.radiusBoost || 1,
+        L =
           typeof s.occlusionBlurScaleOverride == "number"
             ? s.occlusionBlurScaleOverride
             : z.occlusionBlurScale;
       s.spotsToRender.forEach((x) => {
-        let O = c + (0.5 + x.x * 0.5) * f,
-          X = u + (0.5 + x.y * 0.5) * y,
+        let P = u + (0.5 + x.x * 0.5) * f,
+          Q = p + (0.5 + x.y * 0.5) * b,
           se = s.isDenseLevel ? 2 : 1,
-          V = x.r * s.minDimension * 0.3 * se * C,
+          q = x.r * s.minDimension * 0.3 * se * A,
           bt = x.stretchX || 1,
-          Ft = x.stretchY || 1,
-          Bt = x.angle || 0,
-          Ze = x.blur * (s.minDimension / 900) * s.blurMultiplier * I,
+          $t = x.stretchY || 1,
+          Wt = x.angle || 0,
+          Ze = x.blur * (s.minDimension / 900) * s.blurMultiplier * L,
           et = Math.max(0.45, Math.min(s.blurCap, Ze)),
           he = Math.min(s.outerAlphaCap, x.alpha * s.levelBoost),
           we = Math.min(
@@ -1040,46 +1040,46 @@
             x.coreAlpha * s.levelBoost * s.coreBoost,
           );
         (i.save(),
-          i.translate(O, X),
-          i.rotate(Bt),
-          i.scale(bt, Ft),
+          i.translate(P, Q),
+          i.rotate(Wt),
+          i.scale(bt, $t),
           (i.filter = `blur(${et}px)`));
-        let $ = i.createRadialGradient(0, 0, 0, 0, 0, V);
+        let V = i.createRadialGradient(0, 0, 0, 0, 0, q);
         if (
-          ($.addColorStop(0, `rgba(4, 3, 2, ${he})`),
-          $.addColorStop(0.55, `rgba(8, 6, 4, ${he * 0.82})`),
-          $.addColorStop(1, "rgba(12, 8, 5, 0)"),
-          (i.fillStyle = $),
+          (V.addColorStop(0, `rgba(4, 3, 2, ${he})`),
+          V.addColorStop(0.55, `rgba(8, 6, 4, ${he * 0.82})`),
+          V.addColorStop(1, "rgba(12, 8, 5, 0)"),
+          (i.fillStyle = V),
           i.beginPath(),
-          i.arc(0, 0, V, 0, 2 * Math.PI),
+          i.arc(0, 0, q, 0, 2 * Math.PI),
           i.fill(),
           we > 0)
         ) {
-          let P = i.createRadialGradient(0, 0, 0, 0, 0, V * 0.46);
-          (P.addColorStop(0, `rgba(0, 0, 0, ${we})`),
-            P.addColorStop(0.8, `rgba(6, 4, 2, ${we * 0.46})`),
-            P.addColorStop(1, "rgba(8, 5, 2, 0)"),
-            (i.fillStyle = P),
+          let N = i.createRadialGradient(0, 0, 0, 0, 0, q * 0.46);
+          (N.addColorStop(0, `rgba(0, 0, 0, ${we})`),
+            N.addColorStop(0.8, `rgba(6, 4, 2, ${we * 0.46})`),
+            N.addColorStop(1, "rgba(8, 5, 2, 0)"),
+            (i.fillStyle = N),
             i.beginPath(),
-            i.arc(0, 0, V * 0.46, 0, 2 * Math.PI),
+            i.arc(0, 0, q * 0.46, 0, 2 * Math.PI),
             i.fill(),
             (i.filter = `blur(${Math.max(0.1, et * s.coreBlurMultiplier)}px)`),
             (i.fillStyle = `rgba(0, 0, 0, ${Math.min(0.88, we * 0.95)})`),
             i.beginPath(),
-            i.ellipse(0, 0, V * 0.26, V * 0.16, 0, 0, 2 * Math.PI),
+            i.ellipse(0, 0, q * 0.26, q * 0.16, 0, 0, 2 * Math.PI),
             i.fill());
-          let Pe = z.isMobileLike
+          let Ne = z.isMobileLike
             ? s.hardCoreStrengthBase * 0.55
             : s.hardCoreStrengthBase;
-          Pe > 0 &&
+          Ne > 0 &&
             ((i.filter = "none"),
-            (i.fillStyle = `rgba(0, 0, 0, ${Math.min(Pe, we * 1.4)})`),
+            (i.fillStyle = `rgba(0, 0, 0, ${Math.min(Ne, we * 1.4)})`),
             i.beginPath(),
             i.ellipse(
               0,
               0,
-              V * s.hardCoreRadiusX,
-              V * s.hardCoreRadiusY,
+              q * s.hardCoreRadiusX,
+              q * s.hardCoreRadiusY,
               0,
               0,
               2 * Math.PI,
@@ -1091,110 +1091,110 @@
     }
     function tn(i) {
       if (!z.isMobileLike || i <= 0) return null;
-      if (De.has(i)) return De.get(i);
+      if (Te.has(i)) return Te.get(i);
       if (
         typeof document == "undefined" ||
         typeof document.createElement != "function"
       )
-        return (De.set(i, null), null);
-      let s = qt(i, je);
-      if (!s) return (De.set(i, null), null);
-      let c = document.createElement("canvas");
-      ((c.width = je), (c.height = je));
-      let u = c.getContext("2d");
-      return u
-        ? (u.save(),
-          (u.globalCompositeOperation = "source-over"),
-          Vt(u, s, 0, 0, je, je),
-          (u.filter = "none"),
-          u.restore(),
-          De.set(i, c),
-          c)
-        : (De.set(i, null), null);
+        return (Te.set(i, null), null);
+      let s = _t(i, He);
+      if (!s) return (Te.set(i, null), null);
+      let u = document.createElement("canvas");
+      ((u.width = He), (u.height = He));
+      let p = u.getContext("2d");
+      return p
+        ? (p.save(),
+          (p.globalCompositeOperation = "source-over"),
+          qt(p, s, 0, 0, He, He),
+          (p.filter = "none"),
+          p.restore(),
+          Te.set(i, u),
+          u)
+        : (Te.set(i, null), null);
     }
     function an(i, s) {
       if (!z.isMobileLike || i <= 0 || t.width <= 0 || t.height <= 0)
         return null;
-      let c = `${i}:${t.width}x${t.height}`;
-      if (Re.has(c)) return Re.get(c);
+      let u = `${i}:${t.width}x${t.height}`;
+      if (De.has(u)) return De.get(u);
       if (
         typeof document == "undefined" ||
         typeof document.createElement != "function"
       )
-        return (Re.set(c, null), null);
-      let u = document.createElement("canvas");
-      ((u.width = t.width), (u.height = t.height));
-      let f = u.getContext("2d");
-      if (!f) return (Re.set(c, null), null);
+        return (De.set(u, null), null);
+      let p = document.createElement("canvas");
+      ((p.width = t.width), (p.height = t.height));
+      let f = p.getContext("2d");
+      if (!f) return (De.set(u, null), null);
       (s.yellowTint > 0 &&
         ((f.fillStyle = `rgba(226, 188, 92, ${s.yellowTint})`),
-        f.fillRect(0, 0, u.width, u.height)),
+        f.fillRect(0, 0, p.width, p.height)),
         s.darkTint > 0 &&
           ((f.fillStyle = `rgba(35, 24, 5, ${s.darkTint})`),
-          f.fillRect(0, 0, u.width, u.height)),
+          f.fillRect(0, 0, p.width, p.height)),
         s.hazeTint > 0 &&
           ((f.fillStyle = `rgba(250, 236, 208, ${s.hazeTint})`),
-          f.fillRect(0, 0, u.width, u.height)));
-      let y = Ue * 1.12,
-        C = u.width * y,
-        I = u.height * y,
-        x = (u.width - C) / 2,
-        O = (u.height - I) / 2,
-        X = qt(i, Math.max(1, Math.min(C, I)));
+          f.fillRect(0, 0, p.width, p.height)));
+      let b = je * 1.12,
+        A = p.width * b,
+        L = p.height * b,
+        x = (p.width - A) / 2,
+        P = (p.height - L) / 2,
+        Q = _t(i, Math.max(1, Math.min(A, L)));
       return (
-        X &&
-          ((X.radiusBoost = 1.08),
-          (X.occlusionBlurScaleOverride = 0.92),
-          Vt(f, X, x, O, C, I),
+        Q &&
+          ((Q.radiusBoost = 1.08),
+          (Q.occlusionBlurScaleOverride = 0.92),
+          qt(f, Q, x, P, A, L),
           (f.filter = "none")),
-        Re.set(c, u),
-        u
+        De.set(u, p),
+        p
       );
     }
     function nn(i, s) {
-      let c = an(i, s);
-      c &&
-        (l.save(),
-        (l.globalCompositeOperation = "source-over"),
-        l.drawImage(c, 0, 0, t.width, t.height),
-        l.restore());
+      let u = an(i, s);
+      u &&
+        (c.save(),
+        (c.globalCompositeOperation = "source-over"),
+        c.drawImage(u, 0, 0, t.width, t.height),
+        c.restore());
     }
-    function sn(i, s, c, u, f) {
-      let y = tn(f);
-      if (y) {
-        (l.save(),
-          (l.globalCompositeOperation = "source-over"),
-          l.drawImage(y, i, s, c, u),
-          l.restore());
+    function sn(i, s, u, p, f) {
+      let b = tn(f);
+      if (b) {
+        (c.save(),
+          (c.globalCompositeOperation = "source-over"),
+          c.drawImage(b, i, s, u, p),
+          c.restore());
         return;
       }
-      let C = Math.min(c, u),
-        I = qt(f, C);
-      I &&
-        (l.save(),
-        (l.globalCompositeOperation = "source-over"),
-        Vt(l, I, i, s, c, u),
-        (l.filter = "none"),
-        l.restore());
+      let A = Math.min(u, p),
+        L = _t(f, A);
+      L &&
+        (c.save(),
+        (c.globalCompositeOperation = "source-over"),
+        qt(c, L, i, s, u, p),
+        (c.filter = "none"),
+        c.restore());
     }
-    function gt() {
+    function ht() {
       return me.x === 0 && me.y === 0 ? !1 : ((me = { x: 0, y: 0 }), !0);
     }
-    function Ci(i) {
-      if (!e.viewer.nystagmusEnabled) return ((Te = 0), gt());
-      Te === 0 && (Te = i);
-      let s = pt(e.viewer.nystagmusDirection),
-        c = mt(e.viewer.nystagmusRate),
-        f = (((i - Te) / 1e3) * Gi[c]) % 1,
-        y = Math.max(10, Math.min(42, t.width * 0.018)),
-        C = y * 0.55,
-        I =
+    function vi(i) {
+      if (!e.viewer.nystagmusEnabled) return ((ke = 0), ht());
+      ke === 0 && (ke = i);
+      let s = ut(e.viewer.nystagmusDirection),
+        u = pt(e.viewer.nystagmusRate),
+        f = (((i - ke) / 1e3) * zi[u]) % 1,
+        b = Math.max(10, Math.min(42, t.width * 0.018)),
+        A = b * 0.55,
+        L =
           f < 0.75
-            ? -y + (f / 0.75) * (2 * y)
-            : y - ((f - 0.75) / 0.25) * (2 * y),
+            ? -b + (f / 0.75) * (2 * b)
+            : b - ((f - 0.75) / 0.25) * (2 * b),
         x = {
-          x: s === "vertical" ? 0 : I,
-          y: s === "horizontal" ? 0 : s === "vertical" ? I : I >= 0 ? C : -C,
+          x: s === "vertical" ? 0 : L,
+          y: s === "horizontal" ? 0 : s === "vertical" ? L : L >= 0 ? A : -A,
         };
       return Math.abs(me.x - x.x) < 0.02 && Math.abs(me.y - x.y) < 0.02
         ? !1
@@ -1204,19 +1204,19 @@
           }),
           !0);
     }
-    function xi() {
-      if (ke !== null) return;
+    function Si() {
+      if (Me !== null) return;
       let i = (s) => {
-        if (((ke = null), !e.viewer.nystagmusEnabled)) {
-          gt() && q();
+        if (((Me = null), !e.viewer.nystagmusEnabled)) {
+          ht() && _();
           return;
         }
-        (Ci(s), q(), (ke = requestAnimationFrame(i)));
+        (vi(s), _(), (Me = requestAnimationFrame(i)));
       };
-      ke = requestAnimationFrame(i);
+      Me = requestAnimationFrame(i);
     }
-    function Ai() {
-      ke !== null && (cancelAnimationFrame(ke), (ke = null));
+    function Ci() {
+      Me !== null && (cancelAnimationFrame(Me), (Me = null));
     }
     function Ke(i) {
       let s =
@@ -1225,197 +1225,197 @@
             : typeof window != "undefined" && window.performance
               ? window.performance.now()
               : Date.now(),
-        c = z.isMobileLike && e.viewer.cataractLevel > 0,
-        u = c ? z.cataractJitterIntervalMs : z.baseJitterIntervalMs;
-      if (c && ue) {
-        U = requestAnimationFrame(Ke);
+        u = z.isMobileLike && e.viewer.cataractLevel > 0,
+        p = u ? z.cataractJitterIntervalMs : z.baseJitterIntervalMs;
+      if (u && ue) {
+        H = requestAnimationFrame(Ke);
         return;
       }
-      if (s - ci < u) {
-        U = requestAnimationFrame(Ke);
+      if (s - oi < p) {
+        H = requestAnimationFrame(Ke);
         return;
       }
-      ci = s;
-      let f = c ? 0.58 : 1,
-        y = qa * Le.jitterMultiplier * f,
-        C = Math.max(0.72, 0.85 - (Le.jitterMultiplier - 1) * 0.04),
-        I = (Math.random() - 0.5) * y,
-        x = (Math.random() - 0.5) * y;
-      ((ae += I),
+      oi = s;
+      let f = u ? 0.58 : 1,
+        b = qa * Le.jitterMultiplier * f,
+        A = Math.max(0.72, 0.85 - (Le.jitterMultiplier - 1) * 0.04),
+        L = (Math.random() - 0.5) * b,
+        x = (Math.random() - 0.5) * b;
+      ((ae += L),
         (ne += x),
-        (ae *= C),
-        (ne *= C),
-        (Fe += ae),
-        (Be += ne),
-        Ci(s),
+        (ae *= A),
+        (ne *= A),
+        (We += ae),
+        (Fe += ne),
+        vi(s),
         Je(),
-        q(),
-        (U = requestAnimationFrame(Ke)));
+        _(),
+        (H = requestAnimationFrame(Ke)));
     }
     function rn(i = {}) {
       e.viewer.shiftInProgress = !0;
       let s = ue,
-        c = ae,
-        u = ne;
+        u = ae,
+        p = ne;
       ((ue = !1), (ae = 0), (ne = 0));
-      let f = Fe,
-        y = Be,
-        C = J(i.distanceMultiplier, 0.25, 4, 1) * Le.shiftDistanceMultiplier,
-        I = _a * C,
-        x = J(
+      let f = We,
+        b = Fe,
+        A = Z(i.distanceMultiplier, 0.25, 4, 1) * Le.shiftDistanceMultiplier,
+        L = _a * A,
+        x = Z(
           i.returnDelayMs,
           Se.shiftDurationMs.min,
           Se.shiftDurationMs.max,
           Le.shiftDurationMs,
         ),
-        O = Math.random() * 2 * Math.PI;
-      ((Fe += I * Math.cos(O)),
-        (Be += I * Math.sin(O)),
-        mi(Math.cos(O), Math.sin(O), 0.7),
+        P = Math.random() * 2 * Math.PI;
+      ((We += L * Math.cos(P)),
+        (Fe += L * Math.sin(P)),
+        ui(Math.cos(P), Math.sin(P), 0.7),
         Je(),
-        q(),
-        be !== null && (clearTimeout(be), (be = null)),
-        (be = setTimeout(() => {
-          ((Fe = f),
-            (Be = y),
+        _(),
+        ye !== null && (clearTimeout(ye), (ye = null)),
+        (ye = setTimeout(() => {
+          ((We = f),
+            (Fe = b),
             Je(),
-            q(),
+            _(),
             (ue = s),
-            (ae = c),
-            (ne = u),
+            (ae = u),
+            (ne = p),
             (e.viewer.shiftInProgress = !1),
-            (be = null));
+            (ye = null));
         }, x)));
     }
     function on() {
-      if (z.isMobileLike || te !== null) return;
+      if (z.isMobileLike || ie !== null) return;
       let i = () => {
         (ue
-          ? (dt = {
+          ? (ct = {
               x: (Math.random() - 0.5) * 100,
               y: (Math.random() - 0.5) * 100,
             })
-          : (dt = { x: 0, y: 0 }),
-          (Ie.x += (dt.x - Ie.x) * 0.1),
-          (Ie.y += (dt.y - Ie.y) * 0.1),
-          q(),
-          (te = requestAnimationFrame(i)));
+          : (ct = { x: 0, y: 0 }),
+          (Ee.x += (ct.x - Ee.x) * 0.1),
+          (Ee.y += (ct.y - Ee.y) * 0.1),
+          _(),
+          (ie = requestAnimationFrame(i)));
       };
       i();
     }
     function ln() {
-      (te !== null && (cancelAnimationFrame(te), (te = null)),
-        (Ie = { x: 0, y: 0 }),
-        q());
+      (ie !== null && (cancelAnimationFrame(ie), (ie = null)),
+        (Ee = { x: 0, y: 0 }),
+        _());
     }
-    function ft() {
+    function gt() {
       if (!R.naturalWidth || !R.naturalHeight) return;
       let i = Math.max(0.45, Math.min(1, z.canvasScale));
       ((t.width = Math.max(1, Math.round(R.naturalWidth * i))),
         (t.height = Math.max(1, Math.round(R.naturalHeight * i))),
-        (l.imageSmoothingEnabled = !0),
-        (l.imageSmoothingQuality = z.isMobileLike ? "medium" : "high"),
-        (G = t.width / 2),
-        (H = t.height / 2),
+        (c.imageSmoothingEnabled = !0),
+        (c.imageSmoothingQuality = z.isMobileLike ? "medium" : "high"),
+        (U = t.width / 2),
+        (j = t.height / 2),
         (ae = 0),
         (ne = 0),
+        (We = 0),
         (Fe = 0),
-        (Be = 0),
         (me = { x: 0, y: 0 }),
-        (Te = 0),
-        Re.clear(),
-        We.clear(),
-        q());
+        (ke = 0),
+        De.clear(),
+        Be.clear(),
+        _());
     }
     function cn() {
-      if (kt || !R.naturalWidth || !R.naturalHeight) return;
-      l.clearRect(0, 0, t.width, t.height);
-      let i = Bi({
+      if (Mt || !R.naturalWidth || !R.naturalHeight) return;
+      c.clearRect(0, 0, t.width, t.height);
+      let i = $i({
           canvasWidth: t.width,
           canvasHeight: t.height,
           imageNaturalWidth: R.naturalWidth,
           imageNaturalHeight: R.naturalHeight,
-          imageScale: yi(),
-          zoomFactor: Ue,
-          bgOffsetX: Fe + me.x,
-          bgOffsetY: Be + me.y,
+          imageScale: gi(),
+          zoomFactor: je,
+          bgOffsetX: We + me.x,
+          bgOffsetY: Fe + me.y,
           circleRadius: $e,
-          circleX: G,
+          circleX: U,
           isRightEye: e.viewer.isRightEye,
         }),
-        s = E[e.viewer.cataractLevel] || E[0];
-      (dn(i, s), hn(i), pn(i, s), fn(i), yn(), Va());
+        s = k[e.viewer.cataractLevel] || k[0];
+      (dn(i, s), hn(i), pn(i, s), fn(i), bn(), Va());
     }
-    function $t(i, s, c) {
-      (l.beginPath(),
-        l.arc(i, s, c, 0, 2 * Math.PI, !0),
-        l.closePath(),
-        l.clip());
+    function Vt(i, s, u) {
+      (c.beginPath(),
+        c.arc(i, s, u, 0, 2 * Math.PI, !0),
+        c.closePath(),
+        c.clip());
     }
     function dn(i, s) {
       if (
-        (l.save(),
-        e.viewer.isRightEye || (l.translate(t.width, 0), l.scale(-1, 1)),
-        $t(i.flippedCircleX, H, i.effectiveCircleRadius),
+        (c.save(),
+        e.viewer.isRightEye || (c.translate(t.width, 0), c.scale(-1, 1)),
+        Vt(i.flippedCircleX, j, i.effectiveCircleRadius),
         e.viewer.isDiscVisible)
       ) {
-        let c = Ua(i);
-        (l.save(),
-          ye === "holo-bio" &&
-            (l.translate(c.centreX, c.centreY),
-            l.rotate(Math.PI),
-            l.translate(-c.centreX, -c.centreY)),
-          gi(c),
-          (l.filter = ja(s)),
-          l.drawImage(
+        let u = ja(i);
+        (c.save(),
+          be === "holo-bio" &&
+            (c.translate(u.centreX, u.centreY),
+            c.rotate(Math.PI),
+            c.translate(-u.centreX, -u.centreY)),
+          mi(u),
+          (c.filter = Ha(s)),
+          c.drawImage(
             R,
             0,
             0,
             R.naturalWidth,
             R.naturalHeight,
-            c.offsetXPos,
-            c.offsetYPos,
-            c.scaledWidth,
-            c.scaledHeight,
+            u.offsetXPos,
+            u.offsetYPos,
+            u.scaledWidth,
+            u.scaledHeight,
           ),
-          (l.filter = "none"),
-          l.restore(),
+          (c.filter = "none"),
+          c.restore(),
           z.isMobileLike && e.viewer.cataractLevel > 0
             ? nn(e.viewer.cataractLevel, s)
             : (un(s),
-              l.save(),
-              gi(c),
+              c.save(),
+              mi(u),
               sn(
-                c.offsetXPos,
-                c.offsetYPos,
-                c.scaledWidth,
-                c.scaledHeight,
+                u.offsetXPos,
+                u.offsetYPos,
+                u.scaledWidth,
+                u.scaledHeight,
                 e.viewer.cataractLevel,
               ),
-              l.restore()));
-      } else ((l.fillStyle = "black"), l.fillRect(0, 0, t.width, t.height));
-      l.restore();
+              c.restore()));
+      } else ((c.fillStyle = "black"), c.fillRect(0, 0, t.width, t.height));
+      c.restore();
     }
     function un(i) {
       (i.yellowTint > 0 &&
-        ((l.fillStyle = `rgba(226, 188, 92, ${i.yellowTint})`),
-        l.fillRect(0, 0, t.width, t.height)),
+        ((c.fillStyle = `rgba(226, 188, 92, ${i.yellowTint})`),
+        c.fillRect(0, 0, t.width, t.height)),
         i.darkTint > 0 &&
-          ((l.fillStyle = `rgba(35, 24, 5, ${i.darkTint})`),
-          l.fillRect(0, 0, t.width, t.height)),
+          ((c.fillStyle = `rgba(35, 24, 5, ${i.darkTint})`),
+          c.fillRect(0, 0, t.width, t.height)),
         i.hazeTint > 0 &&
-          ((l.fillStyle = `rgba(250, 236, 208, ${i.hazeTint})`),
-          l.fillRect(0, 0, t.width, t.height)));
+          ((c.fillStyle = `rgba(250, 236, 208, ${i.hazeTint})`),
+          c.fillRect(0, 0, t.width, t.height)));
     }
     function pn(i, s) {
-      W().showCornealReflex &&
-        (l.save(),
-        $t(G, H, i.effectiveCircleRadius),
+      B().showCornealReflex &&
+        (c.save(),
+        Vt(U, j, i.effectiveCircleRadius),
         e.viewer.isDiscVisible && mn(i.effectiveCircleRadius, s),
-        l.restore());
+        c.restore());
     }
     function mn(i, s) {
-      let c = Yi({
+      let u = Bi({
           cataractLevel: e.viewer.cataractLevel,
           darkTint: s.darkTint,
           yellowTint: s.yellowTint,
@@ -1425,224 +1425,224 @@
           (R.naturalHeight > 0
             ? Math.max(0.45, Math.min(1, t.height / R.naturalHeight))
             : 1),
-        y = 1.3,
-        C = 0.6 * f * y,
-        I = 0.5 * f * y,
+        b = 1.3,
+        A = 0.6 * f * b,
+        L = 0.5 * f * b,
         x = 0.7,
-        O = C * x,
-        X = I * x,
-        se = G + Ie.x,
-        V = H + 0.3 * i + Ie.y;
-      (l.save(),
-        l.translate(se, V),
-        l.scale(1, -1),
-        l.translate(-se, -V),
-        Ei(se, V, C, I, 0.5 * c),
-        Ei(se, V, O, X, c),
-        l.restore());
+        P = A * x,
+        Q = L * x,
+        se = U + Ee.x,
+        q = j + 0.3 * i + Ee.y;
+      (c.save(),
+        c.translate(se, q),
+        c.scale(1, -1),
+        c.translate(-se, -q),
+        Ai(se, q, A, L, 0.5 * u),
+        Ai(se, q, P, Q, u),
+        c.restore());
     }
-    function Ei(i, s, c, u, f) {
-      let y = c / 2,
-        C = u / 2,
-        I = C * 0.6;
-      (l.beginPath(),
-        l.ellipse(i, s, y, C, 0, Math.PI, 2 * Math.PI, !1),
-        l.ellipse(i, s, y, I, 0, 0, Math.PI, !1),
-        l.closePath(),
-        (l.fillStyle = `rgba(255,255,255,${f})`),
-        l.fill());
+    function Ai(i, s, u, p, f) {
+      let b = u / 2,
+        A = p / 2,
+        L = A * 0.6;
+      (c.beginPath(),
+        c.ellipse(i, s, b, A, 0, Math.PI, 2 * Math.PI, !1),
+        c.ellipse(i, s, b, L, 0, 0, Math.PI, !1),
+        c.closePath(),
+        (c.fillStyle = `rgba(255,255,255,${f})`),
+        c.fill());
     }
     function hn(i) {
-      if (ye !== "holo-bio" || !e.viewer.isDiscVisible) return;
+      if (be !== "holo-bio" || !e.viewer.isDiscVisible) return;
       let s = Math.max(0.45, 1 - e.viewer.cataractLevel * 0.16),
-        c = Math.min(0.96, Me * 1.25 * s);
-      if (c < 0.03) return;
-      let u = i.effectiveCircleRadius,
-        f = G,
-        y = H,
-        C = Math.max(-0.06, Math.min(0.06, Math.sin(Lt) * 0.06)),
-        I =
+        u = Math.min(0.96, Ie * 1.25 * s);
+      if (u < 0.03) return;
+      let p = i.effectiveCircleRadius,
+        f = U,
+        b = j,
+        A = Math.max(-0.06, Math.min(0.06, Math.sin(Lt) * 0.06)),
+        L =
           typeof window != "undefined" && window.performance
             ? window.performance.now()
             : Date.now(),
-        x = 0.88 + 0.16 * Math.sin(I * 0.011 + Lt * 2),
-        O = gn(u);
-      O &&
-        (l.save(),
-        $t(f, y, u),
-        (l.globalCompositeOperation = "source-over"),
-        (l.globalAlpha = Math.max(0, Math.min(0.96, c * x))),
-        l.translate(f, y),
-        l.rotate(C),
-        l.drawImage(O.canvas, -O.centre, -O.centre),
-        l.restore());
+        x = 0.88 + 0.16 * Math.sin(L * 0.011 + Lt * 2),
+        P = gn(p);
+      P &&
+        (c.save(),
+        Vt(f, b, p),
+        (c.globalCompositeOperation = "source-over"),
+        (c.globalAlpha = Math.max(0, Math.min(0.96, u * x))),
+        c.translate(f, b),
+        c.rotate(A),
+        c.drawImage(P.canvas, -P.centre, -P.centre),
+        c.restore());
     }
     function gn(i) {
       if (typeof document == "undefined") return null;
       let s = Math.max(1, Math.round(i)),
-        c = z.isMobileLike,
-        u = `${c ? "m" : "d"}-${s}`;
-      if (We.has(u)) return We.get(u);
+        u = z.isMobileLike,
+        p = `${u ? "m" : "d"}-${s}`;
+      if (Be.has(p)) return Be.get(p);
       let f = Math.ceil(s * 0.38),
-        y = s + f,
-        C = Math.ceil(y * 2),
-        I = document.createElement("canvas");
-      ((I.width = C), (I.height = C));
-      let x = I.getContext("2d");
-      if (!x) return (We.set(u, null), null);
-      let O = -0.78,
-        X = 1.22,
-        se = O + Math.PI,
-        V = X + Math.PI,
+        b = s + f,
+        A = Math.ceil(b * 2),
+        L = document.createElement("canvas");
+      ((L.width = A), (L.height = A));
+      let x = L.getContext("2d");
+      if (!x) return (Be.set(p, null), null);
+      let P = -0.78,
+        Q = 1.22,
+        se = P + Math.PI,
+        q = Q + Math.PI,
         bt = s * 0.87,
-        Ft = Math.max(14, s * 0.38),
-        Bt = Math.max(5, s * 0.13),
-        Ze = c ? 40 : 28,
-        et = c ? 0.018 : 0.012,
+        $t = Math.max(14, s * 0.38),
+        Wt = Math.max(5, s * 0.13),
+        Ze = u ? 40 : 28,
+        et = u ? 0.018 : 0.012,
         he = ({
-          arcRadius: $,
-          lineWidth: P,
-          start: Pe,
-          end: Ii,
+          arcRadius: V,
+          lineWidth: N,
+          start: Ne,
+          end: xi,
           colourAt: Rn,
         }) => {
-          for (let wt = 0; wt < Ze; wt += 1) {
-            let Mi = wt / Ze,
-              Li = (wt + 1) / Ze,
-              ki = (Mi + Li) / 2,
-              Ti = Math.pow(Math.sin(Math.PI * ki), 1.15);
-            if (Ti <= 0) continue;
-            let Nn = Pe + (Ii - Pe) * Math.max(0, Mi - et),
-              Pn = Pe + (Ii - Pe) * Math.min(1, Li + et);
-            ((x.strokeStyle = Rn(ki, Ti)),
-              (x.lineWidth = P),
+          for (let yt = 0; yt < Ze; yt += 1) {
+            let Ei = yt / Ze,
+              Ii = (yt + 1) / Ze,
+              Li = (Ei + Ii) / 2,
+              Mi = Math.pow(Math.sin(Math.PI * Li), 1.15);
+            if (Mi <= 0) continue;
+            let Nn = Ne + (xi - Ne) * Math.max(0, Ei - et),
+              Pn = Ne + (xi - Ne) * Math.min(1, Ii + et);
+            ((x.strokeStyle = Rn(Li, Mi)),
+              (x.lineWidth = N),
               x.beginPath(),
-              x.arc(y, y, $, Nn, Pn),
+              x.arc(b, b, V, Nn, Pn),
               x.stroke());
           }
         };
       ((x.imageSmoothingEnabled = !0),
-        (x.imageSmoothingQuality = c ? "medium" : "high"),
+        (x.imageSmoothingQuality = u ? "medium" : "high"),
         (x.globalCompositeOperation = "source-over"),
-        (x.filter = c ? "none" : `blur(${Math.max(1.8, s * 0.014)}px)`),
+        (x.filter = u ? "none" : `blur(${Math.max(1.8, s * 0.014)}px)`),
         (x.lineCap = "round"),
         (x.lineJoin = "round"),
         he({
           arcRadius: bt,
-          lineWidth: Ft,
-          start: O,
-          end: X,
-          colourAt: ($, P) =>
-            $ > 0.76
-              ? `rgba(91, 207, 255, ${0.62 * P})`
-              : $ > 0.58
-                ? `rgba(255, 172, 52, ${0.76 * P})`
-                : `rgba(255, 223, 112, ${0.98 * P})`,
+          lineWidth: $t,
+          start: P,
+          end: Q,
+          colourAt: (V, N) =>
+            V > 0.76
+              ? `rgba(91, 207, 255, ${0.62 * N})`
+              : V > 0.58
+                ? `rgba(255, 172, 52, ${0.76 * N})`
+                : `rgba(255, 223, 112, ${0.98 * N})`,
         }),
         he({
           arcRadius: s * 0.94,
           lineWidth: Math.max(7, s * 0.16),
           start: 0.08,
-          end: X,
-          colourAt: ($, P) =>
-            $ < 0.28
+          end: Q,
+          colourAt: (V, N) =>
+            V < 0.28
               ? "rgba(255, 255, 255, 0)"
-              : `rgba(43, 124, 255, ${0.76 * P})`,
+              : `rgba(43, 124, 255, ${0.76 * N})`,
         }),
         he({
           arcRadius: bt,
-          lineWidth: Bt,
+          lineWidth: Wt,
           start: se,
-          end: V,
-          colourAt: ($, P) =>
-            $ > 0.7
-              ? `rgba(87, 196, 255, ${0.25 * P})`
-              : $ > 0.52
-                ? `rgba(255, 177, 58, ${0.24 * P})`
-                : `rgba(255, 228, 128, ${0.32 * P})`,
+          end: q,
+          colourAt: (V, N) =>
+            V > 0.7
+              ? `rgba(87, 196, 255, ${0.25 * N})`
+              : V > 0.52
+                ? `rgba(255, 177, 58, ${0.24 * N})`
+                : `rgba(255, 228, 128, ${0.32 * N})`,
         }),
         he({
           arcRadius: s * 0.94,
           lineWidth: Math.max(2, s * 0.042),
           start: se + 0.18,
-          end: V - 0.08,
-          colourAt: ($, P) => `rgba(78, 163, 255, ${0.2 * P})`,
+          end: q - 0.08,
+          colourAt: (V, N) => `rgba(78, 163, 255, ${0.2 * N})`,
         }),
         (x.filter = "none"),
         he({
           arcRadius: s * 0.985,
           lineWidth: Math.max(1, s * 0.012),
-          start: O + 0.08,
-          end: X - 0.08,
-          colourAt: ($, P) => `rgba(255, 255, 255, ${0.22 * P})`,
+          start: P + 0.08,
+          end: Q - 0.08,
+          colourAt: (V, N) => `rgba(255, 255, 255, ${0.22 * N})`,
         }),
         he({
           arcRadius: s * 0.985,
           lineWidth: Math.max(1, s * 0.007),
           start: se + 0.16,
-          end: V - 0.16,
-          colourAt: ($, P) => `rgba(255, 255, 255, ${0.08 * P})`,
+          end: q - 0.16,
+          colourAt: (V, N) => `rgba(255, 255, 255, ${0.08 * N})`,
         }));
-      let we = { canvas: I, centre: y };
-      return (We.set(u, we), we);
+      let we = { canvas: L, centre: b };
+      return (Be.set(p, we), we);
     }
     function fn(i) {
       let s = 18 * i.windowScale * i.scaleFactor;
-      (l.save(),
-        l.beginPath(),
-        l.arc(G, H, i.effectiveCircleRadius, 0, 2 * Math.PI, !0),
-        (l.strokeStyle = "rgba(255, 255, 255, 0.24)"),
-        (l.lineWidth = s * 2),
-        l.stroke(),
-        l.beginPath(),
-        l.arc(G, H, i.effectiveCircleRadius, 0, 2 * Math.PI, !0),
-        (l.strokeStyle = "rgba(255, 255, 255, 0.66)"),
-        (l.lineWidth = s),
-        l.stroke(),
-        l.beginPath(),
-        l.arc(G, H, i.effectiveCircleRadius, 0, 2 * Math.PI, !0),
-        (l.strokeStyle = "rgba(255, 255, 255, 0.92)"),
-        (l.lineWidth = Math.max(2, s * 0.5)),
-        l.stroke(),
-        l.restore());
+      (c.save(),
+        c.beginPath(),
+        c.arc(U, j, i.effectiveCircleRadius, 0, 2 * Math.PI, !0),
+        (c.strokeStyle = "rgba(255, 255, 255, 0.24)"),
+        (c.lineWidth = s * 2),
+        c.stroke(),
+        c.beginPath(),
+        c.arc(U, j, i.effectiveCircleRadius, 0, 2 * Math.PI, !0),
+        (c.strokeStyle = "rgba(255, 255, 255, 0.66)"),
+        (c.lineWidth = s),
+        c.stroke(),
+        c.beginPath(),
+        c.arc(U, j, i.effectiveCircleRadius, 0, 2 * Math.PI, !0),
+        (c.strokeStyle = "rgba(255, 255, 255, 0.92)"),
+        (c.lineWidth = Math.max(2, s * 0.5)),
+        c.stroke(),
+        c.restore());
     }
-    function yn() {
+    function bn() {
       let i = Math.max(1, t.clientWidth || t.width),
         s = Math.max(1, t.clientHeight || t.height),
-        c = t.width / i,
-        u = t.height / s,
+        u = t.width / i,
+        p = t.height / s,
         f = Math.max(10, Math.min(16, i * 0.02)),
-        y = Math.max(10, Math.min(13, i * 0.011)),
-        C = f * c,
-        I = s * 0.5 * u,
-        x = y * c;
-      (l.save(),
-        (l.fillStyle = "rgba(148, 163, 184, 0.82)"),
-        (l.font = `600 ${x}px 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif`),
-        (l.textAlign = "center"),
-        (l.textBaseline = "middle"),
-        e.viewer.isRightEye !== (ye === "holo-bio")
-          ? (l.save(),
-            l.translate(C, I),
-            l.rotate(-Math.PI / 2),
-            l.fillText("Temporal", 0, 0),
-            l.restore(),
-            l.save(),
-            l.translate(t.width - C, I),
-            l.rotate(Math.PI / 2),
-            l.fillText("Nasal", 0, 0),
-            l.restore())
-          : (l.save(),
-            l.translate(C, I),
-            l.rotate(-Math.PI / 2),
-            l.fillText("Nasal", 0, 0),
-            l.restore(),
-            l.save(),
-            l.translate(t.width - C, I),
-            l.rotate(Math.PI / 2),
-            l.fillText("Temporal", 0, 0),
-            l.restore()),
-        l.restore());
+        b = Math.max(10, Math.min(13, i * 0.011)),
+        A = f * u,
+        L = s * 0.5 * p,
+        x = b * u;
+      (c.save(),
+        (c.fillStyle = "rgba(148, 163, 184, 0.82)"),
+        (c.font = `600 ${x}px 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif`),
+        (c.textAlign = "center"),
+        (c.textBaseline = "middle"),
+        e.viewer.isRightEye !== (be === "holo-bio")
+          ? (c.save(),
+            c.translate(A, L),
+            c.rotate(-Math.PI / 2),
+            c.fillText("Temporal", 0, 0),
+            c.restore(),
+            c.save(),
+            c.translate(t.width - A, L),
+            c.rotate(Math.PI / 2),
+            c.fillText("Nasal", 0, 0),
+            c.restore())
+          : (c.save(),
+            c.translate(A, L),
+            c.rotate(-Math.PI / 2),
+            c.fillText("Nasal", 0, 0),
+            c.restore(),
+            c.save(),
+            c.translate(t.width - A, L),
+            c.rotate(Math.PI / 2),
+            c.fillText("Temporal", 0, 0),
+            c.restore()),
+        c.restore());
     }
     function Je() {
       if (!R.naturalWidth || !R.naturalHeight) return;
@@ -1651,135 +1651,135 @@
           canvasHeight: t.height,
           imageNaturalWidth: R.naturalWidth,
           imageNaturalHeight: R.naturalHeight,
-          imageScale: yi(),
+          imageScale: gi(),
           circleRadius: $e,
-          zoomFactor: Ue,
+          zoomFactor: je,
         }),
-        s = zi({
-          circleX: G,
-          circleY: H,
+        s = Fi({
+          circleX: U,
+          circleY: j,
           velocityX: ae,
           velocityY: ne,
           bounds: i,
         });
-      ((G = s.circleX),
-        (H = s.circleY),
+      ((U = s.circleX),
+        (j = s.circleY),
         (ae = s.velocityX),
         (ne = s.velocityY));
     }
-    function bn() {
-      Ne() !== Qe() && ht(Qe());
+    function yn() {
+      Re() !== Qe() && mt(Qe());
     }
     function wn(i) {
       let s = !!i;
-      yt() !== s && ht(s ? Rt() : Qe());
+      ft() !== s && mt(s ? Dt() : Qe());
     }
-    function yt() {
-      return Ne() === Rt();
+    function ft() {
+      return Re() === Dt();
     }
     function vn(i) {
       let s = de[i] ? i : fe;
-      if (ye === s) return;
-      let c = yt();
-      ((ye = s), fi(), ht(c ? Rt() : Qe()), q());
+      if (be === s) return;
+      let u = ft();
+      ((be = s), hi(), mt(u ? Dt() : Qe()), _());
     }
     function Sn(i) {
       let s = !!i;
       e.viewer.isRightEye !== s &&
-        ((p.checked = !s), (e.viewer.isRightEye = s), ft(), Pt());
+        ((d.checked = !s), (e.viewer.isRightEye = s), gt(), Nt());
     }
     function Cn() {
       return e.viewer.isRightEye;
     }
-    function xn(i) {
-      let s = E.length - 1,
-        c = Math.max(0, Math.min(s, Number(i) || 0));
-      Number(g.value) !== c && ((g.value = String(c)), Ot(), q());
+    function An(i) {
+      let s = k.length - 1,
+        u = Math.max(0, Math.min(s, Number(i) || 0));
+      Number(g.value) !== u && ((g.value = String(u)), Pt(), _());
     }
-    function An() {
+    function xn() {
       return Number(g.value) || 0;
     }
     function En(i) {
       let s = !!i;
       e.viewer.nystagmusEnabled !== s &&
         ((e.viewer.nystagmusEnabled = s),
-        (Te = 0),
-        s ? xi() : (Ai(), gt()),
-        q());
+        (ke = 0),
+        s ? Si() : (Ci(), ht()),
+        _());
     }
     function In({ direction: i, rate: s } = {}) {
-      ((e.viewer.nystagmusDirection = pt(i || e.viewer.nystagmusDirection)),
-        (e.viewer.nystagmusRate = mt(s || e.viewer.nystagmusRate)),
-        (Te = 0),
-        e.viewer.nystagmusEnabled && xi(),
-        q());
+      ((e.viewer.nystagmusDirection = ut(i || e.viewer.nystagmusDirection)),
+        (e.viewer.nystagmusRate = pt(s || e.viewer.nystagmusRate)),
+        (ke = 0),
+        e.viewer.nystagmusEnabled && Si(),
+        _());
     }
-    function Mn() {
+    function Ln() {
       return {
         enabled: !!e.viewer.nystagmusEnabled,
-        direction: pt(e.viewer.nystagmusDirection),
-        rate: mt(e.viewer.nystagmusRate),
+        direction: ut(e.viewer.nystagmusDirection),
+        rate: pt(e.viewer.nystagmusRate),
       };
     }
-    function Ln(i) {
-      ((e.viewer.isDiscVisible = i), q());
+    function Mn(i) {
+      ((e.viewer.isDiscVisible = i), _());
     }
     function kn(i) {
-      (T.forEach((s) => {
+      (D.forEach((s) => {
         s.disabled = i;
       }),
-        (n.disabled = i),
-        (p.disabled = i),
+        (a.disabled = i),
+        (d.disabled = i),
         (g.disabled = i));
     }
     function Tn() {
-      return e.viewer.conditionImageSrc || L;
+      return e.viewer.conditionImageSrc || E;
     }
     function Dn() {
-      (j.remove(),
-        ui.splice(0).forEach((i) => {
+      (X.remove(),
+        ci.splice(0).forEach((i) => {
           i();
         }),
-        U !== null && (cancelAnimationFrame(U), (U = null)),
+        H !== null && (cancelAnimationFrame(H), (H = null)),
         pe !== null && (cancelAnimationFrame(pe), (pe = null)),
-        te !== null && (cancelAnimationFrame(te), (te = null)),
-        be !== null && (clearTimeout(be), (be = null)),
-        Ai(),
-        gt(),
+        ie !== null && (cancelAnimationFrame(ie), (ie = null)),
+        ye !== null && (clearTimeout(ye), (ye = null)),
+        Ci(),
+        ht(),
         (e.viewer.shiftInProgress = !1),
+        Te.clear(),
         De.clear(),
-        Re.clear(),
-        We.clear());
+        Be.clear());
     }
     return {
       initialize: $a,
       doGazeShift: rn,
-      setDiscVisible: Ln,
+      setDiscVisible: Mn,
       setImageSource: Xe,
-      setViewerCase: Ha,
+      setViewerCase: Ua,
       setViewerMode: vn,
       setViewerControlsDisabled: kn,
-      ensureUndilated: bn,
+      ensureUndilated: yn,
       setDilated: wn,
-      getIsDilated: yt,
+      getIsDilated: ft,
       setRightEye: Sn,
       getIsRightEye: Cn,
-      setCataractLevel: xn,
-      getCataractLevel: An,
+      setCataractLevel: An,
+      getCataractLevel: xn,
       setNystagmusEnabled: En,
       setNystagmusConfig: In,
-      getNystagmusConfig: Mn,
+      getNystagmusConfig: Ln,
       setTimedAugmentation: Xa,
       clearTimedAugmentation: Qa,
       setTimedMotionProfile: Ka,
       clearTimedMotionProfile: Ja,
-      setFovDegrees: ht,
+      setFovDegrees: mt,
       getFovDegrees: en,
       getActiveConditionImagePath: Tn,
       destroy: Dn,
     };
   }
-  var Z = Object.freeze([
+  var ee = Object.freeze([
       {
         id: "case-01",
         label: "1",
@@ -2062,7 +2062,7 @@
         darkSrc: "assets/images/discs/phys-tilt_dark.webp?v=20260531-casesets",
       },
     ]),
-    it = Object.freeze([
+    tt = Object.freeze([
       {
         id: "neurology",
         label: "General discs",
@@ -2092,14 +2092,14 @@
         caseIds: ["phys-a", "phys-b", "phys-c", "phys-d", "phys-e", "phys-f"],
       },
     ]),
-    Qi = Z[0].src,
-    Ki = Object.freeze({
+    Hi = ee[0].src,
+    Xi = Object.freeze({
       "case-01":
         "<p>Use the viewing window to scan the image, then record View and Findings.</p>",
       normal:
         "<p>Use the viewing window to scan the image, then record View and Findings.</p>",
     }),
-    Ji = [
+    Qi = [
       {
         label: "None",
         blurPx: 0,
@@ -2141,7 +2141,7 @@
         hazeTint: 0.14,
       },
     ],
-    Zi = [
+    Ki = [
       [],
       [
         {
@@ -2304,8 +2304,8 @@
         },
       ],
     ];
-  function ea() {
-    return { distanceVA: "", viewQuality: "", areaSeen: "", findings: Vi() };
+  function Ji() {
+    return { distanceVA: "", viewQuality: "", areaSeen: "", findings: _i() };
   }
   function Ut() {
     return {
@@ -2326,10 +2326,10 @@
         nystagmusRate: "slow",
         shiftInProgress: !1,
       },
-      eyes: { right: ea(), left: ea() },
+      eyes: { right: Ji(), left: Ji() },
     };
   }
-  function ta(e) {
+  function Zi(e) {
     let t = Ut();
     return (
       (e.eyes = t.eyes),
@@ -2339,38 +2339,49 @@
       e
     );
   }
-  function ia(e, t) {
+  function ea(e, t) {
     ((e.mode = t),
-      Object.keys(e.eyes).forEach((n) => {
-        let a = e.eyes[n];
-        Wt[t].some((r) => r.value === a.areaSeen) || (a.areaSeen = "");
+      Object.keys(e.eyes).forEach((a) => {
+        let n = e.eyes[a];
+        Ft[t].some((l) => l.value === n.areaSeen) || (n.areaSeen = "");
       }));
   }
-  function aa(e, t) {
+  function ta(e, t) {
     e.dilation = t;
   }
-  function na(e, t, n) {
-    e.systemicChecks[t] = n;
+  function ia(e, t, a) {
+    e.systemicChecks[t] = a;
   }
-  function jt(e, t, n) {
-    e.eyes[t].distanceVA = n;
+  function jt(e, t, a) {
+    e.eyes[t].distanceVA = a;
   }
-  function Xt(e, t, n, a) {
-    e.eyes[t][n] = a;
+  function Ht(e, t, a, n) {
+    e.eyes[t][a] = n;
   }
-  function sa(e, t, n, a) {
-    let r = e.eyes[t].findings;
-    if (n === "noReferableSignsSeen") {
-      ((r.noReferableSignsSeen = a),
-        a &&
-          Pi.forEach((d) => {
-            r[d] = !1;
+  var Wn = [
+    ["smallDisc", "mediumDisc", "largeDisc"],
+    ["cupDisc03", "cupDisc06", "cupDisc09"],
+  ];
+  function aa(e, t, a, n) {
+    let l = e.eyes[t].findings;
+    if (a === "noReferableSignsSeen") {
+      ((l.noReferableSignsSeen = n),
+        n &&
+          Ri.forEach((r) => {
+            l[r] = !1;
           }));
       return;
     }
-    ((r[n] = a), a && (r.noReferableSignsSeen = !1));
+    if (n) {
+      let r = Wn.find((d) => d.includes(a));
+      r == null ||
+        r.forEach((d) => {
+          l[d] = !1;
+        });
+    }
+    ((l[a] = n), n && (l.noReferableSignsSeen = !1));
   }
-  var F = {
+  var W = {
       incomplete: 0,
       routineScreen: 1,
       ungradable: 2,
@@ -2379,7 +2390,7 @@
       fastGlaucoma: 5,
       urgent: 6,
     },
-    xt = {
+    St = {
       incomplete: {
         title: "Record both eyes",
         next: "Complete R/L VA, view and findings.",
@@ -2418,34 +2429,34 @@
     },
     Fn = new Set(["6/36", "6/60", "HM", "fix_follow_poor"]),
     Bn = new Set(["unable_test"]),
-    Wn = new Set(["6/12", "fix_follow_good"]);
-  function at(e, t) {
-    return t.filter((n) => !!e[n]);
+    zn = new Set(["6/12", "fix_follow_good"]);
+  function it(e, t) {
+    return t.filter((a) => !!e[a]);
   }
-  function nt(e) {
+  function at(e) {
     return e
       .map((t) => {
-        var n, a;
+        var a, n;
         return (
-          ((n = Yt[t]) == null ? void 0 : n.shortLabel) ||
-          ((a = Yt[t]) == null ? void 0 : a.label)
+          ((a = zt[t]) == null ? void 0 : a.shortLabel) ||
+          ((n = zt[t]) == null ? void 0 : n.label)
         );
       })
       .filter(Boolean);
   }
-  function zn(e) {
+  function Yn(e) {
     return Fn.has(e)
       ? "reduced"
       : Bn.has(e)
         ? "untestable"
-        : Wn.has(e)
+        : zn.has(e)
           ? "mild"
           : "none";
   }
-  function Yn(e) {
+  function Gn(e) {
     return e.viewQuality === "clear" && e.areaSeen && e.areaSeen !== "limited";
   }
-  function Gn(e) {
+  function Un(e) {
     return (
       e.viewQuality === "ungradable" ||
       e.viewQuality === "partial" ||
@@ -2453,7 +2464,7 @@
       e.areaSeen === "limited"
     );
   }
-  function Hn(e) {
+  function jn(e) {
     return !!(
       e.distanceVA ||
       e.viewQuality ||
@@ -2461,82 +2472,82 @@
       Object.values(e.findings).some(Boolean)
     );
   }
-  function Un(e, t, n) {
-    let a = vt[e],
-      r = t.findings,
-      d = at(r, Gt),
-      p = at(r, Ht),
-      h = at(r, _i),
-      A = at(r, Oi),
-      g = at(r, qi),
-      v = [...d, ...p, ...h, ...A].length > 0,
-      b = zn(t.distanceVA),
-      T = b === "reduced" || b === "untestable",
-      L = h.length > 0 || (T && v),
-      M = Gn(t),
-      E = Yn(t),
-      N = Hn(t),
-      k = {
+  function Hn(e, t, a) {
+    let n = wt[e],
+      l = t.findings,
+      r = it(l, Yt),
+      d = it(l, Gt),
+      h = it(l, Pi),
+      v = it(l, Ni),
+      g = it(l, Oi),
+      S = [...r, ...d, ...h, ...v].length > 0,
+      y = Yn(t.distanceVA),
+      D = y === "reduced" || y === "untestable",
+      E = h.length > 0 || (D && S),
+      I = Un(t),
+      k = Gn(t),
+      O = jn(t),
+      T = {
         eyeKey: e,
-        eyeLabel: a,
-        viewAdequate: E,
-        viewLimited: M,
-        selectedFindings: Ct(r),
-        vaRisk: b,
-        priority: F.incomplete,
+        eyeLabel: n,
+        viewAdequate: k,
+        viewLimited: I,
+        selectedFindings: ze(l),
+        vaRisk: y,
+        priority: W.incomplete,
         actionKey: "incomplete",
         reasons: [],
         limitations: [],
         summary: "Not recorded",
       };
-    if (d.length > 0)
+    if (r.length > 0)
       return {
-        ...k,
-        priority: F.urgent,
+        ...T,
+        priority: W.urgent,
         actionKey: "urgent",
-        reasons: nt(d),
-        limitations: M ? ["limited view"] : [],
+        reasons: at(r),
+        limitations: I ? ["limited view"] : [],
         summary: "Urgent",
       };
-    if (p.length > 0)
+    if (d.length > 0)
       return {
-        ...k,
-        priority: F.fastGlaucoma,
+        ...T,
+        priority: W.fastGlaucoma,
         actionKey: "fastGlaucoma",
-        reasons: nt(p),
-        limitations: M ? ["limited view"] : [],
+        reasons: at(d),
+        limitations: I ? ["limited view"] : [],
         summary: "Fast glaucoma review",
       };
-    if (L) {
-      let _ = nt(h);
+    if (E) {
+      let $ = at(h);
       return (
-        T &&
-          _.push(
-            `${tt(t.distanceVA)} VA${h.length === 0 ? " with disc signs" : ""}`,
+        D &&
+          $.push(
+            `${Pe(t.distanceVA)} VA${h.length === 0 ? " with disc signs" : ""}`,
           ),
         {
-          ...k,
-          priority: F.referSoon,
+          ...T,
+          priority: W.referSoon,
           actionKey: "referSoon",
-          reasons: _,
-          limitations: M ? ["limited view"] : [],
+          reasons: $,
+          limitations: I ? ["limited view"] : [],
           summary: "Refer soon",
         }
       );
     }
-    return A.length > 0
+    return v.length > 0
       ? {
-          ...k,
-          priority: F.routineReferral,
+          ...T,
+          priority: W.routineReferral,
           actionKey: "routineReferral",
-          reasons: nt(A),
-          limitations: M ? ["limited view"] : [],
+          reasons: at(v),
+          limitations: I ? ["limited view"] : [],
           summary: "Routine referral",
         }
-      : M
+      : I
         ? {
-            ...k,
-            priority: F.ungradable,
+            ...T,
+            priority: W.ungradable,
             actionKey: "ungradable",
             reasons: [
               t.viewQuality === "ungradable"
@@ -2546,33 +2557,33 @@
             limitations: ["not reassuring"],
             summary: "Ungradable",
           }
-        : T
+        : D
           ? {
-              ...k,
-              priority: F.referSoon,
+              ...T,
+              priority: W.referSoon,
               actionKey: "referSoon",
-              reasons: [`${tt(t.distanceVA)} VA without disc signs`],
+              reasons: [`${Pe(t.distanceVA)} VA without disc signs`],
               summary: "Review VA",
             }
-          : r.cupDisc03 && E && t.distanceVA
+          : l.cupDisc03 && k && t.distanceVA
             ? {
-                ...k,
-                priority: F.routineScreen,
+                ...T,
+                priority: W.routineScreen,
                 actionKey: "routineScreen",
-                reasons: nt(g),
+                reasons: at(g),
                 summary: "Cup context only",
               }
-            : E && r.noReferableSignsSeen && t.distanceVA
+            : k && l.noReferableSignsSeen && t.distanceVA
               ? {
-                  ...k,
-                  priority: F.routineScreen,
+                  ...T,
+                  priority: W.routineScreen,
                   actionKey: "routineScreen",
                   reasons: ["No disc signs in view"],
                   summary: "No referable signs",
                 }
-              : N
+              : O
                 ? {
-                    ...k,
+                    ...T,
                     reasons: [
                       t.distanceVA
                         ? "Select no signs or disc findings"
@@ -2580,9 +2591,9 @@
                     ],
                     summary: "Incomplete",
                   }
-                : k;
+                : T;
   }
-  function jn(e, t) {
+  function Xn(e, t) {
     return e.priority !== t.priority
       ? t.priority - e.priority
       : e.eyeKey === "right"
@@ -2591,7 +2602,7 @@
           ? 1
           : 0;
   }
-  function Xn(e) {
+  function Qn(e) {
     let t = [];
     return (
       e.mode === "holo-bio" &&
@@ -2604,197 +2615,197 @@
       t
     );
   }
-  function Qn(e) {
+  function Kn(e) {
     return e.length <= 1
       ? e[0] || ""
       : `${e.slice(0, -1).join(", ")} and ${e[e.length - 1]}`;
   }
-  function Kn(e) {
+  function Jn(e) {
     let t = [],
-      n = [];
+      a = [];
     return (
-      Object.entries(e.systemicChecks).forEach(([a, r]) => {
-        let d =
-          a === "hba1c" ? "high myopia" : a === "bp" ? "IOP" : "family history";
-        r ? t.push(d) : n.push(d);
+      Object.entries(e.systemicChecks).forEach(([n, l]) => {
+        let r =
+          n === "hba1c" ? "high myopia" : n === "bp" ? "IOP" : "family history";
+        l ? t.push(r) : a.push(r);
       }),
-      { checked: t, unchecked: n }
+      { checked: t, unchecked: a }
     );
   }
-  function ra(e) {
+  function na(e) {
     let t = ["Check symptoms, pupils, fields and local pathway."];
     return (
-      e.unchecked.length > 0 && t.push(`Add context: ${Qn(e.unchecked)}.`),
+      e.unchecked.length > 0 && t.push(`Add context: ${Kn(e.unchecked)}.`),
       t
     );
   }
-  function Qt(e) {
-    let t = Object.entries(e.eyes).map(([v, b]) => Un(v, b, e)),
-      n = [...t].sort(jn),
-      a = n[0],
-      r = xt[a.actionKey],
-      d = a.priority === F.incomplete ? [] : Xn(e),
-      p = Kn(e),
-      h = t.filter((v) => v.actionKey === "incomplete"),
-      A = t.filter((v) => v.viewLimited),
+  function Xt(e) {
+    let t = Object.entries(e.eyes).map(([S, y]) => Hn(S, y, e)),
+      a = [...t].sort(Xn),
+      n = a[0],
+      l = St[n.actionKey],
+      r = n.priority === W.incomplete ? [] : Qn(e),
+      d = Jn(e),
+      h = t.filter((S) => S.actionKey === "incomplete"),
+      v = t.filter((S) => S.viewLimited),
       g = [],
       w = [];
     if (
-      (Object.entries(e.eyes).forEach(([v, b]) => {
-        (b.findings.discDrusen &&
-          w.push(`${vt[v]}: if symptomatic or uncertain, manage as swelling.`),
-          b.findings.visibleLaminaCribrosa &&
-            w.push(`${vt[v]}: interpret lamina with rim loss and fields.`));
+      (Object.entries(e.eyes).forEach(([S, y]) => {
+        (y.findings.discDrusen &&
+          w.push(`${wt[S]}: if symptomatic or uncertain, manage as swelling.`),
+          y.findings.visibleLaminaCribrosa &&
+            w.push(`${wt[S]}: interpret lamina with rim loss and fields.`));
       }),
-      a.priority === F.incomplete)
+      n.priority === W.incomplete)
     )
       g.push("R/L recording incomplete.");
-    else if (a.priority === F.routineScreen)
-      if (t.every((b) => b.actionKey === "routineScreen"))
-        t.filter((T) => T.reasons.some((L) => L !== "No disc signs in view"))
+    else if (n.priority === W.routineScreen)
+      if (t.every((y) => y.actionKey === "routineScreen"))
+        t.filter((D) => D.reasons.some((E) => E !== "No disc signs in view"))
           .length > 0
-          ? t.forEach((T) => {
-              let L = T.reasons.some((M) => M !== "No disc signs in view")
-                ? T.reasons.join(", ")
+          ? t.forEach((D) => {
+              let E = D.reasons.some((I) => I !== "No disc signs in view")
+                ? D.reasons.join(", ")
                 : "no referable disc signs";
-              g.push(`${T.eyeLabel}: ${L}.`);
+              g.push(`${D.eyeLabel}: ${E}.`);
             })
           : g.push(
               "Both eyes have adequate views and no referable signs selected.",
             );
       else {
-        if (t.find((L) => L.viewLimited)) return Jn(e, t, d, p);
-        if (t.find((L) => L.actionKey === "incomplete")) return Zn(t, d, p);
+        if (t.find((E) => E.viewLimited)) return Zn(e, t, r, d);
+        if (t.find((E) => E.actionKey === "incomplete")) return es(t, r, d);
       }
     else
-      n.filter(
-        (b) => b.priority === a.priority && b.priority > F.incomplete,
-      ).forEach((b) => {
+      a.filter(
+        (y) => y.priority === n.priority && y.priority > W.incomplete,
+      ).forEach((y) => {
         g.push(
-          `${b.eyeLabel}: ${b.reasons.join(", ") || xt[b.actionKey].title}.`,
+          `${y.eyeLabel}: ${y.reasons.join(", ") || St[y.actionKey].title}.`,
         );
       });
     return (
-      A.forEach((v) => {
-        w.push(`${v.eyeLabel}: limited view.`);
+      v.forEach((S) => {
+        w.push(`${S.eyeLabel}: limited view.`);
       }),
       h
-        .filter((v) => a.priority > F.incomplete)
-        .forEach((v) => w.push(`${v.eyeLabel}: incomplete.`)),
-      d.forEach((v) => w.push(v)),
+        .filter((S) => n.priority > W.incomplete)
+        .forEach((S) => w.push(`${S.eyeLabel}: incomplete.`)),
+      r.forEach((S) => w.push(S)),
       {
-        actionKey: a.actionKey,
-        priority: a.priority,
-        title: r.title,
-        tone: r.tone,
+        actionKey: n.actionKey,
+        priority: n.priority,
+        title: l.title,
+        tone: l.tone,
         reasons: g,
         limitations: w,
-        next: r.next,
-        safety: ra(p),
-        systemic: p,
+        next: l.next,
+        safety: na(d),
+        systemic: d,
         eyes: t,
       }
     );
   }
-  function Jn(e, t, n, a) {
-    let r = xt.ungradable,
-      d = [];
+  function Zn(e, t, a, n) {
+    let l = St.ungradable,
+      r = [];
     return (
       t
-        .filter((p) => p.viewLimited)
-        .forEach((p) =>
-          d.push(`${p.eyeLabel}: ${p.reasons.join(", ") || "not assessable"}.`),
+        .filter((d) => d.viewLimited)
+        .forEach((d) =>
+          r.push(`${d.eyeLabel}: ${d.reasons.join(", ") || "not assessable"}.`),
         ),
-      n.forEach((p) => d.push(p)),
+      a.forEach((d) => r.push(d)),
       {
         actionKey: "ungradable",
-        priority: F.ungradable,
-        title: r.title,
-        tone: r.tone,
+        priority: W.ungradable,
+        title: l.title,
+        tone: l.tone,
         reasons: ["One eye not assessable."],
-        limitations: d,
-        next: r.next,
+        limitations: r,
+        next: l.next,
         safety: [
           "Repeat dilated view/photo if possible.",
           "Disc assessment still needs clinical context.",
         ],
-        systemic: a,
+        systemic: n,
         eyes: t,
       }
     );
   }
-  function Zn(e, t, n) {
-    let a = xt.incomplete,
-      r = [];
+  function es(e, t, a) {
+    let n = St.incomplete,
+      l = [];
     return (
       e
-        .filter((d) => d.actionKey === "incomplete")
-        .forEach((d) => r.push(`${d.eyeLabel}: incomplete.`)),
-      t.forEach((d) => r.push(d)),
+        .filter((r) => r.actionKey === "incomplete")
+        .forEach((r) => l.push(`${r.eyeLabel}: incomplete.`)),
+      t.forEach((r) => l.push(r)),
       {
         actionKey: "incomplete",
-        priority: F.incomplete,
-        title: a.title,
-        tone: a.tone,
+        priority: W.incomplete,
+        title: n.title,
+        tone: n.tone,
         reasons: ["R/L recording incomplete."],
-        limitations: r,
-        next: a.next,
-        safety: ra(n),
-        systemic: n,
+        limitations: l,
+        next: n.next,
+        safety: na(a),
+        systemic: a,
         eyes: e,
       }
     );
   }
-  function es(e) {
-    let t = Ct(e.findings);
+  function ts(e) {
+    let t = ze(e.findings);
     return t.length > 0 ? t.join(", ") : "not recorded";
   }
-  function ts(e) {
+  function is(e) {
     let t = { bp: "IOP", lipids: "family history", hba1c: "high myopia" },
-      n = Ri.filter((a) => e.systemicChecks[a.key]).map(
-        (a) => t[a.key] || a.label.replace(/\s+checked$/i, ""),
+      a = Ti.filter((n) => e.systemicChecks[n.key]).map(
+        (n) => t[n.key] || n.label.replace(/\s+checked$/i, ""),
       );
-    return n.length > 0 ? n.join(", ") : "none recorded";
+    return a.length > 0 ? a.join(", ") : "none recorded";
   }
-  function oa(e, t, n) {
-    let a = [
-        `VA ${tt(t.distanceVA)}`,
+  function sa(e, t, a) {
+    let n = [
+        `VA ${Pe(t.distanceVA)}`,
         `view ${t.viewQuality || "not recorded"}`,
-        `findings: ${es(t)}`,
+        `findings: ${ts(t)}`,
       ],
-      r = $i(n, t.areaSeen);
+      l = qi(a, t.areaSeen);
     return (
-      r !== "Not recorded" && a.splice(2, 0, r),
-      `${e}: ${a.join("; ")}.`
+      l !== "Not recorded" && n.splice(2, 0, l),
+      `${e}: ${n.join("; ")}.`
     );
   }
-  function la(e, t) {
-    let n = [];
-    (n.push(`Optic disc triage: ${t.title}.`),
-      n.push(`Mode: ${Di[e.mode]}. Dilated: ${e.dilation || "not recorded"}.`),
-      n.push(oa("RE", e.eyes.right, e.mode)),
-      n.push(oa("LE", e.eyes.left, e.mode)));
-    let a = [...t.reasons, ...t.limitations];
+  function ra(e, t) {
+    let a = [];
+    (a.push(`Optic disc triage: ${t.title}.`),
+      a.push(`Mode: ${ki[e.mode]}. Dilated: ${e.dilation || "not recorded"}.`),
+      a.push(sa("RE", e.eyes.right, e.mode)),
+      a.push(sa("LE", e.eyes.left, e.mode)));
+    let n = [...t.reasons, ...t.limitations];
     return (
-      a.length > 0 && n.push(`Reason: ${a.join(" ")}`),
-      n.push(`Plan: ${t.next}`),
-      n.push(`Context: ${ts(e)}.`),
-      n.push("Compare with symptoms, pupils, fields and local pathway."),
-      n.join(`
+      n.length > 0 && a.push(`Reason: ${n.join(" ")}`),
+      a.push(`Plan: ${t.next}`),
+      a.push(`Context: ${is(e)}.`),
+      a.push("Compare with symptoms, pupils, fields and local pathway."),
+      a.join(`
 `)
     );
   }
-  var is = Z.length,
-    ca = Z.map((e, t) => ({
+  var as = ee.length,
+    oa = ee.map((e, t) => ({
       id: e.id,
       level: t === 0 ? "primary" : t < 4 ? "intermediate" : "advanced",
       title: `Case ${t + 1}`,
-      imageLabel: `${t + 1}/${is}`,
+      imageLabel: `${t + 1}/${as}`,
       imageSrc: e.thumbSrc || e.src,
       prompt: e.summary,
       answer: e.description || [],
     }));
-  var Kt = {
+  var Qt = {
       primary: {
         title: "Primary",
         passMark: 3,
@@ -2814,22 +2825,27 @@
         targetBankSize: 24,
       },
     },
-    as = {
+    ns = {
       primary: [
         {
-          question: "What does no referable disc signs mean?",
+          question: "What does \u201Cno referable disc signs\u201D mean?",
           options: [
-            "No signs seen in the view obtained",
-            "No optic nerve disease ever",
-            "No need to check pupils",
-            "No need to ask symptoms",
+            "None seen in the view obtained",
+            "Both optic nerves have been fully assessed",
+            "No further pupil examination is needed",
+            "The visual fields are normal",
           ],
           answer: 0,
           topic: "safety-copy",
         },
         {
           question: "Which finding can mimic papilloedema?",
-          options: ["Disc drusen", "Large disc", "Clear rim", "Normal cup"],
+          options: [
+            "Disc drusen",
+            "A rim notch",
+            "A pigment crescent",
+            "A shallow cup",
+          ],
           answer: 0,
           topic: "drusen",
         },
@@ -2845,12 +2861,13 @@
           topic: "glaucoma",
         },
         {
-          question: "What does a swollen disc need?",
+          question:
+            "You cannot rule out true disc swelling. What is the priority?",
           options: [
-            "Urgent clinical review if true or uncertain",
-            "Routine discharge",
-            "Spectacle change only",
-            "Ignore if painless",
+            "Urgent clinical review",
+            "Routine comparison",
+            "Refraction first",
+            "A photograph at the next screening",
           ],
           answer: 0,
           topic: "urgent",
@@ -2858,43 +2875,44 @@
         {
           question: "What is the neuroretinal rim?",
           options: [
-            "The neural tissue between the cup and disc margin",
-            "The edge of the crystalline lens",
-            "The macular reflex",
-            "The visible sclera outside the disc",
+            "Neural tissue around the cup",
+            "The cup centre",
+            "The pigment crescent",
+            "Sclera outside the disc",
           ],
           answer: 0,
           topic: "rim-anatomy",
         },
         {
-          question: "Why does disc size matter?",
+          question: "Why compare disc size before interpreting the cup?",
           options: [
-            "Large discs can have larger physiological cups",
-            "It confirms glaucoma by itself",
-            "Small discs are always normal",
-            "It replaces field testing",
+            "Larger discs can have larger cups",
+            "A large disc establishes high pressure",
+            "Small discs exclude rim loss",
+            "Disc size predicts the field defect",
           ],
           answer: 0,
           topic: "disc-size",
         },
         {
-          question: "Which finding is a glaucoma clue?",
+          question: "Which finding can be a clue to glaucoma?",
           options: [
             "Splinter haemorrhage",
-            "Clear macula",
-            "Equal red reflex",
-            "Normal cornea",
+            "A broad rim",
+            "Central vessel entry",
+            "A sharp temporal margin",
           ],
           answer: 0,
           topic: "glaucoma",
         },
         {
-          question: "What context should be recorded where possible?",
+          question:
+            "Which set of details is most useful when assessing glaucoma risk?",
           options: [
             "IOP, family history and high myopia",
-            "Hair colour",
-            "Shoe size",
-            "Dominant hand",
+            "VA, pupil diameter and reading addition",
+            "Lens grade, iris colour and near VA",
+            "Refraction, tear film and lid position",
           ],
           answer: 0,
           topic: "context",
@@ -2902,10 +2920,10 @@
         {
           question: "What does optic-disc pallor describe?",
           options: [
-            "Reduced normal pink colour of the neuroretinal tissue",
-            "A larger physiological cup only",
-            "A cloudy crystalline lens",
-            "A redder macular reflex",
+            "Loss of the rim\u2019s normal pink colour",
+            "A wider pale cup with preserved pink rim",
+            "A hazy view of the overlying vessels",
+            "A crescent outside the disc margin",
           ],
           answer: 0,
           topic: "pallor",
@@ -2924,10 +2942,10 @@
         {
           question: "Why should the two optic discs be compared?",
           options: [
-            "Asymmetry or a unilateral acquired change can add useful context",
-            "The right disc is always larger",
-            "Only the better-seeing eye matters",
-            "Comparison establishes a diagnosis by itself",
+            "Asymmetry may reveal a change",
+            "Equal cups exclude damage",
+            "Disc size predicts IOP",
+            "One disc can establish the other\u2019s field",
           ],
           answer: 0,
           topic: "comparison",
@@ -2937,7 +2955,7 @@
             "Which symptom context increases concern with disc swelling?",
           options: [
             "Headache or acute visual loss",
-            "Hair colour",
+            "Longstanding difficulty reading small print",
             "Old spectacles only",
             "A stable refractive error",
           ],
@@ -2948,10 +2966,10 @@
           question:
             "Which disc-swelling feature can make vessels harder to follow at the margin?",
           options: [
-            "Oedematous tissue obscuring vessel segments",
-            "A clear physiological cup",
-            "A transparent lens",
-            "A sharp flat rim",
+            "Swelling hides parts of vessels",
+            "A broad cup with a continuous rim",
+            "A temporal crescent outside the disc",
+            "A sharp, flat superior margin",
           ],
           answer: 0,
           topic: "papilloedema-sign",
@@ -2960,21 +2978,22 @@
           question:
             "Why should right-eye and left-eye findings be recorded separately?",
           options: [
-            "Disc appearance and acquired abnormalities can differ between eyes",
-            "Eye identity only changes the screen colour",
-            "The right eye is always at higher risk",
-            "A single eye label proves symmetry",
+            "The two eyes can differ",
+            "Field defects match",
+            "Only the larger cup counts",
+            "Better-eye findings take priority",
           ],
           answer: 0,
           topic: "comparison",
         },
         {
-          question: "Which sign belongs to general disc signs?",
+          question:
+            "Which is a general disc appearance rather than a cup or rim measurement?",
           options: [
             "Myelinated nerve fibre layer",
-            "Anti-VEGF plan",
-            "Laser scar count",
-            "Specular reflex",
+            "Vertical cup-to-disc ratio",
+            "Inferior neuroretinal rim thickness",
+            "Horizontal disc diameter",
           ],
           answer: 0,
           topic: "general-discs",
@@ -2994,12 +3013,13 @@
       ],
       intermediate: [
         {
-          question: "C/D 0.6 in a small disc is:",
+          question:
+            "Two eyes both have a C/D of 0.6. Which disc size makes that ratio more suspicious, all else equal?",
           options: [
-            "More suspicious than in a large disc",
-            "Always normal",
-            "Always end-stage",
-            "Not a disc finding",
+            "The smaller disc",
+            "The larger disc",
+            "Both to the same extent",
+            "Neither until the ratio reaches 0.9",
           ],
           answer: 0,
           topic: "cup-disc",
@@ -3018,10 +3038,10 @@
         {
           question: "A rim notch is important because it suggests:",
           options: [
-            "Focal neuroretinal rim loss",
+            "Focal rim loss",
+            "Disc widening",
             "Lens opacity",
-            "Macula oedema",
-            "Retinal detachment",
+            "A wider pigment crescent",
           ],
           answer: 0,
           topic: "glaucoma",
@@ -3031,9 +3051,9 @@
             "Which examination assesses whether the anterior chamber angle is open or closed?",
           options: [
             "Gonioscopy",
-            "Cup/disc ratio alone",
-            "Amsler testing",
-            "Colour-vision naming",
+            "Non-contact tonometry",
+            "Automated perimetry",
+            "Central pachymetry",
           ],
           answer: 0,
           topic: "gonioscopy",
@@ -3042,21 +3062,21 @@
           question: "Which combination should push urgency?",
           options: [
             "Swollen disc and abnormal pupil",
-            "Large disc and normal rim",
-            "C/D 0.3 alone",
-            "Clear view alone",
+            "Large cup with intact rim",
+            "Tilt and stable pigment",
+            "Symmetric pink rims",
           ],
           answer: 0,
           topic: "urgent",
         },
         {
           question:
-            "Which observation is strongest evidence of structural progression?",
+            "Two disc photos taken a year apart differ slightly in scale. What is the strongest evidence of progression?",
           options: [
-            "New focal rim or retinal nerve fibre layer loss on comparable serial assessment",
-            "One isolated cup ratio without a baseline",
-            "A different camera exposure",
-            "A clearer crystalline lens",
+            "New focal rim or fibre loss",
+            "Larger undated cup",
+            "Brighter exposure",
+            "Increased magnification",
           ],
           answer: 0,
           topic: "serial-change",
@@ -3065,31 +3085,33 @@
           question: "Peripapillary atrophy is often linked with:",
           options: [
             "Myopia or disc margin change",
-            "Confirmed papilloedema",
-            "Acute glaucoma only",
-            "Lens opacity",
+            "An isolated change in lens density",
+            "A new central corneal scar",
+            "Acute iris inflammation",
           ],
           answer: 0,
           topic: "ppa",
         },
         {
-          question: "A disc splinter haemorrhage may indicate:",
+          question:
+            "A patient has a new disc splinter haemorrhage on follow-up. What might this signal?",
           options: [
-            "A clue associated with glaucomatous damage or progression",
-            "A normal vessel crossing",
-            "Dense cataract",
-            "No need for review",
+            "Possible progression",
+            "Normal vessel crossing",
+            "Disc diameter",
+            "Current pressure level",
           ],
           answer: 0,
           topic: "glaucoma",
         },
         {
-          question: "When both eyes differ, action should use:",
+          question:
+            "The eyes have different findings. Which should guide the overall action?",
           options: [
-            "The highest-risk eye finding",
-            "The better eye only",
-            "The first eye seen",
-            "VA alone",
+            "The higher-risk finding",
+            "The eye with better acuity",
+            "The first eye examined",
+            "The eye with the larger disc",
           ],
           answer: 0,
           topic: "priority",
@@ -3098,10 +3120,10 @@
           question:
             "Which conclusion should be avoided from an isolated disc photograph?",
           options: [
-            "A definitive glaucoma diagnosis without the wider assessment",
-            "A description of rim appearance",
-            "A record of view quality",
-            "Comparison with the fellow eye",
+            "A definite glaucoma diagnosis",
+            "A description of the visible rim",
+            "A comment on image quality",
+            "A comparison of cup shapes",
           ],
           answer: 0,
           topic: "scope",
@@ -3109,10 +3131,10 @@
         {
           question: "Why can a tilted disc complicate cup/disc assessment?",
           options: [
-            "Oblique insertion can distort the apparent disc margin and cup shape",
-            "Tilt confirms glaucoma",
-            "Tilt removes all neuroretinal rim tissue",
-            "Tilt makes fields unnecessary",
+            "The disc margin can be hard to define",
+            "Tilt makes the disc circular",
+            "Tilt measures cup depth",
+            "Vessel count determines cup size",
           ],
           answer: 0,
           topic: "disc-variant",
@@ -3121,21 +3143,22 @@
           question:
             "Which feature favours physiological rather than glaucomatous cupping?",
           options: [
-            "A continuous rim without focal notch or RNFL defect",
-            "A focal inferior rim notch",
-            "A matching wedge RNFL defect",
-            "Progressive disc haemorrhage",
+            "Intact rim and fibre layer",
+            "Notch and fibre loss",
+            "New rim haemorrhage",
+            "Progressive rim thinning",
           ],
           answer: 0,
           topic: "normal-cups",
         },
         {
-          question: "Bayoneting should not be overcalled in:",
+          question:
+            "Which vessel appearance is least convincing for bayoneting?",
           options: [
-            "Early simple vessel bending",
-            "Advanced cupping",
-            "Near-total rim loss",
-            "Severe nasalisation",
+            "Gentle bending without a sudden drop",
+            "An abrupt drop",
+            "A sharp turn over the wall",
+            "A double bend at the rim",
           ],
           answer: 0,
           topic: "glaucoma",
@@ -3144,9 +3167,9 @@
           question:
             "Which approach is most useful when buried optic-disc drusen and true oedema are difficult to distinguish?",
           options: [
-            "Multimodal imaging interpreted with the clinical findings",
-            "Cup/disc ratio alone",
-            "Visual acuity alone",
+            "Combined clinical assessment and imaging",
+            "One estimate of vertical C/D",
+            "Central VA in isolation",
             "Lens photography alone",
           ],
           answer: 0,
@@ -3156,10 +3179,10 @@
           question:
             "Which associated finding makes optic-disc pallor more concerning?",
           options: [
-            "A relative afferent pupillary defect",
-            "A healthy continuous rim",
-            "A clear media view",
-            "Symmetric physiological cupping",
+            "A relative afferent pupil defect",
+            "A similar cup size in the other eye",
+            "A sharp temporal disc border",
+            "An unchanged refractive error",
           ],
           answer: 0,
           topic: "pallor",
@@ -3167,10 +3190,10 @@
         {
           question: "What remains true after a wide-field fundus view?",
           options: [
-            "Only structures adequately seen can be described or excluded",
-            "A wide view confirms no optic-nerve disease",
-            "It replaces formal visual fields",
-            "It removes the need to assess view quality",
+            "Only the visible areas can be assessed",
+            "A single clear view excludes optic nerve disease",
+            "A broad field replaces formal field testing",
+            "A wider image resolves poor focus",
           ],
           answer: 0,
           topic: "viewing",
@@ -3179,22 +3202,22 @@
           question:
             "Why is stereoscopic assessment useful when disc elevation is suspected?",
           options: [
-            "It helps assess three-dimensional contour and true elevation",
-            "It measures intraocular pressure directly",
-            "It proves the cause of swelling",
-            "It replaces symptom history",
+            "It shows surface contour and depth",
+            "It directly measures intraocular pressure",
+            "It maps peripheral light sensitivity",
+            "It measures the refractive error",
           ],
           answer: 0,
           topic: "viewing",
         },
         {
           question:
-            "If a disc looks swollen but drusen is possible, the safe action is:",
+            "Disc drusen are possible but true swelling remains uncertain. What is safest?",
           options: [
-            "Treat uncertainty as swelling",
-            "Ignore symptoms",
-            "Discharge",
-            "Record no signs",
+            "Act on possible swelling",
+            "Assume drusen",
+            "Wait for VA loss",
+            "Use cup size alone",
           ],
           answer: 0,
           topic: "drusen",
@@ -3203,10 +3226,10 @@
           question:
             "Why is central corneal thickness recorded in a glaucoma assessment?",
           options: [
-            "It helps interpret applanation IOP and overall risk",
-            "It measures the cup directly",
-            "It confirms papilloedema",
-            "It replaces gonioscopy",
+            "To interpret IOP and risk",
+            "To measure cup width",
+            "To measure angle width",
+            "To map fibre loss",
           ],
           answer: 0,
           topic: "cct",
@@ -3215,16 +3238,16 @@
           question: "Which sign suggests nerve fibre layer loss?",
           options: [
             "Wedge-shaped RNFL defect",
-            "Clear lens",
-            "Equal red reflex",
-            "Normal cornea",
+            "A pigment crescent",
+            "Gentle vessel bending",
+            "Symmetric cupping",
           ],
           answer: 0,
           topic: "rnfl",
         },
         {
           question:
-            "Which case should not be called glaucoma just because it is tilted?",
+            "A patient has stable oblique disc insertion but no rim or fibre loss. Which example fits best?",
           options: [
             "Tilted normal disc",
             "End-stage cupping",
@@ -3237,10 +3260,10 @@
         {
           question: "What does a disc haemorrhage near a notch suggest?",
           options: [
-            "Possible active glaucoma progression",
-            "Normal vessel crossing",
-            "Dense cataract",
-            "No follow-up",
+            "Possible progression",
+            "A vessel crossing",
+            "A stable crescent",
+            "A sign of refractive change",
           ],
           answer: 0,
           topic: "glaucoma",
@@ -3248,10 +3271,10 @@
         {
           question: "Why are dated comparable disc images useful?",
           options: [
-            "They can support detection of structural change over time",
-            "They replace formal visual fields",
-            "They prove the diagnosis from one visit",
-            "They remove the need to record image quality",
+            "To detect structural change",
+            "To estimate previous IOP",
+            "To compare image size alone",
+            "To replace a visual field baseline",
           ],
           answer: 0,
           topic: "serial-change",
@@ -3261,9 +3284,9 @@
             "Which finding belongs in fast glaucoma review rather than general normal variation?",
           options: [
             "Severe cupping with little rim",
-            "Healthy C/D 0.3",
-            "Symmetric small cups",
-            "Clear disc margin",
+            "A large disc with a continuous broad rim",
+            "Stable bilateral small cups",
+            "A flat tilted disc without rim loss",
           ],
           answer: 0,
           topic: "glaucoma",
@@ -3274,9 +3297,9 @@
           question: "C/D 0.9 with little rim should usually be treated as:",
           options: [
             "High-risk severe cupping",
-            "Normal if painless",
-            "Disc drusen",
-            "A cataract sign",
+            "Normal if VA is good",
+            "A refractive sign",
+            "Low risk if painless",
           ],
           answer: 0,
           topic: "cup-disc",
@@ -3285,10 +3308,10 @@
           question:
             "Which factor can make a cup/disc estimate less dependable from a single two-dimensional image?",
           options: [
-            "An obliquely inserted or tilted disc with an uncertain margin",
-            "A clearly focused stereoscopic view",
-            "A documented disc size",
-            "A comparable baseline image",
+            "Tilt with an indistinct margin",
+            "A clear stereo view",
+            "Matched magnification",
+            "A sharp disc photograph",
           ],
           answer: 0,
           topic: "disc-variant",
@@ -3297,10 +3320,10 @@
           question:
             "Which imaging finding is most characteristic of superficial optic-disc drusen?",
           options: [
-            "Autofluorescent deposits at the optic nerve head",
-            "A clear crystalline lens",
-            "Macular hard drusen only",
-            "A flat physiological cup",
+            "Autofluorescent disc deposits",
+            "A dark crescent outside the temporal margin",
+            "Uniformly increased cup depth",
+            "A wedge of reduced fibre reflectance",
           ],
           answer: 0,
           topic: "drusen-imaging",
@@ -3318,12 +3341,13 @@
           topic: "priority",
         },
         {
-          question: "Why record VA with disc findings?",
+          question:
+            "A patient has reduced visual acuity (VA) as well as an abnormal disc. Why record the VA?",
           options: [
             "Reduced VA can increase concern",
-            "It confirms disc drusen",
             "It replaces pupil testing",
-            "It proves IOP",
+            "It measures cup size",
+            "It confirms the diagnosis",
           ],
           answer: 0,
           topic: "va",
@@ -3355,21 +3379,22 @@
           question:
             "Why should optic-disc contour be assessed stereoscopically where possible?",
           options: [
-            "Depth information helps distinguish excavation from elevation",
-            "It directly measures visual-field sensitivity",
-            "It removes the need for dilation",
-            "It confirms the diagnosis without other tests",
+            "It distinguishes cupping from elevation",
+            "It maps field sensitivity",
+            "It estimates IOP",
+            "It replaces serial imaging",
           ],
           answer: 0,
           topic: "viewing",
         },
         {
-          question: "A C/D 0.6 plus thin rim and field symptoms should be:",
+          question:
+            "A patient has C/D 0.6, a thin rim and field symptoms. Which response fits?",
           options: [
-            "Referred soon or urgently depending context",
-            "Ignored",
-            "Called normal",
-            "Recorded as cataract",
+            "Prompt review guided by context",
+            "Routine review by C/D",
+            "Refraction first",
+            "Wait for central VA loss",
           ],
           answer: 0,
           topic: "glaucoma",
@@ -3378,10 +3403,10 @@
           question:
             "Why does gonioscopy matter before classifying glaucoma management?",
           options: [
-            "Angle configuration separates open-angle from angle-closure mechanisms",
-            "It measures the neuroretinal rim",
-            "It identifies optic-disc drusen",
-            "It replaces IOP and field assessment",
+            "It distinguishes angle mechanisms",
+            "It measures the thickness of the central cornea",
+            "It gives a baseline visual field",
+            "It determines the vertical cup ratio",
           ],
           answer: 0,
           topic: "gonioscopy",
@@ -3390,10 +3415,10 @@
           question:
             "Which combination supports asymmetric glaucomatous damage?",
           options: [
-            "A focal notch with a corresponding nerve fibre layer defect",
-            "Symmetric small cups",
-            "Clear media only",
-            "Normal vessel entry alone",
+            "A notch with matching fibre loss",
+            "Proportionate large cup",
+            "Tilt with a stable margin",
+            "Isolated vessel variation",
           ],
           answer: 0,
           topic: "glaucoma",
@@ -3402,10 +3427,10 @@
           question:
             "Which combination is compatible with advanced glaucomatous damage?",
           options: [
-            "Deep cupping with marked rim and nerve fibre layer loss",
-            "A tiny cup with a broad healthy rim",
-            "A clear lens without disc change",
-            "Disc swelling alone",
+            "Deep cup with rim and fibre loss",
+            "Large cup with full rim",
+            "Small cup with visible fibres",
+            "Gentle vessel bend",
           ],
           answer: 0,
           topic: "glaucoma",
@@ -3414,10 +3439,10 @@
           question:
             "Which finding is most concerning in very advanced cupping?",
           options: [
-            "Near-total excavation with little residual rim and vessel bayoneting",
-            "A broad continuous rim",
-            "No lamina visibility",
-            "Lens opacity alone",
+            "Little rim left and marked bayoneting",
+            "Large cup with a continuous healthy rim",
+            "A small cup with even radial striations",
+            "Tilt with a stable pigment crescent",
           ],
           answer: 0,
           topic: "glaucoma",
@@ -3425,10 +3450,10 @@
         {
           question: "End-stage cupping means:",
           options: [
-            "Near-total excavation with minimal rim",
-            "Normal baseline cup",
-            "Disc drusen only",
-            "Mild physiological cupping",
+            "Almost all cup with little rim",
+            "A large cup with a preserved rim",
+            "A shallow cup in a tilted disc",
+            "A sharp margin with a small central cup",
           ],
           answer: 0,
           topic: "glaucoma-sequence",
@@ -3437,10 +3462,10 @@
           question:
             "Which paired findings strengthen concern for focal glaucomatous damage?",
           options: [
-            "A splinter haemorrhage with a local rim notch",
-            "A clear rim with normal fields",
-            "Lens opacity with a large disc",
-            "A healthy rim with symmetric cups",
+            "A splinter bleed beside a notch",
+            "A pigment crescent and an intact rim",
+            "Disc tilt with stable vessels",
+            "Large discs and symmetric cups",
           ],
           answer: 0,
           topic: "glaucoma",
@@ -3449,10 +3474,10 @@
           question:
             "Baring of circumlinear vessels means vessels look exposed because:",
           options: [
-            "Rim beneath has been lost",
-            "The lens is cloudy",
-            "The macula is swollen",
-            "Dilation is off",
+            "Underlying rim loss",
+            "Macular change",
+            "Pupil dilation",
+            "Increased lens opacity",
           ],
           answer: 0,
           topic: "glaucoma",
@@ -3462,9 +3487,9 @@
             "Which change is compatible with moderate or more advanced glaucomatous damage?",
           options: [
             "An asymmetric cup with a focal rim notch",
-            "A broad continuous rim",
-            "A stable symmetric small cup",
-            "No structural disc change",
+            "A stable symmetric cup with broad intact rims",
+            "A gentle bend without rim loss",
+            "A full rim around a small cup",
           ],
           answer: 0,
           topic: "glaucoma",
@@ -3472,10 +3497,10 @@
         {
           question: "What does loss of the ISNT pattern describe?",
           options: [
-            "Rim thickness no longer follows the usual inferior-superior-nasal-temporal order",
-            "A detached retina",
-            "A definitively normal disc",
-            "A diagnosed cataract",
+            "A change in the usual rim thickness order",
+            "A reversal of the positions of nasal and temporal vessels",
+            "Loss of the macular reflex",
+            "A change in cup colour",
           ],
           answer: 0,
           topic: "glaucoma",
@@ -3484,10 +3509,10 @@
           question:
             "Which longitudinal finding carries more weight than a single cup/disc ratio?",
           options: [
-            "Reproducible progressive rim or retinal nerve fibre layer loss",
-            "A different flash exposure",
-            "A new file name",
-            "A one-off larger image scale",
+            "Repeatable rim or fibre loss",
+            "A larger second image",
+            "A blurred photograph",
+            "A different illumination setting",
           ],
           answer: 0,
           topic: "serial-change",
@@ -3496,10 +3521,10 @@
           question:
             "Which principle helps avoid over-referral for physiological cupping?",
           options: [
-            "Interpret cup size with disc size, rim integrity, symmetry and other findings",
-            "Refer every large cup urgently",
-            "Use cup size as a diagnosis",
-            "Ignore visual fields",
+            "Assess disc size, rim and symmetry together",
+            "Use the same cup threshold for discs of every size",
+            "Classify by the absolute size of the cup alone",
+            "Base the decision on central vision alone",
           ],
           answer: 0,
           topic: "normal-cups",
@@ -3508,10 +3533,10 @@
           question:
             "What should happen if one eye is ungradable and the other has high-risk cupping?",
           options: [
-            "High-risk eye drives action, fellow eye is a limitation",
-            "Ungradable eye cancels the finding",
-            "Call both normal",
-            "Use the better eye only",
+            "Act on the high-risk eye and note the limited view",
+            "Repeat the poor view before acting on either eye",
+            "Use the estimated risk of the ungradable eye alone",
+            "Report the better image without the limitation",
           ],
           answer: 0,
           topic: "priority",
@@ -3520,10 +3545,10 @@
           question:
             "What should happen before two images are used to judge progression?",
           options: [
-            "Confirm that view, focus, scale and disc orientation are sufficiently comparable",
-            "Assume every apparent difference is biological change",
-            "Ignore image quality if the cup is visible",
-            "Compare only the file dates",
+            "Check focus, scale, orientation and view",
+            "Compare cup width alone",
+            "Choose the brighter baseline",
+            "Treat projection change as loss",
           ],
           answer: 0,
           topic: "serial-change",
@@ -3532,10 +3557,10 @@
           question:
             "Which wider assessment best complements a suspicious glaucoma-pattern disc?",
           options: [
-            "IOP, gonioscopy, central corneal thickness and visual-field testing",
-            "Lens colour and near add only",
-            "Amsler testing alone",
-            "One repeat cup estimate without context",
+            "IOP, gonioscopy, corneal thickness and visual fields",
+            "Repeat estimates of the same cup by the same examiner without additional tests",
+            "Refraction, colour and near VA",
+            "Lens grade, pupil size and near vision",
           ],
           answer: 0,
           topic: "context",
@@ -3545,9 +3570,9 @@
             "Which examination detail helps the receiving clinician interpret the disc view?",
           options: [
             "Whether the pupils were dilated",
-            "Unrelated laser settings",
-            "An invented OCT thickness",
-            "A treatment dose not prescribed",
+            "The date of the next refraction",
+            "The reading addition used",
+            "The brand of distance chart",
           ],
           answer: 0,
           topic: "referral-note",
@@ -3575,8 +3600,8 @@
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6166610/",
       }),
     }),
-    ns = "Independent clinical sign-off pending",
-    ss = Object.freeze({
+    ss = "Independent clinical sign-off pending",
+    rs = Object.freeze({
       "safety-copy":
         "Describe only what was seen and the quality of the view; absence of a recorded sign does not exclude optic-nerve disease.",
       drusen:
@@ -3628,7 +3653,7 @@
         "Buried optic-disc drusen and true oedema may overlap in appearance, so multimodal imaging and clinical correlation are safer than inspection alone.",
       cct: "Central corneal thickness contributes to interpretation of applanation intraocular pressure and glaucoma risk.",
     }),
-    rs = Object.freeze({
+    os = Object.freeze({
       drusen: ["ODD-IMAGING-2021", "IIH-CONSENSUS-2018"],
       urgent: ["IIH-CONSENSUS-2018"],
       "view-quality": ["NICE-NG81", "IIH-CONSENSUS-2018"],
@@ -3641,369 +3666,379 @@
       "drusen-imaging": ["ODD-IMAGING-2021", "IIH-CONSENSUS-2018"],
       cct: ["NICE-NG81", "EGS-5"],
     }),
-    Jt = Object.freeze(
+    Kt = Object.freeze(
       Object.fromEntries(
-        Object.entries(as).map(([e, t]) => [
+        Object.entries(ns).map(([e, t]) => [
           e,
           Object.freeze(
-            t.map((n, a) =>
+            t.map((a, n) =>
               Object.freeze({
-                ...n,
-                id: `discs-${e}-${String(a + 1).padStart(2, "0")}`,
+                ...a,
+                id: `discs-${e}-${String(n + 1).padStart(2, "0")}`,
                 explanation:
-                  ss[n.topic] ||
+                  rs[a.topic] ||
                   "Use the best-supported observation and interpret it with the wider clinical assessment.",
-                sourceIds: Object.freeze(rs[n.topic] || ["NICE-NG81", "EGS-5"]),
-                reviewStatus: ns,
+                sourceIds: Object.freeze(os[a.topic] || ["NICE-NG81", "EGS-5"]),
+                reviewStatus: ss,
               }),
             ),
           ),
         ]),
       ),
     );
-  var Zt = new Set(),
-    Ye = new WeakMap(),
-    da = new WeakMap();
-  function os(e) {
+  var Jt = new Set(),
+    Ge = new WeakMap(),
+    la = new WeakMap();
+  function ls(e) {
     return [
       ...e.querySelectorAll(
         'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
       ),
     ].filter((t) => !t.hidden && t.getAttribute("aria-hidden") !== "true");
   }
-  function ua() {
+  function ca() {
     var t;
-    let e = Zt.size > 0;
+    let e = Jt.size > 0;
     (document.documentElement.classList.toggle("is-scroll-locked", e),
       (t = document.body) == null || t.classList.toggle("is-scroll-locked", e));
   }
-  function st(e) {
-    (Zt.add(e), ua());
+  function nt(e) {
+    (Jt.add(e), ca());
   }
   function Oe(e) {
-    (Zt.delete(e), ua());
+    (Jt.delete(e), ca());
   }
-  function pa({ menuButton: e, closeButton: t, drawer: n, overlay: a }) {
-    function r() {
-      (Ye.set(n, document.activeElement),
-        (a.hidden = !1),
-        n.classList.add("is-open"),
-        a.classList.add("is-visible"),
-        (n.inert = !1),
-        n.removeAttribute("inert"),
-        n.setAttribute("aria-hidden", "false"),
+  function da({ menuButton: e, closeButton: t, drawer: a, overlay: n }) {
+    function l() {
+      (Ge.set(a, document.activeElement),
+        (n.hidden = !1),
+        a.classList.add("is-open"),
+        n.classList.add("is-visible"),
+        (a.inert = !1),
+        a.removeAttribute("inert"),
+        a.setAttribute("aria-hidden", "false"),
         e.setAttribute("aria-expanded", "true"),
-        st("drawer"),
+        nt("drawer"),
         t.focus());
     }
-    function d() {
-      var p, h;
-      n.classList.contains("is-open") &&
-        (n.classList.remove("is-open"),
-        a.classList.remove("is-visible"),
-        (a.hidden = !0),
-        (n.inert = !0),
-        n.setAttribute("inert", ""),
-        n.setAttribute("aria-hidden", "true"),
+    function r() {
+      var d, h;
+      a.classList.contains("is-open") &&
+        (a.classList.remove("is-open"),
+        n.classList.remove("is-visible"),
+        (n.hidden = !0),
+        (a.inert = !0),
+        a.setAttribute("inert", ""),
+        a.setAttribute("aria-hidden", "true"),
         e.setAttribute("aria-expanded", "false"),
         Oe("drawer"),
-        (h = (p = Ye.get(n)) == null ? void 0 : p.focus) == null || h.call(p));
+        (h = (d = Ge.get(a)) == null ? void 0 : d.focus) == null || h.call(d));
     }
     return (
-      e.addEventListener("click", r),
-      t.addEventListener("click", d),
-      a.addEventListener("click", d),
-      document.addEventListener("keydown", (p) => {
-        p.key === "Escape" && d();
+      e.addEventListener("click", l),
+      t.addEventListener("click", r),
+      n.addEventListener("click", r),
+      document.addEventListener("keydown", (d) => {
+        d.key === "Escape" && r();
       }),
-      { open: r, close: d }
+      { open: l, close: r }
     );
   }
-  function ma({ button: e, popup: t, closeButton: n }) {
-    function a() {
-      (Ye.set(t, document.activeElement),
+  function ua({ button: e, popup: t, closeButton: a }) {
+    function n() {
+      (Ge.set(t, document.activeElement),
         (t.hidden = !1),
         t.setAttribute("aria-hidden", "false"),
         e.setAttribute("aria-expanded", "true"),
-        st("info-popup"),
+        nt("info-popup"),
         t.focus());
     }
-    function r() {
-      var d, p;
+    function l() {
+      var r, d;
       t.hidden ||
         ((t.hidden = !0),
         t.setAttribute("aria-hidden", "true"),
         e.setAttribute("aria-expanded", "false"),
         Oe("info-popup"),
-        (p = (d = Ye.get(t)) == null ? void 0 : d.focus) == null || p.call(d));
+        (d = (r = Ge.get(t)) == null ? void 0 : r.focus) == null || d.call(r));
     }
     return (
       e.addEventListener("click", () => {
-        t.hidden ? a() : r();
+        t.hidden ? n() : l();
       }),
-      n.addEventListener("click", r),
-      document.addEventListener("pointerdown", (d) => {
-        !t.hidden && !t.contains(d.target) && d.target !== e && r();
+      a.addEventListener("click", l),
+      document.addEventListener("pointerdown", (r) => {
+        !t.hidden && !t.contains(r.target) && r.target !== e && l();
       }),
-      document.addEventListener("keydown", (d) => {
-        d.key === "Escape" && r();
+      document.addEventListener("keydown", (r) => {
+        r.key === "Escape" && l();
       }),
-      { open: a, close: r }
+      { open: n, close: l }
     );
   }
-  function ha({ tabs: e, panels: t = [], onChange: n }) {
-    let a = [...e],
-      r = [...t];
-    function d(h) {
-      let A = h.dataset.tabTarget;
-      (a.forEach((g) => {
+  function pa({ tabs: e, panels: t = [], onChange: a }) {
+    let n = [...e],
+      l = [...t];
+    function r(h) {
+      let v = h.dataset.tabTarget;
+      (n.forEach((g) => {
         let w = g === h;
         (g.classList.toggle("active", w),
           g.setAttribute("aria-selected", String(w)),
           (g.tabIndex = w ? 0 : -1));
       }),
-        r.forEach((g) => {
-          let w = g.id === A;
+        l.forEach((g) => {
+          let w = g.id === v;
           (g.classList.toggle("active", w), (g.hidden = !w));
         }),
-        n == null || n(h.dataset.mode));
+        a == null || a(h.dataset.mode));
     }
-    function p(h) {
+    function d(h) {
       if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(h.key)) return;
       h.preventDefault();
-      let g = a.indexOf(h.currentTarget),
+      let g = n.indexOf(h.currentTarget),
         w = g;
       (h.key === "ArrowRight"
-        ? (w = (g + 1) % a.length)
+        ? (w = (g + 1) % n.length)
         : h.key === "ArrowLeft"
-          ? (w = (g - 1 + a.length) % a.length)
+          ? (w = (g - 1 + n.length) % n.length)
           : h.key === "Home"
             ? (w = 0)
-            : h.key === "End" && (w = a.length - 1),
-        a[w].focus(),
-        d(a[w]));
+            : h.key === "End" && (w = n.length - 1),
+        n[w].focus(),
+        r(n[w]));
     }
-    a.forEach((h) => {
-      (h.addEventListener("click", () => d(h)),
-        h.addEventListener("keydown", p));
+    n.forEach((h) => {
+      (h.addEventListener("click", () => r(h)),
+        h.addEventListener("keydown", d));
     });
   }
-  function Ge(e, t) {
-    (Ye.set(e, document.activeElement),
+  function Ue(e, t) {
+    (Ge.set(e, document.activeElement),
       (e.hidden = !1),
       e.setAttribute("aria-hidden", "false"),
-      st(e.id || "modal"),
+      nt(e.id || "modal"),
       t == null || t.focus());
-    let n = (a) => {
-      if (a.key !== "Tab") return;
-      let r = os(t || e);
-      if (!r.length) {
-        (a.preventDefault(), t == null || t.focus());
+    let a = (n) => {
+      if (n.key !== "Tab") return;
+      let l = ls(t || e);
+      if (!l.length) {
+        (n.preventDefault(), t == null || t.focus());
         return;
       }
-      let d = r[0],
-        p = r[r.length - 1];
-      a.shiftKey && document.activeElement === d
-        ? (a.preventDefault(), p.focus())
-        : !a.shiftKey &&
-          document.activeElement === p &&
-          (a.preventDefault(), d.focus());
+      let r = l[0],
+        d = l[l.length - 1];
+      n.shiftKey && document.activeElement === r
+        ? (n.preventDefault(), d.focus())
+        : !n.shiftKey &&
+          document.activeElement === d &&
+          (n.preventDefault(), r.focus());
     };
-    (da.set(e, n), e.addEventListener("keydown", n));
+    (la.set(e, a), e.addEventListener("keydown", a));
   }
   function Ce(e) {
-    var n, a;
+    var a, n;
     if (e.hidden) return;
     ((e.hidden = !0),
       e.setAttribute("aria-hidden", "true"),
       Oe(e.id || "modal"));
-    let t = da.get(e);
+    let t = la.get(e);
     (t && e.removeEventListener("keydown", t),
-      (a = (n = Ye.get(e)) == null ? void 0 : n.focus) == null || a.call(n));
+      (n = (a = Ge.get(e)) == null ? void 0 : a.focus) == null || n.call(a));
   }
-  function ga(e) {
+  function ma(e) {
     let t = [...e];
-    for (let n = t.length - 1; n > 0; n -= 1) {
-      let a = Math.floor(Math.random() * (n + 1));
-      [t[n], t[a]] = [t[a], t[n]];
+    for (let a = t.length - 1; a > 0; a -= 1) {
+      let n = Math.floor(Math.random() * (a + 1));
+      [t[a], t[n]] = [t[n], t[a]];
     }
     return t;
   }
-  function ls(e) {
-    let t = e.options.map((a, r) => ({ label: a, originalIndex: r })),
-      n = ga(t);
+  function cs(e) {
+    let t = e.options.map((n, l) => ({ label: n, originalIndex: l })),
+      a = ma(t);
     return {
       ...e,
-      options: n,
-      answer: n.findIndex((a) => a.originalIndex === e.answer),
+      options: a,
+      answer: a.findIndex((n) => n.originalIndex === e.answer),
     };
   }
-  function ge(e, t, n) {
-    let a = document.createElement(e);
-    return (t && (a.className = t), n && (a.textContent = n), a);
+  function ge(e, t, a) {
+    let n = document.createElement(e);
+    return (t && (n.className = t), a && (n.textContent = a), n);
   }
-  function fa() {
-    return Object.entries(Kt).map(([e, t]) => {
-      let n = Jt[e] || [],
-        a = n.filter(
-          (d) =>
-            !Array.isArray(d.options) ||
-            d.answer < 0 ||
-            d.answer >= d.options.length,
+  function ha() {
+    return Object.entries(Qt).map(([e, t]) => {
+      let a = Kt[e] || [],
+        n = a.filter(
+          (r) =>
+            !Array.isArray(r.options) ||
+            r.answer < 0 ||
+            r.answer >= r.options.length,
         ),
-        r = n.filter(
-          (d) =>
-            !d.id ||
-            !d.explanation ||
-            !Array.isArray(d.sourceIds) ||
-            d.sourceIds.length === 0 ||
-            !d.reviewStatus,
+        l = a.filter(
+          (r) =>
+            !r.id ||
+            !r.explanation ||
+            !Array.isArray(r.sourceIds) ||
+            r.sourceIds.length === 0 ||
+            !r.reviewStatus,
         );
       return {
         level: e,
         expected: t.targetBankSize,
-        actual: n.length,
-        invalidAnswers: a.length,
-        invalidMetadata: r.length,
+        actual: a.length,
+        invalidAnswers: n.length,
+        invalidMetadata: l.length,
       };
     });
   }
-  function cs(e, t, n) {
-    let a = Array.isArray(t) ? t : [],
-      r = e.length > 0 && a.length === e.length && a.every(Number.isInteger),
-      d = e.reduce((p, h, A) => p + (a[A] === h.answer ? 1 : 0), 0);
+  function ds(e, t, a) {
+    let n = Array.isArray(t) ? t : [],
+      l =
+        e.length > 0 &&
+        n.length === e.length &&
+        e.every((d, h) => {
+          let v = n[h];
+          return (
+            Number.isInteger(v) &&
+            v >= 0 &&
+            (!d.options || v < d.options.length)
+          );
+        }),
+      r = e.reduce((d, h, v) => d + (n[v] === h.answer ? 1 : 0), 0);
     return {
-      isComplete: r,
-      score: d,
-      passed: r && d >= n,
-      missedTopics: e.filter((p, h) => a[h] !== p.answer).map((p) => p.topic),
+      isComplete: l,
+      score: r,
+      passed: l && r >= a,
+      missedTopics: e.filter((d, h) => n[h] !== d.answer).map((d) => d.topic),
     };
   }
-  function ya(e) {
+  function ga(e) {
     let t = [],
-      n = null,
-      a = null;
-    function r() {
+      a = null,
+      n = null;
+    function l() {
       Ce(e.modal);
     }
-    function d(w, v) {
-      let b = ge("fieldset", "mcq-question");
-      b.dataset.questionId = w.id;
-      let T = ge("legend", "mcq-question-title", `${v + 1}. ${w.question}`);
-      (b.append(T),
-        w.options.forEach((M, E) => {
-          let N = ge("label", "mcq-option"),
-            k = document.createElement("input");
-          ((k.type = "radio"), (k.name = `mcq_${w.id}`), (k.value = String(E)));
-          let _ = ge("span", "", M.label);
-          (N.append(k, _), b.append(N));
+    function r(w, S) {
+      let y = ge("fieldset", "mcq-question");
+      y.dataset.questionId = w.id;
+      let D = ge("legend", "mcq-question-title", `${S + 1}. ${w.question}`);
+      (y.append(D),
+        w.options.forEach((I, k) => {
+          let O = ge("label", "mcq-option"),
+            T = document.createElement("input");
+          ((T.type = "radio"), (T.name = `mcq_${w.id}`), (T.value = String(k)));
+          let $ = ge("span", "", I.label);
+          (O.append(T, $), y.append(O));
         }));
-      let L = ge("p", "mcq-question-feedback");
-      return ((L.hidden = !0), b.append(L), b);
+      let E = ge("p", "mcq-question-feedback");
+      return ((E.hidden = !0), y.append(E), y);
     }
-    function p(w, v = !1) {
-      var L;
-      let b = Kt[w],
-        T = Jt[w];
-      !b ||
-        !T ||
-        ((a = w),
-        (n = b),
-        (t = ga(T).slice(0, b.questionCount).map(ls)),
-        (e.title.textContent = `${b.title} MCQ`),
-        (e.intro.textContent = `${b.questionCount} questions. Pass mark ${b.passMark}.`),
+    function d(w, S = !1) {
+      var E;
+      let y = Qt[w],
+        D = Kt[w];
+      !y ||
+        !D ||
+        ((n = w),
+        (a = y),
+        (t = ma(D).slice(0, y.questionCount).map(cs)),
+        (e.title.textContent = `${y.title} MCQ`),
+        (e.intro.textContent = `${y.questionCount} questions. Pass mark ${y.passMark}.`),
         (e.result.textContent = ""),
         (e.result.className = "mcq-result"),
         (e.submit.disabled = !1),
         (e.submit.hidden = !1),
         (e.restart.hidden = !0),
-        e.container.replaceChildren(...t.map(d)),
-        v && ((L = e.container.querySelector("input")) == null || L.focus()));
+        e.container.replaceChildren(...t.map(r)),
+        (e.container.scrollTop = 0),
+        S && ((E = e.container.querySelector("input")) == null || E.focus()));
     }
     function h(w) {
-      (p(w), Ge(e.modal, e.modalContent));
+      (d(w), Ue(e.modal, e.modalContent));
     }
-    function A() {
-      var L;
-      if (!n) return;
-      let w = t.map((M) => {
-          let E = e.container.querySelector(
-            `input[name="mcq_${M.id}"]:checked`,
+    function v() {
+      var E;
+      if (!a) return;
+      let w = t.map((I) => {
+          let k = e.container.querySelector(
+            `input[name="mcq_${I.id}"]:checked`,
           );
-          return E ? Number(E.value) : null;
+          return k ? Number(k.value) : null;
         }),
-        v = cs(t, w, n.passMark);
-      if (!v.isComplete) {
+        S = ds(t, w, a.passMark);
+      if (!S.isComplete) {
         ((e.result.textContent =
           "Please answer all questions before submitting."),
           (e.result.className = "mcq-result is-review"));
-        let M = w.findIndex((E) => !Number.isInteger(E));
-        (L = e.container.querySelector(`input[name="mcq_${t[M].id}"]`)) ==
-          null || L.focus();
+        let I = w.findIndex((k) => !Number.isInteger(k));
+        (E = e.container.querySelector(`input[name="mcq_${t[I].id}"]`)) ==
+          null || E.focus();
         return;
       }
-      t.forEach((M, E) => {
-        let N = w[E],
-          k = e.container.querySelector(`[data-question-id="${M.id}"]`);
-        k.querySelectorAll(`input[name="mcq_${M.id}"]`).forEach((ee) => {
-          ee.disabled = !0;
-          let de = ee.closest(".mcq-option");
+      t.forEach((I, k) => {
+        let O = w[k],
+          T = e.container.querySelector(`[data-question-id="${I.id}"]`);
+        T.querySelectorAll(`input[name="mcq_${I.id}"]`).forEach((te) => {
+          te.disabled = !0;
+          let de = te.closest(".mcq-option");
           de.classList.remove("is-correct", "is-wrong");
-          let fe = Number(ee.value);
-          (fe === M.answer && de.classList.add("is-correct"),
-            fe === N && fe !== M.answer && de.classList.add("is-wrong"));
+          let fe = Number(te.value);
+          (fe === I.answer && de.classList.add("is-correct"),
+            fe === O && fe !== I.answer && de.classList.add("is-wrong"));
         });
-        let l = k.querySelector(".mcq-question-feedback"),
-          ce = N === M.answer;
-        ((l.hidden = !1),
-          l.replaceChildren(
+        let c = T.querySelector(".mcq-question-feedback"),
+          ce = O === I.answer;
+        ((c.hidden = !1),
+          c.replaceChildren(
             ge("strong", "", ce ? "Correct. " : "Incorrect. "),
-            document.createTextNode(M.explanation),
+            document.createTextNode(I.explanation),
           ));
       });
-      let b = ge(
+      let y = ge(
           "strong",
           "mcq-result-heading",
-          v.passed ? "Pass" : "Review and retry",
+          S.passed ? "Pass" : "Review and retry",
         ),
-        T = ge(
+        D = ge(
           "span",
           "mcq-result-score",
-          `Score ${v.score}/${n.questionCount}.`,
+          `Score ${S.score}/${a.questionCount}.`,
         );
-      if ((e.result.replaceChildren(b, T), v.missedTopics.length > 0)) {
-        let M = ge(
-          "p",
-          "mcq-topics",
-          `Review: ${[...new Set(v.missedTopics)].join(", ")}.`,
-        );
-        e.result.append(M);
+      if ((e.result.replaceChildren(y, D), S.missedTopics.length > 0)) {
+        let I = t.flatMap((O, T) => (O.answer === w[T] ? [] : [T + 1])),
+          k = ge("p", "mcq-topics", `Review questions: ${I.join(", ")}.`);
+        e.result.append(k);
       }
-      (e.result.classList.toggle("is-pass", v.passed),
-        e.result.classList.toggle("is-review", !v.passed),
+      (e.result.classList.toggle("is-pass", S.passed),
+        e.result.classList.toggle("is-review", !S.passed),
+        S.passed &&
+          n === "advanced" &&
+          document.dispatchEvent(new Event("arclight:advanced-pass")),
+        (e.container.scrollTop = 0),
+        e.result.focus({ preventScroll: !0 }),
         (e.submit.disabled = !0),
         (e.submit.hidden = !0),
-        (e.restart.hidden = !1),
-        e.result.focus());
+        (e.restart.hidden = !1));
     }
     function g() {
-      a && p(a, !0);
+      n && d(n, !0);
     }
     return (
-      e.close.addEventListener("click", r),
-      e.submit.addEventListener("click", A),
+      e.close.addEventListener("click", l),
+      e.submit.addEventListener("click", v),
       e.restart.addEventListener("click", g),
-      { open: h, close: r, restart: g }
+      { open: h, close: l, restart: g }
     );
   }
-  var D = Ut(),
-    oe = Qt(D),
-    Q = !1,
+  var M = Ut(),
+    G = Xt(M),
+    K = !1,
     le = !1,
-    xe = null,
-    He = null,
-    ti = "general",
-    ei = 0,
+    Zt = "general",
+    fa = 0,
     m = (e) => document.querySelector(e),
     Ae = (e) => Array.from(document.querySelectorAll(e)),
     o = {
@@ -4063,59 +4098,57 @@
       guideContent: m("#guideContent"),
       findingModeTabs: Ae(".finding-mode-tab"),
     };
-  function ds() {
-    (ta(D),
-      (Q = !1),
+  function us() {
+    (Zi(M),
+      (K = !1),
       (le = !1),
-      (xe = null),
-      (He = null),
       (o.referralText.value = ""),
       (o.copyStatus.textContent = ""),
       Ae("[data-systemic]").forEach((e) => {
         e.checked = !1;
       }),
       Oe("action-panel"),
-      ie());
+      oe());
   }
   var _e = 0,
     ka,
-    Ve = ((ka = it[0]) == null ? void 0 : ka.id) || "neurology",
-    At = null,
-    Ee = !1,
+    Ve = ((ka = tt[0]) == null ? void 0 : ka.id) || "neurology",
+    Ct = null,
+    xe = !1,
     ba = new Map(),
-    us = Z.map((e, t) => t),
-    ps = new Map(Z.map((e, t) => [e.id, t]));
-  function ai(e) {
-    return (D.viewer.pigmentation === "dark" && e.darkSrc) || e.src;
+    ps = ee.map((e, t) => t),
+    ms = new Map(ee.map((e, t) => [e.id, t]));
+  function ti(e) {
+    return (M.viewer.pigmentation === "dark" && e.darkSrc) || e.src;
   }
   function Ta(e) {
     return Number.isFinite(e.viewScale) ? e.viewScale : 1;
   }
-  function It(e) {
-    return it.find((t) => t.id === e) || it[0];
+  function Et(e) {
+    return tt.find((t) => t.id === e) || tt[0];
   }
-  function ni(e = Ve) {
-    let t = It(e),
-      n = ((t == null ? void 0 : t.caseIds) || [])
-        .map((a) => ps.get(a))
+  function ii(e = Ve) {
+    let t = Et(e),
+      a = ((t == null ? void 0 : t.caseIds) || [])
+        .map((n) => ms.get(n))
         .filter(Number.isInteger);
-    return n.length ? n : us;
+    return a.length ? a : ps;
   }
-  function si() {
-    return It(Ve);
+  function ai() {
+    return Et(Ve);
   }
-  function lt() {
-    return ni(Ve);
+  function ot() {
+    return ii(Ve);
   }
-  function Et() {
-    let t = lt().indexOf(_e);
+  function At() {
+    let t = ot().indexOf(_e);
     return t >= 0 ? t : 0;
   }
   function Da(e) {
-    return it.find((t) => ni(t.id).includes(e)) || si();
+    return tt.find((t) => ii(t.id).includes(e)) || ai();
   }
-  var qe = Xi({
-      state: D,
+  var qe = ji({
+      state: M,
       canvas: o.canvas,
       fovToggleCheckbox: o.fovToggle,
       fovLabelSmall: o.fovLabelSmall,
@@ -4128,15 +4161,15 @@
       cataractStops: o.cataractStops,
       explanation: o.viewerExplanation,
       conditionButtons: [],
-      defaultImageSrc: Qi,
-      explanationTemplates: Ki,
-      cataractPresets: Ji,
-      cataractOcclusionSpots: Zi,
+      defaultImageSrc: Hi,
+      explanationTemplates: Xi,
+      cataractPresets: Qi,
+      cataractOcclusionSpots: Ki,
       onDilationChange: (e) => {
         o.viewerDilationToggle.checked = e;
       },
     }),
-    wa = {
+    ya = {
       cases: {
         label: "Practice cases",
         intro:
@@ -4313,7 +4346,7 @@
         ],
       },
     },
-    va = {
+    wa = {
       "arclight-do": [
         { value: "", label: "", viewQuality: "", areaSeen: "" },
         {
@@ -4387,15 +4420,15 @@
         },
       ],
     };
-  function rt(e) {
-    return va[e] || va["arclight-do"];
+  function st(e) {
+    return wa[e] || wa["arclight-do"];
   }
-  function Sa(e, t) {
-    let a = rt(e).find(
-      (r) => r.viewQuality === t.viewQuality && r.areaSeen === t.areaSeen,
+  function va(e, t) {
+    let n = st(e).find(
+      (l) => l.viewQuality === t.viewQuality && l.areaSeen === t.areaSeen,
     );
-    return a
-      ? a.value
+    return n
+      ? n.value
       : t.viewQuality === "ungradable"
         ? "ungradable"
         : t.viewQuality === "hazy"
@@ -4404,198 +4437,192 @@
             ? "limited"
             : "";
   }
-  function Ca(e, t) {
-    let n = rt(D.mode).find((a) => a.value === t) || rt(D.mode)[0];
-    (Xt(D, e, "viewQuality", n.viewQuality), Xt(D, e, "areaSeen", n.areaSeen));
+  function Sa(e, t) {
+    let a = st(M.mode).find((n) => n.value === t) || st(M.mode)[0];
+    (Ht(M, e, "viewQuality", a.viewQuality), Ht(M, e, "areaSeen", a.areaSeen));
   }
-  function ms(e) {
-    let t = D.eyes[e].findings,
-      n = St.flatMap((a) => a.findings).filter((a) => !!t[a.key]);
+  function Ca(e) {
+    let t = M.eyes[e].findings,
+      a = vt.flatMap((n) => n.findings).filter((n) => !!t[n.key]);
     return t.noReferableSignsSeen
       ? "No signs"
-      : n.length === 0
+      : a.length === 0
         ? "Not recorded"
-        : n.length <= 2
-          ? n.map((a) => a.shortLabel || a.label).join(", ")
-          : `${n
+        : a.length <= 2
+          ? a.map((n) => n.shortLabel || n.label).join(", ")
+          : `${a
               .slice(0, 2)
-              .map((a) => a.shortLabel || a.label)
-              .join(", ")} +${n.length - 2}`;
+              .map((n) => n.shortLabel || n.label)
+              .join(", ")} +${a.length - 2}`;
   }
-  function S(e, t, n) {
-    let a = document.createElement(e);
-    return (t && (a.className = t), n !== void 0 && (a.textContent = n), a);
+  function C(e, t, a) {
+    let n = document.createElement(e);
+    return (t && (n.className = t), a !== void 0 && (n.textContent = a), n);
   }
-  function xa(e) {
+  function Aa(e) {
     e.replaceChildren(
-      ...zt.map((t) => {
-        let n = document.createElement("option");
-        return ((n.value = t.value), (n.textContent = t.label), n);
+      ...Bt.map((t) => {
+        let a = document.createElement("option");
+        return ((a.value = t.value), (a.textContent = t.label), a);
       }),
     );
   }
-  function Aa(e, t, n) {
+  function xa(e, t, a) {
     (e.replaceChildren(
-      ...t.map((a) => {
-        let r = document.createElement("option");
+      ...t.map((n) => {
+        let l = document.createElement("option");
         return (
-          (r.value = a.value),
-          (r.textContent = a.shortLabel || a.label),
-          (r.title = a.label),
-          r
+          (l.value = n.value),
+          (l.textContent = n.shortLabel || n.label),
+          (l.title = n.label),
+          l
         );
       }),
     ),
-      (e.value = n || ""));
+      (e.value = a || ""));
   }
-  function Ea(e, t) {
-    let n = document.getElementById(e.getAttribute("aria-controls") || ""),
-      a = e.closest(".finding-detail-item"),
-      r = e.dataset.findingLabel || "finding";
+  function ei(e, t) {
+    let a = document.getElementById(e.getAttribute("aria-controls") || ""),
+      n = e.closest(".finding-detail-item"),
+      l = e.dataset.findingLabel || "finding";
     (e.setAttribute("aria-expanded", String(t)),
-      e.setAttribute("aria-label", `${t ? "Hide" : "Show"} ${r} explanation`),
-      n == null || n.toggleAttribute("hidden", !t),
-      a == null || a.classList.toggle("is-open", t));
+      e.setAttribute("aria-label", `${t ? "Hide" : "Show"} ${l} explanation`),
+      a == null || a.toggleAttribute("hidden", !t),
+      n == null || n.classList.toggle("is-open", t));
   }
-  function hs(e, t) {
-    let n = He !== t;
+  function hs(e) {
+    let t = e.getAttribute("aria-expanded") !== "true";
     (o.findingsContainer
       .querySelectorAll('.finding-detail-toggle[aria-expanded="true"]')
       .forEach((a) => {
-        a !== e && Ea(a, !1);
+        a !== e && ei(a, !1);
       }),
-      (He = n ? t : null),
-      Ea(e, n));
+      ei(e, t));
   }
   function Ra() {
-    let e = S("div", "findings-dropdowns"),
-      t = St.filter((n) => !n.modes || n.modes.includes(ti))
-        .map((n) => ({
-          ...n,
-          findings: n.findings.filter((a) => !a.modes || a.modes.includes(ti)),
+    let e = C("div", "findings-dropdowns"),
+      t = vt
+        .filter((a) => !a.modes || a.modes.includes(Zt))
+        .map((a) => ({
+          ...a,
+          findings: a.findings.filter((n) => !n.modes || n.modes.includes(Zt)),
         }))
-        .filter((n) => n.findings.length > 0);
-    (["right", "left"].forEach((n) => {
-      let a = S("details", "finding-dropdown");
-      ((a.dataset.eye = n), (a.open = xe === n));
-      let r = S("summary", "finding-dropdown-summary");
-      r.append(
-        S("span", "finding-dropdown-title", "Findings"),
-        S("span", "finding-dropdown-value", ms(n)),
+        .filter((a) => a.findings.length > 0);
+    (["right", "left"].forEach((a) => {
+      let n = C("details", "finding-dropdown");
+      ((n.dataset.eye = a), n.setAttribute("name", "eye-findings"));
+      let l = C("summary", "finding-dropdown-summary");
+      l.append(
+        C("span", "finding-dropdown-title", "Findings"),
+        C("span", "finding-dropdown-value", Ca(a)),
       );
-      let d = S("div", "finding-dropdown-menu");
-      (t.forEach((p) => {
-        let h = S(
+      let r = C("div", "finding-dropdown-menu");
+      (t.forEach((d) => {
+        let h = C(
           "section",
-          `finding-dropdown-group finding-dropdown-group--${p.tone}`,
+          `finding-dropdown-group finding-dropdown-group--${d.tone}`,
         );
-        h.append(S("h3", "", p.title));
-        let A = S("div", "finding-dropdown-options");
-        (p.findings.forEach((g) => {
-          let w = `${n}:${g.key}`,
-            v = `findingDetail-${n}-${g.key}`,
-            b = He === w,
-            T = S("div", `finding-detail-item${b ? " is-open" : ""}`),
-            L = S("div", "finding-detail-summary"),
-            M = S("label", "finding-dropdown-option"),
+        h.append(C("h3", "", d.title));
+        let v = C("div", "finding-dropdown-options");
+        (d.findings.forEach((g) => {
+          let w = `findingDetail-${a}-${g.key}`,
+            S = C("div", "finding-detail-item"),
+            y = C("div", "finding-detail-summary"),
+            D = C("label", "finding-dropdown-option"),
             E = document.createElement("input");
           ((E.type = "checkbox"),
-            (E.name = `finding-${n}`),
+            (E.name = `finding-${a}`),
             (E.value = g.key),
             E.setAttribute(
               "aria-label",
-              `${n === "right" ? "Right" : "Left"} ${g.label}`,
+              `${a === "right" ? "Right" : "Left"} ${g.label}`,
             ),
-            (E.checked = !!D.eyes[n].findings[g.key]),
-            (M.title = g.label),
-            M.classList.toggle("is-selected", E.checked),
+            (E.checked = !!M.eyes[a].findings[g.key]),
+            (D.title = g.label),
+            D.classList.toggle("is-selected", E.checked),
             E.addEventListener("change", () => {
-              (sa(D, n, g.key, E.checked), (xe = n), ie());
+              (aa(M, a, g.key, E.checked),
+                n.querySelectorAll('input[type="checkbox"]').forEach((T) => {
+                  ((T.checked = !!M.eyes[a].findings[T.value]),
+                    T.closest("label").classList.toggle(
+                      "is-selected",
+                      T.checked,
+                    ));
+                }),
+                (l.querySelector(".finding-dropdown-value").textContent =
+                  Ca(a)),
+                xt());
             }),
-            M.append(E, S("span", "", g.shortLabel || g.label)));
-          let N = S("button", "finding-detail-toggle");
-          ((N.type = "button"),
-            (N.dataset.findingLabel = g.shortLabel || g.label),
-            N.setAttribute("aria-expanded", String(b)),
-            N.setAttribute("aria-controls", v),
-            N.setAttribute(
+            D.append(E, C("span", "", g.shortLabel || g.label)));
+          let I = C("button", "finding-detail-toggle");
+          ((I.type = "button"),
+            (I.dataset.findingLabel = g.shortLabel || g.label),
+            I.setAttribute("aria-expanded", "false"),
+            I.setAttribute("aria-controls", w),
+            I.setAttribute(
               "aria-label",
-              `${b ? "Hide" : "Show"} ${g.shortLabel || g.label} explanation`,
+              `Show ${g.shortLabel || g.label} explanation`,
             ),
-            N.append(S("span", "finding-detail-toggle-icon", "\u2304")),
-            N.addEventListener("click", () => {
-              ((xe = n), hs(N, w));
-            }));
-          let k = S("div", "finding-detail-panel");
-          ((k.id = v), (k.hidden = !b));
-          let _ = S("p");
-          (_.append(S("strong", "", `${g.label}.`), ` ${g.detail || g.label}`),
-            k.append(_),
-            L.append(M, N),
-            T.append(L, k),
-            A.append(T));
+            I.append(C("span", "finding-detail-toggle-icon", "\u2304")),
+            I.addEventListener("click", () => hs(I)));
+          let k = C("div", "finding-detail-panel");
+          ((k.id = w), (k.hidden = !0));
+          let O = C("p");
+          (O.append(C("strong", "", `${g.label}.`), ` ${g.detail || g.label}`),
+            k.append(O),
+            y.append(D, I),
+            S.append(y, k),
+            v.append(S));
         }),
-          h.append(A),
-          d.append(h));
+          h.append(v),
+          r.append(h));
       }),
-        a.addEventListener("toggle", () => {
-          a.open
-            ? ((xe = n),
-              e.querySelectorAll(".finding-dropdown[open]").forEach((p) => {
-                p !== a && (p.open = !1);
-              }))
-            : xe === n &&
-              ((xe = null),
-              (He = null),
-              a
-                .querySelectorAll(
-                  '.finding-detail-toggle[aria-expanded="true"]',
-                )
-                .forEach((p) => {
-                  var A;
-                  let h = document.getElementById(
-                    p.getAttribute("aria-controls") || "",
-                  );
-                  (p.setAttribute("aria-expanded", "false"),
-                    h == null || h.setAttribute("hidden", ""),
-                    (A = p.closest(".finding-detail-item")) == null ||
-                      A.classList.remove("is-open"));
-                }));
+        n.addEventListener("toggle", () => {
+          n.isConnected &&
+            (n.open
+              ? e.querySelectorAll(".finding-dropdown[open]").forEach((d) => {
+                  d !== n && (d.open = !1);
+                })
+              : n
+                  .querySelectorAll(
+                    '.finding-detail-toggle[aria-expanded="true"]',
+                  )
+                  .forEach((d) => ei(d, !1)));
         }),
-        a.append(r, d),
-        e.append(a));
+        n.append(l, r),
+        e.append(n));
     }),
       o.findingsContainer.replaceChildren(e));
   }
   function gs() {
-    (Aa(o.rightViewStatusSelect, rt(D.mode), Sa(D.mode, D.eyes.right)),
-      Aa(o.leftViewStatusSelect, rt(D.mode), Sa(D.mode, D.eyes.left)));
+    (xa(o.rightViewStatusSelect, st(M.mode), va(M.mode, M.eyes.right)),
+      xa(o.leftViewStatusSelect, st(M.mode), va(M.mode, M.eyes.left)));
   }
-  function Ia(e, t, n = "") {
-    let a =
-      t.length > 0 ? t.map((r) => S("p", "", r)) : n ? [S("p", "", n)] : [];
-    e.replaceChildren(...a);
+  function Ea(e, t, a = "") {
+    let n =
+      t.length > 0 ? t.map((l) => C("p", "", l)) : a ? [C("p", "", a)] : [];
+    e.replaceChildren(...n);
   }
-  function ii() {
-    ((oe = Qt(D)),
-      (o.actionTitle.textContent = oe.title),
-      (o.actionTone.textContent = oe.title),
-      (o.actionTone.className = `action-tone tone-${oe.tone}`),
-      (o.actionCard.className = `action-card tone-${oe.tone}`),
-      o.actionPanel.classList.toggle("is-collapsed", !Q),
-      o.actionPanel.classList.toggle("is-expanded", Q),
-      (o.actionDetails.hidden = !Q),
-      o.actionDetails.setAttribute("aria-hidden", String(!Q)),
-      (o.actionToggle.textContent = Q ? "\xD7" : "+"),
+  function xt() {
+    ((G = Xt(M)),
+      (o.actionTitle.textContent = G.title),
+      (o.actionTone.textContent = G.title),
+      (o.actionTone.className = `action-tone tone-${G.tone}`),
+      (o.actionCard.className = `action-card tone-${G.tone}`),
+      o.actionPanel.classList.toggle("is-collapsed", !K),
+      o.actionPanel.classList.toggle("is-expanded", K),
+      (o.actionDetails.hidden = !K),
+      o.actionDetails.setAttribute("aria-hidden", String(!K)),
+      (o.actionToggle.textContent = K ? "\xD7" : "+"),
       o.actionToggle.setAttribute(
         "aria-label",
-        Q ? "Close action details" : "Show action details",
+        K ? "Close action details" : "Show action details",
       ),
-      o.actionToggle.setAttribute("aria-expanded", String(Q)),
-      Ia(o.actionReasons, oe.reasons, "No reason recorded yet."),
-      Ia(o.actionLimitations, oe.limitations),
-      (o.actionNext.textContent = oe.next),
-      (o.actionSafety.textContent = oe.safety.join(" ")));
+      o.actionToggle.setAttribute("aria-expanded", String(K)),
+      Ea(o.actionReasons, G.reasons, "No reason recorded yet."),
+      Ea(o.actionLimitations, G.limitations),
+      (o.actionNext.textContent = G.next),
+      (o.actionSafety.textContent = G.safety.join(" ")));
   }
   function Na() {
     (o.recordingSystemPanel.classList.toggle("is-collapsed", !le),
@@ -4608,132 +4635,132 @@
         le ? "Collapse Exam" : "Expand Exam",
       ));
   }
-  function ri() {
+  function ni() {
     o.caseSetButtons.forEach((e) => {
       let t = e.dataset.caseSet === Ve;
       (e.classList.toggle("active", t),
         e.setAttribute("aria-pressed", String(t)));
     });
   }
-  function ot() {
-    let e = si(),
-      t = lt(),
-      n = Et() + 1,
-      a = t.length,
-      r = Z[_e],
-      d = r.summary || `Case ${n}`,
-      p = r.description || [];
+  function rt() {
+    let e = ai(),
+      t = ot(),
+      a = At() + 1,
+      n = t.length,
+      l = ee[_e],
+      r = l.summary || `Case ${a}`,
+      d = l.description || [];
     if (
-      ((o.viewerCaseLabel.textContent = `${n}/${a}`),
+      ((o.viewerCaseLabel.textContent = `${a}/${n}`),
       o.viewerCaseLabel.setAttribute(
         "aria-label",
-        `${e.label} case ${n} of ${a}`,
+        `${e.label} case ${a} of ${n}`,
       ),
       (o.viewerCaseShortLabel.textContent = "Case information"),
-      o.viewerCaseSummaryToggle.setAttribute("aria-expanded", String(Ee)),
+      o.viewerCaseSummaryToggle.setAttribute("aria-expanded", String(xe)),
       o.viewerCaseSummaryToggle.setAttribute(
         "aria-label",
-        Ee
-          ? `Info: hide case ${n} description, ${d}`
-          : `Info: show case ${n} description`,
+        xe
+          ? `Info: hide case ${a} description, ${r}`
+          : `Info: show case ${a} description`,
       ),
-      (o.viewerCaseDescription.hidden = !Ee),
-      o.viewerCaseDescription.setAttribute("aria-hidden", String(!Ee)),
-      (o.viewerCaseDescriptionTitle.textContent = `${e.shortLabel || e.label} ${n}/${a}: ${d}`),
-      p.length)
+      (o.viewerCaseDescription.hidden = !xe),
+      o.viewerCaseDescription.setAttribute("aria-hidden", String(!xe)),
+      (o.viewerCaseDescriptionTitle.textContent = `${e.shortLabel || e.label} ${a}/${n}: ${r}`),
+      d.length)
     ) {
-      let h = S("ul", "viewer-case-description-list");
-      (h.append(...p.map((A) => S("li", "", A))),
+      let h = C("ul", "viewer-case-description-list");
+      (h.append(...d.map((v) => C("li", "", v))),
         o.viewerCaseDescriptionBody.replaceChildren(h));
     } else o.viewerCaseDescriptionBody.replaceChildren();
   }
-  function oi(e, t = {}) {
-    let n = Z.length;
-    ((_e = (e + n) % n),
-      (Ve = (t.caseSetId ? It(t.caseSetId) : Da(_e)).id),
-      (Ee = !1));
-    let r = Z[_e];
-    (qe.setViewerCase({ condition: r.id, imagePath: ai(r), imageScale: Ta(r) }),
-      ri(),
-      ot(),
-      o.practiceModal && !o.practiceModal.hidden && li(),
-      Mt());
+  function si(e, t = {}) {
+    let a = ee.length;
+    ((_e = (e + a) % a),
+      (Ve = (t.caseSetId ? Et(t.caseSetId) : Da(_e)).id),
+      (xe = !1));
+    let l = ee[_e];
+    (qe.setViewerCase({ condition: l.id, imagePath: ti(l), imageScale: Ta(l) }),
+      ni(),
+      rt(),
+      o.practiceModal && !o.practiceModal.hidden && ri(),
+      It());
   }
-  function Ma(e) {
-    let t = lt(),
-      n = t.length;
-    if (!n) return;
-    let a = (e + n) % n;
-    oi(t[a], { caseSetId: Ve });
+  function Ia(e) {
+    let t = ot(),
+      a = t.length;
+    if (!a) return;
+    let n = (e + a) % a;
+    si(t[n], { caseSetId: Ve });
   }
   function fs(e) {
-    let t = It(e);
+    let t = Et(e);
     if (!t) return;
-    let n = ni(t.id);
+    let a = ii(t.id);
     if (
       ((Ve = t.id),
-      ri(),
-      o.practiceModal && !o.practiceModal.hidden && li(),
-      n.includes(_e))
+      ni(),
+      o.practiceModal && !o.practiceModal.hidden && ri(),
+      a.includes(_e))
     ) {
-      (ot(), Mt());
+      (rt(), It());
       return;
     }
-    oi(n[0] || 0, { caseSetId: t.id });
+    si(a[0] || 0, { caseSetId: t.id });
   }
-  function ys(e) {
-    (At !== null && (window.clearInterval(At), (At = null)),
+  function bs(e) {
+    (Ct !== null && (window.clearInterval(Ct), (Ct = null)),
       (o.gazeMoveToggle.checked = !!e),
       e &&
         (qe.doGazeShift(),
-        (At = window.setInterval(() => {
-          D.viewer.shiftInProgress || qe.doGazeShift();
+        (Ct = window.setInterval(() => {
+          M.viewer.shiftInProgress || qe.doGazeShift();
         }, 3600))));
   }
-  function bs() {
-    ((m("#clinicalDilation").value = D.dilation),
-      (m("#clinicalMode").value = D.mode));
+  function ys() {
+    ((m("#clinicalDilation").value = M.dilation),
+      (m("#clinicalMode").value = M.mode));
   }
   function Pa() {
-    let e = D.viewer.pigmentation === "dark";
+    let e = M.viewer.pigmentation === "dark";
     ((o.viewerPigmentationToggle.disabled = !1),
       (o.viewerPigmentationToggle.checked = e),
       (o.viewerPigmentationText.textContent = e ? "Dark" : "Light"));
   }
   function ws() {
-    ((o.rightDistanceVA.value = D.eyes.right.distanceVA),
-      (o.leftDistanceVA.value = D.eyes.left.distanceVA));
+    ((o.rightDistanceVA.value = M.eyes.right.distanceVA),
+      (o.leftDistanceVA.value = M.eyes.left.distanceVA));
   }
-  function ie() {
-    (bs(), Pa(), ws(), gs(), Ra(), ii(), Na());
+  function oe() {
+    (ys(), Pa(), ws(), gs(), Ra(), xt(), Na());
   }
   function vs([e, t]) {
-    let n = S("span", "info-basics-cue");
-    return (n.append(S("strong", "", e), S("small", "", t)), n);
+    let a = C("span", "info-basics-cue");
+    return (a.append(C("strong", "", e), C("small", "", t)), a);
   }
   function Ss([e, t]) {
-    let n = S("p");
-    return (n.append(S("strong", "", `${e}:`), ` ${t}`), n);
+    let a = C("p");
+    return (a.append(C("strong", "", `${e}:`), ` ${t}`), a);
   }
   function Cs(e) {
-    let t = S("section", "info-guide-definition");
-    t.append(S("p", "info-look-title", e.label), S("p", "", e.intro));
-    let n = document.createElement("hr"),
-      a = S("div", "info-look-guide"),
-      r = S("section", "info-look-section info-look-section--basics");
-    (r.append(
-      S("p", "info-look-title", "Basics"),
-      S("div", "info-basics-grid"),
+    let t = C("section", "info-guide-definition");
+    t.append(C("p", "info-look-title", e.label), C("p", "", e.intro));
+    let a = document.createElement("hr"),
+      n = C("div", "info-look-guide"),
+      l = C("section", "info-look-section info-look-section--basics");
+    (l.append(
+      C("p", "info-look-title", "Basics"),
+      C("div", "info-basics-grid"),
     ),
-      r.lastElementChild.append(...e.cues.map(vs)));
-    let d = S("section", "info-look-section info-look-section--detail");
-    (d.append(S("p", "info-look-title", e.detailTitle), ...e.details.map(Ss)),
-      a.append(r, d));
-    let p = document.createElement("hr"),
-      h = S("div", "info-points");
-    return (h.append(...e.footer.map((A) => S("p", "", A))), [t, n, a, p, h]);
+      l.lastElementChild.append(...e.cues.map(vs)));
+    let r = C("section", "info-look-section info-look-section--detail");
+    (r.append(C("p", "info-look-title", e.detailTitle), ...e.details.map(Ss)),
+      n.append(l, r));
+    let d = document.createElement("hr"),
+      h = C("div", "info-points");
+    return (h.append(...e.footer.map((v) => C("p", "", v))), [t, a, n, d, h]);
   }
-  function xs(e) {
+  function As(e) {
     let t =
         {
           cases: "Cases and skin",
@@ -4743,56 +4770,91 @@
           action: "Action wording",
           about: "Safety and local pathways",
         }[e] || "Guide",
-      n = wa[e] || wa.about;
+      a = ya[e] || ya.about;
     ((o.guideTitle.textContent = t),
-      o.guideContent.replaceChildren(...Cs(n)),
-      Ge(o.guideModal, o.guideModalContent));
+      o.guideContent.replaceChildren(...Cs(a)),
+      Ue(o.guideModal, o.guideModalContent));
   }
-  function li() {
-    let e = si(),
-      t = lt(),
-      n = t.map((a, r) => {
-        let d = ca[a],
-          p = S("article", "practice-card");
-        ((p.tabIndex = 0),
-          p.setAttribute("role", "button"),
-          p.setAttribute(
+  function ri() {
+    let e = ai(),
+      t = ot(),
+      a = t.map((n, l) => {
+        let r = oa[n],
+          d = C("article", "practice-card");
+        ((d.tabIndex = 0),
+          d.setAttribute("role", "button"),
+          d.setAttribute(
             "aria-label",
-            `Open ${e.label} case ${r + 1}: ${d.prompt}`,
+            `Open ${e.label} case ${l + 1}: ${r.prompt}`,
           ),
-          (p.dataset.caseIndex = String(a)),
-          (p.dataset.caseSet = e.id));
-        let h = S("figure", "practice-image"),
-          A = document.createElement("img");
-        ((A.src = d.imageSrc),
-          (A.alt = ""),
-          (A.loading = "lazy"),
-          (A.decoding = "async"),
-          h.append(A, S("figcaption", "", `${r + 1}/${t.length}`)));
-        let g = S("div", "practice-card-copy"),
-          w = Array.isArray(d.answer) ? d.answer : [d.answer];
+          (d.dataset.caseIndex = String(n)),
+          (d.dataset.caseSet = e.id));
+        let h = C("figure", "practice-image"),
+          v = document.createElement("img");
+        ((v.src = r.imageSrc),
+          (v.alt = ""),
+          (v.loading = "lazy"),
+          (v.decoding = "async"),
+          h.append(v, C("figcaption", "", `${l + 1}/${t.length}`)));
+        let g = C("div", "practice-card-copy"),
+          w = Array.isArray(r.answer) ? r.answer : [r.answer];
         return (
           g.append(
-            S("h3", "", `Case ${r + 1}`),
-            S("p", "practice-card-summary", d.prompt),
-            ...w.map((v) => S("p", "", v)),
-            S("span", "practice-card-action", "Open case >"),
+            C("h3", "", `Case ${l + 1}`),
+            C("p", "practice-card-summary", r.prompt),
+            ...w.map((S) => C("p", "", S)),
+            C("span", "practice-card-action", "Open case >"),
           ),
-          p.append(h, g),
-          p
+          d.append(h, g),
+          d
         );
       });
-    o.practiceCases.replaceChildren(...n);
+    o.practiceCases.replaceChildren(...a);
   }
   function La(e) {
     let t = Da(e);
-    (oi(e, { caseSetId: t.id }), Ce(o.practiceModal));
+    (si(e, { caseSetId: t.id }), Ce(o.practiceModal));
   }
-  function As() {
-    ((o.referralText.value = la(D, oe)),
+  function Ma(e, t) {
+    let a = ze(t.findings),
+      n = {
+        "disc-macula": "disc + macula",
+        "posterior-pole": "posterior pole",
+        "four-quadrants": "4 quadrants",
+      }[t.areaSeen],
+      l =
+        t.viewQuality === "clear" && n
+          ? "clear view of " + n
+          : t.viewQuality + " view",
+      r = [
+        t.distanceVA ? "VA " + Pe(t.distanceVA) : "VA not recorded",
+        t.viewQuality ? l : "view not recorded",
+        ...a,
+      ];
+    return !a.length && !t.distanceVA && !t.viewQuality
+      ? e + " unrecorded"
+      : (a.length || r.push("findings not recorded"), e + " " + r.join(", "));
+  }
+  function xs() {
+    ((document.getElementById("compactTrigger").onclick = () => {
+      var t;
+      let e = ((t = G.systemic) == null ? void 0 : t.checked) || [];
+      window.ArclightNote.open([
+        "Disc assessment: " + G.title,
+        G.next,
+        Ma("RE", M.eyes.right),
+        Ma("LE", M.eyes.left),
+        M.dilation && "Dilated: " + M.dilation,
+        ...G.limitations.filter(
+          (a) => !(M.dilation === "no" && a === "Not dilated."),
+        ),
+        e.length && "Context: " + e.join(", "),
+      ]);
+    }),
+      (o.referralText.value = ra(M, G)),
       (o.copyStatus.textContent = ""),
       (o.shareReferralButton.hidden = !navigator.share),
-      Ge(o.referralModal, o.referralModalContent));
+      Ue(o.referralModal, o.referralModalContent));
   }
   async function Es() {
     o.referralText.select();
@@ -4800,7 +4862,11 @@
       (await navigator.clipboard.writeText(o.referralText.value),
         (o.copyStatus.textContent = "Copied."));
     } catch (e) {
-      (document.execCommand("copy"), (o.copyStatus.textContent = "Copied."));
+      let t = !1;
+      try {
+        t = document.execCommand("copy");
+      } catch (a) {}
+      o.copyStatus.textContent = t ? "Copied." : "Select and copy the note.";
     }
   }
   async function Is() {
@@ -4819,158 +4885,171 @@
         (o.copyStatus.textContent = "Share failed.");
     }
   }
-  function Mt() {
+  function It() {
     if (typeof window == "undefined" || typeof Image == "undefined") return;
-    let e = lt(),
-      t = Et(),
-      n = e.length;
-    if (!n) return;
-    let a = [e[t], e[(t + n - 1) % n], e[(t + 1) % n]],
-      r = new Set(a.map((p) => ai(Z[p])).filter(Boolean)),
-      d = () => {
-        r.forEach((p) => {
-          if (ba.has(p)) return;
+    let e = ot(),
+      t = At(),
+      a = e.length;
+    if (!a) return;
+    let n = [e[t], e[(t + a - 1) % a], e[(t + 1) % a]],
+      l = new Set(n.map((d) => ti(ee[d])).filter(Boolean)),
+      r = () => {
+        l.forEach((d) => {
+          if (ba.has(d)) return;
           let h = new Image();
-          ((h.decoding = "async"), ba.set(p, h), (h.src = p));
+          ((h.decoding = "async"), ba.set(d, h), (h.src = d));
         });
       };
     typeof window.requestIdleCallback == "function"
-      ? window.requestIdleCallback(d, { timeout: 1200 })
-      : window.setTimeout(d, 220);
+      ? window.requestIdleCallback(r, { timeout: 1200 })
+      : window.setTimeout(r, 220);
   }
-  function Ms() {
-    let e = pa({
+  function Ls() {
+    let e = () => o.findingsContainer.querySelector(".finding-dropdown[open]");
+    (document.addEventListener(
+      "click",
+      (r) => {
+        let d = e();
+        d && !d.contains(r.target) && (d.open = !1);
+      },
+      !0,
+    ),
+      o.findingsContainer.addEventListener("keydown", (r) => {
+        let d = e();
+        d &&
+          r.key === "Escape" &&
+          (r.stopPropagation(),
+          (d.open = !1),
+          d.querySelector("summary").focus());
+      }));
+    let t = da({
       menuButton: m("#menuButton"),
       closeButton: m("#closeDrawerButton"),
       drawer: m("#sideMenu"),
       overlay: m("#drawerOverlay"),
     });
-    (ma({
+    (ua({
       button: m("#infoButton"),
       popup: m("#infoPopup"),
       closeButton: m("#closeInfoButton"),
     }),
-      ha({
+      pa({
         tabs: Ae(".tab-btn[data-mode]"),
-        onChange: (a) => {
-          (qe.setViewerMode(a), ie());
+        onChange: (r) => {
+          (qe.setViewerMode(r), oe());
         },
       }),
-      o.findingModeTabs.forEach((a) => {
-        let r = () => {
-          ((ti = a.dataset.findingMode || "general"),
-            o.findingModeTabs.forEach((d) => {
-              let p = d === a;
-              (d.classList.toggle("active", p),
-                d.setAttribute("aria-selected", String(p)),
-                (d.tabIndex = p ? 0 : -1));
+      o.findingModeTabs.forEach((r) => {
+        let d = () => {
+          ((Zt = r.dataset.findingMode || "general"),
+            o.findingModeTabs.forEach((h) => {
+              let v = h === r;
+              (h.classList.toggle("active", v),
+                h.setAttribute("aria-selected", String(v)),
+                (h.tabIndex = v ? 0 : -1));
             }),
-            o.findingsContainer.setAttribute("aria-labelledby", a.id),
-            (xe = null),
-            (He = null),
+            o.findingsContainer.setAttribute("aria-labelledby", r.id),
             Ra());
         };
-        (a.addEventListener("click", r),
-          a.addEventListener("keydown", (d) => {
-            if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(d.key))
+        (r.addEventListener("click", d),
+          r.addEventListener("keydown", (h) => {
+            if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(h.key))
               return;
-            d.preventDefault();
-            let p = o.findingModeTabs.indexOf(a),
-              h =
-                d.key === "Home"
+            h.preventDefault();
+            let v = o.findingModeTabs.indexOf(r),
+              g =
+                h.key === "Home"
                   ? 0
-                  : d.key === "End"
+                  : h.key === "End"
                     ? o.findingModeTabs.length - 1
-                    : (p +
-                        (d.key === "ArrowRight" ? 1 : -1) +
+                    : (v +
+                        (h.key === "ArrowRight" ? 1 : -1) +
                         o.findingModeTabs.length) %
                       o.findingModeTabs.length;
-            (o.findingModeTabs[h].focus(), o.findingModeTabs[h].click());
+            (o.findingModeTabs[g].focus(), o.findingModeTabs[g].click());
           }));
       }),
       o.viewerDilationToggle.addEventListener("change", () => {
         qe.setDilated(o.viewerDilationToggle.checked);
       }),
-      m("#clinicalDilation").addEventListener("change", (a) => {
-        (aa(D, a.target.value), ie());
+      m("#clinicalDilation").addEventListener("change", (r) => {
+        (ta(M, r.target.value), oe());
       }),
-      m("#clinicalMode").addEventListener("change", (a) => {
-        (ia(D, a.target.value), ie());
+      m("#clinicalMode").addEventListener("change", (r) => {
+        (ea(M, r.target.value), oe());
       }),
       o.gazeMoveToggle.addEventListener("change", () => {
-        ys(o.gazeMoveToggle.checked);
+        bs(o.gazeMoveToggle.checked);
       }),
       o.viewerPigmentationToggle.addEventListener("change", () => {
-        D.viewer.pigmentation = o.viewerPigmentationToggle.checked
+        M.viewer.pigmentation = o.viewerPigmentationToggle.checked
           ? "dark"
           : "light";
-        let a = Z[_e];
+        let r = ee[_e];
         (qe.setViewerCase({
-          condition: a.id,
-          imagePath: ai(a),
-          imageScale: Ta(a),
+          condition: r.id,
+          imagePath: ti(r),
+          imageScale: Ta(r),
         }),
           Pa(),
-          Mt());
+          It());
       }),
-      o.caseSetButtons.forEach((a) => {
-        a.addEventListener("click", () => {
-          fs(a.dataset.caseSet);
+      o.caseSetButtons.forEach((r) => {
+        r.addEventListener("click", () => {
+          fs(r.dataset.caseSet);
         });
       }),
       o.previousCaseButton.addEventListener("click", () => {
-        Ma(Et() - 1);
+        Ia(At() - 1);
       }),
       o.nextCaseButton.addEventListener("click", () => {
-        Ma(Et() + 1);
+        Ia(At() + 1);
       }),
       o.viewerCaseSummaryToggle.addEventListener("click", () => {
-        ((Ee = !Ee), ot());
+        ((xe = !xe), rt());
       }),
       o.rightDistanceVA.addEventListener("change", () => {
-        (jt(D, "right", o.rightDistanceVA.value), ie());
+        (jt(M, "right", o.rightDistanceVA.value), oe());
       }),
       o.leftDistanceVA.addEventListener("change", () => {
-        (jt(D, "left", o.leftDistanceVA.value), ie());
+        (jt(M, "left", o.leftDistanceVA.value), oe());
       }),
       o.rightViewStatusSelect.addEventListener("change", () => {
-        (Ca("right", o.rightViewStatusSelect.value), ie());
+        (Sa("right", o.rightViewStatusSelect.value), oe());
       }),
       o.leftViewStatusSelect.addEventListener("change", () => {
-        (Ca("left", o.leftViewStatusSelect.value), ie());
+        (Sa("left", o.leftViewStatusSelect.value), oe());
       }),
-      Ae("[data-systemic]").forEach((a) => {
-        a.addEventListener("change", () => {
-          (na(D, a.dataset.systemic, a.checked), ie());
+      Ae("[data-systemic]").forEach((r) => {
+        r.addEventListener("change", () => {
+          (ia(M, r.dataset.systemic, r.checked), oe());
         });
       }),
       o.actionToggle.addEventListener("click", () => {
-        ((Q = !Q), Q ? st("action-panel") : Oe("action-panel"), ii());
+        ((K = !K), K ? nt("action-panel") : Oe("action-panel"), xt());
       }));
-    let t = m("#newAssessmentButton");
-    (t.addEventListener("click", () => {
-      if (t.dataset.confirm !== "true") {
-        ((t.dataset.confirm = "true"),
-          (t.querySelector("span:last-child").textContent =
-            "Press again to clear"),
-          window.clearTimeout(ei),
-          (ei = window.setTimeout(() => {
-            (delete t.dataset.confirm,
-              (t.querySelector("span:last-child").textContent =
-                "New assessment"));
-          }, 5e3)));
-        return;
-      }
-      (window.clearTimeout(ei),
-        delete t.dataset.confirm,
-        (t.querySelector("span:last-child").textContent = "New assessment"),
-        ds(),
-        e.close());
-    }),
-      o.recordingSystemToggle.addEventListener("click", () => {
-        ((le = !le), !le && Q && ((Q = !1), Oe("action-panel"), ii()), Na());
+    let a = m("#newAssessmentButton");
+    function n() {
+      a.dataset.confirm === "true" &&
+        (window.clearTimeout(fa),
+        delete a.dataset.confirm,
+        (a.querySelector("span:last-child").textContent = "New assessment"));
+    }
+    (window.ArclightNote.cancelOnLeave(a, n),
+      a.addEventListener("click", () => {
+        if (a.dataset.confirm !== "true") {
+          ((a.dataset.confirm = "true"),
+            (a.querySelector("span:last-child").textContent =
+              "Clear assessment?"),
+            (fa = window.setTimeout(n, 8e3)));
+          return;
+        }
+        (n(), us(), t.close());
       }),
-      m("#referralNoteButton").addEventListener("click", As),
+      o.recordingSystemToggle.addEventListener("click", () => {
+        ((le = !le), !le && K && ((K = !1), Oe("action-panel"), xt()), Na());
+      }),
+      m("#referralNoteButton").addEventListener("click", xs),
       m("#closeReferralButton").addEventListener("click", () =>
         Ce(o.referralModal),
       ),
@@ -4981,27 +5060,27 @@
       ),
       m("#closeGuideButton").addEventListener("click", () => Ce(o.guideModal)),
       m("[data-practice-open]").addEventListener("click", () => {
-        (e.close(), li(), Ge(o.practiceModal, o.practiceModalContent));
+        (t.close(), ri(), Ue(o.practiceModal, o.practiceModalContent));
       }),
-      o.practiceCases.addEventListener("click", (a) => {
-        let r = a.target.closest(".practice-card");
-        !r ||
-          !o.practiceCases.contains(r) ||
-          La(Number(r.dataset.caseIndex || 0));
+      o.practiceCases.addEventListener("click", (r) => {
+        let d = r.target.closest(".practice-card");
+        !d ||
+          !o.practiceCases.contains(d) ||
+          La(Number(d.dataset.caseIndex || 0));
       }),
-      o.practiceCases.addEventListener("keydown", (a) => {
-        if (a.key !== "Enter" && a.key !== " ") return;
-        let r = a.target.closest(".practice-card");
-        !r ||
-          !o.practiceCases.contains(r) ||
-          (a.preventDefault(), La(Number(r.dataset.caseIndex || 0)));
+      o.practiceCases.addEventListener("keydown", (r) => {
+        if (r.key !== "Enter" && r.key !== " ") return;
+        let d = r.target.closest(".practice-card");
+        !d ||
+          !o.practiceCases.contains(d) ||
+          (r.preventDefault(), La(Number(d.dataset.caseIndex || 0)));
       }),
-      Ae("[data-guide]").forEach((a) => {
-        a.addEventListener("click", () => {
-          (e.close(), xs(a.dataset.guide));
+      Ae("[data-guide]").forEach((r) => {
+        r.addEventListener("click", () => {
+          (t.close(), As(r.dataset.guide));
         });
       }));
-    let n = ya({
+    let l = ga({
       modal: m("#mcqModal"),
       modalContent: m("#mcqModalContent"),
       title: m("#mcqTitle"),
@@ -5012,32 +5091,32 @@
       result: m("#mcqResult"),
       close: m("#closeMcqButton"),
     });
-    (Ae("[data-mcq-level]").forEach((a) => {
-      a.addEventListener("click", () => {
-        let r = a.dataset.mcqLevel;
-        (e.close(), window.setTimeout(() => n.open(r), 190));
+    (Ae("[data-mcq-level]").forEach((r) => {
+      r.addEventListener("click", () => {
+        let d = r.dataset.mcqLevel;
+        (t.close(), window.setTimeout(() => l.open(d), 190));
       });
     }),
-      document.addEventListener("keydown", (a) => {
-        a.key === "Escape" &&
-          ((Ee = !1),
-          ot(),
+      document.addEventListener("keydown", (r) => {
+        r.key === "Escape" &&
+          ((xe = !1),
+          rt(),
           [
             o.referralModal,
             o.practiceModal,
             o.guideModal,
             m("#mcqModal"),
-          ].forEach((r) => Ce(r)));
+          ].forEach((d) => Ce(d)));
       }));
   }
-  function Ls() {
-    (xa(o.rightDistanceVA), xa(o.leftDistanceVA));
+  function Ms() {
+    (Aa(o.rightDistanceVA), Aa(o.leftDistanceVA));
     try {
-      (qe.initialize(), ri(), ot(), Mt());
+      (qe.initialize(), ni(), rt(), It());
     } catch (t) {
       console.error("Viewer initialisation failed", t);
     }
-    (Ms(),
+    (Ls(),
       (location.protocol === "http:" || location.protocol === "https:") &&
         window.addEventListener("load", () => {
           var t;
@@ -5045,13 +5124,13 @@
             ? void 0
             : t.register("./service-worker.js");
         }),
-      fa().forEach((t) => {
+      ha().forEach((t) => {
         (t.actual !== t.expected ||
           t.invalidAnswers > 0 ||
           t.invalidMetadata > 0) &&
           console.warn("MCQ validation issue", t);
       }),
-      ie());
+      oe());
   }
-  Ls();
+  Ms();
 })();

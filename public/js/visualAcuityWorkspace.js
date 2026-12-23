@@ -1,4 +1,8 @@
-import { getStructuralBackTarget, loadPage } from "./navigation.js";
+import {
+  getStructuralBackTarget,
+  loadPage,
+  syncEmbeddedMiniAppHeading,
+} from "./navigation.js";
 
 import {
   examinationCatalogs,
@@ -279,6 +283,7 @@ function decorate(page, shell, { catalog, route, previousRoute }) {
       .getElementById(catalog)
       ?.querySelector(`[data-target="${page.id}"] .lesson-type`);
     function syncTitle() {
+      if (syncEmbeddedMiniAppHeading(page, title)) return;
       const source = [
         ...page.querySelectorAll(
           ".eye-care-procedure-cap, .video-header h3, .pupils-subtitle, #primaryEarCareWorkshopHeading, .pec-eye-lesson-content h2, .pec-eye-lesson-content h3, :is(.diabetic-screening-hero, .childhood-scrolly-hero, .glaucoma-scrolly-hero) > h2",
@@ -320,7 +325,11 @@ function decorate(page, shell, { catalog, route, previousRoute }) {
       characterData: true,
       subtree: true,
       attributes: true,
-      attributeFilter: ["data-original-title", "data-i18n"],
+      attributeFilter: [
+        "data-original-title",
+        "data-i18n",
+        "data-embedded-miniapp-title",
+      ],
     });
     observers.push(titleObserver);
     window.addEventListener("i18n:languageChanged", syncTitle);

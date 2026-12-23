@@ -78,6 +78,11 @@ export function setEyeField(state, eyeKey, field, value) {
   state.eyes[eyeKey][field] = value;
 }
 
+const singleChoices = [
+  ["smallDisc", "mediumDisc", "largeDisc"],
+  ["cupDisc03", "cupDisc06", "cupDisc09"],
+];
+
 export function setFinding(state, eyeKey, findingKey, checked) {
   const findings = state.eyes[eyeKey].findings;
 
@@ -91,6 +96,12 @@ export function setFinding(state, eyeKey, findingKey, checked) {
     return;
   }
 
+  if (checked) {
+    const group = singleChoices.find((keys) => keys.includes(findingKey));
+    group?.forEach((key) => {
+      findings[key] = false;
+    });
+  }
   findings[findingKey] = checked;
   if (checked) {
     findings.noReferableSignsSeen = false;

@@ -8,15 +8,15 @@
       content="Squint is an ocular alignment simulator for cover tests, motility patterns, palsies and squint interpretation."
     />
     <meta name="author" content="WJW" />
-    <meta name="date" content="18/5/2026" />
+    <meta name="date" content="2026-12-13" />
     <meta name="application-name" content="Squint" />
-    <meta name="theme-color" content="#0d47a1" />
+    <meta name="theme-color" content="#000000" />
     <title>Squint</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="stylesheet" href="style.css?v=20260928-ui1" />
     <link rel="stylesheet" href="cup-achievement.css" />
-    <link rel="stylesheet" href="fleet-ui-refinements.css?v=20261204-host" />
+    <link rel="stylesheet" href="fleet-ui-refinements.css?v=20261213b" />
     <link
       rel="stylesheet"
       href="../miniapp-intro.css?v=20261208-guide-four-cases"
@@ -171,7 +171,7 @@
           </div>
         </details>
         <button id="testMeBtn" class="menu-action-button" type="button">
-          Test Me
+          Test me
         </button>
       </section>
 
@@ -208,9 +208,7 @@
         >
           <span class="cup-achievement-icon" aria-hidden="true">&#9733;</span>
           <span class="cup-achievement-details">
-            <span id="cupAchievementLabel"
-              >Cup locked: complete Advanced MCQ</span
-            >
+            <span id="cupAchievementLabel">Cup locked: pass Advanced MCQ</span>
             <span
               id="cupAchievementCode"
               class="cup-achievement-code"
@@ -269,6 +267,7 @@
           class="mcq-result"
           role="status"
           aria-live="polite"
+          tabindex="-1"
         ></p>
         <div class="mcq-actions">
           <button id="mcq-submit" class="mcq-action-button" type="button">
@@ -296,7 +295,7 @@
       hidden
     >
       <div class="info-popup-header">
-        <h2 id="info-popup-title">About</h2>
+        <h2 id="info-popup-title">Quick guide</h2>
         <button id="info-close" type="button" aria-label="Close information">
           &times;
         </button>
@@ -305,11 +304,9 @@
         <div class="info-look-guide">
           <section class="info-look-section">
             <p class="info-purpose-copy">
-              Use this while observing the patient: you drag each iris to match
-              the eye position you see. Use the Gaze tracker for conjugate
-              movement, cover controls for fixation responses and pupil controls
-              for light and near responses. It supports teaching; it does not
-              make a final diagnosis.
+              Drag the irises to match the eye positions you see. Explore gaze,
+              cover tests and pupil responses. This model does not make a
+              diagnosis.
             </p>
             <div class="info-basics-grid" aria-label="Basic scan">
               <div class="info-basics-cue">
@@ -358,7 +355,6 @@
               Hold about 3 seconds per eye, swing steadily and keep timing
               equal.
             </p>
-            <p>Teaching support only, not final diagnosis.</p>
           </section>
           <p
             class="info-version"
@@ -376,7 +372,7 @@
               white-space: nowrap;
             "
           >
-            v1 · 30/9/2026
+            v1 · 13/12/2026
           </p>
         </div>
       </div>
@@ -933,9 +929,9 @@
     <script src="script.js?v=20260929-logic2" defer></script>
     <script src="src/analysis-core.js?v=20260929-logic2" defer></script>
     <script src="analysis.js?v=20260929-logic2" defer></script>
-    <script src="src/mcq-data.js?v=20260726-mcqquality2" defer></script>
-    <script src="mcq.js?v=20260726-mcqquality2" defer></script>
-    <script src="cup-achievement.js?v=20260723-round1" defer></script>
+    <script src="src/mcq-data.js?v=20261213b" defer></script>
+    <script src="mcq.js?v=20261213b" defer></script>
+    <script src="cup-achievement.js?v=20261213b" defer></script>
     <script src="session-reset.js" defer></script>
     <script src="pwa.js" defer></script>
     <script src="../i18n-lo.js?v=20260901-2" defer></script>

@@ -21,7 +21,7 @@ const MCQ_LEVEL_DEFINITIONS = [
       {
         prompt: "What is the main purpose of an Amsler grid test?",
         options: [
-          "To check central vision changes from the macula",
+          "Check for changes in central vision",
           "To measure blood pressure in the eye",
           "To replace full peripheral field testing",
           "To check colour vision only",
@@ -45,10 +45,10 @@ const MCQ_LEVEL_DEFINITIONS = [
       {
         prompt: "What does a wavy line on the grid usually suggest?",
         options: [
-          "Possible metamorphopsia from macular change",
-          "A normal finding in everyone",
-          "Only lens dryness",
-          "Peripheral retinal tear",
+          "Possible metamorphopsia",
+          "A normal response to covering one eye",
+          "A measure of lens opacity",
+          "An isolated peripheral field defect",
         ],
         answerIndex: 0,
         explanation:
@@ -57,8 +57,8 @@ const MCQ_LEVEL_DEFINITIONS = [
       {
         prompt: "Which setup best supports a useful Amsler observation?",
         options: [
-          "Good lighting, usual near correction and a consistent reading distance",
-          "A dark room without near correction",
+          "Good light, near glasses and a fixed distance",
+          "Good light without the usual reading glasses",
           "Both eyes open at an unmeasured distance",
           "Immediately after a bright fundus light",
         ],
@@ -82,7 +82,7 @@ const MCQ_LEVEL_DEFINITIONS = [
       {
         prompt: "Why should each eye be tested separately?",
         options: [
-          "One eye can hide the other eye's central defect",
+          "One eye can mask a defect",
           "It makes the pupil larger",
           "It replaces refraction",
           "It removes the need for fixation",
@@ -96,9 +96,9 @@ const MCQ_LEVEL_DEFINITIONS = [
           "What should the patient wear if they normally need near correction?",
         options: [
           "Their usual reading correction",
-          "Distance glasses only in every case",
-          "No correction at all",
-          "Sunglasses to reduce the grid",
+          "Their usual distance glasses",
+          "No correction",
+          "A weaker near addition",
         ],
         answerIndex: 0,
         explanation:
@@ -131,10 +131,10 @@ const MCQ_LEVEL_DEFINITIONS = [
       {
         prompt: "What do the diagonal lines help with?",
         options: [
-          "Maintaining fixation when central loss makes the dot harder to use",
-          "Measuring intraocular pressure",
-          "Testing far peripheral field only",
-          "Making all results diagnostic",
+          "Fixation when the dot is hard to see",
+          "Measuring the extent of a missing area",
+          "Comparing colour between the eyes",
+          "Correcting for a change in reading distance",
         ],
         answerIndex: 0,
         explanation:
@@ -156,7 +156,7 @@ const MCQ_LEVEL_DEFINITIONS = [
         prompt:
           "What should happen if a patient cannot see all four grid corners while fixating the centre?",
         options: [
-          "Arrange broader clinical and visual-field assessment rather than assuming a central-only defect",
+          "Arrange broader eye and field assessment",
           "Record it as a normal Amsler result",
           "Open both eyes and repeat until the corners appear",
           "Treat the missing corners as proof of wet AMD",
@@ -176,10 +176,10 @@ const MCQ_LEVEL_DEFINITIONS = [
       {
         prompt: "Why does Amsler chart 4 use random dots without grid lines?",
         options: [
-          "To help distinguish a missing area from distortion of visible form",
-          "To measure intraocular pressure",
-          "To test colour naming",
-          "To map the far peripheral field",
+          "Separate loss from distortion",
+          "To measure the size of the optic disc",
+          "To grade differences in colour perception",
+          "To test the outer limits of vision",
         ],
         answerIndex: 0,
         explanation:
@@ -189,7 +189,7 @@ const MCQ_LEVEL_DEFINITIONS = [
         prompt:
           "Why is the physiological blind spot usually outside a standard Amsler result?",
         options: [
-          "The grid reaches about 10 degrees temporal to fixation while the blind spot is usually near 15 degrees",
+          "The grid reaches 10 degrees; the spot is near 15",
           "The optic disc has no relationship to the visual field",
           "Both eyes are tested together",
           "The grid removes all physiological scotomas",
@@ -202,7 +202,7 @@ const MCQ_LEVEL_DEFINITIONS = [
         prompt:
           "Which symptom pattern should raise concern for possible active wet AMD?",
         options: [
-          "Recent-onset central distortion with progression over days to weeks",
+          "New central distortion worsening over days",
           "Stable mild blur unchanged for years",
           "Transient itch after eye drops",
           "Peripheral flashes only with no central complaints",
@@ -215,7 +215,7 @@ const MCQ_LEVEL_DEFINITIONS = [
         prompt:
           "In diabetic retinopathy follow-up, Amsler changes are most useful as:",
         options: [
-          "A patient-facing functional symptom tracker between visits",
+          "Tracking symptoms between visits",
           "A replacement for retinal imaging",
           "A pressure measurement substitute",
           "A complete staging system",
@@ -227,22 +227,23 @@ const MCQ_LEVEL_DEFINITIONS = [
       {
         prompt: "What is an important limitation of an Amsler grid?",
         options: [
-          "It is a subjective central-field screen and does not replace retinal examination or imaging",
-          "It measures intraocular pressure only",
-          "It reliably excludes all macular disease",
-          "It is a complete peripheral-field test",
+          "Subjective, not a retinal examination",
+          "It measures the full extent of peripheral loss",
+          "It rules out disease when all lines are visible",
+          "It requires both eyes to work together",
         ],
         answerIndex: 0,
         explanation:
           "Amsler findings depend on fixation and patient report. They should be interpreted with history and clinical assessment.",
       },
       {
-        prompt: "Which history detail best supports urgency stratification?",
+        prompt:
+          "A patient describes new distortion in one eye. Which question best helps you judge urgency?",
         options: [
-          "Exact onset trend: sudden, stepwise or slowly progressive",
-          "Favourite television channel",
-          "Dominant foot",
-          "Usual coffee order",
+          "When did it start and how is it changing?",
+          "When did you last change glasses?",
+          "Which light makes the grid clearer?",
+          "What is your usual reading distance?",
         ],
         answerIndex: 0,
         explanation: "Temporal pattern helps estimate risk and urgency.",
@@ -250,22 +251,23 @@ const MCQ_LEVEL_DEFINITIONS = [
       {
         prompt: "Amsler reports can underestimate defects when:",
         options: [
-          "Fixation is unstable or the patient scans rather than fixates",
-          "Lighting is moderate",
-          "The chart is square",
-          "The patient is seated",
+          "The patient scans instead of fixating",
+          "The patient uses their usual reading glasses",
+          "The reading distance is kept constant",
+          "The fellow eye is covered throughout",
         ],
         answerIndex: 0,
         explanation:
           "Scanning behaviour can blur local distortions and reduce mapping accuracy.",
       },
       {
-        prompt: "Best wording to ask about subtle change is:",
+        prompt:
+          "Which question is least likely to lead the patient towards an answer?",
         options: [
-          "Are any lines less clear, bent, faded or missing compared with your usual view?",
-          "You have no changes, right?",
-          "Is everything perfect?",
-          "Do you only see red lines?",
+          "What looks different from usual?",
+          "Are the lines still straight and clear?",
+          "Is the centre missing again today?",
+          "Does the grid bend on the right?",
         ],
         answerIndex: 0,
         explanation:
@@ -274,10 +276,10 @@ const MCQ_LEVEL_DEFINITIONS = [
       {
         prompt: "Why document which eye was tested?",
         options: [
-          "Macular symptoms and drawings can be very different between eyes",
-          "The right eye is always worse",
-          "Left-eye findings cannot matter clinically",
-          "Eye labels only change the report colour",
+          "Symptoms can differ markedly between eyes",
+          "The first eye sets the baseline for both",
+          "Grid spacing varies with the side tested",
+          "Only the better eye determines progression",
         ],
         answerIndex: 0,
         explanation:
@@ -287,10 +289,10 @@ const MCQ_LEVEL_DEFINITIONS = [
         prompt:
           "While fixating centrally, what should the patient compare across the grid?",
         options: [
-          "Whether lines remain straight and continuous and whether any area is blurred or missing",
-          "Whether the pupil becomes larger",
-          "Whether peripheral finger counting improves",
-          "Whether the optic disc appears pale",
+          "Report bent, blurred or missing lines",
+          "Compare the two eyes with both eyes open",
+          "Read the smallest letters on the distance chart",
+          "Trace each line with the eyes to its edge",
         ],
         answerIndex: 0,
         explanation:
@@ -300,10 +302,10 @@ const MCQ_LEVEL_DEFINITIONS = [
         prompt:
           "What is the safest interpretation of a normal-looking Amsler test?",
         options: [
-          "No defect was reported or drawn during this test",
-          "Macular disease is impossible",
-          "OCT is unnecessary forever",
-          "Peripheral retina is fully normal",
+          "No defect reported on this test",
+          "Macular disease excluded",
+          "Retinal imaging unnecessary",
+          "Peripheral field normal",
         ],
         answerIndex: 0,
         explanation:
@@ -312,10 +314,10 @@ const MCQ_LEVEL_DEFINITIONS = [
       {
         prompt: "Which patient instruction reduces false reassurance?",
         options: [
-          "Keep looking at the dot and report if lines disappear rather than chasing them",
-          "Follow every wavy line with your eyes",
-          "Blink only after the test is finished",
-          "Ignore missing areas if they move",
+          "Keep looking at the dot and report gaps",
+          "Follow each line to the edge",
+          "Look straight at any gap",
+          "Move the chart to fill the gap",
         ],
         answerIndex: 0,
         explanation:
@@ -325,8 +327,8 @@ const MCQ_LEVEL_DEFINITIONS = [
         prompt:
           "What does a newly enlarged central missing patch suggest in follow-up?",
         options: [
-          "Possible progression needing clinical review",
-          "Improved central vision",
+          "Possible change needing review",
+          "An improvement in central fixation",
           "A better lighting condition only",
           "A normal learning effect",
         ],
@@ -338,7 +340,7 @@ const MCQ_LEVEL_DEFINITIONS = [
         prompt:
           "Why should the patient mark the location of an abnormal region on the grid?",
         options: [
-          "A dated map can support comparison for progression, stability or improvement",
+          "To compare the same area over time",
           "The mark directly diagnoses the retinal cause",
           "A drawing replaces the need to record symptoms",
           "Only the number of marks matters",
@@ -351,10 +353,10 @@ const MCQ_LEVEL_DEFINITIONS = [
         prompt:
           "Which description is most consistent with micropsia on an Amsler grid?",
         options: [
-          "Squares appear smaller as nearby lines seem drawn towards one another",
-          "Squares appear larger as lines curve away from one another",
-          "The whole grid becomes a pressure scale",
-          "Only the far peripheral field disappears",
+          "The squares look smaller",
+          "Squares appear larger as lines move apart",
+          "The whole grid looks hazy",
+          "The centre disappears",
         ],
         answerIndex: 0,
         explanation:
@@ -364,7 +366,7 @@ const MCQ_LEVEL_DEFINITIONS = [
         prompt:
           "Why should the standard test usually be completed before pharmacological dilation?",
         options: [
-          "Dilation can reduce near-task clarity and change the standard test conditions",
+          "Dilation can blur near vision",
           "Dilation proves that a scotoma is absolute",
           "Dilation converts the grid into perimetry",
           "Dilation removes the need for monocular testing",
@@ -418,7 +420,7 @@ const MCQ_LEVEL_DEFINITIONS = [
         prompt:
           "Why should Amsler findings be integrated with history rather than interpreted in isolation?",
         options: [
-          "Perceptual reports are subjective and influenced by fixation, cognition and contrast conditions",
+          "Fixation and perception affect the report",
           "Amsler is objective enough to replace all retinal workup",
           "History does not alter risk interpretation",
           "Only OCT is subjective",
@@ -431,8 +433,8 @@ const MCQ_LEVEL_DEFINITIONS = [
         prompt:
           "A patient reports subtle new central metamorphopsia over 48 hours. Most appropriate next step is:",
         options: [
-          "Escalate for timely retinal assessment and document progression details",
-          "Reassure and defer for 12 months",
+          "Document change and seek timely retinal review",
+          "Repeat the chart at the next routine appointment",
           "Repeat Amsler only and avoid referral",
           "Switch to peripheral-only testing",
         ],
@@ -444,10 +446,10 @@ const MCQ_LEVEL_DEFINITIONS = [
         prompt:
           "Which question best differentiates stable chronic from active evolving macular symptoms?",
         options: [
-          "Has the distortion changed in size or intensity since it first appeared, and over what interval?",
-          "Do you prefer dark mode?",
-          "Have you had recent dental work?",
-          "Is one eye dominant?",
+          "How has the distortion changed over time?",
+          "Which glasses were you wearing?",
+          "Is the dot bright enough?",
+          "Which eye did you test first?",
         ],
         answerIndex: 0,
         explanation: "Progression trajectory is central to risk assessment.",
@@ -456,7 +458,7 @@ const MCQ_LEVEL_DEFINITIONS = [
         prompt:
           "Which Amsler chart design is intended to reveal finer defects close to fixation?",
         options: [
-          "A central area with smaller squares subtending about 0.5 degrees",
+          "Finer central squares of about 0.5°",
           "A chart with no fixation target",
           "A chart viewed with both eyes open",
           "A far-peripheral confrontation target",
@@ -468,10 +470,10 @@ const MCQ_LEVEL_DEFINITIONS = [
       {
         prompt: "Why can a central scotoma make the Amsler test less reliable?",
         options: [
-          "The fixation target may be hard to see, encouraging eccentric fixation or scanning",
-          "A central scotoma always straightens distorted lines",
-          "It converts the test into a pressure measurement",
-          "It guarantees that both eyes give the same result",
+          "The patient may fixate off centre",
+          "The chart changes contrast",
+          "The grid spacing changes",
+          "The physiological blind spot moves",
         ],
         answerIndex: 0,
         explanation:
@@ -480,10 +482,10 @@ const MCQ_LEVEL_DEFINITIONS = [
       {
         prompt: "Which statement about red-grid mode is most defensible?",
         options: [
-          "It is an adjunctive perceptual contrast strategy, not a diagnostic endpoint",
-          "It confirms wet AMD when lines look curved",
-          "It invalidates standard mode findings",
-          "It is only useful for glaucoma staging",
+          "A contrast aid, not a diagnosis",
+          "Curves confirm wet AMD",
+          "It cancels the standard grid",
+          "It stages glaucoma",
         ],
         answerIndex: 0,
         explanation:
@@ -493,10 +495,10 @@ const MCQ_LEVEL_DEFINITIONS = [
         prompt:
           "For diabetic macular risk discussions, what phrasing is most useful?",
         options: [
-          "Ask for new central blur or distortion, progression pace and effect on reading or faces",
-          "Ask only if pain is severe",
-          "Ask only about floaters",
-          "Avoid discussing functional impact",
+          "Ask about new blur, timing and reading difficulty",
+          "Ask about the last refraction and preferred reading light",
+          "Ask about the date and result of the last glucose test",
+          "Ask about the use of distance glasses for driving",
         ],
         answerIndex: 0,
         explanation:
@@ -506,7 +508,7 @@ const MCQ_LEVEL_DEFINITIONS = [
         prompt:
           "Why should Amsler testing not follow immediately after intense retinal illumination?",
         options: [
-          "A transient photostress effect can alter central visual perception",
+          "Temporary glare can alter central vision",
           "It permanently enlarges the optic cup",
           "It makes near correction unnecessary",
           "It converts metamorphopsia into a peripheral defect",
@@ -516,10 +518,11 @@ const MCQ_LEVEL_DEFINITIONS = [
           "Bright retinal illumination can briefly affect central vision and confound the observation.",
       },
       {
-        prompt: "Which scenario most risks a false negative Amsler result?",
+        prompt:
+          "Which patient is most likely to miss a small central defect during testing?",
         options: [
-          "A patient with poor fixation scans across the grid to find missing areas",
-          "A patient uses near correction",
+          "One who scans the grid for gaps",
+          "One wearing their usual near correction",
           "Each eye is covered in turn",
           "The patient reports new distortion",
         ],
@@ -543,7 +546,7 @@ const MCQ_LEVEL_DEFINITIONS = [
         prompt:
           "Which mechanism can make a small scotoma less noticeable during Amsler testing?",
         options: [
-          "Perceptual completion can fill in missing visual information",
+          "The brain may fill in gaps",
           "The grid directly restores photoreceptor function",
           "Near correction removes retinal disease",
           "Monocular viewing creates a new blind spot",
@@ -569,10 +572,10 @@ const MCQ_LEVEL_DEFINITIONS = [
         prompt:
           "Why is an Amsler grid not recommended as the sole screening test for hydroxychloroquine retinopathy?",
         options: [
-          "Its sensitivity and mapping are insufficient for that screening purpose",
-          "Hydroxychloroquine never affects central vision",
-          "The grid only measures intraocular pressure",
-          "Red lines confirm toxicity without another assessment",
+          "It can miss or poorly map defects",
+          "Toxicity spares central vision",
+          "It measures structural change only",
+          "Red lines confirm toxicity",
         ],
         answerIndex: 0,
         explanation:
@@ -607,7 +610,7 @@ const MCQ_LEVEL_DEFINITIONS = [
       {
         prompt: "Which patient group may need extra care with instructions?",
         options: [
-          "Patients with cognitive, fixation or communication difficulty",
+          "People who struggle to fixate or explain",
           "Patients who can read the chart clearly",
           "Patients tested one eye at a time",
           "Patients using their usual near correction",

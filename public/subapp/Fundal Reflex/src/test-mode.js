@@ -135,7 +135,7 @@ export function createTestModeController({
       return;
     }
 
-    testModeButton.textContent = state.isTestMode ? "stop test" : "test me";
+    testModeButton.textContent = state.isTestMode ? "Stop test" : "Test me";
   }
 
   function setRefractionMask(isMasked) {

@@ -198,7 +198,7 @@ const RAW_MCQ_BANK = {
     {
       question: "Why should working distance stay steady?",
       options: [
-        "It changes the working distance allowance",
+        "It affects the distance correction",
         "It sets the streak angle",
         "It keeps the reflex centred on the pupil",
         "It fixes the pupil size",
@@ -230,8 +230,8 @@ const RAW_MCQ_BANK = {
     {
       question: "As plus lenses are added, neutrality lies:",
       options: [
-        'At the first clearly "against" lens',
-        'Between the last clearly "with" lens and the first clearly "against" lens',
+        "At the first clear “against” movement alone",
+        "Between last “with” and first “against”",
         'At the last clearly "with" lens',
         "At plano (0.00 D)",
       ],
@@ -254,10 +254,11 @@ const RAW_MCQ_BANK = {
       answer: 2,
     },
     {
-      question: "Which endpoint method is most reliable in practice?",
+      question:
+        "The reflex switches direction between adjacent lenses. How should you refine the endpoint?",
       options: [
-        "Stop at the first bright reflex",
-        "Bracket neutrality with small lens steps such as +/- 0.25 D",
+        "Stop at the first increase in brightness",
+        "Bracket the reversal with smaller lens steps",
         "Use whole-dioptre steps only",
         "Rely on brightness alone",
       ],
@@ -265,9 +266,9 @@ const RAW_MCQ_BANK = {
     },
     {
       question:
-        "If a small pupil makes the reflex difficult to judge, the safest next step is:",
+        "The pupil is small and the reflex is difficult to see. Which conditions should you improve first?",
       options: [
-        "Optimise fixation, illumination and viewing conditions, then dilate only when appropriate and authorised",
+        "Fixation, illumination and the examiner’s view",
         "Move farther back and accept a dimmer view",
         "Judge neutrality from brightness alone",
         "Rotate to 0 degrees and continue",
@@ -289,7 +290,7 @@ const RAW_MCQ_BANK = {
       question:
         "A practical sign that the streak is not aligned with a principal meridian is:",
       options: [
-        "Break or skew of the reflex relative to the streak",
+        "A break or skew relative to the streak",
         "A brighter reflex without any change in axis",
         "Equal speed in every meridian",
         "A wider pupil than expected",
@@ -328,9 +329,9 @@ const RAW_MCQ_BANK = {
     },
     {
       question:
-        "Axis refinement is most accurate when the streak is oriented so that the reflex:",
+        "You rotate the streak either side of a suspected axis. At the best alignment the reflex:",
       options: [
-        "Appears as the narrowest, least broken band",
+        "Is narrowest with least break",
         "Looks circular and diffuse",
         "Shows the greatest shimmer",
         "Becomes equally broad at every axis",
@@ -338,20 +339,21 @@ const RAW_MCQ_BANK = {
       answer: 0,
     },
     {
-      question: "For high astigmatism, the best sequence is:",
+      question:
+        "Two principal meridians show different neutral points. How should the final result be obtained?",
       options: [
-        "Estimate sphere first then refine axis later",
+        "Estimate the sphere from brightness before checking the meridians",
         "Neutralise one meridian then infer the second",
-        "Neutralise each principal meridian, apply working distance correction and convert to sphere and cylinder form",
+        "Neutralise both meridians, correct for distance and convert",
         "Apply working distance correction before neutralising",
       ],
       answer: 2,
     },
     {
       question:
-        "In this simulator, which cue represents partial retinal detachment?",
+        "A fixed shadow covers part of the pupil in the simulator. Which pattern represents partial retinal detachment?",
       options: [
-        "A fixed dark sector with reflex confined to the remaining pupil",
+        "A fixed dark sector with reflex in the remaining pupil",
         "A uniformly bright reflex in all meridians",
         "A pure central dark spot only",
         "A scissoring reflex that changes axis",
@@ -380,9 +382,10 @@ const RAW_MCQ_BANK = {
       answer: 0,
     },
     {
-      question: "In this simulator, posterior pole cataract is represented by:",
+      question:
+        "During a simulated reflex check, what suggests a posterior pole cataract?",
       options: [
-        "A very dull reflex with a dense irregular central defect",
+        "A dull reflex with a dense central defect",
         "A uniformly bright reflex in every meridian",
         "A pure scissoring reflex",
         "A mild diffuse haze with no central opacity",
@@ -392,7 +395,7 @@ const RAW_MCQ_BANK = {
     {
       question: "Aphakia is most likely to show:",
       options: [
-        "Slow with movement requiring large plus to neutralise",
+        "Slow “with” needing strong plus",
         "Against movement requiring large minus to neutralise",
         "Immediate neutrality with no lens",
         "A fixed scissoring reflex",

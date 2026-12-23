@@ -9,7 +9,7 @@
         question:
           "During cover-uncover testing, covering the fixing eye makes the fellow uncovered eye move to take fixation. What does this demonstrate?",
         options: [
-          "A manifest deviation (tropia)",
+          "A tropia",
           "A latent deviation only",
           "An RAPD",
           "Normal near convergence",
@@ -35,7 +35,7 @@
         question:
           "One eye is suddenly down and out with ptosis and a larger poorly reactive pupil. Best response?",
         options: [
-          "Emergency assessment for a pupil-involving 3rd nerve palsy",
+          "Emergency: possible 3rd nerve palsy",
           "Routine review for benign anisocoria",
           "Observe as a simple phoria",
           "Treat as isolated ptosis",
@@ -166,8 +166,8 @@
         question:
           "When the torch swings to an eye with a marked RAPD, what should happen?",
         options: [
-          "Both pupils dilate relative to the previous constriction",
-          "Only the affected pupil constricts further",
+          "Both pupils dilate relative to the last response",
+          "Both pupils maintain the previous degree of constriction",
           "The pupils become unequal in size permanently",
           "Both eyes converge",
         ],
@@ -236,7 +236,7 @@
         question:
           "Why should the patient maintain fixation on an appropriate target during cover testing?",
         options: [
-          "To make refixation movements interpretable",
+          "To interpret refixation",
           "To change pupil size",
           "To induce a latent deviation",
           "To replace motility testing",
@@ -274,8 +274,8 @@
       {
         question: "What is the usual order for qualitative cover testing?",
         options: [
-          "Cover-uncover first, then alternate cover",
-          "Alternate cover only",
+          "Cover-uncover then alternate",
+          "Alternate then cover-uncover",
           "Near test before alignment",
           "RAPD test before fixation",
         ],
@@ -287,12 +287,12 @@
     advanced: [
       {
         question:
-          "A new 3rd nerve palsy appears pupil-sparing. Which safety statement is most appropriate?",
+          "The pupil appears spared in a new third nerve palsy. What can you conclude?",
         options: [
-          "Pupil sparing does not exclude compression",
-          "No imaging is ever required",
-          "It proves a benign cause",
-          "It excludes aneurysm completely",
+          "Compression is still possible",
+          "A compressive cause has been excluded",
+          "The cause must be microvascular",
+          "Only the eyelid is affected",
         ],
         answer: 0,
         explanation:
@@ -302,8 +302,8 @@
         question:
           "Sudden painful ophthalmoplegia, ptosis and a dilated poorly reactive pupil is most concerning for:",
         options: [
-          "A compressive 3rd nerve process",
-          "Physiological anisocoria",
+          "Compressive 3rd nerve palsy",
+          "Isolated sympathetic pathway damage",
           "Simple exophoria",
           "Isolated refractive error",
         ],
@@ -341,8 +341,8 @@
         question:
           "A large pupil has no light response and no near response, with no motility deficit. Strongest pattern?",
         options: [
-          "Pharmacological mydriasis",
-          "Adie's pupil",
+          "Drug-induced dilation",
+          "Physiological anisocoria",
           "Horner syndrome",
           "RAPD alone",
         ],
@@ -367,8 +367,8 @@
         question:
           "A large irregular or semi-fixed pupil after blunt trauma most strongly suggests:",
         options: [
-          "Traumatic mydriasis from sphincter injury",
-          "Physiological anisocoria",
+          "Traumatic sphincter damage",
+          "A physiological difference in pupil size",
           "Horner syndrome",
           "Exophoria",
         ],
@@ -380,10 +380,10 @@
         question:
           "A pupil peaked towards a traumatic wound should be treated as:",
         options: [
-          "Possible open-globe injury requiring emergency assessment",
-          "Benign anisocoria",
-          "Isolated Adie pupil",
-          "Simple phoria",
+          "Possible open globe: emergency",
+          "A longstanding difference in pupil size",
+          "An isolated tonic pupil",
+          "An uncomplicated refractive change",
         ],
         answer: 0,
         explanation:
@@ -403,10 +403,11 @@
           "Iris and ciliary inflammation after blunt trauma can cause painful sustained miosis.",
       },
       {
-        question: "A subtle RAPD is best confirmed by:",
+        question:
+          "A pupil response looks slightly weaker on one side. How would you check for a subtle RAPD?",
         options: [
-          "Repeated controlled swinging-light comparison",
-          "Comparing pupil size alone",
+          "Repeat the swinging light test",
+          "Compare resting pupil size in steady light",
           "Cover-uncover testing",
           "Near convergence alone",
         ],
@@ -442,7 +443,7 @@
         question:
           "Elevation limited mainly in adduction is most consistent with:",
         options: [
-          "Brown syndrome-like pattern",
+          "A Brown-like pattern",
           "Pure 6th nerve palsy",
           "Bilateral mydriasis",
           "Simple anisocoria",
@@ -455,7 +456,7 @@
         question:
           "Abduction limitation with globe retraction and fissure narrowing on adduction suggests:",
         options: [
-          "Duane type I-like pattern",
+          "Duane type I pattern",
           "Horner syndrome",
           "Adie pupil",
           "Isolated 4th nerve palsy",
@@ -508,9 +509,9 @@
           "Restricted elevation with an otherwise pupil-sparing restrictive pattern most strongly suggests:",
         options: [
           "Thyroid eye disease pattern",
-          "Adie pupil",
-          "Exophoria",
-          "RAPD",
+          "Isolated lateral rectus weakness",
+          "A decompensated exophoria",
+          "An isolated afferent pupil defect",
         ],
         answer: 0,
         explanation:
@@ -520,7 +521,7 @@
         question:
           "Nystagmus becomes prominent when one eye is covered and its fast phase changes with the fixing eye. Best pattern?",
         options: [
-          "Latent nystagmus-like pattern",
+          "Latent nystagmus",
           "Gaze-evoked nystagmus",
           "Pendular nystagmus only",
           "RAPD",
@@ -533,7 +534,7 @@
         question:
           "Jerk nystagmus appears mainly in eccentric gaze and reverses with gaze direction. Best pattern?",
         options: [
-          "Gaze-evoked nystagmus-like pattern",
+          "Gaze-evoked nystagmus",
           "Latent nystagmus only",
           "Simple ptosis",
           "Physiological anisocoria",
@@ -557,9 +558,9 @@
       },
       {
         question:
-          "During a prism alternate cover test, the deviation is neutralised when:",
+          "You increase the prism during an alternate cover test. What marks neutralisation?",
         options: [
-          "No refixation movement is seen as the cover alternates",
+          "Alternation causes no refixation",
           "Both pupils become equal",
           "The patient closes one eye",
           "The corneal reflex becomes brighter",
@@ -572,10 +573,10 @@
         question:
           "Multiple alignment signs do not form a clean nerve or restrictive pattern. Best output style?",
         options: [
-          "Describe a mixed pattern without forcing one diagnosis",
-          "Always label a 3rd nerve palsy",
-          "Suppress all findings",
-          "Always label Horner syndrome",
+          "Describe the mixed findings",
+          "Use the nearest single nerve pattern",
+          "Omit the inconsistent observation",
+          "Report only the pupil findings",
         ],
         answer: 0,
         explanation:

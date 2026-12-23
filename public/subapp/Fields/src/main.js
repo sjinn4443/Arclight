@@ -228,7 +228,7 @@ let newAssessmentConfirmTimer = null;
 function resetNewAssessmentButton() {
   const button = document.getElementById("new-assessment");
   if (!button) return;
-  button.textContent = "New";
+  button.textContent = "New assessment";
   button.dataset.confirming = "false";
   button.classList.remove("is-confirming");
   if (newAssessmentConfirmTimer) {
@@ -249,6 +249,22 @@ function hasCurrentAssessmentData() {
     (typeof hasAnyHistoryModifierSelected === "function" &&
       hasAnyHistoryModifierSelected())
   );
+}
+
+function compactFieldPoints(id, label, complete) {
+  const points = Array.from(
+    document.querySelectorAll("#" + id + " .color-button"),
+  );
+  const recorded = points.filter(
+    (p) => p.dataset.state && p.dataset.state !== "unassessed",
+  );
+  if (!recorded.length) return label + " unassessed";
+  const findings = recorded
+    .filter((p) => !complete || p.dataset.state !== "seen")
+    .map((p) => p.dataset.position.toUpperCase() + " " + p.dataset.state);
+  if (!complete && recorded.length < points.length)
+    findings.push(points.length - recorded.length + " unassessed");
+  return findings.length ? label + " " + findings.join(", ") : "";
 }
 
 function resetAssessment() {
@@ -328,6 +344,24 @@ document.addEventListener("DOMContentLoaded", () => {
   ) {
     completeAssessment.addEventListener("click", markRemainingFieldPointsSeen);
   }
+  if (newAssessment)
+    window.ArclightNote?.cancelOnLeave(newAssessment, () => {
+      if (newAssessmentConfirmTimer) resetNewAssessmentButton();
+    });
+  document.getElementById("compactTrigger")?.addEventListener("click", () => {
+    if (!hasCurrentAssessmentData()) return;
+    const complete = isFieldAssessmentComplete();
+    const rapd = getRapdState();
+    window.ArclightNote.open([
+      complete ? "Fields" : "Fields incomplete",
+      document.getElementById("analysis-output").textContent,
+      document.getElementById("analysis-site").textContent,
+      compactFieldPoints("right-eye", "RE", complete),
+      compactFieldPoints("left-eye", "LE", complete),
+      rapd !== "none" && "RAPD " + rapd,
+      ...getSelectedContextLabels(),
+    ]);
+  });
   if (newAssessment)
     newAssessment.addEventListener("click", requestNewAssessment);
 

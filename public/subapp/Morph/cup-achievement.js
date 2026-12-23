@@ -1,23 +1,6 @@
 (function () {
-  const DEFAULT_LOCKED_TEXT = "Cup locked: complete Advanced MCQ";
+  const DEFAULT_LOCKED_TEXT = "Cup locked: pass Advanced MCQ";
   const DEFAULT_MODE = "advanced-mcq";
-  const ADVANCED_SELECTORS = [
-    '[data-level="advanced"]',
-    '[data-level-index="2"]',
-    '[data-mcq-level="advanced"]',
-    ".mcq-advanced",
-  ];
-  const RESULT_SELECTORS = [
-    "#mcqProgress",
-    "#mcqFeedback",
-    "#mcq-result",
-    "#mcqResult",
-    ".mcq-progress",
-    ".mcq-feedback",
-    ".mcq-result",
-    ".result-text",
-  ];
-
   function onReady(callback) {
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", callback, { once: true });
@@ -81,7 +64,6 @@
       code: "",
       unlockedAt: "",
     };
-    let advancedActive = false;
 
     function unlock() {
       if (state.unlocked) return;
@@ -115,81 +97,21 @@
       }
     }
 
-    function getAdvancedButtons() {
-      return ADVANCED_SELECTORS.flatMap((selector) =>
-        Array.from(document.querySelectorAll(selector)),
-      ).filter((button, index, buttons) => buttons.indexOf(button) === index);
-    }
-
-    function advancedButtonIsComplete() {
-      return getAdvancedButtons().some(
-        (button) =>
-          button.classList.contains("is-complete") ||
-          button.dataset.complete === "true" ||
-          button.getAttribute("aria-label")?.toLowerCase().includes("complete"),
-      );
-    }
-
-    function selectedAdvancedLevel() {
-      return getAdvancedButtons().some(
-        (button) =>
-          button.classList.contains("is-active") ||
-          button.getAttribute("aria-pressed") === "true" ||
-          button.matches(":focus"),
-      );
-    }
-
-    function visibleResultSuggestsCompletion() {
-      if (!advancedActive && !selectedAdvancedLevel()) return false;
-      return RESULT_SELECTORS.some((selector) => {
-        const element = document.querySelector(selector);
-        if (!element) return false;
-        const rect = element.getBoundingClientRect();
-        if (rect.width === 0 && rect.height === 0) return false;
-        const text = getText(element).toLowerCase();
-        return (
-          text.includes("complete") ||
-          text.includes("score") ||
-          text.includes("passed")
-        );
-      });
-    }
-
-    function checkAdvancedCompletion() {
-      if (advancedButtonIsComplete() || visibleResultSuggestsCompletion())
-        unlock();
-    }
-
+    // Read saved progress once. Quiz controllers signal a newly earned pass directly.
     function setupAdvancedMode() {
-      const advancedButtons = getAdvancedButtons();
-      const levelButtons = Array.from(
-        new Set([
-          ...document.querySelectorAll(
-            "[data-level], [data-level-index], [data-mcq-level], .mcq-primary, .mcq-intermediate, .mcq-advanced",
-          ),
-          ...advancedButtons,
-        ]),
+      const advanced = document.querySelector(
+        '.mcq-level-button[data-level="advanced"], .mcq-level-button[data-level-index="2"], [data-mcq-level="advanced"]',
       );
-      levelButtons.forEach((button) => {
-        button.addEventListener("click", () => {
-          advancedActive = advancedButtons.includes(button);
-          window.setTimeout(checkAdvancedCompletion, 300);
+      if (
+        advanced?.classList.contains("is-complete") ||
+        advanced?.dataset.complete === "true"
+      ) {
+        unlock();
+      }
+      if (!state.unlocked)
+        document.addEventListener("arclight:advanced-pass", unlock, {
+          once: true,
         });
-      });
-
-      document.getElementById("open-mcq-btn")?.addEventListener("click", () => {
-        advancedActive = selectedAdvancedLevel();
-        window.setTimeout(checkAdvancedCompletion, 300);
-      });
-
-      const observer = new MutationObserver(checkAdvancedCompletion);
-      observer.observe(document.body, {
-        attributes: true,
-        childList: true,
-        subtree: true,
-        characterData: true,
-      });
-      checkAdvancedCompletion();
     }
 
     function setupConditionsMode() {
@@ -197,14 +119,15 @@
       const targets = Array.from(document.querySelectorAll(selector));
       const conditionSelect = document.getElementById("conditionSelect");
       const visitedKey = `${storageKey}-visited`;
-      const visited = new Set(getStorage(visitedKey) || []);
+      const saved = getStorage(visitedKey);
+      const visited = new Set(Array.isArray(saved) ? saved : []);
 
       function conditionName(target) {
         return target?.dataset?.conditionName || getText(target);
       }
 
       function recordCondition(name) {
-        if (!name) return;
+        if (!name || !targets.length) return;
         visited.add(name);
         setStorage(visitedKey, Array.from(visited));
         if (targets.every((item) => visited.has(conditionName(item)))) {
@@ -246,7 +169,7 @@
           ? "Awarded for exploring every practice condition."
           : "Awarded for completing Advanced MCQ practice.",
         `Achievement code: ${state.code}`,
-        `Date: ${unlockedAt.toLocaleDateString()}`,
+        `Date: ${unlockedAt.toLocaleDateString("en-GB")}`,
       ];
       const blob = new Blob([lines.join("\n")], { type: "text/plain" });
       const url = URL.createObjectURL(blob);

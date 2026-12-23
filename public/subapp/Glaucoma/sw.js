@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "arclight-glaucoma-";
-const CACHE_NAME = `${CACHE_PREFIX}v1.1-20261208-guide-four-cases`;
+const CACHE_NAME = `${CACHE_PREFIX}v1.1-20261213b-host`;
 const ASSETS = [
   "../i18n-lo.js?v=20260901-2",
   "./",
@@ -11,15 +11,15 @@ const ASSETS = [
   "./assets/guide/disc.webp",
   "./assets/guide/findings.webp",
   "./assets/guide/quiz.webp",
-  "./fleet-ui-refinements.css?v=20260930-ui2",
+  "./fleet-ui-refinements.css?v=20261213b",
   "./styles.css?v=20261204-guide",
   "./styles/base.css?v=20260725-report2",
   "./styles/layout.css?v=20260726-refactor1",
   "./styles/components.css?v=20260726-refactor1",
   "./styles/responsive.css?v=20260727-audit1",
-  "./app.bundle.js?v=20260930-clinical2-perf1",
+  "./app.bundle.js?v=20261213b",
   "./cup-achievement.css",
-  "./cup-achievement.js?v=20260723-round1",
+  "./cup-achievement.js?v=20261213b",
   "./favicon.svg",
   "./manifest.webmanifest",
   "./assets/fonts/inter-latin-400-800.woff2",
@@ -30,6 +30,8 @@ const ASSETS = [
   "./assets/images/09.webp",
   "./assets/images/rim.webp",
   "./assets/images/size.webp",
+  "./compact-note.js?v=20261213b",
+  "./compact-note.css?v=20261213b",
 ];
 
 self.addEventListener("install", (event) => {

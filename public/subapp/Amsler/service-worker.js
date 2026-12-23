@@ -1,21 +1,22 @@
 "use strict";
 
-const CACHE_NAME =
-  "arclight-amsler-v1.1-20260929-logic1-info-20260929-fleetui3-loading1-host20261002-1";
+const CACHE_NAME = "arclight-amsler-v1.1-20261213b-host";
 const APP_SHELL = [
   "../i18n-lo.js?v=20260901-2",
   "./",
   "./index.html",
-  "./fleet-ui-refinements.css?v=20260930-ui3",
+  "./fleet-ui-refinements.css?v=20261213b",
   "./styles.css?v=20260929-logic1",
   "./cup-achievement.css?v=20260722-v1.1",
-  "./app.bundle.js?v=20261002-host1",
-  "./cup-achievement.js?v=20260723-round1",
+  "./app.bundle.js?v=20261213b",
+  "./cup-achievement.js?v=20261213b",
   "./manifest.webmanifest",
   "./favicon.svg",
   "./assets/fonts/inter-latin-400-800.woff2",
   "./assets/fonts/quicksand-latin-700.woff2",
   "./assets/html2canvas.min.js",
+  "./compact-note.js?v=20261213b",
+  "./compact-note.css?v=20261213b",
 ];
 
 self.addEventListener("install", (event) => {

@@ -1,4 +1,9 @@
-const q = (prompt, options, answerIndex, explanation) => ({
+const scope = "refract-app-scope-v1";
+const optics = "refract-optics-contract-v1";
+const examination = "college-routine-eye-examination";
+
+const q = (source, prompt, options, answerIndex, explanation) => ({
+  source,
   prompt,
   options,
   answerIndex,
@@ -32,9 +37,10 @@ const RAW_MCQ_LEVELS = [
     passScore: 3,
     questions: [
       q(
+        examination,
         "Current prescription means:",
         [
-          "The spectacles worn now",
+          "The worn prescription",
           "The objective finding",
           "The generated output",
           "The near addition only",
@@ -43,9 +49,10 @@ const RAW_MCQ_LEVELS = [
         "Current records the prescription being worn now.",
       ),
       q(
+        examination,
         "Objective prescription means:",
         [
-          "The AR or retinoscopy finding",
+          "AR or retinoscopy result",
           "The final dispensing order",
           "The old near addition",
           "The visual acuity category",
@@ -54,9 +61,10 @@ const RAW_MCQ_LEVELS = [
         "Objective records the measured starting finding.",
       ),
       q(
+        optics,
         "In refraction notation, a plano sphere means:",
         [
-          "Zero spherical power",
+          "Zero sphere",
           "A +1.00 D sphere",
           "A -1.00 D sphere",
           "No cylinder axis",
@@ -65,6 +73,7 @@ const RAW_MCQ_LEVELS = [
         "Plano records zero spherical lens power; any cylinder component is recorded separately.",
       ),
       q(
+        optics,
         "SPH is the abbreviation for:",
         [
           "Sphere",
@@ -76,12 +85,14 @@ const RAW_MCQ_LEVELS = [
         "SPH records spherical lens power.",
       ),
       q(
+        optics,
         "CYL is used to record:",
         ["Cylinder power", "Near addition", "Visual acuity", "Pupil diameter"],
         0,
         "CYL records the cylindrical component.",
       ),
       q(
+        optics,
         "Axis is normally recorded between:",
         [
           "1 and 180 degrees",
@@ -93,12 +104,14 @@ const RAW_MCQ_LEVELS = [
         "Cylinder axis is expressed over a 1 to 180 degree range.",
       ),
       q(
+        optics,
         "ADD is most closely associated with:",
         ["Near addition", "Cylinder axis", "Distance acuity", "Pupil reaction"],
         0,
         "ADD records the near addition.",
       ),
       q(
+        optics,
         "A non-zero cylinder value should be recorded with:",
         [
           "An axis",
@@ -110,9 +123,10 @@ const RAW_MCQ_LEVELS = [
         "Cylinder power needs an axis to describe its orientation.",
       ),
       q(
+        examination,
         "Why compare visual acuity before and after a proposed prescription change?",
         [
-          "To check whether the change improves vision and fits the examination",
+          "To check the effect on vision",
           "To calculate pupil size",
           "To assign a referral category automatically",
           "To replace subjective acceptance",
@@ -121,9 +135,10 @@ const RAW_MCQ_LEVELS = [
         "Visual acuity helps verify that a proposed change improves vision and remains consistent with the complete examination.",
       ),
       q(
+        scope,
         "Best use of Refract is:",
         [
-          "Teaching support alongside full refraction and judgement",
+          "Teaching alongside refraction",
           "Automatic prescribing",
           "Replacing subjective refraction",
           "Diagnosing eye disease",
@@ -139,23 +154,26 @@ const RAW_MCQ_LEVELS = [
     passScore: 4,
     questions: [
       q(
+        optics,
         "When transposing a prescription, the new sphere is:",
         [
           "Sphere plus cylinder",
-          "Sphere minus axis",
-          "Cylinder plus axis",
-          "Sphere unchanged in every case",
+          "Sphere minus cylinder",
+          "Half the cylinder plus sphere",
+          "The original sphere",
         ],
         0,
         "Transposition adds the cylinder power to the sphere.",
       ),
       q(
+        optics,
         "When transposing, the cylinder sign should:",
         ["Reverse", "Stay unchanged", "Become zero", "Match the axis"],
         0,
         "The cylinder changes sign.",
       ),
       q(
+        optics,
         "When transposing, the axis should move by:",
         [
           "90 degrees",
@@ -167,6 +185,7 @@ const RAW_MCQ_LEVELS = [
         "The axis moves by 90 degrees and wraps within 1 to 180.",
       ),
       q(
+        optics,
         "Transpose +2.00 / -1.00 × 90:",
         [
           "+1.00 / +1.00 × 180",
@@ -178,6 +197,7 @@ const RAW_MCQ_LEVELS = [
         "Add cylinder to sphere, reverse cylinder sign and rotate the axis by 90 degrees.",
       ),
       q(
+        optics,
         "Transpose -1.00 / +2.00 × 180:",
         [
           "+1.00 / -2.00 × 90",
@@ -189,26 +209,29 @@ const RAW_MCQ_LEVELS = [
         "The transposed form is +1.00 / -2.00 × 90.",
       ),
       q(
+        optics,
         "If cylinder is blank, axis should generally be:",
         ["Blank", "Automatically 180", "Automatically 90", "Copied from age"],
         0,
         "Axis has no useful meaning without cylinder.",
       ),
       q(
-        "A large proposed prescription change should be:",
+        examination,
+        "The proposed lenses differ markedly from the current pair. What should happen before the change is accepted?",
         [
-          "Checked against acuity, acceptance and tolerance",
-          "Dispensed without subjective review",
-          "Based on age alone",
-          "Applied equally to both eyes",
+          "Check acuity, comfort and tolerance",
+          "Dispense the proposed lenses immediately",
+          "Reduce the change according to age",
+          "Apply the same change to both eyes",
         ],
         0,
         "Large changes need reconciliation with vision, acceptance and the full examination.",
       ),
       q(
+        examination,
         "An objective refraction is best treated as:",
         [
-          "A starting point for subjective refinement",
+          "A starting point for refinement",
           "A guaranteed final prescription",
           "A diagnosis of eye disease",
           "A substitute for visual acuity",
@@ -217,28 +240,31 @@ const RAW_MCQ_LEVELS = [
         "Objective findings support the refraction but do not replace subjective refinement.",
       ),
       q(
-        "Why are Current and Objective entered separately?",
+        examination,
+        "Your measured result differs from the spectacles the patient wears. Why retain both sets of values?",
         [
-          "To compare the worn prescription with the measured finding",
-          "To duplicate the same field",
-          "To calculate IOP",
-          "To grade a retina",
+          "Compare the measured result with the current prescription",
+          "Average the two values for dispensing",
+          "Use the larger correction in each eye",
+          "Identify the dominant eye",
         ],
         0,
         "The comparison is central to the teaching estimate.",
       ),
       q(
+        optics,
         "After transposition, the optical prescription should be:",
         [
           "Equivalent in power",
-          "A stronger unrelated prescription",
-          "A weaker unrelated prescription",
-          "A near-only prescription",
+          "Stronger in both meridians",
+          "Weaker in both meridians",
+          "Changed in one meridian",
         ],
         0,
         "Transposition changes notation rather than the optical effect.",
       ),
       q(
+        optics,
         "Transpose plano / -1.50 × 45:",
         [
           "-1.50 / +1.50 × 135",
@@ -250,11 +276,12 @@ const RAW_MCQ_LEVELS = [
         "Plano plus -1.50 gives -1.50 sphere, the cylinder reverses and the axis rotates 90 degrees.",
       ),
       q(
+        scope,
         "Before using an estimate, the safest check is:",
         [
-          "Compare it with all entered values and clinical findings",
-          "Accept it without review",
-          "Ignore current glasses",
+          "Review inputs and findings",
+          "Use the objective sphere as the only check",
+          "Average the two prescriptions",
           "Use age alone",
         ],
         0,
@@ -268,6 +295,7 @@ const RAW_MCQ_LEVELS = [
     passScore: 6,
     questions: [
       q(
+        optics,
         "Transpose -2.50 / -1.50 × 170:",
         [
           "-4.00 / +1.50 × 80",
@@ -279,6 +307,7 @@ const RAW_MCQ_LEVELS = [
         "Add -1.50 to the sphere, reverse cylinder and rotate the axis.",
       ),
       q(
+        optics,
         "Transpose +3.25 / +0.75 × 20:",
         [
           "+4.00 / -0.75 × 110",
@@ -290,6 +319,7 @@ const RAW_MCQ_LEVELS = [
         "The equivalent minus-cylinder form is +4.00 / -0.75 × 110.",
       ),
       q(
+        optics,
         "Transpose -0.50 / -2.00 × 100:",
         [
           "-2.50 / +2.00 × 10",
@@ -301,18 +331,21 @@ const RAW_MCQ_LEVELS = [
         "The new sphere is -2.50 and the wrapped axis is 10 degrees.",
       ),
       q(
+        optics,
         "An axis of 175 moved by 90 degrees becomes:",
         ["85 degrees", "265 degrees", "95 degrees", "5 degrees"],
         0,
         "Axis wraps within 1 to 180, giving 85 degrees.",
       ),
       q(
+        optics,
         "An axis of 15 moved by 90 degrees becomes:",
         ["105 degrees", "75 degrees", "165 degrees", "15 degrees"],
         0,
         "Adding 90 gives 105 degrees.",
       ),
       q(
+        optics,
         "Which pair is optically equivalent?",
         [
           "+1.00 / -2.00 × 180 and -1.00 / +2.00 × 90",
@@ -324,9 +357,10 @@ const RAW_MCQ_LEVELS = [
         "The second form is the transposition of the first.",
       ),
       q(
+        optics,
         "Why must axis wrap after adding 90 degrees?",
         [
-          "Axis notation remains within 1 to 180 degrees",
+          "To keep axes within 1-180°",
           "Cylinder becomes spherical",
           "The add changes sign",
           "Visual acuity resets",
@@ -335,39 +369,43 @@ const RAW_MCQ_LEVELS = [
         "Cylinder axes are conventionally expressed within the 180-degree range.",
       ),
       q(
+        optics,
         "If current and objective cylinder agree closely, the app may:",
         [
-          "Retain more of the corroborated cylinder",
-          "Delete cylinder automatically",
-          "Ignore both axes",
-          "Convert the result to an IOP",
+          "Keep more of the agreed cylinder",
+          "Use the spherical equivalent in both eyes",
+          "Keep only the sphere",
+          "Set both axes to 90 degrees",
         ],
         0,
         "The existing engine treats corroborated cylinder as a stronger signal.",
       ),
       q(
-        "A large disagreement between Current and Objective should prompt:",
+        examination,
+        "A patient wears much less cylinder than the objective reading suggests. What should this prompt?",
         [
-          "Careful reconciliation rather than blind acceptance",
-          "Automatic use of Objective",
-          "Automatic use of Current",
-          "Removal of both eyes",
+          "Review and reconcile the difference",
+          "Prescribe the objective reading",
+          "Repeat the current prescription",
+          "Omit the cylindrical correction",
         ],
         0,
         "Large differences need full subjective and clinical reconciliation.",
       ),
       q(
+        scope,
         "Why is a generated prescription not a treatment mandate?",
         [
-          "Tolerance and full examination still matter",
-          "Axis is never useful",
-          "Sphere cannot be measured",
-          "The app diagnoses retinal disease",
+          "Examination and tolerance matter",
+          "The axis alone determines comfort",
+          "The objective result sets tolerance",
+          "Distance acuity determines the full prescription",
         ],
         0,
         "A prescription decision requires the full refraction and clinical context.",
       ),
       q(
+        optics,
         "Transpose +0.75 / -0.25 × 5:",
         [
           "+0.50 / +0.25 × 95",
@@ -379,6 +417,7 @@ const RAW_MCQ_LEVELS = [
         "The new sphere is +0.50, cylinder +0.25 and axis 95.",
       ),
       q(
+        optics,
         "Transpose -6.00 / +1.00 × 135:",
         [
           "-5.00 / -1.00 × 45",
@@ -390,9 +429,10 @@ const RAW_MCQ_LEVELS = [
         "The new sphere is -5.00, cylinder -1.00 and axis 45.",
       ),
       q(
+        optics,
         "When cylinder magnitude is zero, transposition should:",
         [
-          "Leave a spherical prescription without a meaningful axis",
+          "Leave a sphere with no axis",
           "Create a 90-degree cylinder",
           "Create a near add",
           "Change visual acuity",
@@ -401,9 +441,10 @@ const RAW_MCQ_LEVELS = [
         "A zero-cylinder prescription is spherical.",
       ),
       q(
+        scope,
         "Which notation most clearly needs rechecking?",
         [
-          "Cylinder sign or axis does not match an equivalent transposition",
+          "Sign or axis inconsistent after transposition",
           "Zero cylinder is recorded without an axis",
           "A transposed form preserves optical equivalence",
           "Sphere and cylinder are written in dioptres",
@@ -412,10 +453,11 @@ const RAW_MCQ_LEVELS = [
         "A transposition must preserve optical power while reversing cylinder sign and rotating the axis.",
       ),
       q(
+        examination,
         "Why preserve the original Current values while reviewing Objective?",
         [
-          "They provide tolerance and change context",
-          "They determine IOP",
+          "To assess change and tolerance",
+          "To calculate the axis from age alone",
           "They diagnose cataract",
           "They replace visual acuity",
         ],
@@ -423,7 +465,8 @@ const RAW_MCQ_LEVELS = [
         "Current wear provides important comparison and tolerance context.",
       ),
       q(
-        "A substantial inter-eye difference in a proposed prescription change should be reviewed for:",
+        examination,
+        "A proposed change is much larger in one eye than in the other. What needs checking?",
         [
           "Binocular acceptance and tolerance",
           "Automatic matching of both eyes",
@@ -436,24 +479,6 @@ const RAW_MCQ_LEVELS = [
     ],
   },
 ];
-
-function getQuestionSource(prompt) {
-  if (
-    /transpose|transposition|SPH|CYL|cylinder|axis|sphere|plano|ADD|optically equivalent|dioptres/i.test(
-      prompt,
-    )
-  ) {
-    return "refract-optics-contract-v1";
-  }
-  if (
-    /objective|current prescription|proposed prescription change|subjective refinement|full refraction/i.test(
-      prompt,
-    )
-  ) {
-    return "college-routine-eye-examination";
-  }
-  return "refract-app-scope-v1";
-}
 
 function expandShortExplanation(explanation, source) {
   if (explanation.length >= 40) return explanation;
@@ -469,12 +494,11 @@ function expandShortExplanation(explanation, source) {
 export const MCQ_LEVELS = RAW_MCQ_LEVELS.map((level) => ({
   ...level,
   questions: level.questions.map((question, questionIndex) => {
-    const source = getQuestionSource(question.prompt);
+    const { source } = question;
     return {
       ...question,
       id: `refract-${level.name.toLowerCase()}-${String(questionIndex + 1).padStart(2, "0")}`,
       explanation: expandShortExplanation(question.explanation, source),
-      source,
       reviewStatus: MCQ_SOURCE_REFERENCES[source].status,
     };
   }),

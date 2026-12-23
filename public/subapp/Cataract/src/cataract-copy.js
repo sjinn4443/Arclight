@@ -1,22 +1,21 @@
 export const UI_COPY = {
   result: {
-    cataractTypeLabel: "Cataract Type",
-    nextStepLabel: "Next Step",
+    cataractTypeLabel: "Cataract pattern",
+    nextStepLabel: "Next step",
     checkLabel: "Check",
   },
   fundalHint: "Dilate pupils for best view",
   infoPopup: {
     intro:
-      "Use this while examining the patient: you enter the history, VA, safety findings, fundal reflex and back-of-eye view. It suggests a cataract pattern and next step; it does not make a final diagnosis.",
+      "Enter the history, visual acuity (VA), safety checks and what you see in the eye. The result suggests a pattern and next step, not a diagnosis.",
     bullets: [
-      "History + VA: onset, one or two eyes, age and affected or worse-eye VA.",
+      "History: when did vision change? Record age, one or both eyes and the affected or worse-eye VA.",
       "Safety checks: pain/redness, pupils, front eye and RAPD/light response.",
       "Reflex: Normal, Dull, Patches, Spots or Dense.",
       "Back: Normal, Cupped, DR/Scar, Detached or Poor view.",
-      "Result: cataract type, next step and short re-checks.",
+      "Result: check any missing or conflicting findings.",
     ],
-    outro:
-      "Teaching aid, not final diagnosis. Look for non-cataract disease when features are atypical or urgent.",
+    outro: "Look beyond cataract if the findings are unusual or urgent.",
   },
 };
 

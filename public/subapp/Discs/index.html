@@ -8,7 +8,7 @@
       content="Discs is an optic disc teaching and triage app for disc findings, image cases and referral practice."
     />
     <meta name="author" content="WJW" />
-    <meta name="date" content="21/5/26" />
+    <meta name="date" content="2026-12-13" />
     <meta name="application-name" content="Discs" />
     <meta name="theme-color" content="#000000" />
     <title>Discs</title>
@@ -16,7 +16,9 @@
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="stylesheet" href="styles.css?v=20260929-engine1" />
     <link rel="stylesheet" href="cup-achievement.css" />
-    <link rel="stylesheet" href="fleet-ui-refinements.css?v=20260930-ui2" />
+    <link rel="stylesheet" href="fleet-ui-refinements.css?v=20261213b" />
+    <link rel="stylesheet" href="compact-note.css?v=20261213b" />
+    <script src="compact-note.js?v=20261213b"></script>
   </head>
   <body>
     <header class="app-bar">
@@ -88,12 +90,11 @@
           hidden
           aria-hidden="true"
           data-cup-app="Discs"
+          data-cup-storage-key="arclight-discs-cup-achievement-v2"
         >
           <span class="cup-achievement-icon" aria-hidden="true">&#9733;</span>
           <span class="cup-achievement-details">
-            <span id="cupAchievementLabel"
-              >Cup locked: complete Advanced quiz</span
-            >
+            <span id="cupAchievementLabel">Cup locked: pass Advanced MCQ</span>
             <span
               id="cupAchievementCode"
               class="cup-achievement-code"
@@ -158,7 +159,7 @@
           <span class="drawer-dot dot-orange"></span><span>New assessment</span>
         </button>
         <small id="newAssessmentHint" class="drawer-reset-hint"
-          >Press twice to clear the recorded examination.</small
+          >Clears the exam, not the practice case.</small
         >
         <button class="drawer-card" type="button" data-guide="about">
           <span class="drawer-dot dot-green"></span
@@ -197,9 +198,8 @@
             Optic disc assessment
           </p>
           <p class="info-purpose-copy">
-            Use the cases for practice, or while examining a patient record the
-            disc view and signs you actually see for RE and LE. The app suggests
-            a triage action; it does not diagnose the cause.
+            Compare the images or record how well you can see each disc and what
+            you find. The app suggests a priority but cannot diagnose the cause.
           </p>
         </section>
         <hr />
@@ -287,7 +287,7 @@
             white-space: nowrap;
           "
         >
-          v1 · 30/9/2026
+          v1 · 13/12/2026
         </p>
       </div>
     </section>
@@ -744,6 +744,9 @@
           readonly
         ></textarea>
         <div class="referral-actions" aria-label="Referral note actions">
+          <button type="button" id="compactTrigger" aria-haspopup="dialog">
+            Compact referral
+          </button>
           <button
             id="copyReferralButton"
             class="note-icon-button"
@@ -903,8 +906,8 @@
       </div>
     </div>
 
-    <script src="app.bundle.js?v=20260929-engine1-ui20260930-perf1"></script>
-    <script src="cup-achievement.js?v=20260723-round1"></script>
+    <script src="app.bundle.js?v=20261213b"></script>
+    <script src="cup-achievement.js?v=20261213b"></script>
     <script src="../i18n-lo.js?v=20260901-2" defer></script>
   </body>
 </html>

@@ -1,37 +1,4 @@
 let reportCaptureLibraryPromise = null;
-let reportExportStylesPromise = null;
-
-function loadReportExportStyles() {
-  if (!/^https?:$/.test(window.location.protocol)) return Promise.resolve(null);
-  if (reportExportStylesPromise) return reportExportStylesPromise;
-  reportExportStylesPromise = (async () => {
-    let css = Array.from(document.styleSheets, (sheet) =>
-      Array.from(sheet.cssRules, (rule) => rule.cssText).join("\n"),
-    ).join("\n");
-    // The clone also needs self-contained fonts: its requests bypass the app's
-    // worker, while this document can fetch the installed local font assets.
-    for (const match of Array.from(
-      css.matchAll(/url\(["']?([^"')]+\.woff2)["']?\)/g),
-    )) {
-      const response = await fetch(new URL(match[1], document.baseURI));
-      if (!response.ok) throw new Error("Report font could not load.");
-      const blob = await response.blob();
-      const dataUrl = await new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = () =>
-          reject(new Error("Report font could not be read."));
-        reader.readAsDataURL(blob);
-      });
-      css = css.replaceAll(match[0], `url("${dataUrl}")`);
-    }
-    return css;
-  })().catch((error) => {
-    reportExportStylesPromise = null;
-    throw error;
-  });
-  return reportExportStylesPromise;
-}
 
 function loadReportCaptureLibrary() {
   if (typeof window.html2canvas === "function")
@@ -109,26 +76,8 @@ export function createReportController(app) {
     }
 
     try {
-      // The export iframe has no service-worker controller. Carry the loaded
-      // local CSS into it so offline exports retain the report's presentation.
-      const exportCss = await loadReportExportStyles();
-      const inlineExportStyles = exportCss !== null;
-      const nonce = document.querySelector(
-        "script[nonce], style[nonce]",
-      )?.nonce;
       return await window.html2canvas(reportSection, {
         backgroundColor: "#ffffff",
-        ignoreElements: (element) =>
-          inlineExportStyles &&
-          element.tagName === "LINK" &&
-          element.rel === "stylesheet",
-        onclone: (clonedDocument) => {
-          if (!inlineExportStyles) return;
-          const style = clonedDocument.createElement("style");
-          if (nonce) style.nonce = nonce;
-          style.textContent = exportCss;
-          clonedDocument.head.appendChild(style);
-        },
       });
     } finally {
       if (footer) {
@@ -354,7 +303,20 @@ export function createReportController(app) {
     shareStatus.className = "amsler-report-share-status";
     shareStatus.setAttribute("aria-live", "polite");
 
-    footer.append(downloadButton, shareButton, shareStatus);
+    const compact = document.createElement("button");
+    compact.type = "button";
+    compact.id = "compactTrigger";
+    compact.textContent = "Compact referral";
+    compact.setAttribute("aria-haspopup", "dialog");
+    compact.addEventListener("click", () => {
+      if (!app.state.analysisDirty && app.state.lastAnalysisResults) {
+        window.ArclightNote.open([
+          "Amsler grid",
+          ...Array.from(summary.children, (item) => item.textContent),
+        ]);
+      }
+    });
+    footer.append(downloadButton, shareButton, compact, shareStatus);
     card.append(header, summary, images, footer);
     reportSection.replaceChildren(card);
     reportSection.hidden = false;

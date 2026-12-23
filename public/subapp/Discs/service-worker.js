@@ -1,21 +1,22 @@
 const CACHE_PREFIX = "arclight-discs";
-const CACHE_VERSION =
-  "v1.1-20260929-engine1-info-20260929-ui20260930-fleetui2-perf1";
+const CACHE_VERSION = "v1.1-20261213b-host";
 const SHELL_CACHE = `${CACHE_PREFIX}-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `${CACHE_PREFIX}-runtime-${CACHE_VERSION}`;
 const SHELL_ASSETS = [
   "../i18n-lo.js?v=20260901-2",
   "./",
   "./index.html",
-  "./fleet-ui-refinements.css?v=20260930-ui2",
+  "./fleet-ui-refinements.css?v=20261213b",
   "./styles.css?v=20260929-engine1",
   "./cup-achievement.css",
-  "./app.bundle.js?v=20260929-engine1-ui20260930-perf1",
-  "./cup-achievement.js?v=20260723-round1",
+  "./app.bundle.js?v=20261213b",
+  "./cup-achievement.js?v=20261213b",
   "./manifest.webmanifest",
   "./favicon.svg",
   "./assets/fonts/inter-latin-400-800.woff2",
   "./assets/fonts/quicksand-latin-700.woff2",
+  "./compact-note.js?v=20261213b",
+  "./compact-note.css?v=20261213b",
 ];
 
 self.addEventListener("install", (event) => {

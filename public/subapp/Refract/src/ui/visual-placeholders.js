@@ -15,7 +15,8 @@ export function syncVisualPlaceholder(input) {
 
   wrapper.classList.add("has-visual-placeholder");
   wrapper.dataset.placeholder = placeholder;
-  wrapper.dataset.empty = input.value.trim() === "" ? "true" : "false";
+  wrapper.dataset.empty =
+    input.value.trim() === "" && !input.validity.badInput ? "true" : "false";
 }
 
 export function initVisualPlaceholder(input) {

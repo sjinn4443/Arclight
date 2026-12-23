@@ -1,159 +1,92 @@
-import { getDefaultInputBorder } from "./field-metadata.js?v=20260310-14";
-import { CYLINDER_CLEANUP_DELAY } from "./spinner-constants.js?v=20260310-14";
 import {
-  clearValue,
-  normalizeInputValue,
-} from "./spinner-values.js?v=20260310-14";
+  readSignedFieldValue,
+  setStoredFieldSign,
+  writeSignedFieldValue,
+} from "./sign-fields.js?v=20260310-16";
 import { syncVisualPlaceholder } from "./visual-placeholders.js?v=20260310-14";
 
 export function attachValidationHandlers(input, meta) {
-  let cylinderCleanupTimer = null;
-
-  const getRow = () => input.closest(".form-row");
-
-  input.addEventListener("blur", () => {
-    normalizeInputValue(input, meta);
-
-    if (meta.isCylinder && parseFloat(input.value) === 0) {
-      scheduleCylinderCleanup();
-    }
-
-    if (meta.isAxis) {
-      clearAxisIfCylinderInvalid(getRow(), input);
-    }
-
-    if (meta.isSphere || meta.isCylinder || meta.isAxis) {
-      enforceSphereAutofill(getRow());
-    }
-
-    syncAxisBorder(getRow());
+  const signed = meta.isSphere || meta.isCylinder;
+  // At rest the sign is separate for alignment. Edit the actual signed number.
+  function editNumber() {
+    if (!signed || !input.value) return;
+    const value = readSignedFieldValue(input);
+    setStoredFieldSign(input, "");
+    input.value = String(value);
+  }
+  input.addEventListener("focus", editNumber);
+  input.addEventListener("beforeinput", () => {
+    if (input.parentElement.dataset.sign) editNumber();
   });
-
-  if (meta.isCylinder) {
-    input.addEventListener("input", () => {
-      if (parseFloat(input.value) === 0) {
-        scheduleCylinderCleanup();
-      } else if (cylinderCleanupTimer) {
-        window.clearTimeout(cylinderCleanupTimer);
-      }
-
-      enforceSphereAutofill(getRow());
-      syncAxisBorder(getRow());
-    });
-  }
-
-  if (meta.isAxis) {
-    input.addEventListener("input", () => {
-      clearAxisIfCylinderInvalid(getRow(), input);
-      enforceSphereAutofill(getRow());
-      syncAxisBorder(getRow());
-    });
-  }
-
-  if (meta.isAdd) {
-    input.addEventListener("input", () => {
-      const numericValue = parseFloat(input.value) || 0;
-      if (numericValue < 0.25) {
-        clearValue(input, meta);
-      }
-    });
-  }
-
-  if (meta.isSphere) {
-    input.addEventListener("blur", () => {
-      enforceSphereAutofill(getRow());
-    });
-  }
-
-  function scheduleCylinderCleanup() {
-    if (cylinderCleanupTimer) {
-      window.clearTimeout(cylinderCleanupTimer);
+  input.addEventListener("input", (event) => {
+    if (event.isTrusted) setStoredFieldSign(input, "");
+  });
+  input.addEventListener("blur", () => {
+    if (input.value !== "" && input.validity.valid) {
+      writeSignedFieldValue(input, readSignedFieldValue(input), {
+        step: meta.step,
+        unsigned: meta.isAge || meta.isAxis,
+      });
+    } else {
+      if (!input.value) setStoredFieldSign(input, "");
+      syncVisualPlaceholder(input);
+      input.dispatchEvent(new Event("change"));
     }
-
-    cylinderCleanupTimer = window.setTimeout(() => {
-      if (parseFloat(input.value) === 0) {
-        clearCylinderAndAxis(getRow(), input, meta);
-      }
-    }, CYLINDER_CLEANUP_DELAY);
-  }
+  });
 }
 
-function clearAxisIfCylinderInvalid(formRow, axisInput) {
-  if (!formRow || !axisInput) {
-    return;
-  }
-
-  const cylinderInput = getRowInput(formRow, "cyl");
-  if (!hasValidCylinderValue(cylinderInput)) {
-    axisInput.value = "";
-    syncVisualPlaceholder(axisInput);
-    axisInput.dispatchEvent(new Event("change"));
-  }
+function labelFor(input) {
+  return input
+    .getAttribute("aria-label")
+    .replace("right eye", "RE")
+    .replace("left eye", "LE");
 }
 
-function clearCylinderAndAxis(formRow, cylinderInput, cylinderMeta) {
-  clearValue(cylinderInput, cylinderMeta, { dispatch: false });
-
-  const axisInput = getRowInput(formRow, "axis");
-  if (axisInput) {
-    axisInput.value = "";
-    axisInput.style.border = getDefaultInputBorder(axisInput);
-    syncVisualPlaceholder(axisInput);
-    axisInput.dispatchEvent(new Event("change"));
-  }
-
-  cylinderInput.dispatchEvent(new Event("change"));
-}
-
-function syncAxisBorder(formRow) {
-  if (!formRow) {
-    return;
-  }
-
-  const cylinderInput = getRowInput(formRow, "cyl");
-  const axisInput = getRowInput(formRow, "axis");
-  if (!cylinderInput || !axisInput) {
-    return;
-  }
-
-  const hasAxis = axisInput.value.trim() !== "";
-  axisInput.style.border =
-    hasValidCylinderValue(cylinderInput) !== hasAxis
-      ? "2px solid red"
-      : getDefaultInputBorder(axisInput);
-}
-
-function enforceSphereAutofill(formRow) {
-  if (!formRow) {
-    return;
-  }
-
-  const sphereInput = getRowInput(formRow, "sph");
-  const cylinderInput = getRowInput(formRow, "cyl");
-  const axisInput = getRowInput(formRow, "axis");
-
-  if (!sphereInput || !cylinderInput || !axisInput) {
-    return;
-  }
-
-  if (
-    sphereInput.value.trim() === "" &&
-    cylinderInput.value.trim() !== "" &&
-    axisInput.value.trim() !== ""
-  ) {
-    sphereInput.value = "0.00";
-    syncVisualPlaceholder(sphereInput);
-    sphereInput.dispatchEvent(new Event("change"));
-  }
-}
-
-function hasValidCylinderValue(cylinderInput) {
-  return (
-    Boolean(cylinderInput?.value.trim()) &&
-    parseFloat(cylinderInput.value) >= 0.25
+export function validateEntry(
+  root = document,
+  advanced = root.getElementById("toggle-simple").checked,
+) {
+  const issues = [];
+  const inputs = root.querySelectorAll(
+    'main input[type="number"]:not([readonly])',
   );
-}
-
-function getRowInput(formRow, placeholder) {
-  return formRow.querySelector(`input[placeholder="${placeholder}"]`);
+  function problem(input, message) {
+    input.setAttribute("aria-invalid", "true");
+    input.setAttribute("aria-describedby", "entry-issue");
+    issues.push({ input, message });
+  }
+  for (const input of inputs) {
+    input.removeAttribute("aria-invalid");
+    input.removeAttribute("aria-describedby");
+    if (!advanced && /-(cyl|axis)$/.test(input.id)) continue;
+    const { validity } = input;
+    if (!validity.valid) {
+      const hint =
+        input.id === "age"
+          ? "enter 1 to 130 years"
+          : input.id.endsWith("-axis")
+            ? "enter 1 to 180 degrees"
+            : input.id.endsWith("-add")
+              ? "use zero or positive 0.25 D steps"
+              : "use 0.25 D steps";
+      problem(input, labelFor(input) + ": " + hint + ".");
+    }
+  }
+  if (advanced) {
+    for (const row of root.querySelectorAll(".top-section .rx-row")) {
+      const [sphere, cylinder, axis] = row.querySelectorAll(
+        'input[type="number"]',
+      );
+      if (![sphere, cylinder, axis].every((input) => input.validity.valid))
+        continue;
+      if (Number(cylinder.value) !== 0) {
+        if (sphere.value === "")
+          problem(sphere, labelFor(sphere) + " required. Enter 0 for plano.");
+        if (axis.value === "") problem(axis, labelFor(axis) + " required.");
+      } else if (axis.value !== "") {
+        problem(cylinder, labelFor(cylinder) + " required or clear the axis.");
+      }
+    }
+  }
+  return issues;
 }

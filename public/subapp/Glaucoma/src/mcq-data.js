@@ -39,8 +39,9 @@ const RAW_MCQ_LEVELS = [
         answerIndex: 1,
       },
       {
-        prompt: "A small crowded disc tends to:",
-        options: ["Increase concern", "Always be normal", "Hide all risk"],
+        prompt:
+          "At the same cup-to-disc ratio, how does a small disc affect this grid?",
+        options: ["Increase concern", "Reduce concern", "Leave risk unchanged"],
         answerIndex: 0,
       },
       {
@@ -66,7 +67,7 @@ const RAW_MCQ_LEVELS = [
       {
         prompt: "A cup-disc ratio describes:",
         options: [
-          "Cup size relative to disc size",
+          "Cup size relative to the disc",
           "Pressure relative to age",
           "VA relative to field",
           "Pupil size relative to cornea",
@@ -76,7 +77,7 @@ const RAW_MCQ_LEVELS = [
       {
         prompt: "A visible rim notch is recorded as:",
         options: [
-          "A suspicious structural sign",
+          "A structural warning",
           "A normal pressure value",
           "A visual acuity category",
           "A pupil measurement",
@@ -95,9 +96,9 @@ const RAW_MCQ_LEVELS = [
       },
       {
         prompt:
-          "An initially abnormal visual field may be repeated before referral when:",
+          "A visual field looks abnormal on a first attempt. When might you repeat it before referral?",
         options: [
-          "There is no urgent concern and confirmation is needed",
+          "When confirmation is needed and there is no urgent concern",
           "It already agrees with clear disc damage",
           "The pressure is definitely high",
           "Visual acuity is reduced",
@@ -107,10 +108,10 @@ const RAW_MCQ_LEVELS = [
       {
         prompt: "The safest response to uncertain findings is to:",
         options: [
-          "Record the uncertainty and use clinical judgement",
-          "Mark every item normal",
-          "Ignore the finding",
-          "Use the lowest urgency",
+          "Document uncertainty and use judgement",
+          "Record normal unless the same sign appears in both eyes",
+          "Select the nearest normal category",
+          "Base the priority on acuity alone",
         ],
         answerIndex: 0,
       },
@@ -146,7 +147,7 @@ const RAW_MCQ_LEVELS = [
         prompt:
           "Which set best matches NICE case-finding assessment before referral?",
         options: [
-          "Visual fields, optic nerve assessment, GAT and anterior chamber assessment",
+          "Fields, optic nerve, GAT and anterior chamber",
           "Visual acuity, colour vision and pupil size only",
           "Non-contact tonometry and symptoms only",
           "Corneal thickness and family history only",
@@ -157,10 +158,10 @@ const RAW_MCQ_LEVELS = [
         prompt:
           "Risk factors (age, family history, myopia, etc.) should be used to:",
         options: [
-          "Ignore pressure and optic-disc findings",
+          "Override pressure findings",
           "Refine urgency",
-          "Replace optic disc findings",
-          "Avoid referral decisions",
+          "Replace disc findings",
+          "Set urgency alone",
         ],
         answerIndex: 1,
       },
@@ -175,19 +176,20 @@ const RAW_MCQ_LEVELS = [
         answerIndex: 2,
       },
       {
-        prompt: "High IOP with a suspicious rim should be interpreted as:",
+        prompt:
+          "Pressure is raised and the rim looks abnormal. What does the combination indicate?",
         options: [
-          "Combined pressure and structural concern",
-          "Pressure concern only",
-          "A normal combination",
-          "A visual acuity result",
+          "Pressure and structural concern",
+          "Pressure alone",
+          "Acuity alone",
+          "A normal variation",
         ],
         answerIndex: 0,
       },
       {
         prompt: "A normal-looking field does not by itself:",
         options: [
-          "Exclude structural concern",
+          "Rule out disc damage",
           "Provide useful context",
           "Need recording",
           "Support comparison",
@@ -198,7 +200,7 @@ const RAW_MCQ_LEVELS = [
         prompt:
           "Why is stereoscopic optic nerve head assessment useful when available?",
         options: [
-          "It helps evaluate cup and rim morphology",
+          "It shows cup and rim contour",
           "It measures corneal thickness",
           "It replaces visual-field testing",
           "It determines visual acuity",
@@ -208,17 +210,17 @@ const RAW_MCQ_LEVELS = [
       {
         prompt: "If the view is not reliable, the result should:",
         options: [
-          "Remain cautious rather than reassuring",
-          "Automatically become low risk",
-          "Discard all context",
-          "Confirm glaucoma",
+          "Avoid false reassurance",
+          "Use the clearest part to grade the whole disc",
+          "Use the fellow eye as a substitute",
+          "Assign the nearest cup image",
         ],
         answerIndex: 0,
       },
       {
         prompt: "Myopia and family history are best understood as:",
         options: [
-          "Context that modifies concern",
+          "Risk modifiers",
           "Definitive diagnoses",
           "Visual field results",
           "IOP categories",
@@ -228,7 +230,7 @@ const RAW_MCQ_LEVELS = [
       {
         prompt: "Central corneal thickness is best used as:",
         options: [
-          "Risk and diagnostic context, not a referral decision on its own",
+          "Context for risk and diagnosis",
           "A stand-alone diagnosis of glaucoma",
           "A replacement for visual fields",
           "A measure of optic nerve damage",
@@ -270,7 +272,7 @@ const RAW_MCQ_LEVELS = [
         prompt:
           "In the app’s sparse-information LMIC triage model, a dark grey end-stage appearance should prompt:",
         options: [
-          "No further assessment",
+          "Review just the fellow eye and defer action on the affected eye",
           "Escalation of the affected eye and assessment of the fellow eye",
           "Reassurance based on visual acuity",
           "Pressure measurement only",
@@ -281,7 +283,7 @@ const RAW_MCQ_LEVELS = [
       {
         prompt: "Why can a focal rim notch in a small optic disc be important?",
         options: [
-          "Localised rim loss may be suspicious despite a modest cup-disc ratio",
+          "Focal loss matters even with a modest cup",
           "Small discs cannot develop glaucoma",
           "Disc size determines IOP",
           "A notch confirms the visual field is normal",
@@ -291,11 +293,11 @@ const RAW_MCQ_LEVELS = [
       },
       {
         prompt:
-          "Why should elevated IOP be interpreted alongside disc and field findings?",
+          "A patient has raised pressure but a normal first field test. Why also assess the disc?",
         options: [
-          "The findings provide complementary risk information",
+          "Structure and function give different information",
           "IOP alone confirms glaucoma",
-          "A normal field always excludes structural damage",
+          "A normal field rules out rim damage",
           "Disc size alone determines urgency",
           "The tests are interchangeable",
         ],
@@ -303,13 +305,13 @@ const RAW_MCQ_LEVELS = [
       },
       {
         prompt:
-          "A suspicious optic nerve appearance with a normal visual field should usually lead to:",
+          "The optic disc looks suspicious but the visual field is normal. What is appropriate?",
         options: [
-          "Further assessment rather than dismissal",
-          "Automatic discharge",
-          "A diagnosis based on visual acuity",
-          "Ignoring the optic nerve finding",
-          "Treatment without confirmation",
+          "Further assessment of the disc and field",
+          "Discharge based on the field",
+          "Rely on the acuity result",
+          "Repeat acuity rather than examining the disc",
+          "Start treatment without confirmation",
         ],
         answerIndex: 0,
       },
@@ -317,8 +319,8 @@ const RAW_MCQ_LEVELS = [
         prompt:
           "Which visual-field method does NICE include in glaucoma diagnosis?",
         options: [
-          "Standard automated perimetry using a central thresholding test",
-          "Confrontation alone in every case",
+          "Automated central threshold perimetry",
+          "Confrontation testing of the peripheral field",
           "Amsler testing",
           "Colour vision plates",
           "Visual acuity alone",
@@ -328,7 +330,7 @@ const RAW_MCQ_LEVELS = [
       {
         prompt: "Which statement best separates triage support from diagnosis?",
         options: [
-          "The estimate supports referral reasoning but does not diagnose glaucoma",
+          "It helps triage but cannot diagnose glaucoma",
           "The estimate confirms glaucoma without examination",
           "The estimate selects treatment",
           "The estimate replaces specialist review",
@@ -340,21 +342,21 @@ const RAW_MCQ_LEVELS = [
         prompt:
           "If the first visual field is unreliable and there is no urgent concern, the next step is usually to:",
         options: [
-          "Repeat the field to seek a reliable result",
-          "Record it as normal",
-          "Replace it with visual acuity",
-          "Ignore any disc abnormality",
+          "Repeat for a reliable result",
+          "Mark the result as normal",
+          "Rely on central acuity",
+          "Grade the disc from that field alone",
         ],
         answerIndex: 0,
       },
       {
         prompt:
-          "Can glaucoma-related optic nerve damage occur when IOP is not raised?",
+          "Can glaucoma-related nerve damage occur when measured pressure is not raised?",
         options: [
-          "Yes, pressure must be interpreted with structural and functional findings",
-          "No, raised IOP is always required",
-          "Only when visual acuity is poor",
-          "Only in a large optic disc",
+          "Yes; consider disc and field findings",
+          "No; the pressure must be above the normal range",
+          "Only if central VA has fallen",
+          "Only if the disc is unusually large",
         ],
         answerIndex: 0,
       },
@@ -362,8 +364,8 @@ const RAW_MCQ_LEVELS = [
         prompt:
           "Why should the fellow eye still be assessed when one eye is high risk?",
         options: [
-          "Bilateral comparison may alter interpretation and planning",
-          "The high-risk eye becomes normal",
+          "It can change the assessment and plan",
+          "Only the fellow eye determines referral priority",
           "Only the fellow eye determines IOP",
           "It removes the need for referral",
         ],
@@ -371,11 +373,11 @@ const RAW_MCQ_LEVELS = [
       },
       {
         prompt:
-          "A strong family history with borderline structural findings should:",
+          "A patient has a strong family history and borderline structural findings. What should the history do?",
         options: [
-          "Increase caution without becoming a diagnosis by itself",
-          "Confirm glaucoma automatically",
-          "Be ignored",
+          "Increase caution, not confirm disease",
+          "Establish a diagnosis despite borderline findings",
+          "Be treated as a field defect",
           "Replace pressure measurement",
         ],
         answerIndex: 0,
@@ -404,12 +406,12 @@ const RAW_MCQ_LEVELS = [
       },
       {
         prompt:
-          "How often does NICE recommend measuring central corneal thickness?",
+          "A patient has had central corneal thickness measured at diagnosis. When is a repeat measurement appropriate?",
         options: [
-          "At diagnosis, with repeat measurement only when clinically indicated",
+          "When clinically indicated",
           "At every pressure check",
-          "Only after visual-field loss",
-          "Never if gonioscopy is available",
+          "At each change in field strategy",
+          "At each annual review regardless of findings",
         ],
         answerIndex: 0,
       },
@@ -418,9 +420,9 @@ const RAW_MCQ_LEVELS = [
           "When uncertainty and red flags coexist, the safer principle is:",
         options: [
           "The higher concern should dominate",
-          "Uncertainty should always downgrade",
-          "Use the first field only",
-          "Ignore red flags",
+          "Use the lower priority",
+          "Use only the first field",
+          "Wait for a full history",
         ],
         answerIndex: 0,
       },
@@ -428,8 +430,8 @@ const RAW_MCQ_LEVELS = [
         prompt:
           "Which group of tests forms an appropriate glaucoma diagnostic baseline?",
         options: [
-          "GAT, gonioscopy, CCT, visual fields and optic nerve assessment",
-          "Visual acuity and colour vision only",
+          "GAT, gonioscopy, corneal thickness, fields and disc assessment",
+          "VA, refraction, contrast sensitivity and colour vision alone",
           "Non-contact tonometry alone",
           "Symptoms and family history without examination",
         ],

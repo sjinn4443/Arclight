@@ -1,5 +1,4 @@
-/* Fleet UI review, 30 September 2026. App-local for offline and direct-file use.
-   Presentation only: question banks, scoring, engines and simulator geometry are unchanged. */
+/* Shared UI. Run node sync-fleet-ui.mjs after editing. */
 :root {
   --fleet-panel-radius: 16px;
   --fleet-control-radius: 10px;
@@ -43,6 +42,9 @@
   justify-content: flex-end;
   gap: 8px;
 }
+:is(#mcqModal, #mcq-modal, #testModal, #mcq-card)
+  :is(.mcq-actions, .test-actions)
+  button,
 :is(
   #submitMcqButton,
   #mcqSubmitBtn,
@@ -59,7 +61,10 @@
   padding: 10px 14px;
   touch-action: manipulation;
 }
-:is(#mcqResult, #mcq-result, #testResult):not(:empty) {
+:is(#mcqResult, #mcq-result, #testResult, #mcqFeedback):not(:empty) {
+  flex-shrink: 0;
+  margin-block: 8px;
+  overflow-wrap: anywhere;
   border-radius: 12px;
   font-family: Inter, Arial, sans-serif;
   font-size: 13px;
@@ -67,11 +72,67 @@
   font-style: normal;
 }
 :is(#mcqModal, #mcq-modal, #testModal, #mcq-card)
-  :is(.mcq-rationale, .mcq-feedback, .question-feedback) {
+  :is(
+    .mcq-rationale,
+    .mcq-feedback,
+    .question-feedback,
+    .mcq-question-feedback,
+    .mcq-explanation,
+    .mcq-item-feedback,
+    .answer-explanation
+  ) {
   font:
     400 12.5px/1.42 Inter,
     Arial,
     sans-serif;
+}
+:is(#mcqContainer, #mcq-form, #testContainer, #mcqForm, #mcqList) {
+  min-height: 0;
+  overscroll-behavior: contain;
+  scroll-padding-block: 12px;
+}
+:is(#mcqIntro, #mcq-meta, #mcqProgress, #mcqTimer, #mcqQuestionProgress) {
+  font:
+    600 12.5px/1.35 Inter,
+    Arial,
+    sans-serif;
+  text-transform: none;
+}
+:is(#mcqModal, #mcq-modal, #testModal, #mcq-card)
+  :is(.mcq-actions, .test-actions) {
+  flex-shrink: 0;
+}
+:is(#mcqModal, #mcq-modal, #testModal, #mcq-card) button[hidden],
+:is(#mcqResult, #mcq-result, #testResult, #mcqFeedback):empty {
+  display: none;
+}
+:is(
+  #closeMcqModal,
+  #closeMcqButton,
+  #closeTestModal,
+  #mcq-close,
+  #mcq-close-btn
+) {
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+  touch-action: manipulation;
+}
+:is(#mcqModal, #mcq-modal, #testModal, #mcq-card)
+  label:has(input:focus-visible) {
+  outline: 2px solid #1261ab;
+  outline-offset: -2px;
+}
+.info-version {
+  color: #53657c !important;
+}
+.info-purpose-copy {
+  text-wrap: pretty;
+}
+:is(.info-secondary-details, .info-look-guide details) summary {
+  cursor: pointer;
+  min-height: 32px;
+  align-content: center;
 }
 :is(button, a, input, select, summary):focus-visible {
   outline: 2px solid currentColor;
@@ -83,4 +144,59 @@
     width: min(calc(100% - 32px), 560px);
   }
 }
-/* Main game coordinates and launchers intentionally preserved. */
+@media (max-height: 520px) {
+  :is(#mcqModal, #mcq-modal, #testModal, #mcq-card)
+    :is(.modal-content, .mcq-modal-content, .mcq-overlay-panel) {
+    max-height: calc(100dvh - 20px);
+    overflow-y: auto;
+  }
+  :is(#mcqContainer, #mcq-form, #testContainer, #mcqForm, #mcqList) {
+    min-height: 130px;
+  }
+}
+
+/* Keep content reachable when the visible screen shrinks or text grows. */
+:is(
+    #infoModal,
+    #info-popup,
+    #infoPopup,
+    #mcqModal,
+    #mcq-modal,
+    #testModal,
+    #mcq-card
+  )
+  :is(p, label, li) {
+  overflow-wrap: anywhere;
+}
+@media (max-height: 600px), (max-width: 340px) {
+  :is(
+      #infoModal,
+      #info-popup,
+      #infoPopup,
+      #mcqModal,
+      #mcq-modal,
+      #testModal,
+      #mcq-card
+    )
+    :is(.modal-content, .mcq-modal-content, .mcq-overlay-panel),
+  :is(#info-popup, #infoPopup) {
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  :is(input, select, textarea, button):focus-visible {
+    scroll-margin-block: 12px;
+  }
+}
+
+/* App-specific styles */
+#testModal .test-actions {
+  flex-direction: row;
+}
+#testModal .test-actions button {
+  flex: 1 1 110px;
+  width: auto;
+}
+#testResult .result-summary {
+  margin: 0;
+}

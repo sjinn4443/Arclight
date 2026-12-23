@@ -46,10 +46,10 @@ test("MCQ runtime and the UI release assets use their current tokens", () => {
   const html = read("index.html");
   const worker = read("service-worker.js");
   assert.match(html, /styles\.css\?v=20260929-logic1/);
-  assert.match(html, /app\.bundle\.js\?v=20261002-host1/);
-  assert.match(worker, /arclight-amsler-v1\.1-20260929-logic1/);
+  assert.match(html, /app\.bundle\.js\?v=20261213/);
+  assert.match(worker, /arclight-amsler-v1\.1-20261213/);
   assert.match(worker, /styles\.css\?v=20260929-logic1/);
-  assert.match(worker, /app\.bundle\.js\?v=20261002-host1/);
+  assert.match(worker, /app\.bundle\.js\?v=20261213/);
 });
 
 test("MCQ modal provides fail-safe completion, review and a real new attempt", () => {
@@ -57,7 +57,7 @@ test("MCQ modal provides fail-safe completion, review and a real new attempt", (
   const source = read("js/mcq.js");
   const css = read("styles.css");
   assert.match(html, /id="mcqFeedback"[^>]+tabindex="-1"/);
-  assert.match(html, /id="mcqRestartBtn"[^>]*>New attempt</);
+  assert.match(html, /id="mcqRestartBtn"[^>]*>\s*New attempt\s*</);
   assert.match(source, /Not submitted:/);
   assert.match(
     source,

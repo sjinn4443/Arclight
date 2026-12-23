@@ -307,6 +307,13 @@ export function wireUiEvents(app) {
     app.canvasController.resizeCanvas();
   }
 
+  window.ArclightNote?.cancelOnLeave(newAssessmentBtn, () => {
+    if (newAssessmentBtn.dataset.confirmReset !== "true") return;
+    window.clearTimeout(resetConfirmTimer);
+    newAssessmentBtn.dataset.confirmReset = "false";
+    newAssessmentBtn.textContent = "New assessment";
+    assessmentResetStatus.textContent = "";
+  });
   newAssessmentBtn.addEventListener("click", () => {
     if (newAssessmentBtn.dataset.confirmReset !== "true") {
       newAssessmentBtn.dataset.confirmReset = "true";

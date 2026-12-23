@@ -1,7 +1,6 @@
 import {
   attachVisibilityHandlers,
   createSpinnerVisibilityController,
-  disableKeyboardInput,
   ensureSpinnerButtons,
   ensureSpinnerWrapper,
 } from "./spinner-dom.js?v=20260310-14";
@@ -45,7 +44,7 @@ function initializeSpinnerInput(input) {
     ensureFieldSignElement(input);
   }
 
-  disableKeyboardInput(input);
+  input.inputMode = meta.isAge || meta.isAxis ? "numeric" : "decimal";
   syncSignedDisplay(input, meta, 0);
   attachSpinnerHandlers(input, meta, spinnerButtons, showSpinners);
   attachValidationHandlers(input, meta);

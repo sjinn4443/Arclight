@@ -62,18 +62,18 @@ assert.match(
 assert.doesNotMatch(html, /function setModalState|function setSidebarState/);
 assert.match(shellSource, /function setModalState/);
 assert.match(shellSource, /function setSidebarState/);
-assert.match(shellSource, /event\.key === 'Escape'/);
-assert.match(shellSource, /event\.key !== 'Tab'/);
+assert.match(shellSource, /event\.key === "Escape"/);
+assert.match(shellSource, /event\.key !== "Tab"/);
 assert.match(read("script.js"), /TraumaScoring\.calculateScore/);
-assert.match(read("script.js"), /placeholder\.textContent = 'Select'/);
+assert.match(read("script.js"), /placeholder\.textContent = "Select"/);
 assert.match(read("script.js"), /Choose a VA category to calculate\./);
 assert.doesNotMatch(
   read("script.js"),
   /Select presenting VA to calculate a result\./,
 );
 assert.match(read("script.js"), /renderUnassessedState/);
-assert.match(read("script.js"), /classList\.add\('is-unassessed'\)/);
-assert.match(read("script.js"), /classList\.remove\('is-unassessed'\)/);
+assert.match(read("script.js"), /classList\.add\("is-unassessed"\)/);
+assert.match(read("script.js"), /classList\.remove\("is-unassessed"\)/);
 assert.match(read("styles.css"), /#scoreDisplay\.is-unassessed/);
 assert.doesNotMatch(read("script.js"), /acuitySelect\.selectedIndex = 4/);
 assert.match(html, /resetCaseButton/);
@@ -132,7 +132,7 @@ assert.match(scriptSource, /Why: \$\{question\.explanation\}/);
 assert.match(scriptSource, /Source: \$\{sourceMeta\?\.label/);
 assert.match(
   scriptSource,
-  /newMcqButton\.textContent = passed \? 'New attempt' : 'Try again'/,
+  /newMcqButton\.textContent = passed \? "New attempt" : "Try again"/,
 );
 assert.match(scriptSource, /firstUnanswered/);
 assert.doesNotMatch(scriptSource, /Open the info screen/);
@@ -140,11 +140,11 @@ assert.ok(
   html.indexOf('id="mcqResult"') < html.indexOf('id="submitMcqButton"'),
 );
 assert.match(html, /styles\.css\?v=20260928-ui1/);
-assert.match(html, /script\.js\?v=20260929-ots1/);
+assert.match(html, /script\.js\?v=20261213/);
 assert.equal(engine.acuityMap[engine.VISUAL_SYSTEM][2].name, "0.3/60 to <6/60");
 assert.equal(engine.OUTCOME_LABELS[2], "0.3/60 to <6/60");
 assert.doesNotMatch(scriptSource, /blunt or penetrating|['"]1\/60 to/);
-assert.match(html, /does not determine treatment urgency/);
+assert.match(html, /does not\s+determine treatment urgency/);
 for (let va = 0; va < 5; va += 1) {
   for (let mask = 0; mask < 32; mask += 1) {
     const selected = [0, 1, 2, 3, 4].filter((i) => mask & (1 << i));

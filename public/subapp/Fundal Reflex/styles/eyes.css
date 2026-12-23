@@ -127,8 +127,8 @@ body:not(.app-ready) .eyes-wrapper {
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  left: calc(50% - 40px + var(--iris-layout-x));
-  top: calc(50% - 40px + var(--iris-layout-y));
+  left: calc(50% - 40px);
+  top: calc(50% - 40px);
   background: #000000;
   transition:
     background 0.3s ease,

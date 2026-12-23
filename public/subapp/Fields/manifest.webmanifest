@@ -1,12 +1,13 @@
 {
   "name": "Fields",
   "short_name": "Fields",
+  "lang": "en-GB",
   "description": "Confrontation visual-field teaching and assessment tool",
   "start_url": "./home.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f3f6fb",
-  "theme_color": "#050607",
+  "theme_color": "#000000",
   "icons": [
     {
       "src": "./favicon.svg",

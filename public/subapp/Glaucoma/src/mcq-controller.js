@@ -152,7 +152,8 @@ export function initMcqController(root = document) {
     }
     const mins = Math.floor(mcqRemainingSeconds / 60);
     const secs = mcqRemainingSeconds % 60;
-    mcqTimer.textContent = `Time: ${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    const level = MCQ_LEVELS[activeMcqLevelIndex];
+    mcqTimer.textContent = `Pass mark ${level.passScore}/${level.totalQuestions} · ${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
   }
 
   function startMcqTimer(level) {
@@ -163,8 +164,8 @@ export function initMcqController(root = document) {
 
     const timeSeconds = Number(level.timeSeconds) || 0;
     if (timeSeconds <= 0) {
-      mcqTimer.hidden = true;
-      mcqTimer.textContent = "";
+      mcqTimer.hidden = false;
+      mcqTimer.textContent = `Pass mark ${level.passScore}/${level.totalQuestions}`;
       return;
     }
 
@@ -223,8 +224,11 @@ export function initMcqController(root = document) {
     activeMcqQuestions = shuffleArray(level.questions)
       .slice(0, level.totalQuestions)
       .map(prepareQuestion);
-    mcqTitle.textContent = `MCQ - ${level.name}`;
+    mcqTitle.textContent = `${level.name} MCQ`;
+    mcqContainer.scrollTop = 0;
     mcqResult.textContent = "";
+    mcqResult.className = "mcq-result";
+    submitMcqButton.hidden = false;
     submitMcqButton.disabled = false;
     if (retryMcqButton) retryMcqButton.hidden = true;
 
@@ -269,7 +273,8 @@ export function initMcqController(root = document) {
     }
 
     stopMcqTimer();
-    const passed = evaluation.score >= level.passScore;
+    const passed =
+      evaluation.unansweredCount === 0 && evaluation.score >= level.passScore;
 
     if (passed) {
       mcqProgress = markLevelComplete(
@@ -279,10 +284,16 @@ export function initMcqController(root = document) {
       );
       saveMcqProgress(mcqProgress);
       renderMcqLevelButtons();
+      if (activeMcqLevelIndex === 2)
+        document.dispatchEvent(new Event("arclight:advanced-pass"));
     }
 
     mcqResult.textContent = `${level.name}: ${evaluation.score}/${evaluation.total}. ${
-      passed ? "Pass." : "Review the feedback and try a new set."
+      passed
+        ? "Pass."
+        : evaluation.unansweredCount
+          ? "Time expired. Answer every question to pass."
+          : "Review and retry."
     }`;
     mcqResult.className = `mcq-result ${passed ? "is-pass" : "is-review"}`;
     mcqContainer.querySelectorAll('input[type="radio"]').forEach((input) => {
@@ -310,6 +321,8 @@ export function initMcqController(root = document) {
         fieldset.appendChild(review);
       });
     submitMcqButton.disabled = true;
+    submitMcqButton.hidden = true;
+    mcqContainer.scrollTop = 0;
     if (retryMcqButton) retryMcqButton.hidden = false;
     mcqResult.focus({ preventScroll: true });
   }

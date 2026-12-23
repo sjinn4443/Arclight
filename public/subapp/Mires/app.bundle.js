@@ -1,6 +1,6 @@
 "use strict";
 (() => {
-  function Je({
+  function Xe({
     step: u,
     intervalMs: l = 100,
     requestFrame: c = (m) => window.requestAnimationFrame(m),
@@ -35,7 +35,7 @@
     };
   }
   var vt = Object.freeze({ correctToleranceMmHg: 2, closeToleranceMmHg: 3 }),
-    we = Object.freeze([
+    Ce = Object.freeze([
       { id: "very_below_20", label: "<16", min: 10, max: 15 },
       { id: "just_below_20", label: "16-19", min: 16, max: 19 },
       { id: "exactly_20", label: "20", min: 20, max: 20 },
@@ -46,7 +46,7 @@
       { id: "above_30_bit", label: "31-34", min: 31, max: 34 },
       { id: "well_above", label: "35+", min: 35, max: 50 },
     ]);
-  function Me(u, l, c) {
+  function Ae(u, l, c) {
     let p = Math.max(1, Math.floor(c)),
       h = l - u + 1,
       m = Math.floor(h / p),
@@ -54,14 +54,14 @@
       g = u,
       M = [];
     for (let v = 0; v < p; v += 1) {
-      let G = m + (y > 0 ? 1 : 0),
-        A = g,
-        $ = g + G - 1;
-      (M.push({ min: A, max: $ }), (g = $ + 1), y > 0 && (y -= 1));
+      let O = m + (y > 0 ? 1 : 0),
+        B = g,
+        j = g + O - 1;
+      (M.push({ min: B, max: j }), (g = j + 1), y > 0 && (y -= 1));
     }
     return M;
   }
-  function Re(u, l = Math.random) {
+  function Me(u, l = Math.random) {
     let c = Math.min(...u),
       p = [];
     return (
@@ -78,29 +78,29 @@
     for (let m = 0; m < 4 && h === l; m += 1) h = u.min + Math.floor(c() * p);
     return h;
   }
-  function Ze(u, l = we) {
+  function Je(u, l = Ce) {
     var c;
     return (c = l.find((p) => u >= p.min && u <= p.max)) != null
       ? c
       : l[l.length - 1];
   }
-  function It(u, l = we) {
+  function bt(u, l = Ce) {
     var c;
     return (c = l.find((p) => p.id === u)) != null ? c : null;
   }
-  function bt(u, l, c = we) {
-    let p = It(l, c);
+  function It(u, l, c = Ce) {
+    let p = bt(l, c);
     return p ? (u < p.min ? p.min - u : u > p.max ? u - p.max : 0) : null;
   }
-  function et(u, l, c = vt, p = we) {
-    let h = bt(u, l, p);
+  function Ze(u, l, c = vt, p = Ce) {
+    let h = It(u, l, p);
     return {
       errorMmHg: h,
       isCorrect: typeof h == "number" && h <= c.correctToleranceMmHg,
       isClose: typeof h == "number" && h === c.closeToleranceMmHg,
     };
   }
-  function tt({
+  function et({
     isCentered: u,
     isInnerEdgeTouching: l,
     hasUserAdjusted: c,
@@ -111,26 +111,26 @@
     centerTolerancePx: g,
     centerToleranceHoldMultiplier: M,
     edgeError: v,
-    innerEdgeTolerancePx: G,
-    innerEdgeHoldMultiplier: A,
-    dtMs: $,
+    innerEdgeTolerancePx: O,
+    innerEdgeHoldMultiplier: B,
+    dtMs: j,
   }) {
-    let Q = g * M,
-      L = G * A,
-      S = u ? y <= Q : y <= g,
-      T = l ? v <= L : v <= G,
-      N = S && T,
-      k = p,
-      O = !1;
-    if (!c) k = 0;
-    else if (N) ((k += $), k >= h && ((k = h), (O = !0)));
+    let W = g * M,
+      k = O * B,
+      w = u ? y <= W : y <= g,
+      E = l ? v <= k : v <= O,
+      P = w && E,
+      S = p,
+      $ = !1;
+    if (!c) S = 0;
+    else if (P) ((S += j), S >= h && ((S = h), ($ = !0)));
     else {
-      let F = y <= Q * 1.25 && v <= L * 1.25;
-      k = k > 0 && F ? Math.max(0, k - $ * m) : 0;
+      let F = y <= W * 1.25 && v <= k * 1.25;
+      S = S > 0 && F ? Math.max(0, S - j * m) : 0;
     }
-    return { isCentered: S, isInnerEdgeTouching: T, isRevealed: O, lockMs: k };
+    return { isCentered: w, isInnerEdgeTouching: E, isRevealed: $, lockMs: S };
   }
-  function nt() {
+  function tt() {
     let u = document.getElementById("mires"),
       l = document.getElementById("blueCircle"),
       c = document.getElementById("toggleButton"),
@@ -141,38 +141,38 @@
       g = document.getElementById("suddenSlider"),
       M = document.getElementById("suddenValue"),
       v = document.getElementById("driftSlider"),
-      G = document.getElementById("driftValue"),
-      A = document.getElementById("thicknessSlider"),
-      $ = document.getElementById("thicknessValue"),
-      Q = document.getElementById("separationControlRow"),
-      L = document.getElementById("separationSlider"),
-      S = document.getElementById("zoomSlider"),
-      T = document.getElementById("resetControlsButton"),
-      N = document.getElementById("appBar"),
-      k = document.getElementById("gameArea"),
-      O = document.getElementById("controlDock"),
+      O = document.getElementById("driftValue"),
+      B = document.getElementById("thicknessSlider"),
+      j = document.getElementById("thicknessValue"),
+      W = document.getElementById("separationControlRow"),
+      k = document.getElementById("separationSlider"),
+      w = document.getElementById("zoomSlider"),
+      E = document.getElementById("resetControlsButton"),
+      P = document.getElementById("appBar"),
+      S = document.getElementById("gameArea"),
+      $ = document.getElementById("controlDock"),
       F = document.getElementById("advancedControls"),
-      U = document.getElementById("advancedMotionButton"),
-      r = document.getElementById("newtonPanelToggle"),
-      J = document.getElementById("newtonPanelClose"),
+      D = document.getElementById("advancedMotionButton"),
+      s = document.getElementById("newtonPanelToggle"),
+      K = document.getElementById("newtonPanelClose"),
       b = document.getElementById("newtonPanel"),
       H = document.getElementById("newtonStatus"),
-      oe = document.getElementById("newtonResult"),
-      Z = Array.from(document.querySelectorAll("[data-newton-point]")),
-      V = Array.from(document.querySelectorAll("[data-newton-guess]")),
-      ge = document.getElementById("newtonNewCaseButton"),
-      se = document.getElementById("newtonSubmitButton"),
-      P = document.getElementById("casePanelToggle"),
-      ee = document.getElementById("casePanelClose"),
-      E = document.getElementById("casePanel"),
-      q = document.getElementById("iopValue"),
-      te = document.getElementById("caseStatus"),
-      ne = document.getElementById("centerStatus"),
-      z = document.getElementById("edgeStatus"),
-      xe = document.getElementById("caseTierGroup"),
-      ye = document.getElementById("caseRangeHint"),
-      ve = Array.from(document.querySelectorAll("[data-case-tier]")),
-      ue = document.getElementById("newCaseButton");
+      ne = document.getElementById("newtonResult"),
+      X = Array.from(document.querySelectorAll("[data-newton-point]")),
+      Q = Array.from(document.querySelectorAll("[data-newton-guess]")),
+      he = document.getElementById("newtonNewCaseButton"),
+      ie = document.getElementById("newtonSubmitButton"),
+      R = document.getElementById("casePanelToggle"),
+      J = document.getElementById("casePanelClose"),
+      I = document.getElementById("casePanel"),
+      N = document.getElementById("iopValue"),
+      Z = document.getElementById("caseStatus"),
+      ee = document.getElementById("centerStatus"),
+      V = document.getElementById("edgeStatus"),
+      ge = document.getElementById("caseTierGroup"),
+      xe = document.getElementById("caseRangeHint"),
+      de = Array.from(document.querySelectorAll("[data-case-tier]")),
+      ye = document.getElementById("newCaseButton");
     if (
       !u ||
       !l ||
@@ -184,29 +184,29 @@
       !g ||
       !M ||
       !v ||
-      !G ||
-      !A ||
-      !$ ||
-      !k ||
-      !L ||
+      !O ||
+      !B ||
+      !j ||
       !S ||
-      !T
+      !k ||
+      !w ||
+      !E
     )
       return;
     let f = Object.freeze({
         positionTop: 0,
         positionLeft: 0,
-        separation: parseFloat(L.value),
-        minSeparation: parseFloat(L.min),
-        maxSeparation: parseFloat(L.max),
+        separation: parseFloat(k.value),
+        minSeparation: parseFloat(k.min),
+        maxSeparation: parseFloat(k.max),
         isBlueLightOn: !0,
-        scale: parseFloat(S.value),
+        scale: parseFloat(w.value),
         jitterFactor: parseFloat(m.value),
         suddenFactor: parseFloat(g.value),
         driftFactor: parseFloat(v.value),
-        thickness: parseFloat(A.value),
+        thickness: parseFloat(B.value),
       }),
-      t = {
+      e = {
         miresPosition: { top: f.positionTop, left: f.positionLeft },
         separation: f.separation,
         minSeparation: f.minSeparation,
@@ -217,9 +217,9 @@
         suddenFactor: f.suddenFactor,
         driftFactor: f.driftFactor,
       },
-      n = Object.freeze({ VARIABLE: "variable", NEWTON: "newton" }),
-      s = n.VARIABLE,
-      i = {
+      i = Object.freeze({ VARIABLE: "variable", NEWTON: "newton" }),
+      r = i.VARIABLE,
+      o = {
         activeTier: "primary",
         targetIop: 20,
         isRevealed: !1,
@@ -249,12 +249,12 @@
         lastIsClose: null,
         pxPerMmHg: 2.05,
       },
-      x = Object.freeze({
+      T = Object.freeze({
         primary: { label: "Primary", minIop: 10, maxIop: 30 },
         intermediate: { label: "Intermediate", minIop: 8, maxIop: 40 },
         advanced: { label: "Advanced", minIop: 8, maxIop: 60 },
       }),
-      I = {
+      x = {
         caseUsageByTier: {
           primary: [0, 0, 0],
           intermediate: [0, 0, 0],
@@ -268,325 +268,325 @@
         newtonUsage: [0, 0, 0, 0],
         lastNewtonIop: null,
       };
-    function C() {
-      var e;
-      return (e = x[i.activeTier]) != null ? e : x.primary;
+    function A() {
+      var t;
+      return (t = T[o.activeTier]) != null ? t : T.primary;
     }
-    function R() {
-      var de;
-      let e = i.activeTier,
-        o = C(),
-        d = (de = I.caseUsageByTier[e]) != null ? de : [0, 0, 0],
-        w = Me(o.minIop, o.maxIop, d.length),
-        B = Re(d),
-        j = w[B],
-        W = Fe(j, I.lastCaseIopByTier[e]);
+    function G() {
+      var le;
+      let t = o.activeTier,
+        n = A(),
+        d = (le = x.caseUsageByTier[t]) != null ? le : [0, 0, 0],
+        C = Ae(n.minIop, n.maxIop, d.length),
+        L = Me(d),
+        q = C[L],
+        U = Fe(q, x.lastCaseIopByTier[t]);
       return (
-        (d[B] += 1),
-        (I.caseUsageByTier[e] = d),
-        (I.lastCaseIopByTier[e] = W),
-        W
+        (d[L] += 1),
+        (x.caseUsageByTier[t] = d),
+        (x.lastCaseIopByTier[t] = U),
+        U
       );
     }
-    function _() {
-      let e = I.newtonUsage,
-        o = Me(a.minIop, a.maxIop, e.length),
-        d = Re(e),
-        w = o[d],
-        B = Fe(w, I.lastNewtonIop);
-      return ((e[d] += 1), (I.newtonUsage = e), (I.lastNewtonIop = B), B);
+    function oe() {
+      let t = x.newtonUsage,
+        n = Ae(a.minIop, a.maxIop, t.length),
+        d = Me(t),
+        C = n[d],
+        L = Fe(C, x.lastNewtonIop);
+      return ((t[d] += 1), (x.newtonUsage = t), (x.lastNewtonIop = L), L);
     }
-    function Y() {
-      return s === n.NEWTON ? a.targetIop : i.targetIop;
+    function z() {
+      return r === i.NEWTON ? a.targetIop : o.targetIop;
     }
-    function K() {
-      return s === n.NEWTON ? a.selectedPoint : t.separation;
+    function we() {
+      return r === i.NEWTON ? a.selectedPoint : e.separation;
     }
-    function Se() {
-      let e = parseFloat(A.value) || f.thickness;
-      return (i.mireDiameterPx - e) / 2;
+    function st() {
+      let t = parseFloat(B.value) || f.thickness;
+      return (o.mireDiameterPx - t) / 2;
+    }
+    function Pe() {
+      let t = we() - z(),
+        n = r === i.NEWTON ? a.pxPerMmHg : o.pxPerMmHg;
+      return st() + t * n;
+    }
+    function se(t, n) {
+      t && t.textContent !== n && (t.textContent = n);
     }
     function Ne() {
-      let e = K() - Y(),
-        o = s === n.NEWTON ? a.pxPerMmHg : i.pxPerMmHg;
-      return Se() + e * o;
-    }
-    function ae(e, o) {
-      e && e.textContent !== o && (e.textContent = o);
-    }
-    function qe() {
-      if (!(!E || !q || !te)) {
+      if (!(!I || !N || !Z)) {
         if (
-          (E.classList.toggle("is-revealed", i.isRevealed), ke(), i.isRevealed)
+          (I.classList.toggle("is-revealed", o.isRevealed), Se(), o.isRevealed)
         ) {
-          ((q.textContent = `IOP: ${i.targetIop} mmHg`),
-            i.pendingRevealFlash && (ct(), (i.pendingRevealFlash = !1)),
-            ne && z
-              ? (ae(ne, "Case completed"),
-                ae(z, "IOP shown \u2014 New Case to retry"))
-              : ae(te, "Solved. Tap New Case."));
+          ((N.textContent = `IOP: ${o.targetIop} mmHg`),
+            o.pendingRevealFlash && (ct(), (o.pendingRevealFlash = !1)),
+            ee && V
+              ? (se(ee, "Case completed"),
+                se(V, "IOP shown \u2014 New Case to retry"))
+              : se(Z, "Solved. Tap New Case."));
           return;
         }
-        if (((q.textContent = "IOP: Hidden"), ne && z)) {
-          let e = i.isCentered ? "Centre OK" : "Centre adjust",
-            o = i.isInnerEdgeTouching ? "Touch OK" : "Touch: adjust separation";
-          (i.lockMs > 0 &&
-            i.isCentered &&
-            i.isInnerEdgeTouching &&
-            (o = "Touch steady, hold"),
-            ae(ne, e),
-            ae(z, o));
+        if (((N.textContent = "IOP: Hidden"), ee && V)) {
+          let t = o.isCentered ? "Centre OK" : "Centre adjust",
+            n = o.isInnerEdgeTouching ? "Touch OK" : "Touch: adjust separation";
+          (o.lockMs > 0 &&
+            o.isCentered &&
+            o.isInnerEdgeTouching &&
+            (n = "Touch steady, hold"),
+            se(ee, t),
+            se(V, n));
           return;
         }
-        ae(te, "Centre + touch inner edges.");
+        se(Z, "Centre + touch inner edges.");
       }
     }
-    function ke() {
-      let e = C();
-      (ye && (ye.textContent = `${e.minIop}-${e.maxIop} mmHg`),
-        xe && (xe.dataset.activeTier = i.activeTier),
-        ve.forEach((o) => {
-          let d = o.dataset.caseTier === i.activeTier;
-          (o.classList.toggle("is-active", d),
-            o.setAttribute("aria-pressed", String(d)));
+    function Se() {
+      let t = A();
+      (xe && (xe.textContent = `${t.minIop}-${t.maxIop} mmHg`),
+        ge && (ge.dataset.activeTier = o.activeTier),
+        de.forEach((n) => {
+          let d = n.dataset.caseTier === o.activeTier;
+          (n.classList.toggle("is-active", d),
+            n.setAttribute("aria-pressed", String(d)));
         }));
     }
-    function at(e) {
-      x[e] && ((i.activeTier = e), ke(), Te());
+    function at(t) {
+      T[t] && ((o.activeTier = t), Se(), Te());
     }
-    function Le(e) {
-      s = e;
-      let o = s === n.NEWTON;
-      (Q && (Q.hidden = o), (L.disabled = o), D());
+    function ke(t) {
+      r = t;
+      let n = r === i.NEWTON;
+      (W && (W.hidden = n), (k.disabled = n), _());
     }
-    function me() {
+    function ue() {
       if (
-        (Z.forEach((e) => {
-          let d = Number(e.dataset.newtonPoint || 20) === a.selectedPoint;
-          (e.classList.toggle("is-active", d),
-            e.setAttribute("aria-pressed", String(d)),
-            (e.disabled = a.isRevealed),
-            e.setAttribute("aria-disabled", String(a.isRevealed)));
+        (X.forEach((t) => {
+          let d = Number(t.dataset.newtonPoint || 20) === a.selectedPoint;
+          (t.classList.toggle("is-active", d),
+            t.setAttribute("aria-pressed", String(d)),
+            (t.disabled = a.isRevealed),
+            t.setAttribute("aria-disabled", String(a.isRevealed)));
         }),
-        V.forEach((e) => {
-          let d = (e.dataset.newtonGuess || "") === a.selectedGuess;
-          (e.classList.toggle("is-active", d),
-            e.setAttribute("aria-pressed", String(d)),
-            (e.disabled = a.isRevealed),
-            e.setAttribute("aria-disabled", String(a.isRevealed)));
+        Q.forEach((t) => {
+          let d = (t.dataset.newtonGuess || "") === a.selectedGuess;
+          (t.classList.toggle("is-active", d),
+            t.setAttribute("aria-pressed", String(d)),
+            (t.disabled = a.isRevealed),
+            t.setAttribute("aria-disabled", String(a.isRevealed)));
         }),
-        se && (se.disabled = a.isRevealed || !a.selectedGuess),
+        ie && (ie.disabled = a.isRevealed || !a.selectedGuess),
         H && (H.textContent = "Estimate closest IOP."),
-        oe)
+        ne)
       )
         if (a.isRevealed) {
-          let e = Ze(a.targetIop),
-            o = "Recheck",
+          let t = Je(a.targetIop),
+            n = "Recheck",
             d = "is-recheck";
           a.lastIsCorrect
-            ? ((o = a.lastErrorMmHg === 0 ? "Correct" : "Within tolerance"),
+            ? ((n = a.lastErrorMmHg === 0 ? "Correct" : "Within tolerance"),
               (d = "is-correct"))
-            : a.lastIsClose && ((o = "Close"), (d = "is-close"));
-          let w = document.createElement("span");
-          ((w.className = `newton-outcome${d ? ` ${d}` : ""}`),
-            (w.textContent = o));
-          let B = document.createElement("span");
-          ((B.className = "newton-result-detail"),
-            (B.textContent = `Actual: ${a.targetIop} mmHg (${e.label})`),
-            oe.replaceChildren(w, B));
-        } else oe.replaceChildren();
+            : a.lastIsClose && ((n = "Close"), (d = "is-close"));
+          let C = document.createElement("span");
+          ((C.className = `newton-outcome${d ? ` ${d}` : ""}`),
+            (C.textContent = n));
+          let L = document.createElement("span");
+          ((L.className = "newton-result-detail"),
+            (L.textContent = `Actual: ${a.targetIop} mmHg (${t.label})`),
+            ne.replaceChildren(C, L));
+        } else ne.replaceChildren();
     }
-    function je() {
-      ((a.targetIop = _()),
+    function qe() {
+      ((a.targetIop = oe()),
         (a.selectedGuess = null),
         (a.isRevealed = !1),
         (a.lastErrorMmHg = null),
         (a.lastIsCorrect = null),
         (a.lastIsClose = null),
-        me(),
-        D());
+        ue(),
+        _());
     }
     function rt() {
-      if (a.isRevealed || !a.selectedGuess || !oe) return;
-      let e = et(a.targetIop, a.selectedGuess);
+      if (a.isRevealed || !a.selectedGuess || !ne) return;
+      let t = Ze(a.targetIop, a.selectedGuess);
       ((a.isRevealed = !0),
-        (a.lastErrorMmHg = e.errorMmHg),
-        (a.lastIsCorrect = e.isCorrect),
-        (a.lastIsClose = e.isClose),
-        me());
+        (a.lastErrorMmHg = t.errorMmHg),
+        (a.lastIsCorrect = t.isCorrect),
+        (a.lastIsClose = t.isClose),
+        ue());
     }
     function ct() {
-      q &&
-        (q.classList.remove("flash-reveal"),
-        q.offsetWidth,
-        q.classList.add("flash-reveal"),
-        q.addEventListener(
+      N &&
+        (N.classList.remove("flash-reveal"),
+        N.offsetWidth,
+        N.classList.add("flash-reveal"),
+        N.addEventListener(
           "animationend",
           () => {
-            q.classList.remove("flash-reveal");
+            N.classList.remove("flash-reveal");
           },
           { once: !0 },
         ));
     }
-    function Te(e = null) {
-      let o = C();
-      (typeof e == "number"
-        ? (i.targetIop = Math.max(o.minIop, Math.min(o.maxIop, Math.round(e))))
-        : (i.targetIop = R()),
-        (i.isRevealed = !1),
-        (i.isCentered = !1),
-        (i.isInnerEdgeTouching = !1),
-        (i.hasUserAdjusted = !1),
-        (i.pendingRevealFlash = !1),
-        (i.lockMs = 0),
-        q && q.classList.remove("flash-reveal"),
-        D(),
-        qe());
+    function Te(t = null) {
+      let n = A();
+      (typeof t == "number"
+        ? (o.targetIop = Math.max(n.minIop, Math.min(n.maxIop, Math.round(t))))
+        : (o.targetIop = G()),
+        (o.isRevealed = !1),
+        (o.isCentered = !1),
+        (o.isInnerEdgeTouching = !1),
+        (o.hasUserAdjusted = !1),
+        (o.pendingRevealFlash = !1),
+        (o.lockMs = 0),
+        N && N.classList.remove("flash-reveal"),
+        _(),
+        Ne());
     }
     function lt() {
-      let e = l.getBoundingClientRect(),
-        o = Math.min(e.width, e.height) / 2;
-      return Math.max(10, o * i.centerToleranceRatio);
+      let t = l.getBoundingClientRect(),
+        n = Math.min(t.width, t.height) / 2;
+      return Math.max(10, n * o.centerToleranceRatio);
     }
     function dt() {
-      let e = Ne(),
-        o = i.mireDiameterPx - 2 * Math.abs(e),
-        d = parseFloat(A.value) || f.thickness;
-      return o - d;
+      let t = Pe(),
+        n = o.mireDiameterPx - 2 * Math.abs(t),
+        d = parseFloat(B.value) || f.thickness;
+      return n - d;
     }
-    function $e(e) {
-      if (s !== n.VARIABLE || i.isRevealed) return;
-      let o = lt(),
+    function je(t) {
+      if (r !== i.VARIABLE || o.isRevealed) return;
+      let n = lt(),
         d = Math.max(
-          Math.abs(t.miresPosition.left),
-          Math.abs(t.miresPosition.top),
+          Math.abs(e.miresPosition.left),
+          Math.abs(e.miresPosition.top),
         ),
-        w = dt(),
-        B = Math.abs(w),
-        j = tt({
-          isCentered: i.isCentered,
-          isInnerEdgeTouching: i.isInnerEdgeTouching,
-          hasUserAdjusted: i.hasUserAdjusted,
-          lockMs: i.lockMs,
-          requiredLockMs: i.requiredLockMs,
-          lockDecayFactor: i.lockDecayFactor,
+        C = dt(),
+        L = Math.abs(C),
+        q = et({
+          isCentered: o.isCentered,
+          isInnerEdgeTouching: o.isInnerEdgeTouching,
+          hasUserAdjusted: o.hasUserAdjusted,
+          lockMs: o.lockMs,
+          requiredLockMs: o.requiredLockMs,
+          lockDecayFactor: o.lockDecayFactor,
           centerError: d,
-          centerTolerancePx: o,
-          centerToleranceHoldMultiplier: i.centerToleranceHoldMultiplier,
-          edgeError: B,
-          innerEdgeTolerancePx: i.innerEdgeTolerancePx,
-          innerEdgeHoldMultiplier: i.innerEdgeHoldMultiplier,
-          dtMs: e,
+          centerTolerancePx: n,
+          centerToleranceHoldMultiplier: o.centerToleranceHoldMultiplier,
+          edgeError: L,
+          innerEdgeTolerancePx: o.innerEdgeTolerancePx,
+          innerEdgeHoldMultiplier: o.innerEdgeHoldMultiplier,
+          dtMs: t,
         });
-      ((i.isCentered = j.isCentered),
-        (i.isInnerEdgeTouching = j.isInnerEdgeTouching),
-        (i.lockMs = j.lockMs),
-        j.isRevealed && ((i.isRevealed = !0), (i.pendingRevealFlash = !0)),
-        qe());
+      ((o.isCentered = q.isCentered),
+        (o.isInnerEdgeTouching = q.isInnerEdgeTouching),
+        (o.lockMs = q.lockMs),
+        q.isRevealed && ((o.isRevealed = !0), (o.pendingRevealFlash = !0)),
+        Ne());
     }
-    function re() {
-      u.style.transform = `translate(${t.miresPosition.left}px, ${t.miresPosition.top}px) scale(${t.scale})`;
+    function ae() {
+      u.style.transform = `translate(${e.miresPosition.left}px, ${e.miresPosition.top}px) scale(${e.scale})`;
     }
-    function X() {
-      s === n.VARIABLE && (i.hasUserAdjusted = !0);
+    function Y() {
+      r === i.VARIABLE && (o.hasUserAdjusted = !0);
     }
-    function Ie(e) {
-      E &&
-        (e && (pe(!1), Le(n.VARIABLE)),
-        E.classList.toggle("is-open", e),
-        P &&
-          (P.classList.toggle("is-panel-open", e),
-          P.setAttribute("aria-expanded", String(e))),
-        Oe(),
-        (E.inert = !e),
-        e
-          ? ee == null || ee.focus({ preventScroll: !0 })
-          : E.contains(document.activeElement) &&
-            (P == null || P.focus({ preventScroll: !0 })),
-        window.requestAnimationFrame(ce));
-    }
-    function pe(e) {
-      b &&
-        (e
-          ? (E && (E.classList.remove("is-open"), (E.inert = !0)),
-            P &&
-              (P.classList.remove("is-panel-open"),
-              P.setAttribute("aria-expanded", "false")),
-            Le(n.NEWTON))
-          : Le(n.VARIABLE),
-        b.classList.toggle("is-open", e),
-        r &&
-          (r.classList.toggle("is-panel-open", e),
-          r.setAttribute("aria-expanded", String(e))),
-        Oe(),
-        (b.inert = !e),
-        e
+    function ve(t) {
+      I &&
+        (t && (me(!1), ke(i.VARIABLE)),
+        I.classList.toggle("is-open", t),
+        R &&
+          (R.classList.toggle("is-panel-open", t),
+          R.setAttribute("aria-expanded", String(t))),
+        $e(),
+        (I.inert = !t),
+        t
           ? J == null || J.focus({ preventScroll: !0 })
-          : b.contains(document.activeElement) &&
-            (r == null || r.focus({ preventScroll: !0 })),
-        window.requestAnimationFrame(ce));
+          : I.contains(document.activeElement) &&
+            (R == null || R.focus({ preventScroll: !0 })),
+        window.requestAnimationFrame(re));
     }
-    function Oe() {
-      var d, w;
-      let e =
-          (d = E == null ? void 0 : E.classList.contains("is-open")) != null
+    function me(t) {
+      b &&
+        (t
+          ? (I && (I.classList.remove("is-open"), (I.inert = !0)),
+            R &&
+              (R.classList.remove("is-panel-open"),
+              R.setAttribute("aria-expanded", "false")),
+            ke(i.NEWTON))
+          : ke(i.VARIABLE),
+        b.classList.toggle("is-open", t),
+        s &&
+          (s.classList.toggle("is-panel-open", t),
+          s.setAttribute("aria-expanded", String(t))),
+        $e(),
+        (b.inert = !t),
+        t
+          ? K == null || K.focus({ preventScroll: !0 })
+          : b.contains(document.activeElement) &&
+            (s == null || s.focus({ preventScroll: !0 })),
+        window.requestAnimationFrame(re));
+    }
+    function $e() {
+      var d, C;
+      let t =
+          (d = I == null ? void 0 : I.classList.contains("is-open")) != null
             ? d
             : !1,
-        o =
-          (w = b == null ? void 0 : b.classList.contains("is-open")) != null
-            ? w
+        n =
+          (C = b == null ? void 0 : b.classList.contains("is-open")) != null
+            ? C
             : !1;
-      (P && P.classList.toggle("is-hidden-for-other-open", o),
-        r && r.classList.toggle("is-hidden-for-other-open", e));
+      (R && R.classList.toggle("is-hidden-for-other-open", n),
+        s && s.classList.toggle("is-hidden-for-other-open", t));
     }
-    function Ge(e) {
+    function Ge(t) {
       !F ||
-        !U ||
-        ((F.hidden = !e),
-        U.setAttribute("aria-expanded", String(e)),
-        window.requestAnimationFrame(ce));
+        !D ||
+        ((F.hidden = !t),
+        D.setAttribute("aria-expanded", String(t)),
+        window.requestAnimationFrame(re));
     }
-    function ce() {
-      var Ke, Xe;
-      if (!N || !k || !O) return;
-      let e = N.getBoundingClientRect(),
-        o = k.getBoundingClientRect(),
-        d = O.getBoundingClientRect(),
-        w =
-          (Ke = E == null ? void 0 : E.classList.contains("is-open")) != null
+    function re() {
+      var Ye, Ke;
+      if (!P || !S || !$) return;
+      let t = P.getBoundingClientRect(),
+        n = S.getBoundingClientRect(),
+        d = $.getBoundingClientRect(),
+        C =
+          (Ye = I == null ? void 0 : I.classList.contains("is-open")) != null
+            ? Ye
+            : !1,
+        L =
+          (Ke = b == null ? void 0 : b.classList.contains("is-open")) != null
             ? Ke
             : !1,
-        B =
-          (Xe = b == null ? void 0 : b.classList.contains("is-open")) != null
-            ? Xe
-            : !1,
-        j = e.bottom + 30;
-      (w && E && (j = Math.max(j, E.getBoundingClientRect().bottom + 14)),
-        B && b && (j = Math.max(j, b.getBoundingClientRect().bottom + 14)));
-      let W = (j + d.top) / 2,
-        de = o.top + o.height / 2,
-        Be = W - de,
-        Ae = Math.max(-260, Math.min(w || B ? 220 : 80, Be));
-      k.style.setProperty("--field-offset-y", `${Ae.toFixed(1)}px`);
+        q = t.bottom + 30;
+      (C && I && (q = Math.max(q, I.getBoundingClientRect().bottom + 14)),
+        L && b && (q = Math.max(q, b.getBoundingClientRect().bottom + 14)));
+      let U = (q + d.top) / 2,
+        le = n.top + n.height / 2,
+        Le = U - le,
+        Be = Math.max(-260, Math.min(C || L ? 220 : 80, Le));
+      S.style.setProperty("--field-offset-y", `${Be.toFixed(1)}px`);
     }
-    function fe() {
-      S.value = String(t.scale);
+    function pe() {
+      w.value = String(e.scale);
     }
-    function He() {
-      let e = parseFloat(A.value);
-      (($.textContent = e.toFixed(0)),
-        document.querySelectorAll(".semi-circle").forEach((o) => {
-          o.style.strokeWidth = String(A.value);
+    function Oe() {
+      let t = parseFloat(B.value);
+      ((j.textContent = t.toFixed(0)),
+        document.querySelectorAll(".semi-circle").forEach((n) => {
+          n.style.strokeWidth = String(B.value);
         }));
     }
-    function _e() {
-      if (t.isBlueLightOn) {
+    function He() {
+      if (e.isBlueLightOn) {
         ((l.style.backgroundColor = "blue"),
           (l.style.border = "5px solid rgb(47, 255, 47)"),
-          document.querySelectorAll(".semi-circle").forEach((e) => {
-            ((e.style.stroke = "rgb(3, 228, 3)"),
-              (e.style.fill = "rgba(3, 228, 3, 0.2)"),
-              (e.style.filter = "drop-shadow(0 0 10px rgb(23, 127, 19))"));
+          document.querySelectorAll(".semi-circle").forEach((t) => {
+            ((t.style.stroke = "rgb(3, 228, 3)"),
+              (t.style.fill = "rgba(3, 228, 3, 0.2)"),
+              (t.style.filter = "drop-shadow(0 0 10px rgb(23, 127, 19))"));
           }),
           c.classList.remove("off"),
           c.classList.add("on"),
@@ -595,380 +595,380 @@
       }
       ((l.style.backgroundColor = "white"),
         (l.style.border = "none"),
-        document.querySelectorAll(".semi-circle").forEach((e) => {
-          ((e.style.stroke = "lightgrey"),
-            (e.style.fill = "rgba(211, 211, 211, 0.3)"),
-            (e.style.filter = "none"));
+        document.querySelectorAll(".semi-circle").forEach((t) => {
+          ((t.style.stroke = "lightgrey"),
+            (t.style.fill = "rgba(211, 211, 211, 0.3)"),
+            (t.style.filter = "none"));
         }),
         c.classList.remove("on"),
         c.classList.add("off"),
         (c.textContent = "Blue light + NaFl"));
     }
-    function De() {
-      ((t.miresPosition.top = f.positionTop),
-        (t.miresPosition.left = f.positionLeft),
-        (t.separation = f.separation),
-        (t.scale = f.scale),
-        (t.jitterFactor = f.jitterFactor),
-        (t.suddenFactor = f.suddenFactor),
-        (t.driftFactor = f.driftFactor),
-        (t.isBlueLightOn = f.isBlueLightOn),
+    function _e() {
+      ((e.miresPosition.top = f.positionTop),
+        (e.miresPosition.left = f.positionLeft),
+        (e.separation = f.separation),
+        (e.scale = f.scale),
+        (e.jitterFactor = f.jitterFactor),
+        (e.suddenFactor = f.suddenFactor),
+        (e.driftFactor = f.driftFactor),
+        (e.isBlueLightOn = f.isBlueLightOn),
         (m.value = String(f.jitterFactor)),
         (g.value = String(f.suddenFactor)),
         (v.value = String(f.driftFactor)),
-        (A.value = String(f.thickness)),
-        (L.value = String(f.separation)),
-        (S.value = String(f.scale)),
+        (B.value = String(f.thickness)),
+        (k.value = String(f.separation)),
+        (w.value = String(f.scale)),
         (y.textContent = f.jitterFactor.toFixed(1)),
         (M.textContent = f.suddenFactor.toFixed(1)),
-        (G.textContent = f.driftFactor.toFixed(1)),
-        ($.textContent = f.thickness.toFixed(0)),
-        (ie = null),
-        (le = !1),
-        _e(),
+        (O.textContent = f.driftFactor.toFixed(1)),
+        (j.textContent = f.thickness.toFixed(0)),
+        (te = null),
+        (ce = !1),
         He(),
-        D(),
+        Oe(),
+        _(),
         be(),
-        re(),
-        fe(),
-        ce());
+        ae(),
+        pe(),
+        re());
     }
-    function D() {
-      let e = Ne();
-      (p.setAttribute("transform", `translate(${e}, 0)`),
-        h.setAttribute("transform", `translate(${-e}, 0)`),
-        (L.value = String(t.separation)));
+    function _() {
+      let t = Pe();
+      (p.setAttribute("transform", `translate(${t}, 0)`),
+        h.setAttribute("transform", `translate(${-t}, 0)`),
+        (k.value = String(e.separation)));
     }
     function be() {
-      let e = l.getBoundingClientRect(),
-        o = Math.min(e.width, e.height) / 2,
-        d = Math.hypot(t.miresPosition.left, t.miresPosition.top);
-      d > o &&
-        ((t.miresPosition.left *= o / d), (t.miresPosition.top *= o / d));
+      let t = l.getBoundingClientRect(),
+        n = Math.min(t.width, t.height) / 2,
+        d = Math.hypot(e.miresPosition.left, e.miresPosition.top);
+      d > n &&
+        ((e.miresPosition.left *= n / d), (e.miresPosition.top *= n / d));
     }
-    function ut(e = 100) {
-      s === n.VARIABLE &&
-        ((t.separation += t.driftFactor * 0.2),
-        t.separation > t.maxSeparation && (t.separation = t.maxSeparation),
-        t.separation < t.minSeparation && (t.separation = t.minSeparation),
-        D());
-      let o = l.getBoundingClientRect(),
-        d = Math.hypot(t.miresPosition.left, t.miresPosition.top),
-        w = Math.max(1, o.width / 2),
-        B = 5,
-        W = B + (10 - B) * (d / w),
-        de = (Math.random() - 0.5) * W * t.jitterFactor,
-        Be = (Math.random() - 0.5) * W * t.jitterFactor;
+    function ut(t = 100) {
+      r === i.VARIABLE &&
+        ((e.separation += e.driftFactor * 0.2),
+        e.separation > e.maxSeparation && (e.separation = e.maxSeparation),
+        e.separation < e.minSeparation && (e.separation = e.minSeparation),
+        _());
+      let n = l.getBoundingClientRect(),
+        d = Math.hypot(e.miresPosition.left, e.miresPosition.top),
+        C = Math.max(1, n.width / 2),
+        L = 5,
+        U = L + (10 - L) * (d / C),
+        le = (Math.random() - 0.5) * U * e.jitterFactor,
+        Le = (Math.random() - 0.5) * U * e.jitterFactor;
       if (
-        ((t.miresPosition.left += de),
-        (t.miresPosition.top += Be),
+        ((e.miresPosition.left += le),
+        (e.miresPosition.top += Le),
         Math.random() < 0.1)
       ) {
-        let Ye = (Math.random() - 0.5) * W * t.suddenFactor,
-          Ae = (Math.random() - 0.5) * W * t.suddenFactor;
-        ((t.miresPosition.left += Ye), (t.miresPosition.top += Ae));
+        let ze = (Math.random() - 0.5) * U * e.suddenFactor,
+          Be = (Math.random() - 0.5) * U * e.suddenFactor;
+        ((e.miresPosition.left += ze), (e.miresPosition.top += Be));
       }
-      (be(), re(), $e(e));
+      (be(), ae(), je(t));
     }
-    function mt(e) {
+    function mt(t) {
       var d;
-      let o = e.target;
-      return o instanceof Element
+      let n = t.target;
+      return n instanceof Element
         ? !!(
             document.body.classList.contains("modal-open") ||
             ((d = document.getElementById("sideMenu")) != null &&
               d.classList.contains("open")) ||
-            o.closest("input") ||
-            o.closest("button") ||
-            o.closest("textarea") ||
-            o.closest("select") ||
-            o.closest('[contenteditable="true"]')
+            n.closest("input") ||
+            n.closest("button") ||
+            n.closest("textarea") ||
+            n.closest("select") ||
+            n.closest('[contenteditable="true"]')
           )
         : !1;
     }
-    function pt(e) {
-      var w;
+    function pt(t) {
+      var C;
       if (
-        e.key === "Escape" &&
+        t.key === "Escape" &&
         !document.body.classList.contains("modal-open") &&
         !(
-          (w = document.getElementById("sideMenu")) != null &&
-          w.classList.contains("open")
+          (C = document.getElementById("sideMenu")) != null &&
+          C.classList.contains("open")
         )
       ) {
         b != null && b.classList.contains("is-open")
-          ? pe(!1)
-          : E != null && E.classList.contains("is-open") && Ie(!1);
+          ? me(!1)
+          : I != null && I.classList.contains("is-open") && ve(!1);
         return;
       }
-      if (mt(e)) return;
-      let o = e.key.toLowerCase(),
+      if (mt(t)) return;
+      let n = t.key.toLowerCase(),
         d = 20;
-      if (e.altKey)
-        switch (o) {
+      if (t.altKey)
+        switch (n) {
           case "arrowup":
-            ((t.jitterFactor += 0.1),
-              t.jitterFactor > parseFloat(m.max) &&
-                (t.jitterFactor = parseFloat(m.max)),
-              (m.value = String(t.jitterFactor)),
-              (y.textContent = t.jitterFactor.toFixed(1)));
+            ((e.jitterFactor += 0.1),
+              e.jitterFactor > parseFloat(m.max) &&
+                (e.jitterFactor = parseFloat(m.max)),
+              (m.value = String(e.jitterFactor)),
+              (y.textContent = e.jitterFactor.toFixed(1)));
             return;
           case "arrowdown":
-            ((t.jitterFactor -= 0.1),
-              t.jitterFactor < parseFloat(m.min) &&
-                (t.jitterFactor = parseFloat(m.min)),
-              (m.value = String(t.jitterFactor)),
-              (y.textContent = t.jitterFactor.toFixed(1)));
+            ((e.jitterFactor -= 0.1),
+              e.jitterFactor < parseFloat(m.min) &&
+                (e.jitterFactor = parseFloat(m.min)),
+              (m.value = String(e.jitterFactor)),
+              (y.textContent = e.jitterFactor.toFixed(1)));
             return;
           case "arrowright":
-            ((t.suddenFactor += 0.1),
-              t.suddenFactor > parseFloat(g.max) &&
-                (t.suddenFactor = parseFloat(g.max)),
-              (g.value = String(t.suddenFactor)),
-              (M.textContent = t.suddenFactor.toFixed(1)));
+            ((e.suddenFactor += 0.1),
+              e.suddenFactor > parseFloat(g.max) &&
+                (e.suddenFactor = parseFloat(g.max)),
+              (g.value = String(e.suddenFactor)),
+              (M.textContent = e.suddenFactor.toFixed(1)));
             return;
           case "arrowleft":
-            ((t.suddenFactor -= 0.1),
-              t.suddenFactor < parseFloat(g.min) &&
-                (t.suddenFactor = parseFloat(g.min)),
-              (g.value = String(t.suddenFactor)),
-              (M.textContent = t.suddenFactor.toFixed(1)));
+            ((e.suddenFactor -= 0.1),
+              e.suddenFactor < parseFloat(g.min) &&
+                (e.suddenFactor = parseFloat(g.min)),
+              (g.value = String(e.suddenFactor)),
+              (M.textContent = e.suddenFactor.toFixed(1)));
             return;
           default:
             break;
         }
-      switch (o) {
+      switch (n) {
         case "arrowup":
-          (X(), (t.miresPosition.top -= d));
+          (Y(), (e.miresPosition.top -= d));
           break;
         case "arrowdown":
-          (X(), (t.miresPosition.top += d));
+          (Y(), (e.miresPosition.top += d));
           break;
         case "arrowleft":
-          (X(), (t.miresPosition.left -= d));
+          (Y(), (e.miresPosition.left -= d));
           break;
         case "arrowright":
-          (X(), (t.miresPosition.left += d));
+          (Y(), (e.miresPosition.left += d));
           break;
         case "r":
-          if (s !== n.VARIABLE) break;
-          (X(),
-            (t.separation += 5),
-            t.separation > t.maxSeparation && (t.separation = t.maxSeparation),
-            D());
+          if (r !== i.VARIABLE) break;
+          (Y(),
+            (e.separation += 5),
+            e.separation > e.maxSeparation && (e.separation = e.maxSeparation),
+            _());
           break;
         case "f":
-          if (s !== n.VARIABLE) break;
-          (X(),
-            (t.separation -= 5),
-            t.separation < t.minSeparation && (t.separation = t.minSeparation),
-            D());
+          if (r !== i.VARIABLE) break;
+          (Y(),
+            (e.separation -= 5),
+            e.separation < e.minSeparation && (e.separation = e.minSeparation),
+            _());
           break;
         case "z":
-          ((t.scale += 0.1),
-            t.scale > parseFloat(S.max) && (t.scale = parseFloat(S.max)),
-            fe());
+          ((e.scale += 0.1),
+            e.scale > parseFloat(w.max) && (e.scale = parseFloat(w.max)),
+            pe());
           break;
         case "x":
-          ((t.scale -= 0.1),
-            t.scale < parseFloat(S.min) && (t.scale = parseFloat(S.min)),
-            fe());
+          ((e.scale -= 0.1),
+            e.scale < parseFloat(w.min) && (e.scale = parseFloat(w.min)),
+            pe());
           break;
         default:
           return;
       }
-      (be(), re());
+      (be(), ae());
     }
     (m.addEventListener("input", () => {
-      ((t.jitterFactor = parseFloat(m.value)),
-        (y.textContent = t.jitterFactor.toFixed(1)));
+      ((e.jitterFactor = parseFloat(m.value)),
+        (y.textContent = e.jitterFactor.toFixed(1)));
     }),
       g.addEventListener("input", () => {
-        ((t.suddenFactor = parseFloat(g.value)),
-          (M.textContent = t.suddenFactor.toFixed(1)));
+        ((e.suddenFactor = parseFloat(g.value)),
+          (M.textContent = e.suddenFactor.toFixed(1)));
       }),
       v.addEventListener("input", () => {
-        ((t.driftFactor = parseFloat(v.value)),
-          (G.textContent = t.driftFactor.toFixed(1)));
+        ((e.driftFactor = parseFloat(v.value)),
+          (O.textContent = e.driftFactor.toFixed(1)));
       }),
-      A.addEventListener("input", () => {
-        (He(), D(), $e(0));
+      B.addEventListener("input", () => {
+        (Oe(), _(), je(0));
       }),
-      L.addEventListener("input", () => {
-        (X(), (t.separation = parseFloat(L.value)), D());
+      k.addEventListener("input", () => {
+        (Y(), (e.separation = parseFloat(k.value)), _());
       }),
-      S.addEventListener("input", () => {
-        ((t.scale = parseFloat(S.value)), fe(), re());
+      w.addEventListener("input", () => {
+        ((e.scale = parseFloat(w.value)), pe(), ae());
       }),
       c.addEventListener("click", () => {
-        ((t.isBlueLightOn = !t.isBlueLightOn), _e());
+        ((e.isBlueLightOn = !e.isBlueLightOn), He());
       }));
-    let ie = null,
-      Ue = t.scale,
+    let te = null,
+      De = e.scale,
+      Ie = 0,
       Ee = 0,
-      Ce = 0,
-      le = !1;
-    function We(e, o) {
-      return Math.hypot(e.pageX - o.pageX, e.pageY - o.pageY);
+      ce = !1;
+    function Ue(t, n) {
+      return Math.hypot(t.pageX - n.pageX, t.pageY - n.pageY);
     }
-    function ft(e) {
-      let o = e.target;
+    function ft(t) {
+      let n = t.target;
       return !!(
-        !(o instanceof Element) ||
+        !(n instanceof Element) ||
         document.body.classList.contains("modal-open") ||
-        !k.contains(o) ||
-        o.closest("#controlDock") ||
-        o.closest("#casePanel") ||
-        o.closest("#newtonPanel") ||
-        o.closest("#sideMenu") ||
-        o.closest("input") ||
-        o.closest("button") ||
-        o.closest("textarea") ||
-        o.closest("select") ||
-        o.closest('[contenteditable="true"]')
+        !S.contains(n) ||
+        n.closest("#controlDock") ||
+        n.closest("#casePanel") ||
+        n.closest("#newtonPanel") ||
+        n.closest("#sideMenu") ||
+        n.closest("input") ||
+        n.closest("button") ||
+        n.closest("textarea") ||
+        n.closest("select") ||
+        n.closest('[contenteditable="true"]')
       );
     }
-    function ht(e) {
-      if (ft(e)) {
-        ((le = !1), (ie = null));
+    function ht(t) {
+      if (ft(t)) {
+        ((ce = !1), (te = null));
         return;
       }
-      if (((le = !0), e.touches.length === 2)) {
-        ((ie = We(e.touches[0], e.touches[1])), (Ue = t.scale));
+      if (((ce = !0), t.touches.length === 2)) {
+        ((te = Ue(t.touches[0], t.touches[1])), (De = e.scale));
         return;
       }
-      e.touches.length === 1 &&
-        ((Ee = e.touches[0].pageX), (Ce = e.touches[0].pageY));
+      t.touches.length === 1 &&
+        ((Ie = t.touches[0].pageX), (Ee = t.touches[0].pageY));
     }
-    function gt(e) {
-      if (le) {
-        if (e.touches.length === 2 && ie !== null) {
-          let d = We(e.touches[0], e.touches[1]) - ie;
-          ((t.scale = Ue + d * 0.01),
-            t.scale < parseFloat(S.min) && (t.scale = parseFloat(S.min)),
-            t.scale > parseFloat(S.max) && (t.scale = parseFloat(S.max)),
-            fe(),
-            re());
+    function gt(t) {
+      if (ce) {
+        if (t.touches.length === 2 && te !== null) {
+          let d = Ue(t.touches[0], t.touches[1]) - te;
+          ((e.scale = De + d * 0.01),
+            e.scale < parseFloat(w.min) && (e.scale = parseFloat(w.min)),
+            e.scale > parseFloat(w.max) && (e.scale = parseFloat(w.max)),
+            pe(),
+            ae());
           return;
         }
-        if (e.touches.length === 1) {
-          let o = e.touches[0].pageX,
-            d = e.touches[0].pageY,
-            w = o - Ee,
-            B = d - Ce;
-          (X(),
-            (t.miresPosition.left += w),
-            (t.miresPosition.top += B),
-            (Ee = o),
-            (Ce = d),
+        if (t.touches.length === 1) {
+          let n = t.touches[0].pageX,
+            d = t.touches[0].pageY,
+            C = n - Ie,
+            L = d - Ee;
+          (Y(),
+            (e.miresPosition.left += C),
+            (e.miresPosition.top += L),
+            (Ie = n),
+            (Ee = d),
             be(),
-            re());
+            ae());
         }
       }
     }
-    function xt(e) {
-      (e.touches.length < 2 && (ie = null),
-        e.touches.length === 1 &&
-          ((Ee = e.touches[0].pageX), (Ce = e.touches[0].pageY)),
-        e.touches.length === 0 && (le = !1));
+    function xt(t) {
+      (t.touches.length < 2 && (te = null),
+        t.touches.length === 1 &&
+          ((Ie = t.touches[0].pageX), (Ee = t.touches[0].pageY)),
+        t.touches.length === 0 && (ce = !1));
     }
     function yt() {
-      ((ie = null), (le = !1));
+      ((te = null), (ce = !1));
     }
     if (
-      (T.addEventListener("click", De),
-      ue &&
-        ue.addEventListener("click", () => {
+      (E.addEventListener("click", _e),
+      ye &&
+        ye.addEventListener("click", () => {
           Te();
         }),
-      P &&
-        P.addEventListener("click", () => {
-          let e = E == null ? void 0 : E.classList.contains("is-open");
-          Ie(!e);
-        }),
-      ee &&
-        ee.addEventListener("click", () => {
-          Ie(!1);
-        }),
-      r &&
-        r.addEventListener("click", () => {
-          let e = b == null ? void 0 : b.classList.contains("is-open");
-          pe(!e);
+      R &&
+        R.addEventListener("click", () => {
+          let t = I == null ? void 0 : I.classList.contains("is-open");
+          ve(!t);
         }),
       J &&
         J.addEventListener("click", () => {
-          pe(!1);
+          ve(!1);
         }),
-      Z.forEach((e) => {
-        e.addEventListener("click", () => {
-          let o = Number(e.dataset.newtonPoint || 20);
-          Number.isFinite(o) && ((a.selectedPoint = o), me(), D());
+      s &&
+        s.addEventListener("click", () => {
+          let t = b == null ? void 0 : b.classList.contains("is-open");
+          me(!t);
+        }),
+      K &&
+        K.addEventListener("click", () => {
+          me(!1);
+        }),
+      X.forEach((t) => {
+        t.addEventListener("click", () => {
+          let n = Number(t.dataset.newtonPoint || 20);
+          Number.isFinite(n) && ((a.selectedPoint = n), ue(), _());
         });
       }),
-      V.forEach((e) => {
-        e.addEventListener("click", () => {
-          ((a.selectedGuess = e.dataset.newtonGuess || null), me());
+      Q.forEach((t) => {
+        t.addEventListener("click", () => {
+          ((a.selectedGuess = t.dataset.newtonGuess || null), ue());
         });
       }),
-      ge &&
-        ge.addEventListener("click", () => {
-          je();
+      he &&
+        he.addEventListener("click", () => {
+          qe();
         }),
-      se &&
-        se.addEventListener("click", () => {
+      ie &&
+        ie.addEventListener("click", () => {
           rt();
         }),
-      ve.forEach((e) => {
-        e.addEventListener("click", () => {
-          at(e.dataset.caseTier || "primary");
+      de.forEach((t) => {
+        t.addEventListener("click", () => {
+          at(t.dataset.caseTier || "primary");
         });
       }),
-      U &&
-        U.addEventListener("click", () => {
-          let e = U.getAttribute("aria-expanded") === "true";
-          Ge(!e);
+      D &&
+        D.addEventListener("click", () => {
+          let t = D.getAttribute("aria-expanded") === "true";
+          Ge(!t);
         }),
       typeof ResizeObserver == "function")
     ) {
-      let e = new ResizeObserver(() => {
-        ce();
+      let t = new ResizeObserver(() => {
+        re();
       });
-      (N && e.observe(N), k && e.observe(k), O && e.observe(O));
+      (P && t.observe(P), S && t.observe(S), $ && t.observe($));
     }
     (document.addEventListener("keydown", pt),
       document.addEventListener("touchstart", ht, { passive: !0 }),
       document.addEventListener("touchmove", gt, { passive: !0 }),
       document.addEventListener("touchend", xt, { passive: !0 }),
       document.addEventListener("touchcancel", yt, { passive: !0 }),
-      window.addEventListener("resize", ce));
-    let he = Je({ step: ut, intervalMs: 100 }),
-      Qe = () => he.resetClock(),
-      Ve = () => he.stop(),
-      ze = () => he.start();
+      window.addEventListener("resize", re));
+    let fe = Xe({ step: ut, intervalMs: 100 }),
+      We = () => fe.resetClock(),
+      Qe = () => fe.stop(),
+      Ve = () => fe.start();
     return (
-      document.addEventListener("visibilitychange", Qe),
-      window.addEventListener("pagehide", Ve),
-      window.addEventListener("pageshow", ze),
+      document.addEventListener("visibilitychange", We),
+      window.addEventListener("pagehide", Qe),
+      window.addEventListener("pageshow", Ve),
       Ge(!1),
-      Ie(!1),
-      pe(!1),
-      De(),
-      ke(),
-      me(),
-      je(),
+      ve(!1),
+      me(!1),
+      _e(),
+      Se(),
+      ue(),
+      qe(),
       Te(),
-      he.start(),
+      fe.start(),
       {
         destroy() {
-          (he.stop(),
-            document.removeEventListener("visibilitychange", Qe),
-            window.removeEventListener("pagehide", Ve),
-            window.removeEventListener("pageshow", ze));
+          (fe.stop(),
+            document.removeEventListener("visibilitychange", We),
+            window.removeEventListener("pagehide", Qe),
+            window.removeEventListener("pageshow", Ve));
         },
       }
     );
   }
-  function Pe(u) {
+  function Re(u) {
     let l = [...u];
     for (let c = l.length - 1; c > 0; c -= 1) {
       let p = Math.floor(Math.random() * (c + 1));
@@ -992,7 +992,7 @@
     }),
       document.body.classList.remove("modal-open"));
   }
-  function it({ questionBank: u, tiers: l }) {
+  function nt({ questionBank: u, tiers: l }) {
     let c = null,
       p = 0;
     if (
@@ -1008,18 +1008,18 @@
       g = document.getElementById("menuBackdrop"),
       M = document.getElementById("info-icon"),
       v = document.getElementById("infoModal"),
-      G = document.getElementById("closeInfoModal"),
-      A = document.getElementById("testModal"),
-      $ = document.getElementById("closeTestModal"),
-      Q = document.getElementById("testModalTitle"),
-      L = document.getElementById("mcqTimer"),
-      S = document.getElementById("mcqQuestionProgress"),
-      T = document.getElementById("testContainer"),
-      N = document.getElementById("submitTestButton"),
-      k = document.getElementById("retryTestButton"),
-      O = document.getElementById("saveResultButton"),
+      O = document.getElementById("closeInfoModal"),
+      B = document.getElementById("testModal"),
+      j = document.getElementById("closeTestModal"),
+      W = document.getElementById("testModalTitle"),
+      k = document.getElementById("mcqTimer"),
+      w = document.getElementById("mcqQuestionProgress"),
+      E = document.getElementById("testContainer"),
+      P = document.getElementById("submitTestButton"),
+      S = document.getElementById("retryTestButton"),
+      $ = document.getElementById("saveResultButton"),
       F = document.getElementById("testResult"),
-      U = Array.from(document.querySelectorAll(".mcq-level-button"));
+      D = Array.from(document.querySelectorAll(".mcq-level-button"));
     if (
       !h ||
       !m ||
@@ -1027,318 +1027,316 @@
       !g ||
       !M ||
       !v ||
-      !G ||
-      !A ||
-      !$ ||
-      !Q ||
-      !L ||
-      !S ||
-      !T ||
-      !N ||
-      !k ||
       !O ||
+      !B ||
+      !j ||
+      !W ||
+      !k ||
+      !w ||
+      !E ||
+      !P ||
+      !S ||
+      !$ ||
       !F ||
-      U.length === 0
+      D.length === 0
     )
       return;
-    let r = {
+    let s = {
       activeTierIndex: 0,
       selectedQuestions: [],
       lastResult: null,
       timerId: null,
       secondsRemaining: 0,
     };
-    function J() {
-      let n = !!document.querySelector(".modal.is-open");
-      document.body.classList.toggle("modal-open", n);
+    function K() {
+      let e = !!document.querySelector(".modal.is-open");
+      document.body.classList.toggle("modal-open", e);
     }
-    function b(n, s) {
-      var i, a;
-      if (s && !n.classList.contains("is-open")) {
-        let x = document.activeElement;
-        c = x instanceof Element && m.contains(x) ? h : x;
+    function b(e, i) {
+      var r, o;
+      if (i && !e.classList.contains("is-open")) {
+        let a = document.activeElement;
+        c = a instanceof Element && m.contains(a) ? h : a;
       }
-      (s && (H(!1), Ct()),
-        n.classList.toggle("is-open", s),
-        n.setAttribute("aria-hidden", s ? "false" : "true"),
-        n === v && M.setAttribute("aria-expanded", String(s)),
-        s && ((i = n.querySelector(".modal-content")) == null || i.focus()),
-        s || (a = c == null ? void 0 : c.focus) == null || a.call(c),
-        J());
+      (i && (H(!1), Ct()),
+        e.classList.toggle("is-open", i),
+        e.setAttribute("aria-hidden", i ? "false" : "true"),
+        e === v && M.setAttribute("aria-expanded", String(i)),
+        i && ((r = e.querySelector(".modal-content")) == null || r.focus()),
+        i || (o = c == null ? void 0 : c.focus) == null || o.call(c),
+        K());
     }
-    function H(n) {
-      var i;
-      let s = m.classList.contains("open");
-      (n && (c = document.activeElement),
-        m.classList.toggle("open", n),
-        m.setAttribute("aria-hidden", n ? "false" : "true"),
-        h.setAttribute("aria-expanded", n ? "true" : "false"),
-        (g.hidden = !n),
-        g.classList.toggle("is-visible", n),
-        m.toggleAttribute("inert", !n),
-        n && y.focus(),
-        !n && s && ((i = c == null ? void 0 : c.focus) == null || i.call(c)));
+    function H(e) {
+      var r;
+      let i = m.classList.contains("open");
+      (e && (c = document.activeElement),
+        m.classList.toggle("open", e),
+        m.setAttribute("aria-hidden", e ? "false" : "true"),
+        h.setAttribute("aria-expanded", e ? "true" : "false"),
+        (g.hidden = !e),
+        g.classList.toggle("is-visible", e),
+        m.toggleAttribute("inert", !e),
+        e && y.focus(),
+        !e && i && ((r = c == null ? void 0 : c.focus) == null || r.call(c)));
     }
-    function oe() {
-      U.forEach((n) => {
-        let s = Number(n.dataset.levelIndex),
-          i = l[s];
-        ((n.textContent = i.name),
-          n.removeAttribute("data-locked"),
-          n.setAttribute("aria-disabled", "false"),
-          (n.disabled = !1));
+    function ne() {
+      D.forEach((e) => {
+        let i = Number(e.dataset.levelIndex),
+          r = l[i];
+        ((e.textContent = r.name),
+          e.removeAttribute("data-locked"),
+          e.setAttribute("aria-disabled", "false"),
+          (e.disabled = !1));
       });
     }
-    function Z() {
-      r.timerId !== null &&
-        (window.clearInterval(r.timerId), (r.timerId = null));
+    function X() {
+      s.timerId !== null &&
+        (window.clearInterval(s.timerId), (s.timerId = null));
     }
-    function V() {
-      let n = l[r.activeTierIndex];
-      if (!n || n.timeLimitSeconds <= 0 || r.lastResult) {
-        ((L.hidden = !0),
-          L.classList.remove("is-warning"),
-          (L.textContent = ""));
+    function Q() {
+      let e = l[s.activeTierIndex];
+      if (!e || e.timeLimitSeconds <= 0 || s.lastResult) {
+        ((k.hidden = !0),
+          k.classList.remove("is-warning"),
+          (k.textContent = ""));
         return;
       }
-      ((L.hidden = !1),
-        (L.textContent = `Time left: ${Et(r.secondsRemaining)}`),
-        L.classList.toggle("is-warning", r.secondsRemaining <= 20));
+      ((k.hidden = !1),
+        (k.textContent = `Time left: ${Et(s.secondsRemaining)}`),
+        k.classList.toggle("is-warning", s.secondsRemaining <= 20));
     }
-    function ge() {
-      Z();
-      let n = l[r.activeTierIndex];
-      ((r.secondsRemaining = Math.max(0, Number(n.timeLimitSeconds) || 0)),
-        V(),
-        !(r.secondsRemaining <= 0) &&
-          (r.timerId = window.setInterval(() => {
-            ((r.secondsRemaining -= 1),
-              V(),
-              !(r.secondsRemaining > 0) && (Z(), ue({ autoSubmitted: !0 })));
+    function he() {
+      X();
+      let e = l[s.activeTierIndex];
+      ((s.secondsRemaining = Math.max(0, Number(e.timeLimitSeconds) || 0)),
+        Q(),
+        !(s.secondsRemaining <= 0) &&
+          (s.timerId = window.setInterval(() => {
+            ((s.secondsRemaining -= 1),
+              Q(),
+              !(s.secondsRemaining > 0) && (X(), de({ autoSubmitted: !0 })));
           }, 1e3)));
     }
-    function se(n) {
-      let s = new Set(Array.isArray(n.questionIds) ? n.questionIds : []);
-      return u.filter((a) => s.has(a.id));
+    function ie(e) {
+      let i = new Set(Array.isArray(e.questionIds) ? e.questionIds : []);
+      return u.filter((o) => i.has(o.id));
     }
-    function P(n) {
-      let s = se(n);
-      if (s.length === 0) return [];
-      let i = Math.min(n.questionCount, s.length);
-      return Pe(s)
-        .slice(0, i)
-        .map((a) => {
-          let x = Math.min(n.optionCount, a.choices.length),
-            I = Pe(a.choices).slice(0, x);
-          if (!I.some((C) => C.id === a.correctId)) {
-            let C = a.choices.find((R) => R.id === a.correctId);
-            C && (I[I.length - 1] = C);
+    function R(e) {
+      let i = ie(e);
+      if (i.length === 0) return [];
+      let r = Math.min(e.questionCount, i.length);
+      return Re(i)
+        .slice(0, r)
+        .map((o) => {
+          let a = Math.min(e.optionCount, o.choices.length),
+            T = Re(o.choices).slice(0, a);
+          if (!T.some((x) => x.id === o.correctId)) {
+            let x = o.choices.find((A) => A.id === o.correctId);
+            x && (T[T.length - 1] = x);
           }
-          return { ...a, choices: Pe(I) };
+          return { ...o, choices: Re(T) };
         });
     }
-    function ee() {
-      (T.replaceChildren(),
-        r.selectedQuestions.forEach((n, s) => {
-          let i = document.createElement("fieldset");
-          ((i.className = "question"), (i.dataset.questionId = n.id));
-          let a = document.createElement("legend");
-          ((a.textContent = `${s + 1}. ${n.prompt}`), i.appendChild(a));
-          let x = document.createElement("div");
-          ((x.className = "options"),
-            n.choices.forEach((I) => {
-              let C = document.createElement("label"),
-                R = document.createElement("input"),
-                _ = document.createElement("span");
-              ((R.type = "radio"),
-                (R.name = `question-${s}`),
-                (R.value = I.id),
-                R.addEventListener("change", te),
-                (_.textContent = I.text),
-                C.appendChild(R),
-                C.appendChild(_),
-                x.appendChild(C));
+    function J() {
+      ((E.scrollTop = 0),
+        E.replaceChildren(),
+        s.selectedQuestions.forEach((e, i) => {
+          let r = document.createElement("fieldset");
+          ((r.className = "question"), (r.dataset.questionId = e.id));
+          let o = document.createElement("legend");
+          ((o.textContent = `${i + 1}. ${e.prompt}`), r.appendChild(o));
+          let a = document.createElement("div");
+          ((a.className = "options"),
+            e.choices.forEach((T) => {
+              let x = document.createElement("label"),
+                A = document.createElement("input"),
+                G = document.createElement("span");
+              ((A.type = "radio"),
+                (A.name = `question-${i}`),
+                (A.value = T.id),
+                A.addEventListener("change", Z),
+                (G.textContent = T.text),
+                x.appendChild(A),
+                x.appendChild(G),
+                a.appendChild(x));
             }),
-            i.appendChild(x),
-            T.appendChild(i));
+            r.appendChild(a),
+            E.appendChild(r));
         }));
     }
-    function E() {
-      return r.selectedQuestions.reduce((n, s, i) => {
-        let a = T.querySelector(`input[name="question-${i}"]:checked`);
-        return n + (a ? 1 : 0);
+    function I() {
+      return s.selectedQuestions.reduce((e, i, r) => {
+        let o = E.querySelector(`input[name="question-${r}"]:checked`);
+        return e + (o ? 1 : 0);
       }, 0);
     }
-    function q() {
+    function N() {
       return (
-        r.selectedQuestions.length > 0 && E() === r.selectedQuestions.length
+        s.selectedQuestions.length > 0 && I() === s.selectedQuestions.length
       );
     }
-    function te() {
-      let n = r.selectedQuestions.length,
-        s = l[r.activeTierIndex],
-        i = s ? Math.ceil(n * s.passRatio) : 0;
-      ((S.textContent = `${n} questions. Pass mark ${i}.`),
-        r.lastResult ||
-          ((N.disabled = n === 0), (F.textContent = ""), (F.style.color = "")));
+    function Z() {
+      let e = s.selectedQuestions.length,
+        i = l[s.activeTierIndex],
+        r = i ? Math.ceil(e * i.passRatio) : 0;
+      ((w.textContent = `${e} questions. Pass mark ${r}.`),
+        s.lastResult ||
+          ((P.disabled = e === 0), (F.textContent = ""), (F.style.color = "")));
     }
-    function ne(n) {
-      if (n < 0 || n >= l.length) return;
-      let s = l[n];
-      ((r.activeTierIndex = n),
-        (r.selectedQuestions = P(s)),
-        (r.lastResult = null),
-        (Q.textContent = `${s.name} MCQ`),
+    function ee(e) {
+      if (e < 0 || e >= l.length) return;
+      let i = l[e];
+      ((s.activeTierIndex = e),
+        (s.selectedQuestions = R(i)),
+        (s.lastResult = null),
+        (W.textContent = `${i.name} MCQ`),
         (F.textContent = ""),
         (F.style.color = ""),
-        (N.hidden = !1),
-        (N.disabled = !1),
-        (k.hidden = !0),
-        (O.hidden = !0),
-        ee(),
-        te(),
-        ge(),
-        b(A, !0));
-      let i = T.querySelector('input[type="radio"]');
-      i instanceof HTMLInputElement && i.focus();
+        (P.hidden = !1),
+        (P.disabled = !1),
+        (S.hidden = !0),
+        ($.hidden = !0),
+        J(),
+        Z(),
+        he(),
+        b(B, !0));
+      let r = E.querySelector('input[type="radio"]');
+      r instanceof HTMLInputElement && r.focus();
     }
-    function z() {
-      (Z(),
-        b(A, !1),
-        T.replaceChildren(),
-        (r.selectedQuestions = []),
-        (r.lastResult = null),
-        (S.textContent = "0 questions."),
-        V());
+    function V() {
+      (X(),
+        b(B, !1),
+        E.replaceChildren(),
+        (s.selectedQuestions = []),
+        (s.lastResult = null),
+        (w.textContent = "0 questions."),
+        Q());
     }
-    function xe() {
-      let n = r.selectedQuestions.map((C, R) => {
-          let _ = T.querySelector(`input[name="question-${R}"]:checked`),
-            Y = _ ? _.value : null,
-            K = Y === C.correctId;
+    function ge() {
+      let e = s.selectedQuestions.map((x, A) => {
+          let G = E.querySelector(`input[name="question-${A}"]:checked`),
+            oe = G ? G.value : null,
+            z = oe === x.correctId;
           return {
-            index: R,
-            selectedChoiceId: Y,
-            correctChoiceId: C.correctId,
-            isCorrect: K,
+            index: A,
+            selectedChoiceId: oe,
+            correctChoiceId: x.correctId,
+            isCorrect: z,
           };
         }),
-        s = n.filter((C) => C.isCorrect).length,
-        i = r.selectedQuestions.length,
-        a = l[r.activeTierIndex],
-        x = Math.ceil(i * a.passRatio),
-        I = s >= x;
-      return { score: s, maxScore: i, passThreshold: x, passed: I, details: n };
+        i = e.filter((x) => x.isCorrect).length,
+        r = s.selectedQuestions.length,
+        o = l[s.activeTierIndex],
+        a = Math.ceil(r * o.passRatio),
+        T = r > 0 && e.every((x) => x.selectedChoiceId !== null) && i >= a;
+      return { score: i, maxScore: r, passThreshold: a, passed: T, details: e };
     }
-    function ye(n) {
-      (n.details.forEach((s) => {
-        var C, R, _;
-        let i = r.selectedQuestions[s.index],
-          a = T.children[s.index],
-          x =
-            s.selectedChoiceId &&
-            ((C = T.querySelector(
-              `input[name="question-${s.index}"][value="${s.selectedChoiceId}"]`,
+    function xe(e) {
+      (e.details.forEach((i) => {
+        var x, A, G;
+        let r = s.selectedQuestions[i.index],
+          o = E.children[i.index],
+          a =
+            i.selectedChoiceId &&
+            ((x = E.querySelector(
+              `input[name="question-${i.index}"][value="${i.selectedChoiceId}"]`,
             )) == null
               ? void 0
-              : C.parentElement),
-          I =
-            (R = T.querySelector(
-              `input[name="question-${s.index}"][value="${s.correctChoiceId}"]`,
+              : x.parentElement),
+          T =
+            (A = E.querySelector(
+              `input[name="question-${i.index}"][value="${i.correctChoiceId}"]`,
             )) == null
               ? void 0
-              : R.parentElement;
+              : A.parentElement;
         if (
-          (x && !s.isCorrect && x.classList.add("wrong-answer-label"),
-          I && I.classList.add("correct-answer-label"),
-          a instanceof HTMLElement)
+          (a && !i.isCorrect && a.classList.add("wrong-answer-label"),
+          T && T.classList.add("correct-answer-label"),
+          o instanceof HTMLElement)
         ) {
-          let Y =
-              ((_ = i.choices.find((Se) => Se.id === s.correctChoiceId)) == null
+          let oe =
+              ((G = r.choices.find((we) => we.id === i.correctChoiceId)) == null
                 ? void 0
-                : _.text) || "",
-            K = document.createElement("p");
-          ((K.className = `question-feedback ${s.isCorrect ? "is-correct" : "is-incorrect"}`),
-            s.isCorrect
-              ? (K.textContent = `Correct. Why: ${i.explanation}`)
-              : (K.textContent = `Incorrect. Correct answer: ${Y}. Why: ${i.explanation}`),
-            a.appendChild(K));
+                : G.text) || "",
+            z = document.createElement("p");
+          ((z.className = `question-feedback ${i.isCorrect ? "is-correct" : "is-incorrect"}`),
+            i.isCorrect
+              ? (z.textContent = `Correct. Why: ${r.explanation}`)
+              : (z.textContent = `Incorrect. Correct answer: ${oe}. Why: ${r.explanation}`),
+            o.appendChild(z));
         }
       }),
-        T.querySelectorAll('input[type="radio"]').forEach((s) => {
-          s.disabled = !0;
+        E.querySelectorAll('input[type="radio"]').forEach((i) => {
+          i.disabled = !0;
         }));
     }
-    function ve(n) {
-      return n ? "Pass recorded." : "Review the feedback and try again.";
-    }
-    function ue({ autoSubmitted: n = !1 } = {}) {
-      var C;
-      if (r.selectedQuestions.length === 0 || r.lastResult) return;
-      if (!n && !q()) {
+    function de({ autoSubmitted: e = !1 } = {}) {
+      var T;
+      if (s.selectedQuestions.length === 0 || s.lastResult) return;
+      if (!e && !N()) {
         ((F.textContent = "Please answer all questions before submitting."),
           (F.style.color = "#c4171d"));
-        let R = r.selectedQuestions.findIndex(
-          (_, Y) => !T.querySelector(`input[name="question-${Y}"]:checked`),
+        let x = s.selectedQuestions.findIndex(
+          (A, G) => !E.querySelector(`input[name="question-${G}"]:checked`),
         );
-        (C = T.querySelector(`input[name="question-${R}"]`)) == null ||
-          C.focus();
+        (T = E.querySelector(`input[name="question-${x}"]`)) == null ||
+          T.focus();
         return;
       }
-      let s = xe();
-      (ye(s), Z());
-      let i = l[r.activeTierIndex],
-        a = ve(s.passed);
-      ((r.lastResult = {
-        ...s,
-        tierName: i.name,
-        tierIndex: r.activeTierIndex,
-        completedAt: new Date().toISOString(),
-        timedOut: n,
-      }),
-        (N.hidden = !0),
-        (k.hidden = !1),
-        (O.hidden = !1));
-      let x = document.createElement("p");
-      x.className = "result-summary";
-      let I = `Level ${r.lastResult.tierIndex + 1} (${r.lastResult.tierName}): ${r.lastResult.score}/${r.lastResult.maxScore}. `;
-      ((I += r.lastResult.passed ? "Pass. " : "Fail. "),
-        r.lastResult.timedOut && (I += "Time expired. "),
-        (I += a),
-        (x.textContent = I),
-        (F.style.color = r.lastResult.passed ? "#0f9644" : "#c4171d"),
-        F.replaceChildren(x),
+      let i = ge();
+      (xe(i), X());
+      let r = l[s.activeTierIndex];
+      (i.passed &&
+        s.activeTierIndex === 2 &&
+        document.dispatchEvent(new Event("arclight:advanced-pass")),
+        (E.scrollTop = 0),
+        (s.lastResult = {
+          ...i,
+          tierName: r.name,
+          tierIndex: s.activeTierIndex,
+          completedAt: new Date().toISOString(),
+          timedOut: e,
+        }),
+        (P.hidden = !0),
+        (S.hidden = !1),
+        ($.hidden = !1));
+      let o = document.createElement("p");
+      o.className = "result-summary";
+      let a = i.passed ? "Pass." : "Review and retry.";
+      ((o.textContent = `${r.name}: ${i.score}/${i.maxScore}. ${e ? "Time expired. " : ""}${a}`),
+        (F.style.color = s.lastResult.passed ? "#0f9644" : "#c4171d"),
+        F.replaceChildren(o),
         F.focus({ preventScroll: !0 }),
-        te(),
-        V());
+        Z(),
+        Q());
     }
-    function f() {
-      if (!r.lastResult) return;
-      let n = [
-          "Newton MCQ Result",
-          `Tier: ${r.lastResult.tierName}`,
-          `Score: ${r.lastResult.score}/${r.lastResult.maxScore}`,
-          `Pass Mark: ${r.lastResult.passThreshold}`,
-          `Outcome: ${r.lastResult.passed ? "Pass" : "Fail"}`,
-          `Completed: ${new Date(r.lastResult.completedAt).toLocaleString()}`,
-          r.lastResult.timedOut ? "Timed Out: Yes" : "Timed Out: No",
+    function ye() {
+      if (!s.lastResult) return;
+      let e = [
+          "Mires MCQ result",
+          `Tier: ${s.lastResult.tierName}`,
+          `Score: ${s.lastResult.score}/${s.lastResult.maxScore}`,
+          `Pass Mark: ${s.lastResult.passThreshold}`,
+          `Outcome: ${s.lastResult.passed ? "Pass" : "Fail"}`,
+          `Completed: ${new Date(s.lastResult.completedAt).toLocaleString()}`,
+          s.lastResult.timedOut ? "Timed Out: Yes" : "Timed Out: No",
         ],
-        s = new Blob(
+        i = new Blob(
           [
-            n.join(`
+            e.join(`
 `),
           ],
           { type: "text/plain" },
         ),
-        i = document.createElement("a"),
-        a = URL.createObjectURL(s),
-        x = r.lastResult.tierName.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-      ((i.href = a),
-        (i.download = `newton_mcq_${x}_${Date.now()}.txt`),
-        document.body.appendChild(i),
-        i.click(),
-        document.body.removeChild(i),
-        URL.revokeObjectURL(a));
+        r = document.createElement("a"),
+        o = URL.createObjectURL(i),
+        a = s.lastResult.tierName.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      ((r.href = o),
+        (r.download = `mires_mcq_${a}_${Date.now()}.txt`),
+        document.body.appendChild(r),
+        r.click(),
+        document.body.removeChild(r),
+        URL.revokeObjectURL(o));
     }
     (h.addEventListener("click", () => {
       H(!m.classList.contains("open"));
@@ -1346,40 +1344,40 @@
       y.addEventListener("click", () => {
         H(!1);
       }));
-    let t = document.getElementById("newSessionButton");
-    (t == null ||
-      t.addEventListener("click", () => {
-        if (t.dataset.confirm !== "true") {
-          ((t.dataset.confirm = "true"),
-            (t.textContent = "Press again to reset"),
+    let f = document.getElementById("newSessionButton");
+    (f == null ||
+      f.addEventListener("click", () => {
+        if (f.dataset.confirm !== "true") {
+          ((f.dataset.confirm = "true"),
+            (f.textContent = "Press again to reset"),
             clearTimeout(p),
             (p = setTimeout(() => {
-              (delete t.dataset.confirm,
-                (t.textContent = "New training session"));
+              (delete f.dataset.confirm,
+                (f.textContent = "New training session"));
             }, 5e3)));
           return;
         }
         location.reload();
       }),
-      document.addEventListener("keydown", (n) => {
-        if (n.key !== "Tab") return;
-        let s = document.querySelector(
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Tab") return;
+        let i = document.querySelector(
           ".modal.is-open .modal-content, .side-menu.open",
         );
-        if (!s) return;
-        let i = [
-          ...s.querySelectorAll(
+        if (!i) return;
+        let r = [
+          ...i.querySelectorAll(
             'button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
           ),
         ];
-        if (!i.length) return;
-        let a = i[0],
-          x = i[i.length - 1];
-        n.shiftKey && document.activeElement === a
-          ? (n.preventDefault(), x.focus())
-          : !n.shiftKey &&
-            document.activeElement === x &&
-            (n.preventDefault(), a.focus());
+        if (!r.length) return;
+        let o = r[0],
+          a = r[r.length - 1];
+        e.shiftKey && document.activeElement === o
+          ? (e.preventDefault(), a.focus())
+          : !e.shiftKey &&
+            document.activeElement === a &&
+            (e.preventDefault(), o.focus());
       }),
       g.addEventListener("click", () => {
         H(!1);
@@ -1387,38 +1385,38 @@
       M.addEventListener("click", () => {
         (H(!1), b(v, !v.classList.contains("is-open")));
       }),
-      G.addEventListener("click", () => {
+      O.addEventListener("click", () => {
         b(v, !1);
       }),
-      $.addEventListener("click", z),
-      N.addEventListener("click", () => ue({ autoSubmitted: !1 })),
-      k.addEventListener("click", () => {
-        var n;
-        (ne(r.activeTierIndex),
-          (n = T.querySelector('input[type="radio"]')) == null ||
-            n.focus({ preventScroll: !0 }));
+      j.addEventListener("click", V),
+      P.addEventListener("click", () => de({ autoSubmitted: !1 })),
+      S.addEventListener("click", () => {
+        var e;
+        (ee(s.activeTierIndex),
+          (e = E.querySelector('input[type="radio"]')) == null ||
+            e.focus({ preventScroll: !0 }));
       }),
-      O.addEventListener("click", f),
-      U.forEach((n) => {
-        n.addEventListener("click", () => {
-          let s = Number(n.dataset.levelIndex);
-          ne(s);
+      $.addEventListener("click", ye),
+      D.forEach((e) => {
+        e.addEventListener("click", () => {
+          let i = Number(e.dataset.levelIndex);
+          ee(i);
         });
       }),
-      document.addEventListener("click", (n) => {
-        let s = n.target;
-        s instanceof Element &&
+      document.addEventListener("click", (e) => {
+        let i = e.target;
+        i instanceof Element &&
           (m.classList.contains("open") &&
-            !m.contains(s) &&
-            !h.contains(s) &&
+            !m.contains(i) &&
+            !h.contains(i) &&
             H(!1),
-          s === v && b(v, !1),
-          s === A && z());
+          i === v && b(v, !1),
+          i === B && V());
       }),
-      document.addEventListener("keydown", (n) => {
-        if (n.key === "Escape") {
-          if (A.classList.contains("is-open")) {
-            z();
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (B.classList.contains("is-open")) {
+            V();
             return;
           }
           if (v.classList.contains("is-open")) {
@@ -1428,11 +1426,11 @@
           m.classList.contains("open") && H(!1);
         }
       }),
-      oe(),
+      ne(),
       H(!1),
-      V());
+      Q());
   }
-  var ot = [
+  var it = [
       {
         name: "Primary",
         questionCount: 5,
@@ -1518,7 +1516,7 @@
         prompt: "Goldmann applanation tonometry mainly estimates:",
         choices: [
           { id: "a", text: "Corneal curvature only" },
-          { id: "b", text: "IOP from force needed to flatten cornea" },
+          { id: "b", text: "Intraocular pressure" },
           { id: "c", text: "Axial length" },
           { id: "d", text: "Retinal thickness" },
         ],
@@ -1541,10 +1539,7 @@
         choices: [
           { id: "a", text: "No drops are needed" },
           { id: "b", text: "Cycloplegic only" },
-          {
-            id: "c",
-            text: "Topical anaesthetic and a small amount of fluorescein",
-          },
+          { id: "c", text: "Topical anaesthetic and fluorescein" },
           { id: "d", text: "Topical steroid and antibiotic ointment" },
         ],
         correctId: "c",
@@ -1555,7 +1550,7 @@
         choices: [
           { id: "a", text: "Thin and faint" },
           { id: "b", text: "No change to mire appearance" },
-          { id: "c", text: "Too wide for a reliable endpoint" },
+          { id: "c", text: "Too wide to judge reliably" },
           { id: "d", text: "Immediate corneal oedema" },
         ],
         correctId: "c",
@@ -1564,7 +1559,7 @@
         id: "p5",
         prompt: "Mires become too narrow as the tear film dries. What next?",
         choices: [
-          { id: "a", text: "Withdraw, let the patient blink then repeat" },
+          { id: "a", text: "Withdraw, allow a blink and repeat" },
           { id: "b", text: "Accept the reading without repeating" },
           { id: "c", text: "No need for anaesthetic" },
           { id: "d", text: "An exact reading despite a poor endpoint" },
@@ -1588,12 +1583,9 @@
           "If the eyelids are squeezing during applanation, the best immediate action is:",
         choices: [
           { id: "a", text: "Press harder on the lid to stabilise the eye" },
-          {
-            id: "b",
-            text: "Ask the patient to relax and hold lids gently without globe pressure",
-          },
+          { id: "b", text: "Relax the lids and avoid globe pressure" },
           { id: "c", text: "Increase fluorescein until rings are very thick" },
-          { id: "d", text: "Ignore it and take the reading anyway" },
+          { id: "d", text: "Record the first visible endpoint" },
         ],
         correctId: "b",
       },
@@ -1614,7 +1606,7 @@
         prompt:
           "For routine Goldmann technique, the prism should applanate on:",
         choices: [
-          { id: "a", text: "The central cornea with the prism perpendicular" },
+          { id: "a", text: "Perpendicular to the central cornea" },
           { id: "b", text: "The limbus to avoid the pupil" },
           { id: "c", text: "The superior conjunctiva" },
           { id: "d", text: "The cornea through a soft contact lens" },
@@ -1639,7 +1631,7 @@
           "Markedly irregular or distorted mires are commonly associated with:",
         choices: [
           { id: "a", text: "A smooth healthy tear film" },
-          { id: "b", text: "Corneal surface disease or scarring" },
+          { id: "b", text: "Corneal surface changes" },
           { id: "c", text: "A perfectly aligned prism" },
           { id: "d", text: "A naturally low IOP" },
         ],
@@ -1673,10 +1665,7 @@
         prompt: "After each patient, the Goldmann prism should be:",
         choices: [
           { id: "a", text: "Reused immediately if the cornea looked clear" },
-          {
-            id: "b",
-            text: "Disinfected per local protocol, then rinsed if required",
-          },
+          { id: "b", text: "Disinfected as directed by local protocol" },
           { id: "c", text: "Wiped only with dry tissue" },
           { id: "d", text: "Flamed briefly and cooled" },
         ],
@@ -1687,10 +1676,7 @@
         prompt: "Why is 3.06 mm used in Goldmann applanation?",
         choices: [
           { id: "a", text: "It maximises slit-lamp magnification" },
-          {
-            id: "b",
-            text: "At this diameter, corneal rigidity and tear surface tension roughly cancel",
-          },
+          { id: "b", text: "Tear tension roughly offsets corneal rigidity" },
           { id: "c", text: "It removes the need for anaesthetic" },
           { id: "d", text: "It corrects all corneal thickness errors" },
           { id: "e", text: "It converts readings directly to Pascal units" },
@@ -1718,20 +1704,26 @@
           { id: "b", text: "Underestimates true IOP in many cases" },
           { id: "c", text: "Becomes unaffected by corneal biomechanics" },
           { id: "d", text: "Cannot be performed at all" },
-          { id: "e", text: "Always reads exactly 20 mmHg" },
+          {
+            id: "e",
+            text: "Gives a fixed correction independent of the cornea",
+          },
         ],
         correctId: "b",
       },
       {
         id: "a4",
         prompt:
-          "With regular astigmatism greater than about 3D, a recommended approach is to:",
+          "A patient has marked regular astigmatism. Which approach accounts for this in applanation?",
         choices: [
-          { id: "a", text: "Ignore astigmatism and read as normal" },
+          {
+            id: "a",
+            text: "Apply a single spherical correction regardless of axis",
+          },
           { id: "b", text: "Subtract a fixed 3 mmHg from every reading" },
           {
             id: "c",
-            text: "Rotate prism appropriately (commonly about 43 deg) or average principal meridians",
+            text: "Orient the prism appropriately or average the two principal meridians",
           },
           { id: "d", text: "Use only non-contact tonometry" },
           { id: "e", text: "Increase fluorescein until rings overlap" },
@@ -1745,10 +1737,7 @@
         choices: [
           { id: "a", text: "Excess fluorescein makes mires thinner" },
           { id: "b", text: "Deficiency makes mires thicker and broader" },
-          {
-            id: "c",
-            text: "Excess gives thicker mires; deficiency gives thinner mires",
-          },
+          { id: "c", text: "More dye thickens mires; less dye thins them" },
           {
             id: "d",
             text: "Fluorescein changes colour only, not interpretation",
@@ -1764,10 +1753,7 @@
         choices: [
           { id: "a", text: "Press directly on the superior globe" },
           { id: "b", text: "Ask the patient to squeeze eyelids harder" },
-          {
-            id: "c",
-            text: "Support lids/lashes against orbital rim and avoid globe pressure",
-          },
+          { id: "c", text: "Support at the rim without globe pressure" },
           { id: "d", text: "Use no anaesthetic to preserve reflexes" },
           { id: "e", text: "Keep moving the prism while adjusting lids" },
         ],
@@ -1778,8 +1764,8 @@
         prompt:
           "Which scenario is a caution for contact applanation with a Goldmann prism?",
         choices: [
-          { id: "a", text: "Active corneal abrasion or infectious keratitis" },
-          { id: "b", text: "Stable pseudophakia" },
+          { id: "a", text: "Abrasion or infectious keratitis" },
+          { id: "b", text: "A stable lens implant after cataract surgery" },
           { id: "c", text: "Mild hyperopia" },
           { id: "d", text: "Physiological anisocoria" },
           { id: "e", text: "History of presbyopia" },
@@ -1793,10 +1779,7 @@
         choices: [
           { id: "a", text: "Record only the lowest value" },
           { id: "b", text: "Average all values regardless of quality" },
-          {
-            id: "c",
-            text: "Re-check technique and ocular surface, then repeat carefully",
-          },
+          { id: "c", text: "Check technique and surface, then repeat" },
           { id: "d", text: "Stop measurement and accept first reading" },
           { id: "e", text: "Increase fluorescein and read immediately" },
         ],
@@ -1839,12 +1822,12 @@
       {
         id: "i8",
         prompt:
-          "Before judging horizontal mire overlap, a large vertical offset should be:",
+          "The mires are vertically displaced. What should you do before judging overlap?",
         choices: [
-          { id: "a", text: "Corrected" },
-          { id: "b", text: "Ignored" },
-          { id: "c", text: "Made larger" },
-          { id: "d", text: "Recorded as a pressure value" },
+          { id: "a", text: "Correct the alignment" },
+          { id: "b", text: "Change the dial setting" },
+          { id: "c", text: "Estimate the horizontal gap" },
+          { id: "d", text: "Record the current pressure" },
         ],
         correctId: "a",
       },
@@ -1853,26 +1836,23 @@
         prompt:
           "Broken or irregular fluorescein semicircles most strongly suggest:",
         choices: [
-          {
-            id: "a",
-            text: "An unstable tear film or irregular corneal surface",
-          },
-          { id: "b", text: "A perfectly aligned prism" },
-          { id: "c", text: "A definitive low IOP" },
-          { id: "d", text: "An exact endpoint" },
+          { id: "a", text: "Tear film or corneal irregularity" },
+          { id: "b", text: "Low pressure with a smooth, stable tear film" },
+          { id: "c", text: "An unusually low pressure reading" },
+          { id: "d", text: "A precise applanation endpoint" },
         ],
         correctId: "a",
       },
       {
         id: "i10",
         prompt:
-          "When repeated Goldmann readings are inconsistent, the most useful response is to:",
+          "Readings vary on repeat testing. Which checks should precede another attempt?",
         choices: [
           {
             id: "a",
-            text: "Review alignment, tear film and lid pressure, then repeat",
+            text: "Review prism alignment, tear film and lid pressure",
           },
-          { id: "b", text: "Keep only the most favourable value" },
+          { id: "b", text: "Average the readings without checking alignment" },
           { id: "c", text: "Average every value regardless of quality" },
           { id: "d", text: "Skip the endpoint check" },
         ],
@@ -1881,16 +1861,16 @@
       {
         id: "a9",
         prompt:
-          "Why must a good simulator result not be treated as a patient measurement?",
+          "The simulator gives a repeatable reading. Why is this not evidence of accuracy in a patient?",
         choices: [
           {
             id: "a",
-            text: "The trainer does not include calibration, ocular surface and patient factors",
+            text: "Real corneal, tear film and calibration factors are absent",
           },
-          { id: "b", text: "The mires are always perfectly aligned" },
-          { id: "c", text: "The pressure scale is a prescription scale" },
-          { id: "d", text: "The Cup code is a clinical identifier" },
-          { id: "e", text: "The timer changes corneal thickness" },
+          { id: "b", text: "The dial shows refraction" },
+          { id: "c", text: "The target measures corneal thickness" },
+          { id: "d", text: "Ring width gives the calibration" },
+          { id: "e", text: "The marker shows the patient\u2019s pulse" },
         ],
         correctId: "a",
       },
@@ -1898,14 +1878,11 @@
         id: "a10",
         prompt: "Which sequence best supports reliable Goldmann applanation?",
         choices: [
-          {
-            id: "a",
-            text: "Centre, correct vertical offset, judge overlap, then record",
-          },
-          { id: "b", text: "Confirm first, then move the mires" },
-          { id: "c", text: "Ignore centring and use the timer alone" },
-          { id: "d", text: "Maximise overlap regardless of endpoint" },
-          { id: "e", text: "Use only the first visible ring position" },
+          { id: "a", text: "Centre, align, judge overlap, record" },
+          { id: "b", text: "Record the first view, then centre" },
+          { id: "c", text: "Judge overlap before centring" },
+          { id: "d", text: "Centre then maximise overlap" },
+          { id: "e", text: "Read pressure before correcting vertical offset" },
         ],
         correctId: "a",
       },
@@ -1977,7 +1954,7 @@
         source: "haag-streit-at900-2025",
       },
     },
-    Lt = {
+    Tt = {
       p1: "principle",
       p2: "principle",
       p3: "setup",
@@ -2009,13 +1986,13 @@
       a9: "scope",
       a10: "endpoint",
     },
-    st = St.map((u) => {
-      let l = Lt[u.id],
+    ot = St.map((u) => {
+      let l = Tt[u.id],
         c = kt[l];
       return { ...u, topic: l, ...c, reviewStatus: wt[c.source].status };
     });
-  nt();
-  it({ questionBank: st, tiers: ot });
+  tt();
+  nt({ questionBank: ot, tiers: it });
   (location.protocol === "http:" || location.protocol === "https:") &&
     window.addEventListener("load", () => {
       var u;

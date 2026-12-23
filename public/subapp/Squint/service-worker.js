@@ -1,4 +1,4 @@
-const CACHE_NAME = "squint-v1-1-20261208-guide-four-cases";
+const CACHE_NAME = "squint-v1-1-20261213b-host";
 const APP_SHELL = [
   "../i18n-lo.js?v=20260901-2",
   "./",
@@ -11,15 +11,15 @@ const APP_SHELL = [
   "./assets/guide/presets.webp",
   "./assets/guide/result.webp",
   "./assets/guide/test-me.webp",
-  "./fleet-ui-refinements.css?v=20261204-host",
+  "./fleet-ui-refinements.css?v=20261213b",
   "./style.css?v=20260928-ui1",
   "./analysis.js?v=20260929-logic2",
-  "./mcq.js?v=20260726-mcqquality2",
+  "./mcq.js?v=20261213b",
   "./script.js?v=20260929-logic2",
   "./session-reset.js",
   "./pwa.js",
   "./cup-achievement.css",
-  "./cup-achievement.js?v=20260723-round1",
+  "./cup-achievement.js?v=20261213b",
   "./favicon.svg",
   "./manifest.webmanifest",
   "./assets/fonts/inter-latin-400-800.woff2",
@@ -36,7 +36,7 @@ const APP_SHELL = [
   "./src/controls-controller.js?v=20260929-logic2",
   "./src/ui-shell.js?v=20260929-logic2",
   "./src/analysis-core.js?v=20260929-logic2",
-  "./src/mcq-data.js?v=20260726-mcqquality2",
+  "./src/mcq-data.js?v=20261213b",
 ];
 self.addEventListener("install", (event) => {
   event.waitUntil(

@@ -8,7 +8,7 @@
       content="Refract is a refraction tool for comparing spectacle prescription changes, spherical equivalents and clinical notes."
     />
     <meta name="author" content="WJW" />
-    <meta name="date" content="18/5/2026" />
+    <meta name="date" content="2026-12-13" />
     <meta name="application-name" content="Refract" />
     <meta name="theme-color" content="#000000" />
     <title>Refract</title>
@@ -16,12 +16,9 @@
     <link rel="manifest" href="manifest.webmanifest" />
 
     <!-- Local CSS -->
-    <link
-      rel="stylesheet"
-      href="styles.css?v=20260930-weighted3-ui1-loading1"
-    />
+    <link rel="stylesheet" href="styles.css?v=20261213-rx3" />
     <link rel="stylesheet" href="cup-achievement.css" />
-    <link rel="stylesheet" href="fleet-ui-refinements.css?v=20260930-ui3" />
+    <link rel="stylesheet" href="fleet-ui-refinements.css?v=20261213b" />
   </head>
   <body>
     <header class="app-bar">
@@ -92,9 +89,7 @@
       >
         <span class="cup-achievement-icon" aria-hidden="true">&#9733;</span>
         <span class="cup-achievement-details">
-          <span id="cupAchievementLabel"
-            >Cup locked: complete Advanced MCQ</span
-          >
+          <span id="cupAchievementLabel">Cup locked: pass Advanced MCQ</span>
           <span
             id="cupAchievementCode"
             class="cup-achievement-code"
@@ -138,14 +133,22 @@
               </div>
               <div class="top-toggle-group">
                 <label class="toggle-label top-toggle">
-                  <input type="checkbox" id="toggle-health" />
+                  <input
+                    type="checkbox"
+                    id="toggle-health"
+                    aria-label="Poor health or frailty"
+                  />
                   <span class="toggle-slider"></span>
-                  <span class="toggle-text">health?</span>
+                  <span class="toggle-text">Frail</span>
                 </label>
                 <label class="toggle-label top-toggle">
-                  <input type="checkbox" id="toggle-precise" />
+                  <input
+                    type="checkbox"
+                    id="toggle-precise"
+                    aria-label="Exacting wearer"
+                  />
                   <span class="toggle-slider"></span>
-                  <span class="toggle-text">exact</span>
+                  <span class="toggle-text">Exacting</span>
                 </label>
               </div>
             </div>
@@ -153,12 +156,12 @@
           <div class="control-box mode-control-box">
             <div class="mode-toggle-wrap">
               <label class="toggle-label top-toggle top-toggle-advanced">
-                <span class="toggle-text simple-toggle">Adv</span>
+                <span class="toggle-text simple-toggle">Cyl/axis</span>
                 <input
                   type="checkbox"
-                  title="Advanced prescription fields"
+                  title="Include cylinder and axis"
                   id="toggle-simple"
-                  aria-label="Advanced mode"
+                  aria-label="Cyl/axis: include astigmatism"
                 />
                 <span class="toggle-slider"></span>
               </label>
@@ -179,7 +182,7 @@
             </select>
           </label>
           <label class="context-choice" for="context-calm">
-            <span>Calm</span>
+            <span>Relaxed</span>
             <select id="context-calm">
               <option value="">Not recorded</option>
               <option value="0">No</option>
@@ -225,7 +228,7 @@
           </div>
 
           <label class="toggle-label vertical-switch pair-side-toggle">
-            <span class="toggle-text">VA good</span>
+            <span class="toggle-text">Good VA</span>
             <input type="checkbox" id="toggle-va-good" />
             <span class="toggle-slider"></span>
           </label>
@@ -270,7 +273,7 @@
                 id="current-le-add"
                 placeholder="add"
                 aria-label="Current near addition"
-                min="1"
+                min="0"
                 step="0.25"
               />
             </div>
@@ -326,8 +329,12 @@
           </div>
 
           <label class="toggle-label vertical-switch pair-side-toggle">
-            <span class="toggle-text">accurate</span>
-            <input type="checkbox" id="toggle-accurate" />
+            <span class="toggle-text">Reliable</span>
+            <input
+              type="checkbox"
+              id="toggle-accurate"
+              aria-label="Reliable objective measurements"
+            />
             <span class="toggle-slider"></span>
           </label>
 
@@ -371,7 +378,7 @@
                 id="objective-le-add"
                 placeholder="add"
                 aria-label="Objective near addition"
-                min="1"
+                min="0"
                 step="0.25"
               />
             </div>
@@ -383,7 +390,7 @@
             Measurement quality <span id="measurement-quality-state"></span>
           </summary>
           <p id="quality-help">
-            0–10; higher means more reliable. A score replaces the accurate
+            0–10; higher means more reliable. A score replaces the Reliable
             switch for that eye.
           </p>
           <div class="quality-input-row">
@@ -426,7 +433,9 @@
       </section>
 
       <section class="results-section">
-        <div class="form-row section-title">Output</div>
+        <div class="form-row section-title">
+          Estimate <span class="estimate-cue">For review</span>
+        </div>
 
         <div class="rx-pair-grid">
           <div class="form-row rx-row output-row pair-top-row">
@@ -514,18 +523,19 @@
                 id="output-le-add"
                 placeholder="add"
                 aria-label="Output near addition"
-                min="1"
+                min="0"
                 readonly
               />
             </div>
           </div>
         </div>
-        <p
+        <p id="entry-issue" role="status" hidden></p>
+        <div
           id="prescribing-review"
           class="prescribing-review"
           role="status"
           hidden
-        ></p>
+        ></div>
         <details id="prescribing-rules" hidden>
           <summary>Why these values?</summary>
           <div id="prescribing-rule-list"></div>
@@ -549,10 +559,9 @@
       </div>
       <div class="info-popup-body">
         <p class="info-purpose-copy">
-          Use this after measuring the current and objective prescriptions: you
-          enter both values and the patient context, then the app estimates a
-          cautious teaching result. It does not replace subjective refraction or
-          prescribing judgement.
+          Compare current glasses with a new measurement. Enter the powers and
+          what you know about the wearer. The estimate cannot establish what
+          they will tolerate.
         </p>
         <section class="info-popup-section" aria-labelledby="info-basics-title">
           <p id="info-basics-title" class="info-popup-section-title">Basics</p>
@@ -561,7 +570,7 @@
               ><strong>Current</strong><small>glasses now</small></span
             >
             <span class="info-basics-cue"
-              ><strong>Objective</strong><small>AR or ret</small></span
+              ><strong>Objective</strong><small>measurement</small></span
             >
             <span class="info-basics-cue"
               ><strong>Context</strong><small>tolerance</small></span
@@ -576,25 +585,27 @@
             More detail
           </p>
           <p>
-            <strong>VA good</strong> retains the current Rx;
-            <strong>exact</strong> increases caution about change.
+            <strong>Good VA:</strong> current glasses give good vision.
+            <strong>Frail</strong> and <strong>Exacting</strong> can affect the
+            estimate.
           </p>
           <p>
             <strong>Returning</strong> means seen here before, not necessarily
-            happy with glasses. <strong>Calm</strong> means easy-going.
+            happy with glasses. <strong>Relaxed</strong> means easy-going.
           </p>
           <p>
-            <strong>Quality</strong> overrides <strong>accurate</strong> per
+            <strong>Quality</strong> overrides <strong>Reliable</strong> per
             eye. Blank uses the switch; zero means low confidence.
           </p>
           <p>
-            <strong>Adv</strong> shows cyl and axis; transpose flips entered
-            prescriptions.
+            <strong>Cyl/axis:</strong> switch on for astigmatism. Off shows
+            rounded spherical equivalents. Enter 0 for plano; leave unknowns
+            blank.
           </p>
         </section>
         <p class="info-popup-note">
-          Teaching aid, not a substitute for full refraction and clinical
-          judgement.
+          Teaching aid only. Confirm subjective refraction, benefit and comfort
+          before prescribing.
         </p>
         <p
           class="info-version"
@@ -612,7 +623,7 @@
             white-space: nowrap;
           "
         >
-          v1 · 30/9/2026
+          v1 · 13/12/2026
         </p>
       </div>
     </div>
@@ -641,6 +652,7 @@
           class="mcq-result"
           role="status"
           aria-live="polite"
+          tabindex="-1"
         ></p>
         <div class="mcq-actions">
           <button id="submitMcqButton" type="button">Submit answers</button>
@@ -650,9 +662,9 @@
     </div>
 
     <!-- App entrypoint -->
-    <script src="app.bundle.js?v=20261002-host1"></script>
-    <script src="mcq.bundle.js?v=20261002-host1"></script>
-    <script src="cup-achievement.js?v=20260723-round1"></script>
+    <script src="app.bundle.js?v=20261213-rx3"></script>
+    <script src="mcq.bundle.js?v=20261213b"></script>
+    <script src="cup-achievement.js?v=20261213b"></script>
     <script src="../i18n-lo.js?v=20260901-2" defer></script>
   </body>
 </html>

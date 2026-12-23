@@ -8,6 +8,15 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
+async function usesPhoneLayout(page) {
+  const { width, height } = page.viewportSize();
+  return (
+    width < 600 ||
+    (height < 600 &&
+      !(await page.evaluate(() => matchMedia("(pointer: fine)").matches)))
+  );
+}
+
 async function acknowledgeNotice(page) {
   const notice = page.locator("#experimentalMiniAppNoticeOverlay");
   await expect(notice).toBeVisible();
@@ -154,12 +163,14 @@ test("Discs opens from Interactive Learning with the existing notice, controls a
     "data-interactive-folder-wired",
     "1",
   );
-  const mobile = page.viewportSize().width < 1024;
+  const mobile = await usesPhoneLayout(page);
   if (mobile) {
+    await expect(page.locator(".mobile-learning-header h1")).toHaveText(
+      "Interactive Learning",
+    );
     await expect(
-      hub.locator('.eyes-topbar__title a[aria-label="Go to dashboard"]'),
+      page.locator('.mobile-learning-dock [data-dock-link="menu"]'),
     ).toBeVisible();
-    await expect(hub.locator(".eyes-topbar .menuBtn")).toBeVisible();
   }
   const card = hub.locator('[data-page="discsInteractivePage"]');
   await expect(card.locator(".lesson-type")).toHaveText("Discs");
@@ -169,7 +180,9 @@ test("Discs opens from Interactive Learning with the existing notice, controls a
   await finishGuide(page, "discsInteractivePage");
 
   const frame = page.frameLocator("#discsInteractivePage iframe");
-  await expect(frame.locator(".app-bar h1")).toHaveText("Discs");
+  await expect(
+    page.locator(".va-bar:visible h1, .mobile-learning-header:visible h1"),
+  ).toHaveText("Discs");
   await frame.locator("#infoButton").click();
   await expect(frame.locator("#infoPopup")).toBeVisible();
   await frame.locator("#closeInfoButton").click();
@@ -179,9 +192,14 @@ test("Discs opens from Interactive Learning with the existing notice, controls a
     "false",
   );
   await frame.locator("#closeDrawerButton").click();
-  await frame.locator("#arclightEmbeddedBackButton").click();
+  await page
+    .locator(".va-bar:visible a, .mobile-learning-back:visible")
+    .click();
   await expect(hub).toBeVisible();
-  if (mobile) await expect(hub.locator(".eyes-topbar .menuBtn")).toBeVisible();
+  if (mobile)
+    await expect(page.locator(".mobile-learning-header h1")).toHaveText(
+      "Interactive Learning",
+    );
   await expect(page.locator("body")).not.toHaveAttribute(
     "data-interactive-subapp-open",
     "true",
@@ -218,9 +236,7 @@ const embeddedPages = [
 ];
 
 for (const id of embeddedPages) {
-  test(`${id} preserves the embedded Eyes top bar and notice`, async ({
-    page,
-  }) => {
+  test(`${id} uses one hosted heading and back button`, async ({ page }) => {
     await page.goto(`/#videos/${id}`);
     await expect(page.locator(`#${id}`)).toBeVisible();
     await acknowledgeNotice(page);
@@ -230,14 +246,29 @@ for (const id of embeddedPages) {
       "true",
     );
     const frame = page.frameLocator(`#${id} iframe`);
-    const back = frame.locator("#arclightEmbeddedBackButton");
+    const back = page.locator(
+      ".va-bar:visible a, .mobile-learning-back:visible",
+    );
+    const heading = page.locator(
+      ".va-bar:visible h1, .mobile-learning-header:visible h1",
+    );
+    const appTitle = frame.locator(".arclight-embedded-app-bar h1");
+    await expect(appTitle).toBeAttached();
+    await expect(appTitle).toBeHidden();
+    await expect(
+      frame.locator(
+        "#arclightEmbeddedBackButton, .arclight-embedded-back-icon",
+      ),
+    ).toHaveCount(0);
+    await expect(heading).toHaveText((await appTitle.textContent()).trim());
+    await expect(heading).toHaveCSS("color", "rgb(255, 255, 255)");
     const info = frame.locator('[data-arclight-embedded-info-button="true"]');
     const menu = frame.locator('[data-arclight-embedded-menu-button="true"]');
     await expect(back).toBeVisible();
     await expect(info).toBeVisible();
     await expect(menu).toBeVisible();
     const desktop = page.viewportSize().width >= 1024;
-    const size = desktop ? 36 : 44;
+    const split = await usesPhoneLayout(page);
     if (
       [
         "fundalReflexSimulatorPage",
@@ -247,13 +278,29 @@ for (const id of embeddedPages) {
     ) {
       await expect(frame.locator("body")).toHaveCSS("font-family", /Inter/);
     }
-    for (const control of [back, info, menu]) {
-      await expect(control).toHaveCSS("width", `${size}px`);
-      await expect(control).toHaveCSS("height", `${size}px`);
+    const actions = frame.locator(".arclight-embedded-actions");
+    const circle = info.locator(".embedded-info-circle");
+    const book = menu.locator(".embedded-practice-book");
+    await expect(info).toHaveAccessibleName("About");
+    await expect(menu).toHaveAccessibleName("Practice");
+    await expect(circle).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    await expect(circle).toHaveCSS("width", split ? "26px" : "22px");
+    await expect(book).toBeVisible();
+    await expect(book).toHaveCSS("width", "24px");
+    await expect(actions).toHaveCSS("gap", split ? "0px" : "12px");
+    for (const control of [info, menu]) {
+      if (split) await expect(control).toHaveCSS("width", "54px");
+      await expect(control).toHaveCSS("height", "44px");
+      await expect(control.locator(".embedded-action-label")).toBeVisible({
+        visible: !split,
+      });
     }
-    const chrome = await back.evaluate((button) => {
+    await expect(menu.locator(".embedded-practice-arrow")).toBeVisible({
+      visible: !split,
+    });
+    const chrome = await info.evaluate((button) => {
       const doc = button.ownerDocument;
-      const bar = button.parentElement;
+      const bar = button.closest(".arclight-embedded-app-bar");
       const rect = bar.getBoundingClientRect();
       const style = doc.getElementById("arclightEmbeddedSubappChromeStyle");
       return {
@@ -268,46 +315,19 @@ for (const id of embeddedPages) {
     expect(chrome.nonce).toBeTruthy();
     expect(chrome.nonce).toBe(chrome.expectedNonce);
     expect(chrome.overflow).toBe(false);
-    const colours = await back.evaluate((button) => {
-      const doc = button.ownerDocument;
-      const bar = button.parentElement;
-      const computed = (element) => doc.defaultView.getComputedStyle(element);
-      const after = doc.defaultView.getComputedStyle(bar, "::after");
-      const infoButton = bar.querySelector(
-        '[data-arclight-embedded-info-button="true"]',
-      );
-      const titleColour =
-        after.content && !["none", "normal", '""', "''"].includes(after.content)
-          ? after.color
-          : computed(bar.querySelector("h1")).color;
-      return {
-        title: titleColour,
-        back: computed(button).color,
-        arrow: computed(button.querySelector(".arclight-embedded-back-icon"))
-          .backgroundColor,
-        info: computed(infoButton).color,
-        infoGlyph: computed(infoButton.firstElementChild || infoButton).color,
-        menu: computed(
-          bar.querySelector('[data-arclight-embedded-menu-button="true"]'),
-        ).color,
-        menuGlyph: computed(bar.querySelector(".arclight-embedded-menu-icon"))
-          .color,
-      };
+    const font = await appTitle.evaluate((title) => {
+      const bar = title.closest(".arclight-embedded-app-bar");
+      const after = getComputedStyle(bar, "::after");
+      const style = bar.hasAttribute("data-arclight-embedded-painted-title")
+        ? after
+        : getComputedStyle(title.firstElementChild || title);
+      return { family: style.fontFamily, visibility: after.visibility };
     });
-    for (const colour of [colours.back, colours.arrow, colours.info]) {
-      expect(colour).toBe(colours.title);
-    }
-    const infoGlyphColours = {
-      fieldsInteractivePage: "rgb(23, 94, 167)",
-      squintPalsySimulatorPage: "rgb(170, 107, 0)",
-    };
-    expect(colours.infoGlyph).toBe(infoGlyphColours[id] ?? colours.title);
-    const menuColour =
-      id === "fieldsInteractivePage" ? "rgb(146, 96, 0)" : colours.title;
-    expect(colours.menu).toBe(menuColour);
-    expect(colours.menuGlyph).toBe(menuColour);
+    await expect(heading).toHaveCSS("font-family", font.family);
+    if (id === "squintPalsySimulatorPage")
+      expect(font.visibility).toBe("hidden");
     await back.click();
-    await expect(page.locator("#interactiveLearningPage")).toBeVisible();
+    await expect(page.locator("#" + id)).toBeHidden();
   });
 }
 

@@ -88,7 +88,8 @@ export function initMcqController(root = document) {
   }
 
   function renderQuestions() {
-    form.innerHTML = "";
+    form.scrollTop = 0;
+    form.replaceChildren();
     activeQuestions.forEach((question, questionIndex) => {
       const fieldset = document.createElement("fieldset");
       fieldset.className = "mcq-question";
@@ -135,6 +136,7 @@ export function initMcqController(root = document) {
     retryButton.hidden = true;
     retryButton.textContent = "Try again";
     submitButton.disabled = false;
+    submitButton.hidden = false;
     renderQuestions();
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
@@ -194,10 +196,15 @@ export function initMcqController(root = document) {
       );
       saveProgress(progress);
       renderLevelButtons();
+      if (activeLevelIndex === 2)
+        document.dispatchEvent(new Event("arclight:advanced-pass"));
     }
     submitButton.disabled = true;
+    submitButton.hidden = true;
+    form.scrollTop = 0;
     retryButton.hidden = false;
     retryButton.textContent = passed ? "New attempt" : "Try again";
+    result.focus({ preventScroll: true });
   }
 
   levelButtons.forEach((button, index) =>

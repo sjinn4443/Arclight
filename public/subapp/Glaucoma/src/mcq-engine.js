@@ -41,6 +41,7 @@ export function evaluateMcqAnswers({
   }
 
   let score = 0;
+  let unansweredCount = 0;
   for (
     let questionIndex = 0;
     questionIndex < questions.length;
@@ -53,6 +54,7 @@ export function evaluateMcqAnswers({
       if (!allowUnanswered) {
         return { isComplete: false, score: 0, total: questions.length };
       }
+      unansweredCount += 1;
       continue;
     }
     if (selectedOptionIndex === questions[questionIndex].answerIndex) {
@@ -60,7 +62,7 @@ export function evaluateMcqAnswers({
     }
   }
 
-  return { isComplete: true, score, total: questions.length };
+  return { isComplete: true, score, total: questions.length, unansweredCount };
 }
 
 export function normalizeProgress(rawProgress, levelCount) {

@@ -98,15 +98,22 @@ export function createMcqController(app) {
     modalReturnFocus = null;
   }
 
+  function passMark() {
+    const total = questions.length;
+    return Math.min(activeLevel.passScore ?? Math.ceil(total * 0.75), total);
+  }
+
   function renderQuestionList() {
     if (!activeLevel || questions.length === 0) {
       return;
     }
 
     isSubmitted = false;
-    mcqTitle.textContent = `${activeLevel.label} MCQs`;
-    mcqProgress.textContent = `${questions.length} questions`;
+    mcqTitle.textContent = `${activeLevel.label} MCQ`;
+    mcqProgress.textContent = `Pass mark ${passMark()}/${questions.length}`;
     mcqFeedback.textContent = "";
+    mcqFeedback.classList.remove("pass", "fail");
+    mcqList.scrollTop = 0;
     mcqSubmitBtn.disabled = false;
     mcqSubmitBtn.hidden = false;
     mcqRestartBtn.hidden = true;
@@ -232,10 +239,7 @@ export function createMcqController(app) {
 
     const total = questions.length;
     const scorePct = total > 0 ? Math.round((score / total) * 100) : 0;
-    const passScore = Math.min(
-      activeLevel.passScore ?? Math.ceil(total * 0.75),
-      total,
-    );
+    const passScore = passMark();
     const passed = score >= passScore;
     setFeedbackText(
       mcqFeedback,
@@ -247,11 +251,14 @@ export function createMcqController(app) {
     const levelButton = document.querySelector(
       `[data-level="${activeLevel.id}"]`,
     );
-    levelButton?.classList.toggle("is-complete", passed);
-    if (levelButton) {
-      levelButton.dataset.complete = passed ? "true" : "false";
+    if (passed && levelButton) {
+      levelButton.classList.add("is-complete");
+      levelButton.dataset.complete = "true";
+      if (activeLevel.id === "advanced")
+        document.dispatchEvent(new Event("arclight:advanced-pass"));
     }
-    mcqProgress.textContent = `${activeLevel.label}: ${passed ? "passed" : "not yet passed"}`;
+    mcqProgress.textContent = passed ? "Passed" : "Review this attempt";
+    mcqList.scrollTop = 0;
     mcqSubmitBtn.disabled = true;
     mcqSubmitBtn.hidden = true;
     mcqRestartBtn.hidden = false;

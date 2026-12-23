@@ -554,6 +554,7 @@ function createMcqController() {
   }
 
   function renderQuestions() {
+    dom.form.scrollTop = 0;
     dom.form.innerHTML = "";
     state.questions.forEach((q, idx) => {
       const fieldset = document.createElement("fieldset");
@@ -617,8 +618,9 @@ function createMcqController() {
       MCQ_LEVEL_LABELS[state.activeLevel] || MCQ_LEVEL_LABELS.primary;
     const setLabel =
       MCQ_SET_LABELS[state.activeSet] || MCQ_SET_LABELS.textClassic;
-    dom.modalTitle.textContent = `MCQ - ${levelLabel}`;
-    dom.meta.textContent = `${setLabel} | ${state.questions.length} questions`;
+    const total = state.questions.length;
+    dom.modalTitle.textContent = `${levelLabel} MCQ`;
+    dom.meta.textContent = `${setLabel} · Pass mark ${getPassMark(state.activeLevel, total)}/${total}`;
   }
 
   function renderTeachingCards() {
@@ -778,6 +780,8 @@ function createMcqController() {
     const total = state.questions.length;
     const passMark = getPassMark(state.activeLevel, total);
     const passed = score >= passMark;
+    if (passed && state.activeLevel === "advanced")
+      document.dispatchEvent(new Event("arclight:advanced-pass"));
     const missedText = missed.length ? ` Missed: ${missed.join(", ")}.` : "";
     dom.result.replaceChildren();
     const heading = document.createElement("strong");
@@ -797,6 +801,7 @@ function createMcqController() {
     dom.submit.hidden = true;
     dom.restart.hidden = false;
     state.submitted = true;
+    dom.form.scrollTop = 0;
     dom.result.focus();
   }
 

@@ -17,6 +17,9 @@ function initAssessmentReset(riskController) {
     if (timer) window.clearTimeout(timer);
     timer = null;
   };
+  window.ArclightNote?.cancelOnLeave(button, () => {
+    if (pending) cancel();
+  });
   button.addEventListener("click", () => {
     if (!pending) {
       pending = true;

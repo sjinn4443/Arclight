@@ -1,6 +1,7 @@
 {
   "name": "Refract",
   "short_name": "Refract",
+  "lang": "en-GB",
   "description": "Estimate a likely final spectacle prescription from current and objective refraction.",
   "start_url": "./index.html",
   "scope": "./",

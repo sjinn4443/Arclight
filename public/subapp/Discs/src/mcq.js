@@ -72,7 +72,14 @@ export function evaluateMcqAttempt(questions, selectedIndexes, passMark) {
   const isComplete =
     questions.length > 0 &&
     answers.length === questions.length &&
-    answers.every(Number.isInteger);
+    questions.every((question, index) => {
+      const choice = answers[index];
+      return (
+        Number.isInteger(choice) &&
+        choice >= 0 &&
+        (!question.options || choice < question.options.length)
+      );
+    });
   const score = questions.reduce((total, question, questionIndex) => {
     return total + (answers[questionIndex] === question.answer ? 1 : 0);
   }, 0);
@@ -144,6 +151,7 @@ export function createMcqController(elements) {
     elements.submit.hidden = false;
     elements.restart.hidden = true;
     elements.container.replaceChildren(...currentQuestions.map(renderQuestion));
+    elements.container.scrollTop = 0;
     if (focusFirst) {
       elements.container.querySelector("input")?.focus();
     }
@@ -225,19 +233,25 @@ export function createMcqController(elements) {
     );
     elements.result.replaceChildren(resultHeading, resultScore);
     if (evaluation.missedTopics.length > 0) {
+      const missed = currentQuestions.flatMap((question, index) =>
+        question.answer === selectedIndexes[index] ? [] : [index + 1],
+      );
       const topics = makeElement(
         "p",
         "mcq-topics",
-        `Review: ${[...new Set(evaluation.missedTopics)].join(", ")}.`,
+        `Review questions: ${missed.join(", ")}.`,
       );
       elements.result.append(topics);
     }
     elements.result.classList.toggle("is-pass", evaluation.passed);
     elements.result.classList.toggle("is-review", !evaluation.passed);
+    if (evaluation.passed && currentLevel === "advanced")
+      document.dispatchEvent(new Event("arclight:advanced-pass"));
+    elements.container.scrollTop = 0;
+    elements.result.focus({ preventScroll: true });
     elements.submit.disabled = true;
     elements.submit.hidden = true;
     elements.restart.hidden = false;
-    elements.result.focus();
   }
 
   function restart() {

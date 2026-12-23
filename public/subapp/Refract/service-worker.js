@@ -1,17 +1,16 @@
-const CACHE_NAME =
-  "refract-v1-1-20260930-weighted3-ui20260930-fleetui3-perf1-loading1-host20261002-1";
+const CACHE_NAME = "refract-v1-1-20261213-rx3-host";
 const APP_SHELL = [
   "../i18n-lo.js?v=20260901-2",
   "./",
   "./index.html",
-  "./fleet-ui-refinements.css?v=20260930-ui3",
-  "./styles.css?v=20260930-weighted3-ui1-loading1",
-  "./app.bundle.js?v=20261002-host1",
+  "./fleet-ui-refinements.css?v=20261213b",
+  "./styles.css?v=20261213-rx3",
+  "./app.bundle.js?v=20261213-rx3",
   "./cup-achievement.css",
-  "./cup-achievement.js",
+  "./cup-achievement.js?v=20261213b",
   "./favicon.svg",
   "./manifest.webmanifest",
-  "./mcq.bundle.js?v=20261002-host1",
+  "./mcq.bundle.js?v=20261213b",
   "./src/mcq-data.js",
   "./styles/tokens.css",
   "./styles/base.css",

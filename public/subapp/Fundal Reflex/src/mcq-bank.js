@@ -43,7 +43,7 @@ const RAW_MCQ_BANK = {
       question:
         "One eye has a much darker reflex than the other. The key first observation is:",
       options: [
-        "Asymmetry between the eyes",
+        "Unequal reflexes",
         "Equal bright reflexes",
         "A white reflex",
         "A corneal scar",
@@ -54,7 +54,7 @@ const RAW_MCQ_BANK = {
       question:
         "What can create a falsely unequal reflex during the examination?",
       options: [
-        "Unequal gaze or partial lid obstruction",
+        "Unequal gaze or a lid in the way",
         "Equal viewing distance",
         "Centred pupils with both eyes open",
         "A bright symmetrical reflex",
@@ -74,7 +74,7 @@ const RAW_MCQ_BANK = {
     {
       question: "A baby with a white pupil needs:",
       options: [
-        "Urgent eye referral via the local pathway",
+        "Urgent local eye referral",
         "Routine non-urgent review",
         "Watching only if both eyes move",
         "A colour-only check",
@@ -93,13 +93,12 @@ const RAW_MCQ_BANK = {
       answer: 0,
     },
     {
-      question:
-        "What must still be checked before an even blue-white reflex is called a colour variant?",
+      question: "The reflex looks evenly blue. What else do you compare?",
       options: [
         "Brightness, shape and symmetry",
-        "Hair colour only",
-        "One pupil only",
-        "Age alone",
+        "Pupil diameter alone",
+        "Iris colour",
+        "Lid position",
       ],
       answer: 0,
     },
@@ -107,8 +106,8 @@ const RAW_MCQ_BANK = {
       question:
         "The child is looking away and the reflex view is poor. Best next step:",
       options: [
-        "Repeat after improving the view",
-        "Call it normal",
+        "Improve the view and repeat",
+        "Accept the brighter reflex as the baseline",
         "Refer as a white reflex",
         "Judge colour only",
       ],
@@ -141,9 +140,9 @@ const RAW_MCQ_BANK = {
         "When one eye turns in, what should be assessed separately from reflex brightness?",
       options: [
         "Eye alignment",
-        "Hair colour",
-        "Lens surgery history only",
-        "Tear-film shimmer only",
+        "Pupil size",
+        "Lens clarity",
+        "Tear-film stability",
       ],
       answer: 0,
     },
@@ -159,12 +158,12 @@ const RAW_MCQ_BANK = {
     },
     {
       question:
-        "One eye turns out and has an obvious corneal scar. Best Primary match:",
+        "An eye turns out and has a visible corneal scar. Which pattern fits?",
       options: [
         "Large exotropia with corneal scar",
-        "Large esotropia",
-        "Retinoblastoma",
-        "Normal blue reflex",
+        "Large esotropia with corneal scarring",
+        "Exotropia with a clear cornea",
+        "Central lens opacity with straight eyes",
       ],
       answer: 0,
     },
@@ -181,10 +180,10 @@ const RAW_MCQ_BANK = {
     {
       question: "The simplest normal case should have:",
       options: [
-        "Equal reflexes in right and left eyes",
+        "Matching reflexes",
         "A fixed dark sector",
-        "Blood-like haze",
-        "A lens edge",
+        "Unilateral haze",
+        "Unequal brightness",
       ],
       answer: 0,
     },
@@ -192,10 +191,10 @@ const RAW_MCQ_BANK = {
       question:
         "If the two reflexes cannot be compared reliably, the safest next step is to:",
       options: [
-        "Improve the view and repeat or seek eye assessment",
-        "Record both as normal",
+        "Repeat or seek eye assessment",
+        "Use the clearer eye as the reference for both",
         "Judge colour alone",
-        "Ignore the obscured eye",
+        "Record the obscured eye as clear",
       ],
       answer: 0,
     },
@@ -208,9 +207,9 @@ const RAW_MCQ_BANK = {
     },
     {
       question:
-        "Why is a refractive crescent not a final spectacle prescription?",
+        "The reflex shows a crescent. Why not use this alone to prescribe glasses?",
       options: [
-        "It is a screening cue that still needs formal refraction",
+        "A crescent is a screening clue, not a refraction",
         "It measures the exact lens power",
         "It excludes astigmatism",
         "It confirms normal acuity",
@@ -232,7 +231,7 @@ const RAW_MCQ_BANK = {
       question:
         "Which observation helps separate surface-related dullness from a fixed lens opacity?",
       options: [
-        "The appearance changes after a blink",
+        "It changes with a blink",
         "The pupil becomes keyhole-shaped",
         "A lens edge is visible",
         "A fixed sector stays in place",
@@ -254,7 +253,7 @@ const RAW_MCQ_BANK = {
       question:
         "When surface shimmer makes the reflex unstable, the next useful step is to:",
       options: [
-        "Encourage a blink and reassess",
+        "Ask for a blink and recheck",
         "Record a retinal detachment",
         "Call the view normal",
         "Diagnose aphakia",
@@ -265,17 +264,17 @@ const RAW_MCQ_BANK = {
       question:
         "Right eye has a superior crescent; left eye has an inferior crescent. Best interpretation:",
       options: [
-        "Bilateral myopia",
-        "Bilateral hypermetropia",
+        "Myopia on the right and hypermetropia on the left",
+        "Hypermetropia in both eyes",
         "Right hypermetropia with left myopia",
-        "Keratoconus",
+        "Myopia in both eyes",
       ],
       answer: 2,
     },
     {
       question: "Different crescent directions between eyes should prompt:",
       options: [
-        "A refractive comparison of both eyes",
+        "Compare refraction in each eye",
         "A colour-only check",
         "Immediate labelling as cataract",
         "Ignoring the clearer eye",
@@ -292,7 +291,7 @@ const RAW_MCQ_BANK = {
       question:
         "Which feature separates an iris coloboma from a round central opacity?",
       options: [
-        "A visible keyhole extension of the pupil margin",
+        "A keyhole pupil margin",
         "A freely mobile dark dot",
         "A diffuse vitreous haze",
         "An equal round pupil",
@@ -348,8 +347,8 @@ const RAW_MCQ_BANK = {
     {
       question: "Which feature favours iris transillumination over coloboma?",
       options: [
-        "A light patch through the iris without a keyhole pupil margin",
-        "A fixed retinal sector",
+        "Light through the iris with an intact pupil edge",
+        "A gap in the pupil margin extending into the iris",
         "A dense central lens plaque",
         "A missing crystalline lens",
       ],
@@ -365,7 +364,7 @@ const RAW_MCQ_BANK = {
       question:
         "If small pupils prevent an adequate reflex view, the result should be:",
       options: [
-        "Recorded as limited or unassessed",
+        "Limited or unassessed",
         "Recorded as normal",
         "Called aphakia",
         "Called retinal detachment",
@@ -387,7 +386,7 @@ const RAW_MCQ_BANK = {
       question:
         "Which comparison helps distinguish a posterior lens opacity from a corneal scar?",
       options: [
-        "A clear corneal surface with a deeper central shadow",
+        "Clear surface, deeper shadow",
         "A freely moving opacity",
         "A keyhole pupil margin",
         "A changing tear-film shimmer",
@@ -409,7 +408,7 @@ const RAW_MCQ_BANK = {
       question:
         "An infant with an obscured or markedly asymmetric reflex should receive:",
       options: [
-        "Urgent eye referral through the local pathway",
+        "Urgent local eye referral",
         "Routine observation only",
         "A normal result if both eyes move",
         "Colour reassessment at adulthood",
@@ -431,10 +430,10 @@ const RAW_MCQ_BANK = {
       question:
         "When a visible corneal opacity limits the reflex, the record should include:",
       options: [
-        "The anterior opacity and the limited fundal view",
-        "A normal fundus",
-        "Only pupil size",
-        "Only eye alignment",
+        "Corneal opacity and limited view",
+        "Scar with normal fundus",
+        "Reduced brightness with clear media",
+        "A refractive cause for the poor view",
       ],
       answer: 0,
     },
@@ -442,20 +441,20 @@ const RAW_MCQ_BANK = {
       question:
         "Left eye shows a sharp lens edge and reversed inferior crescent; right eye is normal. Best match:",
       options: [
-        "Aphakia",
+        "Superior lens displacement",
         "Posterior pole cataract",
         "Myopia",
-        "Downward lens subluxation",
+        "Inferior lens displacement",
       ],
       answer: 3,
     },
     {
       question: "Which feature separates lens subluxation from aphakia?",
       options: [
-        "A displaced lens edge is still visible",
-        "The reflex is always white",
-        "Both pupils are small",
-        "The opacity drifts freely",
+        "A displaced lens edge",
+        "A white reflex",
+        "Two small pupils",
+        "A drifting opacity",
       ],
       answer: 0,
     },
@@ -476,7 +475,7 @@ const RAW_MCQ_BANK = {
       question:
         "Why is a vertically oval pupil in a painful red eye not safely classified as simple anisocoria?",
       options: [
-        "It may indicate an acute anterior-segment emergency",
+        "Possible anterior segment emergency",
         "It confirms a refractive error",
         "It is expected with normal pigmentation",
         "It excludes raised pressure",
@@ -487,8 +486,8 @@ const RAW_MCQ_BANK = {
       question:
         "What is the key limitation of using the fundal reflex in a painful red eye?",
       options: [
-        "It cannot rule out an anterior-segment emergency",
-        "It confirms angle closure by itself",
+        "It cannot exclude an ocular emergency",
+        "It distinguishes pressure from inflammation",
         "It replaces pressure assessment",
         "It makes the fellow eye irrelevant",
       ],
@@ -509,7 +508,7 @@ const RAW_MCQ_BANK = {
       question:
         "Iridocyclitis is more likely than simple anisocoria when there are:",
       options: [
-        "Inflammatory-looking pupil-margin changes",
+        "Inflamed pupil margin",
         "Equal normal reflexes",
         "Both eyes blue-white only",
         "A drifting floater",
@@ -551,10 +550,10 @@ const RAW_MCQ_BANK = {
       question:
         "Which feature separates cortical lens spokes from vitreous floaters?",
       options: [
-        "Lens spokes remain fixed while floaters drift",
-        "Lens spokes are always blue",
-        "Floaters form a keyhole pupil",
-        "Floaters create an IOL reflection",
+        "Spokes stay fixed; floaters move",
+        "Spokes drift with changes of gaze",
+        "Both shadows move after a blink",
+        "Floaters remain in a radial pattern",
       ],
       answer: 0,
     },
@@ -573,10 +572,10 @@ const RAW_MCQ_BANK = {
       question:
         "Why can a small posterior subcapsular opacity cause marked symptoms?",
       options: [
-        "Its central position can interfere with the visual axis and glare",
-        "It always turns the eye out",
-        "It makes floaters stationary",
-        "It enlarges the iris",
+        "It can cross the visual axis",
+        "It changes the size of the pupil",
+        "It displaces the iris forwards",
+        "It changes the angle of gaze",
       ],
       answer: 0,
     },
@@ -611,7 +610,7 @@ const RAW_MCQ_BANK = {
     {
       question: "Which clue favours pseudophakia rather than aphakia?",
       options: [
-        "An intraocular-lens reflection or lens-surgery history",
+        "IOL reflection or surgery history",
         "No crystalline lens and no implant",
         "A changing tear-film shimmer",
         "A fixed retinal sector",
@@ -631,12 +630,12 @@ const RAW_MCQ_BANK = {
     },
     {
       question:
-        "New mobile opacities reported with flashes or visual loss should be:",
+        "A patient notices new mobile opacities with flashes or visual loss. What matters most?",
       options: [
-        "Assessed clinically rather than dismissed as harmless floaters",
-        "Recorded as normal",
-        "Treated as a colour variant",
-        "Explained by pupil size alone",
+        "Clinical assessment rather than reassurance",
+        "Attributed to age",
+        "Rechecked at refraction",
+        "Recorded as a tear-film effect",
       ],
       answer: 0,
     },
@@ -655,17 +654,22 @@ const RAW_MCQ_BANK = {
       question:
         "A diffuse blood-like haze behind a clear cornea should be recorded as:",
       options: [
-        "A limited posterior view needing urgent assessment",
-        "A normal fundus",
-        "A tear-film problem only",
-        "A refractive crescent",
+        "Limited view needing urgent review",
+        "A normal fundus behind a surface opacity",
+        "A change confined to the tear film",
+        "A crescent from refractive error",
       ],
       answer: 0,
     },
     {
       question:
         "A fixed dark sector stays in the same part of the pupil as the light moves. Best match:",
-      options: ["Aniridia", "Aphakia", "Retinal detachment", "Floaters"],
+      options: [
+        "Iris loss",
+        "Lens absence",
+        "Retinal detachment",
+        "Moving floaters",
+      ],
       answer: 2,
     },
     {
@@ -680,23 +684,23 @@ const RAW_MCQ_BANK = {
     },
     {
       question:
-        "Retroillumination is useful for cortical lens opacity because it:",
+        "Which observation on retroillumination suggests cortical lens opacity?",
       options: [
-        "Outlines fixed spokes against the fundal reflex",
-        "Makes floaters stationary",
-        "Confirms retinal attachment",
-        "Measures pupil alignment",
+        "Fixed radial spokes",
+        "Shadows that drift after eye movement",
+        "A sharp straight lens edge",
+        "Shimmer that clears with blinking",
       ],
       answer: 0,
     },
     {
       question:
-        "Why can vitreous haemorrhage not be assessed fully from the reflex pattern alone?",
+        "A blood-like haze obscures the fundus. Why might the reflex underestimate the problem?",
       options: [
-        "The haze can conceal the underlying retina",
-        "It always clears after a blink",
-        "It is identical to a corneal scar",
-        "It proves the retina is attached",
+        "Blood can hide the retina",
+        "Blinking removes the haze",
+        "Blood resembles a refractive crescent",
+        "A faint glow excludes retinal disease",
       ],
       answer: 0,
     },
@@ -704,8 +708,8 @@ const RAW_MCQ_BANK = {
       question:
         "What is the key limitation of a fixed retinal-sector reflex pattern?",
       options: [
-        "It suggests posterior pathology but does not replace a retinal examination",
-        "It confirms the exact retinal break",
+        "A clue, not a substitute for retinal examination",
+        "It distinguishes the cause without a retinal view",
         "It becomes normal when the fellow eye is clear",
         "It measures visual acuity",
       ],
@@ -715,7 +719,7 @@ const RAW_MCQ_BANK = {
       question:
         "Which history is most relevant when an IOL reflection or capsular haze is seen?",
       options: [
-        "Previous cataract surgery",
+        "Past cataract surgery",
         "Childhood eye colour",
         "Recent tear-film change",
         "Physiological anisocoria",
@@ -725,7 +729,7 @@ const RAW_MCQ_BANK = {
     {
       question: "Aphakia and IOL/capsular thickening both point first to:",
       options: [
-        "Lens status or previous lens surgery",
+        "Lens status or surgery",
         "Primary alignment only",
         "Pupil size alone",
         "Tear-film shimmer",

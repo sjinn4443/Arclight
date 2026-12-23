@@ -12,19 +12,12 @@ export function initInfoPopupController() {
   function hydrateInfoCopy() {
     const intro = $("#info-copy-intro");
     const outro = $("#info-copy-outro");
-    const bulletEls = [
-      $("#info-copy-bullet-1"),
-      $("#info-copy-bullet-2"),
-      $("#info-copy-bullet-3"),
-      $("#info-copy-bullet-4"),
-      $("#info-copy-bullet-5"),
-    ];
 
     if (intro) {
       intro.textContent = UI_COPY.infoPopup.intro;
     }
     UI_COPY.infoPopup.bullets.forEach((text, index) => {
-      const bulletEl = bulletEls[index];
+      const bulletEl = $("#info-copy-bullet-" + (index + 1));
       if (bulletEl) {
         bulletEl.textContent = text;
       }

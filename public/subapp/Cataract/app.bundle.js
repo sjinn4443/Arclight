@@ -1,12 +1,12 @@
 "use strict";
 (() => {
-  function r(e, t = document) {
+  function o(e, t = document) {
     return t.querySelector(e);
   }
-  function te(e, t = document) {
+  function ae(e, t = document) {
     return Array.from(t.querySelectorAll(e));
   }
-  var rt = {
+  var st = {
       incomplete_input: "",
       posterior_disease_first: "Assess posterior disease first.",
       retinal_same_day: "Same-day retinal assessment.",
@@ -34,7 +34,7 @@
       complete_missing_checks: "Complete missing checks.",
       urgent_same_day_investigation: "Same-day eye assessment.",
     },
-    Te = {
+    Be = {
       fix_follow_with_non_child_age: "Re-check age or VA method.",
       normal_reflex_with_reduced_va: "Reduced VA needs another cause.",
       white_reflex_with_relatively_good_va: "VA and white reflex mismatch.",
@@ -46,7 +46,7 @@
       normal_reflex_with_poor_back_view: "Reflex and back view mismatch.",
       pain_without_eye_count: "Record one or two eyes.",
     },
-    st = {
+    ot = {
       child_case_posterior_review:
         "Paediatric review after posterior assessment.",
       child_cataract_delay_risk: "Avoid delay: visual development risk.",
@@ -71,7 +71,7 @@
       urgent_features_history_exam: "Urgent examination features.",
       assessment_incomplete_record_fields: "Complete missing checks.",
     },
-    we = {
+    Ce = {
       posterior_detached_same_day: 0,
       posterior_diabetic_first: 1,
       posterior_cupping_glaucoma: 2,
@@ -104,7 +104,7 @@
       near_va_n36: 15,
       urgent_features_history_exam: 16,
     },
-    Oe = {
+    qe = {
       Nuclear:
         "<p>Nuclear: central lens opacity causing blur, usually age-related. Surgery usually helps.</p>",
       Cortical:
@@ -116,7 +116,7 @@
       "White reflex":
         "<p>White reflex: dense cataract or another cause. Prompt assessment is needed.</p>",
     },
-    Me = {
+    $e = {
       cupping:
         "<p>Disc cupping may indicate glaucoma. Confirm with appropriate assessment.</p>",
       diabetic: "<p>Retinal disease or scarring may limit visual outcome.</p>",
@@ -125,17 +125,17 @@
       detached:
         "<p>Suspected retinal detachment needs same-day assessment.</p>",
     };
-  function Ce(e) {
-    return rt[e] || "";
+  function Te(e) {
+    return st[e] || "";
   }
-  function ye(e) {
-    return st[e] || Te[e] || "";
+  function ke(e) {
+    return ot[e] || Be[e] || "";
   }
-  function ot(e) {
+  function it(e) {
     return (e || "").trim().toUpperCase();
   }
-  var xe = { black: 0, green: 1, orange: 2, red: 3 },
-    De = {
+  var Ee = { black: 0, green: 1, orange: 2, red: 3 },
+    He = {
       observed: 0,
       definite: 0,
       probable: 1,
@@ -143,27 +143,27 @@
       possible_pupil: 2,
       possible_competing: 3,
     },
-    it = new Set([
+    ct = new Set([
       "cataract_routine",
       "cataract_early_review_va_6_6",
       "cataract_early_review_mild_va",
       "normal_reflex_mild_review",
       "normal_reflex_no_referral",
     ]),
-    ct = { black: 0, green: 2, orange: 3, red: 3 },
-    Ve = ["onset", "eyes", "age", "distanceVA", "fundal", "back"],
-    lt = {
+    lt = { black: 0, green: 2, orange: 3, red: 3 },
+    Ue = ["onset", "eyes", "age", "distanceVA", "fundal", "back"],
+    dt = {
       pain: "pain/redness",
       pupil: "pupil",
       front: "front eye",
       afferent: "RAPD/light response",
     };
-  function ce(e, t) {
-    var _, h;
-    let a = (_ = xe[e]) != null ? _ : 0;
-    return ((h = xe[t]) != null ? h : a) > a ? t : e;
+  function me(e, t) {
+    var _, g;
+    let a = (_ = Ee[e]) != null ? _ : 0;
+    return ((g = Ee[t]) != null ? g : a) > a ? t : e;
   }
-  function dt(e) {
+  function ut(e) {
     return e === "normal"
       ? "Normal"
       : e === "white"
@@ -190,7 +190,7 @@
         return "";
     }
   }
-  function ut(e, t) {
+  function pt(e, t) {
     return e === "Nil"
       ? "Nil"
       : e === "White reflex"
@@ -203,16 +203,16 @@
               ? `Possible ${e}`
               : e;
   }
-  function pt(e, t) {
+  function ft(e, t) {
     var _;
-    let a = (_ = ct[t]) != null ? _ : 3,
-      s = [...e];
+    let a = (_ = lt[t]) != null ? _ : 3,
+      r = [...e];
     return (
-      t === "red" && (s = s.filter((h) => !h.startsWith("near_va_"))),
-      a <= 0 ? [] : s.slice(0, a)
+      t === "red" && (r = r.filter((g) => !g.startsWith("near_va_"))),
+      a <= 0 ? [] : r.slice(0, a)
     );
   }
-  function ft(e) {
+  function ht(e) {
     return e.length <= 1
       ? e[0] || ""
       : e.length === 2
@@ -220,61 +220,61 @@
         : `${e.slice(0, -1).join(", ")} and ${e[e.length - 1]}`;
   }
   function mt(e) {
-    let t = e.map((a) => lt[a]).filter(Boolean);
+    let t = e.map((a) => dt[a]).filter(Boolean);
     return t.length === 0
-      ? ye("assessment_incomplete_record_fields")
-      : `Missing: ${ft(t)}.`;
+      ? ke("assessment_incomplete_record_fields")
+      : `Missing: ${ht(t)}.`;
   }
-  function ht({
+  function gt({
     onsetValue: e,
     eyes: t,
     painYes: a,
-    normalizedNearVa: s,
+    normalizedNearVa: r,
     isPresbyopicAge: _,
-    hasNonPaediatricAgeBand: h,
-    hasFixFollowDistanceVa: f,
-    hasAbnormalFundal: u,
-    hasWhiteFundal: p,
+    hasNonPaediatricAgeBand: g,
+    hasFixFollowDistanceVa: m,
+    hasAbnormalFundal: i,
+    hasWhiteFundal: d,
     hasPosteriorPriorityDisease: v,
-    hasPoorView: b,
-    hasMildDistanceLoss: q,
-    hasModerateDistanceLoss: L,
-    hasSevereDistanceLoss: M,
-    hasGoodDistanceVision: R,
+    hasPoorView: w,
+    hasMildDistanceLoss: D,
+    hasModerateDistanceLoss: T,
+    hasSevereDistanceLoss: W,
+    hasGoodDistanceVision: I,
     hasPainfulSuddenUnilateral: B,
   }) {
     let S = [],
-      I = new Set();
-    function A(N, D) {
-      (S.push(N), D.forEach((J) => I.add(J)));
+      R = new Set();
+    function E(A, M) {
+      (S.push(A), M.forEach((j) => R.add(j)));
     }
-    (h && f && A("fix_follow_with_non_child_age", ["distanceVA", "age"]),
-      !u &&
-        (L || M) &&
-        A("normal_reflex_with_reduced_va", ["distanceVA", "fundal"]),
-      p &&
-        (R || q) &&
-        A("white_reflex_with_relatively_good_va", ["distanceVA", "fundal"]));
-    let $ = !!s,
-      F = s === "N5" || s === "N8";
-    ($ &&
-      R &&
-      (s === "N18" || s === "N36") &&
+    (g && m && E("fix_follow_with_non_child_age", ["distanceVA", "age"]),
+      !i &&
+        (T || W) &&
+        E("normal_reflex_with_reduced_va", ["distanceVA", "fundal"]),
+      d &&
+        (I || D) &&
+        E("white_reflex_with_relatively_good_va", ["distanceVA", "fundal"]));
+    let q = !!r,
+      F = r === "N5" || r === "N8";
+    (q &&
+      I &&
+      (r === "N18" || r === "N36") &&
       !_ &&
-      A("near_poor_with_good_distance", ["distanceVA", "near"]),
-      $ &&
+      E("near_poor_with_good_distance", ["distanceVA", "near"]),
+      q &&
         F &&
-        (M || L) &&
-        A("near_good_with_poor_distance", ["distanceVA", "near"]),
+        (W || T) &&
+        E("near_good_with_poor_distance", ["distanceVA", "near"]),
       e === "sudden" &&
-        u &&
+        i &&
         !v &&
         !B &&
-        A("sudden_onset_with_cataract_pattern", ["onset"]),
-      a && u && !v && !B && A("pain_with_cataract_pattern", ["pain", "fundal"]),
-      !u && b && A("normal_reflex_with_poor_back_view", ["fundal", "back"]),
-      a && !t && !v && A("pain_without_eye_count", ["eyes", "pain"]));
-    let Y = {
+        E("sudden_onset_with_cataract_pattern", ["onset"]),
+      a && i && !v && !B && E("pain_with_cataract_pattern", ["pain", "fundal"]),
+      !i && w && E("normal_reflex_with_poor_back_view", ["fundal", "back"]),
+      a && !t && !v && E("pain_without_eye_count", ["eyes", "pain"]));
+    let U = {
         pain_without_eye_count: 0,
         fix_follow_with_non_child_age: 1,
         normal_reflex_with_reduced_va: 2,
@@ -287,30 +287,30 @@
         pain_with_cataract_pattern: 8,
       },
       G = [...S]
-        .sort((N, D) => {
-          var U, m;
-          let J = (U = Y[N]) != null ? U : 99,
-            Z = (m = Y[D]) != null ? m : 99;
-          return J - Z;
+        .sort((A, M) => {
+          var $, p;
+          let j = ($ = U[A]) != null ? $ : 99,
+            J = (p = U[M]) != null ? p : 99;
+          return j - J;
         })
         .slice(0, 2);
     return {
-      messages: G.map((N) => Te[N]).filter(Boolean),
+      messages: G.map((A) => Be[A]).filter(Boolean),
       codes: S,
       displayCodes: G,
-      fields: [...I],
+      fields: [...R],
     };
   }
-  function gt(e) {
+  function yt(e) {
     return {
       hasResult: !1,
       actionCode: "incomplete_input",
       actionTextCode: "incomplete_input",
-      severityRank: xe.black,
+      severityRank: Ee.black,
       flags: ["incomplete_input"],
       ruleTrace: ["input:incomplete"],
       missingFields: e,
-      requiredInputKeys: Ve,
+      requiredInputKeys: Ue,
       cataractType: "",
       cataractPhenotype: "",
       cataractConfidenceLabel: "",
@@ -324,531 +324,530 @@
       explanations: { cataract: "", back: "" },
     };
   }
-  function yt(e, t) {
-    let a = Oe[e] || "",
-      s = Me[t] || "";
-    return { cataract: a, back: s };
+  function vt(e, t) {
+    let a = qe[e] || "",
+      r = $e[t] || "";
+    return { cataract: a, back: r };
   }
-  function qe({
+  function Ye({
     onsetValue: e,
     ageBand: t,
     distanceVA: a,
-    nearVAValue: s,
+    nearVAValue: r,
     eyes: _,
-    painYes: h,
-    painRecorded: f,
-    pupilSelected: u,
-    pupilRecorded: p,
+    painYes: g,
+    painRecorded: m,
+    pupilSelected: i,
+    pupilRecorded: d,
     pupilAbnormal: v,
-    frontPresent: b,
-    frontRecorded: q,
-    afferentConcern: L,
-    afferentRecorded: M,
-    rapdPresent: R,
+    frontPresent: w,
+    frontRecorded: D,
+    afferentConcern: T,
+    afferentRecorded: W,
+    rapdPresent: I,
     rapdRecorded: B,
     directionLightPoor: S,
-    lightRecorded: I,
-    fundalSelection: A,
-    backSelection: $,
+    lightRecorded: R,
+    fundalSelection: E,
+    backSelection: q,
   }) {
-    var Be;
+    var We;
     let F = [];
     if (
       (e || F.push("onset"),
       _ || F.push("eyes"),
       t || F.push("age"),
       a || F.push("distanceVA"),
-      A || F.push("fundal"),
-      $ || F.push("back"),
+      E || F.push("fundal"),
+      q || F.push("back"),
       F.length > 0)
     ) {
-      let g = gt(F),
+      let y = yt(F),
         V =
-          $ === "detached"
+          q === "detached"
             ? "retinal_same_day"
             : e === "sudden"
               ? "urgent_same_day_investigation"
               : ["baby", "child", "adolescent", "teenager"].includes(t) &&
-                  A === "white"
+                  E === "white"
                 ? "child_white_reflex_urgent"
-                : A === "white"
+                : E === "white"
                   ? "white_reflex_prompt_review"
                   : "";
       V &&
-        (Object.assign(g, {
+        (Object.assign(y, {
           actionCode: V,
           actionTextCode: V,
-          actionText: Ce(V),
+          actionText: Te(V),
           actionColour: "red",
           severityRank: 3,
         }),
-        g.flags.push("urgent_signal"));
-      let oe = typeof L == "boolean" ? L : !!R || !!S,
-        ae = ["cupping", "diabetic"].includes($);
-      if (!V && (h || v || b || oe || ae)) {
-        let Ne = ae
+        y.flags.push("urgent_signal"));
+      let pe = typeof T == "boolean" ? T : !!I || !!S,
+        se = ["cupping", "diabetic"].includes(q);
+      if (!V && (g || v || w || pe || se)) {
+        let Oe = se
           ? "posterior_disease_first"
-          : oe
+          : pe
             ? "rapd_non_cataract_first"
             : "recheck_investigate_first";
-        Object.assign(g, {
-          actionCode: Ne,
-          actionTextCode: Ne,
-          actionText: Ce(Ne),
+        Object.assign(y, {
+          actionCode: Oe,
+          actionTextCode: Oe,
+          actionText: Te(Oe),
           actionColour: "orange",
           severityRank: 2,
         });
       }
-      let ne = [];
+      let oe = [];
       return (
-        oe && ne.push("neuro_red_flags"),
-        v && ne.push("pupil_abnormal_review"),
-        h &&
-          (ne.push("pain_with_cataract_pattern"),
-          V || ne.push("urgency_note_early")),
-        b && ne.push("front_abnormal_prognosis_limited"),
-        ae &&
-          ne.push(
-            $ === "cupping"
+        pe && oe.push("neuro_red_flags"),
+        v && oe.push("pupil_abnormal_review"),
+        g &&
+          (oe.push("pain_with_cataract_pattern"),
+          V || oe.push("urgency_note_early")),
+        w && oe.push("front_abnormal_prognosis_limited"),
+        se &&
+          oe.push(
+            q === "cupping"
               ? "posterior_cupping_glaucoma"
               : "posterior_diabetic_first",
           ),
-        (g.actionNoteCodes = ne),
-        (g.actionNotes = ne.map(ye).filter(Boolean)),
-        ne.length &&
-          g.ruleTrace.push("safety:recorded_concerns_incomplete_input"),
-        g
+        (y.actionNoteCodes = oe),
+        (y.actionNotes = oe.map(ke).filter(Boolean)),
+        oe.length &&
+          y.ruleTrace.push("safety:recorded_concerns_incomplete_input"),
+        y
       );
     }
-    let j = t === "teenager" ? "adolescent" : t,
-      Y = A === "white" && $ === "normal" ? "poor view" : $,
-      ie = Y !== $,
-      G = typeof f == "boolean" ? f : !0,
-      N = !!v || (typeof p == "boolean" ? p : !0),
-      D = typeof q == "boolean" ? q : !0,
-      J =
-        typeof M == "boolean"
-          ? M
-          : typeof B == "boolean" || typeof I == "boolean"
-            ? !!B && !!I
+    let ie = t === "teenager" ? "adolescent" : t,
+      U = E === "white" && q === "normal" ? "poor view" : q,
+      ce = U !== q,
+      G = typeof m == "boolean" ? m : !0,
+      A = !!v || (typeof d == "boolean" ? d : !0),
+      M = typeof D == "boolean" ? D : !0,
+      j =
+        typeof W == "boolean"
+          ? W
+          : typeof B == "boolean" || typeof R == "boolean"
+            ? !!B && !!R
             : !0,
-      Z = typeof L == "boolean" ? L : !!R || !!S,
-      U = [];
-    (G || U.push("pain"),
-      N || U.push("pupil"),
-      D || U.push("front"),
-      J || U.push("afferent"));
-    let m = new Set(),
-      o = ["input:complete"];
-    ie &&
-      (m.add("normalized_white_back_forced_poor_view"),
-      o.push("input:normalized_white_back"));
+      J = typeof T == "boolean" ? T : !!I || !!S,
+      $ = [];
+    (G || $.push("pain"),
+      A || $.push("pupil"),
+      M || $.push("front"),
+      j || $.push("afferent"));
+    let p = new Set(),
+      s = ["input:complete"];
+    ce &&
+      (p.add("normalized_white_back_forced_poor_view"),
+      s.push("input:normalized_white_back"));
     let P = "",
-      X = "",
-      W = dt(A),
-      se = A === "white" ? "observed" : "definite",
-      n = ["cupping", "diabetic", "detached"].includes(Y),
-      d = A === "white",
-      C = A !== "normal",
-      w = Y === "poor view",
-      Q = a === "unable_test",
-      z = a === "fix_follow_good" || a === "fix_follow_poor",
-      ee = a === "HM" || a === "6/60" || a === "fix_follow_poor" || Q,
-      re = a === "6/36",
-      i = a === "6/12",
-      c = a === "fix_follow_good",
-      l = a === "6/6",
-      y = ["baby", "child", "adolescent"].includes(j),
-      x = j === "unknown",
-      T = !!j && !y && !x,
-      le = ["middle_aged", "elderly", "very_elderly"].includes(j),
-      ke = ["young_adult", "adult"].includes(j),
-      he =
-        d &&
+      K = "",
+      H = ut(E),
+      ue = E === "white" ? "observed" : "definite",
+      n = ["cupping", "diabetic", "detached"].includes(U),
+      c = E === "white",
+      b = E !== "normal",
+      x = U === "poor view",
+      X = a === "unable_test",
+      Z = a === "fix_follow_good" || a === "fix_follow_poor",
+      Y = a === "HM" || a === "6/60" || a === "fix_follow_poor" || X,
+      ee = a === "6/36",
+      z = a === "6/12",
+      Q = a === "fix_follow_good",
+      ne = a === "6/6",
+      fe = ["baby", "child", "adolescent"].includes(ie),
+      re = ie === "unknown",
+      l = !!ie && !fe && !re,
+      f = ["middle_aged", "elderly", "very_elderly"].includes(ie),
+      h = ["young_adult", "adult"].includes(ie),
+      k =
+        c &&
         e === "gradual" &&
-        T &&
+        l &&
         (a === "6/60" || a === "HM") &&
         G &&
-        !h &&
-        N &&
+        !g &&
+        A &&
         !v &&
-        D &&
-        !b &&
-        J &&
-        !Z &&
+        M &&
+        !w &&
+        j &&
+        !J &&
         !n;
-    (A === "normal"
-      ? ((W = "Nil"), o.push("phenotype:normal_reflex"))
-      : o.push("phenotype:abnormal_reflex"),
-      he &&
-        ((W = "Mature"),
-        (se = "probable"),
-        o.push("phenotype:probable_mature_pattern")));
-    let k = "black",
-      H = [],
-      K = new Map();
-    function E(g, V) {
-      ((P = g), (X = g), V && (k = V));
+    (E === "normal"
+      ? ((H = "Nil"), s.push("phenotype:normal_reflex"))
+      : s.push("phenotype:abnormal_reflex"),
+      k &&
+        ((H = "Mature"),
+        (ue = "probable"),
+        s.push("phenotype:probable_mature_pattern")));
+    let u = "black",
+      L = [],
+      _e = new Map();
+    function C(y, V) {
+      ((P = y), (K = y), V && (u = V));
     }
-    function O(g) {
-      g && !H.includes(g) && H.push(g);
+    function N(y) {
+      y && !L.includes(y) && L.push(y);
     }
     if (n) {
-      let g = Y === "detached" ? "red" : "orange";
-      (E(Y === "detached" ? "retinal_same_day" : "posterior_disease_first", g),
-        m.add("posterior_priority"),
-        W !== "Nil" &&
-          W !== "White reflex" &&
-          ((se = "possible_competing"), m.add("competing_pathology")),
-        g === "red" && m.add("urgent_signal"),
-        o.push("core:posterior_override"));
+      let y = U === "detached" ? "red" : "orange";
+      (C(U === "detached" ? "retinal_same_day" : "posterior_disease_first", y),
+        p.add("posterior_priority"),
+        H !== "Nil" &&
+          H !== "White reflex" &&
+          ((ue = "possible_competing"), p.add("competing_pathology")),
+        y === "red" && p.add("urgent_signal"),
+        s.push("core:posterior_override"));
     } else
-      C
-        ? (o.push("core:abnormal_reflex_pathway"),
-          d
-            ? (E(
-                he ? "cataract_priority_white" : "white_reflex_prompt_review",
+      b
+        ? (s.push("core:abnormal_reflex_pathway"),
+          c
+            ? (C(
+                k ? "cataract_priority_white" : "white_reflex_prompt_review",
                 "red",
               ),
-              m.add("urgent_signal"),
-              o.push("reflex:white"))
-            : w
-              ? (E("cataract_poor_view_assessment", "orange"),
-                o.push("reflex:poor_view"))
-              : (E("cataract_routine", "green"),
-                o.push("reflex:non_white_abnormal")),
-          d ||
-            (Q
-              ? (E("cataract_untestable_va_assess", "orange"),
-                o.push("va:untestable"))
+              p.add("urgent_signal"),
+              s.push("reflex:white"))
+            : x
+              ? (C("cataract_poor_view_assessment", "orange"),
+                s.push("reflex:poor_view"))
+              : (C("cataract_routine", "green"),
+                s.push("reflex:non_white_abnormal")),
+          c ||
+            (X
+              ? (C("cataract_untestable_va_assess", "orange"),
+                s.push("va:untestable"))
+              : Y
+                ? (C("cataract_priority_very_poor_va", "orange"),
+                  s.push("va:severe_loss"))
+                : ee && !x
+                  ? (C("cataract_early_referral_reduced_va", "orange"),
+                    s.push("va:moderate_loss"))
+                  : z && !x
+                    ? (C("cataract_early_review_mild_va", "orange"),
+                      s.push("va:mild_loss"))
+                    : ne &&
+                      !x &&
+                      (C("cataract_early_review_va_6_6", "orange"),
+                      s.push("va:good"))))
+        : (s.push("core:normal_reflex_pathway"),
+          X
+            ? (C("normal_reflex_untestable_va_early", "orange"),
+              p.add("non_cataract_consideration"),
+              s.push("va:untestable"))
+            : Y
+              ? (C("normal_reflex_very_poor_va_early", "orange"),
+                p.add("non_cataract_consideration"),
+                s.push("va:severe_loss"))
               : ee
-                ? (E("cataract_priority_very_poor_va", "orange"),
-                  o.push("va:severe_loss"))
-                : re && !w
-                  ? (E("cataract_early_referral_reduced_va", "orange"),
-                    o.push("va:moderate_loss"))
-                  : i && !w
-                    ? (E("cataract_early_review_mild_va", "orange"),
-                      o.push("va:mild_loss"))
-                    : l &&
-                      !w &&
-                      (E("cataract_early_review_va_6_6", "orange"),
-                      o.push("va:good"))))
-        : (o.push("core:normal_reflex_pathway"),
-          Q
-            ? (E("normal_reflex_untestable_va_early", "orange"),
-              m.add("non_cataract_consideration"),
-              o.push("va:untestable"))
-            : ee
-              ? (E("normal_reflex_very_poor_va_early", "orange"),
-                m.add("non_cataract_consideration"),
-                o.push("va:severe_loss"))
-              : re
-                ? (E("normal_reflex_reduced_va_recheck", "orange"),
-                  m.add("non_cataract_consideration"),
-                  o.push("va:moderate_loss"))
-                : i
-                  ? (E("normal_reflex_mild_review", "orange"),
-                    o.push("va:mild_loss"))
-                  : (E("normal_reflex_no_referral", "black"),
-                    o.push("va:good")));
-    let pe = ot(s);
+                ? (C("normal_reflex_reduced_va_recheck", "orange"),
+                  p.add("non_cataract_consideration"),
+                  s.push("va:moderate_loss"))
+                : z
+                  ? (C("normal_reflex_mild_review", "orange"),
+                    s.push("va:mild_loss"))
+                  : (C("normal_reflex_no_referral", "black"),
+                    s.push("va:good")));
+    let ge = it(r);
     if (
-      (y
-        ? (m.add("age_child"),
-          o.push("age:child"),
+      (fe
+        ? (p.add("age_child"),
+          s.push("age:child"),
           n
-            ? (O("child_case_posterior_review"),
-              d &&
-                (O("child_white_reflex_causes"),
-                Y !== "detached" && E("child_white_reflex_urgent", "red")),
-              o.push("age:child_posterior_note"))
-            : C
-              ? ((k = ce(k, d ? "red" : "orange")),
+            ? (N("child_case_posterior_review"),
+              c &&
+                (N("child_white_reflex_causes"),
+                U !== "detached" && C("child_white_reflex_urgent", "red")),
+              s.push("age:child_posterior_note"))
+            : b
+              ? ((u = me(u, c ? "red" : "orange")),
                 P !== "urgent_same_day_investigation" &&
-                  E(
-                    d
+                  C(
+                    c
                       ? "child_white_reflex_urgent"
                       : "child_cataract_prompt_referral",
-                    k,
+                    u,
                   ),
-                O(
-                  d ? "child_white_reflex_causes" : "child_cataract_delay_risk",
+                N(
+                  c ? "child_white_reflex_causes" : "child_cataract_delay_risk",
                 ),
-                o.push("age:child_cataract_adjustment"))
-              : !l &&
-                !c &&
-                ((k = ce(k, "orange")),
+                s.push("age:child_cataract_adjustment"))
+              : !ne &&
+                !Q &&
+                ((u = me(u, "orange")),
                 P !== "urgent_same_day_investigation" &&
-                  E("child_reduced_vision_early_assessment", k),
-                O("child_reduced_vision_early_review"),
-                o.push("age:child_reduced_vision_adjustment")))
-        : ke &&
-          C &&
+                  C("child_reduced_vision_early_assessment", u),
+                N("child_reduced_vision_early_review"),
+                s.push("age:child_reduced_vision_adjustment")))
+        : h &&
+          b &&
           !n &&
-          (O("younger_age_secondary_causes"),
-          m.add("age_younger_atypical"),
-          o.push("age:younger_atypical_note")),
-      x &&
-        (C || !l) &&
-        (O("age_unknown_caution"),
-        m.add("age_unknown"),
-        o.push("age:unknown_caution")),
+          (N("younger_age_secondary_causes"),
+          p.add("age_younger_atypical"),
+          s.push("age:younger_atypical_note")),
+      re &&
+        (b || !ne) &&
+        (N("age_unknown_caution"),
+        p.add("age_unknown"),
+        s.push("age:unknown_caution")),
       n &&
-        (Y === "detached"
-          ? O("posterior_detached_same_day")
-          : Y === "diabetic"
-            ? O("posterior_diabetic_first")
-            : Y === "cupping" && O("posterior_cupping_glaucoma")),
-      pe && pe !== "N5")
+        (U === "detached"
+          ? N("posterior_detached_same_day")
+          : U === "diabetic"
+            ? N("posterior_diabetic_first")
+            : U === "cupping" && N("posterior_cupping_glaucoma")),
+      ge && ge !== "N5")
     ) {
-      let g = _t(pe);
-      g && (O(g), m.add("near_va_modifier"), o.push("near_va:modifier_added"));
+      let y = _t(ge);
+      y && (N(y), p.add("near_va_modifier"), s.push("near_va:modifier_added"));
     }
-    function de(g) {
-      var ae, ne;
-      let V = (ae = De[se]) != null ? ae : 0;
-      ((ne = De[g]) != null ? ne : V) > V && (se = g);
+    function he(y) {
+      var se, oe;
+      let V = (se = He[ue]) != null ? se : 0;
+      ((oe = He[y]) != null ? oe : V) > V && (ue = y);
     }
-    let ve = _ === "one" && e === "sudden" && !!h;
-    (ve &&
-      ((k = ce(k, "red")),
-      m.add("urgent_signal"),
-      m.add("painful_sudden_unilateral"),
-      o.push("safety:painful_sudden_unilateral"),
-      W !== "Nil" && (de("possible_competing"), m.add("competing_pathology"))),
-      N
+    let O = _ === "one" && e === "sudden" && !!g;
+    (O &&
+      ((u = me(u, "red")),
+      p.add("urgent_signal"),
+      p.add("painful_sudden_unilateral"),
+      s.push("safety:painful_sudden_unilateral"),
+      H !== "Nil" && (he("possible_competing"), p.add("competing_pathology"))),
+      A
         ? v &&
-          (O("pupil_abnormal_review"),
-          (k = ce(k, "orange")),
-          m.add("pupil_abnormal"),
-          m.add("urgent_signal"),
-          o.push("pupil:abnormal"),
-          W !== "Nil" && de("possible_pupil"))
-        : C &&
-          W !== "Nil" &&
-          (m.add("pupil_not_recorded"), o.push("pupil:not_recorded")),
-      b &&
-        (O("front_abnormal_prognosis_limited"),
-        (k = ce(k, "orange")),
-        m.add("front_abnormal"),
-        o.push("front:abnormal")));
-    let ge = Z;
-    ge &&
-      (O("neuro_red_flags"),
-      (k = ce(k, "orange")),
-      m.add("neuro_red_flags"),
-      m.add("afferent_concern"),
-      o.push("neuro:red_flags"),
+          (N("pupil_abnormal_review"),
+          (u = me(u, "orange")),
+          p.add("pupil_abnormal"),
+          p.add("urgent_signal"),
+          s.push("pupil:abnormal"),
+          H !== "Nil" && he("possible_pupil"))
+        : b &&
+          H !== "Nil" &&
+          (p.add("pupil_not_recorded"), s.push("pupil:not_recorded")),
+      w &&
+        (N("front_abnormal_prognosis_limited"),
+        (u = me(u, "orange")),
+        p.add("front_abnormal"),
+        s.push("front:abnormal")));
+    let ye = J;
+    ye &&
+      (N("neuro_red_flags"),
+      (u = me(u, "orange")),
+      p.add("neuro_red_flags"),
+      p.add("afferent_concern"),
+      s.push("neuro:red_flags"),
       !n &&
-        !d &&
+        !c &&
         P !== "urgent_same_day_investigation" &&
-        (E("rapd_non_cataract_first", k), o.push("neuro:main_action_override")),
-      W !== "Nil" &&
+        (C("rapd_non_cataract_first", u), s.push("neuro:main_action_override")),
+      H !== "Nil" &&
         !n &&
-        (de("possible_competing"),
-        m.add("competing_pathology"),
-        o.push("neuro:competing_confidence")));
-    let fe = ht({
+        (he("possible_competing"),
+        p.add("competing_pathology"),
+        s.push("neuro:competing_confidence")));
+    let ve = gt({
       onsetValue: e,
       eyes: _,
-      painYes: h,
-      normalizedNearVa: pe,
-      isPresbyopicAge: le,
-      hasNonPaediatricAgeBand: T,
-      hasFixFollowDistanceVa: z,
-      hasAbnormalFundal: C,
-      hasWhiteFundal: d,
+      painYes: g,
+      normalizedNearVa: ge,
+      isPresbyopicAge: f,
+      hasNonPaediatricAgeBand: l,
+      hasFixFollowDistanceVa: Z,
+      hasAbnormalFundal: b,
+      hasWhiteFundal: c,
       hasPosteriorPriorityDisease: n,
-      hasPoorView: w,
-      hasMildDistanceLoss: i,
-      hasModerateDistanceLoss: re,
-      hasSevereDistanceLoss: ee,
-      hasGoodDistanceVision: l,
-      hasPainfulSuddenUnilateral: ve,
+      hasPoorView: x,
+      hasMildDistanceLoss: z,
+      hasModerateDistanceLoss: ee,
+      hasSevereDistanceLoss: Y,
+      hasGoodDistanceVision: ne,
+      hasPainfulSuddenUnilateral: O,
     });
-    (fe.displayCodes.length > 0 &&
-      (fe.displayCodes.forEach((g) => O(g)),
-      (k = ce(k, "orange")),
-      m.add("consistency_warning"),
-      m.add("requires_recheck"),
-      fe.codes.forEach((g) => m.add(`consistency:${g}`)),
-      o.push("consistency:warnings_added")),
-      fe.codes.includes("white_reflex_with_relatively_good_va") &&
+    (ve.displayCodes.length > 0 &&
+      (ve.displayCodes.forEach((y) => N(y)),
+      (u = me(u, "orange")),
+      p.add("consistency_warning"),
+      p.add("requires_recheck"),
+      ve.codes.forEach((y) => p.add(`consistency:${y}`)),
+      s.push("consistency:warnings_added")),
+      ve.codes.includes("white_reflex_with_relatively_good_va") &&
         ["white_reflex_prompt_review", "cataract_priority_white"].includes(P) &&
         e === "gradual" &&
-        !h &&
+        !g &&
         !v &&
-        !b &&
-        !ge &&
-        !y &&
-        (E("white_reflex_recheck", "red"),
-        m.add("white_relatively_good_va_recheck_override"),
-        m.add("recheck_override"),
-        o.push("consistency:white_relatively_good_va_override")));
-    let Pe = new Set(fe.fields);
-    if (U.length > 0) {
-      (W !== "Nil" &&
-        W !== "White reflex" &&
-        (de("possible_incomplete"),
-        o.push("phenotype:provisional_missing_checks")),
-        m.add("incomplete_assessment"),
-        U.forEach((V) => {
-          m.add(`missing_assessment:${V}`);
+        !w &&
+        !ye &&
+        !fe &&
+        (C("white_reflex_recheck", "red"),
+        p.add("white_relatively_good_va_recheck_override"),
+        p.add("recheck_override"),
+        s.push("consistency:white_relatively_good_va_override")));
+    let Ae = new Set(ve.fields);
+    if ($.length > 0) {
+      (H !== "Nil" &&
+        H !== "White reflex" &&
+        (he("possible_incomplete"),
+        s.push("phenotype:provisional_missing_checks")),
+        p.add("incomplete_assessment"),
+        $.forEach((V) => {
+          p.add(`missing_assessment:${V}`);
         }),
-        o.push("assessment:incomplete"),
-        m.add("requires_recheck"),
-        K.set("assessment_incomplete_record_fields", mt(U)),
-        O("assessment_incomplete_record_fields"),
-        U.forEach((V) => Pe.add(V)),
-        o.push("assessment:note_added"));
-      let g = [
+        s.push("assessment:incomplete"),
+        p.add("requires_recheck"),
+        _e.set("assessment_incomplete_record_fields", mt($)),
+        N("assessment_incomplete_record_fields"),
+        $.forEach((V) => Ae.add(V)),
+        s.push("assessment:note_added"));
+      let y = [
         "posterior_disease_first",
         "rapd_non_cataract_first",
         "child_cataract_prompt_referral",
         "child_reduced_vision_early_assessment",
       ].includes(P);
-      k !== "red" &&
-        !g &&
-        (E("complete_missing_checks", "orange"),
-        o.push("assessment:main_action_override"));
+      u !== "red" &&
+        !y &&
+        (C("complete_missing_checks", "orange"),
+        s.push("assessment:main_action_override"));
     }
-    let Ze = e === "sudden" || !!h || !!v || !!b || Z;
-    m.has("requires_recheck") &&
-      Ze &&
-      it.has(P) &&
-      (E("recheck_investigate_first", k),
-      (k = ce(k, "orange")),
-      m.add("recheck_override"),
-      o.push("consistency:high_risk_override"));
-    let _e = "",
-      Ee = "",
-      ue = "";
+    let le = e === "sudden" || !!g || !!v || !!w || J;
+    p.has("requires_recheck") &&
+      le &&
+      ct.has(P) &&
+      (C("recheck_investigate_first", u),
+      (u = me(u, "orange")),
+      p.add("recheck_override"),
+      s.push("consistency:high_risk_override"));
+    let te = "",
+      xe = "",
+      de = "";
     (e === "sudden"
-      ? ((_e = "urgency_note_urgent"),
-        (Ee = ye(_e)),
-        (ue = "red"),
-        m.add("urgent_signal"),
-        m.add("urgency_note"),
-        o.push("urgency:urgent_note"))
-      : h &&
-        ((_e = "urgency_note_early"),
-        (Ee = ye(_e)),
-        (ue = "orange"),
-        m.add("urgency_note"),
-        o.push("urgency:early_note")),
-      (ue === "orange" || ue === "red") &&
-        ((k = ce(k, ue)), o.push("urgency:colour_escalation")),
-      ue === "red" &&
+      ? ((te = "urgency_note_urgent"),
+        (xe = ke(te)),
+        (de = "red"),
+        p.add("urgent_signal"),
+        p.add("urgency_note"),
+        s.push("urgency:urgent_note"))
+      : g &&
+        ((te = "urgency_note_early"),
+        (xe = ke(te)),
+        (de = "orange"),
+        p.add("urgency_note"),
+        s.push("urgency:early_note")),
+      (de === "orange" || de === "red") &&
+        ((u = me(u, de)), s.push("urgency:colour_escalation")),
+      de === "red" &&
         P !== "urgent_same_day_investigation" &&
         P !== "retinal_same_day" &&
-        (E("urgent_same_day_investigation", "red"),
-        m.add("urgent_main_action"),
-        o.push("urgency:main_action_override")),
+        (C("urgent_same_day_investigation", "red"),
+        p.add("urgent_main_action"),
+        s.push("urgency:main_action_override")),
       P === "urgent_same_day_investigation" &&
-        W !== "Nil" &&
+        H !== "Nil" &&
         !n &&
-        (de("possible_competing"),
-        m.add("competing_pathology"),
-        o.push("urgency:competing_confidence")),
+        (he("possible_competing"),
+        p.add("competing_pathology"),
+        s.push("urgency:competing_confidence")),
       P === "normal_reflex_no_referral" &&
-        k !== "black" &&
-        ((X = "normal_reflex_non_cataract_reframe"),
-        o.push("core:normal_reflex_non_cataract_reframe")),
-      _e &&
-        ue &&
+        u !== "black" &&
+        ((K = "normal_reflex_non_cataract_reframe"),
+        s.push("core:normal_reflex_non_cataract_reframe")),
+      te &&
+        de &&
         !(
-          _e === "urgency_note_urgent" && P === "urgent_same_day_investigation"
+          te === "urgency_note_urgent" && P === "urgent_same_day_investigation"
         ) &&
-        !H.includes(_e) &&
-        (O(_e), o.push("urgency:note_added_to_checks")),
+        !L.includes(te) &&
+        (N(te), s.push("urgency:note_added_to_checks")),
       P === "urgent_same_day_investigation" &&
-        !H.includes("urgent_trigger_painful_one_or_sudden") &&
-        (O("urgent_trigger_painful_one_or_sudden"),
-        o.push("urgency:trigger_note_added")),
-      k === "red" && m.add("urgent_signal"),
-      H.sort((g, V) => {
-        var oe, ae;
+        !L.includes("urgent_trigger_painful_one_or_sudden") &&
+        (N("urgent_trigger_painful_one_or_sudden"),
+        s.push("urgency:trigger_note_added")),
+      u === "red" && p.add("urgent_signal"),
+      L.sort((y, V) => {
+        var pe, se;
         return (
-          ((oe = we[g]) != null ? oe : 99) - ((ae = we[V]) != null ? ae : 99)
+          ((pe = Ce[y]) != null ? pe : 99) - ((se = Ce[V]) != null ? se : 99)
         );
       }),
       P === "urgent_same_day_investigation" &&
-        H.length === 0 &&
-        O("urgent_features_history_exam"),
-      H.sort((g, V) => {
-        var oe, ae;
+        L.length === 0 &&
+        N("urgent_features_history_exam"),
+      L.sort((y, V) => {
+        var pe, se;
         return (
-          ((oe = we[g]) != null ? oe : 99) - ((ae = we[V]) != null ? ae : 99)
+          ((pe = Ce[y]) != null ? pe : 99) - ((se = Ce[V]) != null ? se : 99)
         );
       }));
-    let et = H.length;
-    ((H = pt(H, k)),
-      H.length < et &&
-        (m.add("notes_trimmed"), o.push("notes:policy_trimmed")));
-    let tt = Ce(X || P),
-      at = H.map((g) => K.get(g) || ye(g)).filter(Boolean),
-      nt = ut(W, se);
+    let Se = L.length;
+    ((L = ft(L, u)),
+      L.length < Se &&
+        (p.add("notes_trimmed"), s.push("notes:policy_trimmed")));
+    let Pe = Te(K || P),
+      be = L.map((y) => _e.get(y) || ke(y)).filter(Boolean),
+      rt = pt(H, ue);
     return {
       hasResult: !0,
       actionCode: P,
-      actionTextCode: X || P,
-      severityRank: (Be = xe[k]) != null ? Be : xe.black,
-      flags: [...m].sort(),
-      ruleTrace: o,
+      actionTextCode: K || P,
+      severityRank: (We = Ee[u]) != null ? We : Ee.black,
+      flags: [...p].sort(),
+      ruleTrace: s,
       missingFields: [],
-      requiredInputKeys: Ve,
-      cataractType: nt,
-      cataractPhenotype: W,
-      cataractConfidenceLabel: se,
-      actionText: tt,
-      actionNotes: at,
-      actionNoteCodes: H,
-      actionColour: k,
-      recheckFieldKeys: [...Pe],
-      urgencyNote: Ee,
-      urgencyNoteColour: ue,
-      explanations: yt(W, Y),
+      requiredInputKeys: Ue,
+      cataractType: rt,
+      cataractPhenotype: H,
+      cataractConfidenceLabel: ue,
+      actionText: Pe,
+      actionNotes: be,
+      actionNoteCodes: L,
+      actionColour: u,
+      recheckFieldKeys: [...Ae],
+      urgencyNote: xe,
+      urgencyNoteColour: de,
+      explanations: vt(H, U),
     };
   }
-  var be = {
+  var Ne = {
     result: {
-      cataractTypeLabel: "Cataract Type",
-      nextStepLabel: "Next Step",
+      cataractTypeLabel: "Cataract pattern",
+      nextStepLabel: "Next step",
       checkLabel: "Check",
     },
     fundalHint: "Dilate pupils for best view",
     infoPopup: {
       intro:
-        "Use this while examining the patient: you enter the history, VA, safety findings, fundal reflex and back-of-eye view. It suggests a cataract pattern and next step; it does not make a final diagnosis.",
+        "Enter the history, visual acuity (VA), safety checks and what you see in the eye. The result suggests a pattern and next step, not a diagnosis.",
       bullets: [
-        "History + VA: onset, one or two eyes, age and affected or worse-eye VA.",
+        "History: when did vision change? Record age, one or both eyes and the affected or worse-eye VA.",
         "Safety checks: pain/redness, pupils, front eye and RAPD/light response.",
         "Reflex: Normal, Dull, Patches, Spots or Dense.",
         "Back: Normal, Cupped, DR/Scar, Detached or Poor view.",
-        "Result: cataract type, next step and short re-checks.",
+        "Result: check any missing or conflicting findings.",
       ],
-      outro:
-        "Teaching aid, not final diagnosis. Look for non-cataract disease when features are atypical or urgent.",
+      outro: "Look beyond cataract if the findings are unusual or urgent.",
     },
   };
-  var Le = "#ccc",
-    vt = {
+  var Fe = "#ccc",
+    wt = {
       normal: "green",
       dark: "orange",
       patches: "orange",
       spots: "orange",
       white: "red",
     },
-    $e = {
+    xt = {
       normal: "green",
       detached: "red",
       cupping: "orange",
       diabetic: "orange",
       "poor view": "orange",
     },
-    wt = 3,
-    xt = new Set([
+    bt = 3,
+    kt = new Set([
       "a",
       "an",
       "and",
@@ -884,624 +883,664 @@
       "up",
       "with",
     ]);
-  function We(e) {
+  function Ge(e) {
     return String(e || "")
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, " ")
       .trim();
   }
-  function bt(e) {
+  function At(e) {
     return String(e || "").trim();
   }
-  function Ie(e) {
+  function Me(e) {
     let t = String(e || "")
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, " ")
       .split(" ")
       .map((a) => a.trim())
-      .filter((a) => a.length >= 3 && !xt.has(a));
+      .filter((a) => a.length >= 3 && !kt.has(a));
     return new Set(t);
   }
-  function kt(e, t, a) {
-    let s = Ie(e),
-      _ = a || Ie(t);
-    if (s.size < 2 || _.size < 2) return !1;
-    let h = 0;
-    s.forEach((p) => {
-      _.has(p) && (h += 1);
+  function Ct(e, t, a) {
+    let r = Me(e),
+      _ = a || Me(t);
+    if (r.size < 2 || _.size < 2) return !1;
+    let g = 0;
+    r.forEach((d) => {
+      _.has(d) && (g += 1);
     });
-    let f = h / s.size,
-      u = h / _.size;
-    return f >= 0.67 || (f >= 0.5 && u >= 0.5);
+    let m = g / r.size,
+      i = g / _.size;
+    return m >= 0.67 || (m >= 0.5 && i >= 0.5);
   }
-  function Ct(e) {
+  function Et(e) {
     let t = Array.isArray(e.actionNotes) ? e.actionNotes : [];
     if (t.length === 0) return [];
-    let a = We(e.actionText),
-      s = Ie(e.actionText),
+    let a = Ge(e.actionText),
+      r = Me(e.actionText),
       _ = Array.isArray(e.actionNoteCodes) ? e.actionNoteCodes : [],
-      h = [],
-      f = new Set(),
-      u = new Set();
-    for (let p = 0; p < t.length; p += 1) {
-      let v = t[p],
-        b = _[p] || "",
-        q = bt(v),
-        L = We(q);
+      g = [],
+      m = new Set(),
+      i = new Set();
+    for (let d = 0; d < t.length; d += 1) {
+      let v = t[d],
+        w = _[d] || "",
+        D = At(v),
+        T = Ge(D);
       if (
-        L &&
-        L !== a &&
-        !kt(q, e.actionText, s) &&
-        !(b && f.has(b)) &&
-        !u.has(L) &&
-        (b && f.add(b), u.add(L), h.push(q), h.length >= wt)
+        T &&
+        T !== a &&
+        !Ct(D, e.actionText, r) &&
+        !(w && m.has(w)) &&
+        !i.has(T) &&
+        (w && m.add(w), i.add(T), g.push(D), g.length >= bt)
       )
         break;
     }
-    return h;
+    return g;
   }
-  function Ye() {
-    let e = r("#cataractForm"),
-      t = r("#fundal-section"),
-      a = r("#back-section"),
-      s = r("#result-section"),
-      _ = r("#result"),
-      h = r("#ageBand"),
-      f = r("#distanceVA"),
-      u = r("#distance-va-label"),
-      p = te('#top-section input[name="onset"]'),
-      v = te('#top-section input[name="eyes"]'),
-      b = r("#pain-label"),
-      q = r("#pupil-label"),
-      L = r("#front-label"),
-      M = r("#neuro-label"),
-      R = r("#painStatus"),
-      B = r("#pupilStatus"),
-      S = r("#frontStatus"),
-      I = r("#afferentStatus"),
-      A = te(".fundal-btn"),
-      $ = te(".back-btn"),
-      F = te("#top-section input, #top-section select"),
-      j = r("#nearVA"),
-      Y = r("#fundal-lock-hint"),
-      ie = r("#back-lock-hint"),
-      G = r("#result-lock-hint"),
-      N = r("#new-assessment-button"),
-      D = r("#case-reset-status"),
-      J = !1,
-      Z = null;
-    function U(i, c, l) {
-      var x;
-      (i.forEach((T) => {
-        (T.classList.remove("selected"),
-          (T.style.borderColor = Le),
-          T.setAttribute("aria-pressed", "false"));
-      }),
-        c.classList.add("selected"));
-      let y = (x = c.getAttribute("data-value")) == null ? void 0 : x.trim();
-      ((c.style.borderColor = l[y] || Le),
-        c.setAttribute("aria-pressed", "true"));
+  function Nt(e, t) {
+    return e ? (e === "white" && (!t || t === "normal") ? "poor view" : t) : "";
+  }
+  function Xe() {
+    var re;
+    let e = o("#cataractForm"),
+      t = o("#fundal-section"),
+      a = o("#back-section"),
+      r = o("#result-section"),
+      _ = o("#result"),
+      g = o("#ageBand"),
+      m = o("#distanceVA"),
+      i = o("#distance-va-label"),
+      d = ae('#top-section input[name="onset"]'),
+      v = ae('#top-section input[name="eyes"]'),
+      w = o("#pain-label"),
+      D = o("#pupil-label"),
+      T = o("#front-label"),
+      W = o("#neuro-label"),
+      I = o("#painStatus"),
+      B = o("#pupilStatus"),
+      S = o("#frontStatus"),
+      R = o("#afferentStatus"),
+      E = ae(".fundal-btn"),
+      q = ae(".back-btn"),
+      F = ae("#top-section input, #top-section select"),
+      ie = o("#nearVA"),
+      U = o("#fundal-lock-hint"),
+      ce = o("#back-lock-hint"),
+      G = o("#result-lock-hint"),
+      A = o("#new-assessment-button"),
+      M = o("#case-reset-status"),
+      j = !1,
+      J = null,
+      $ = "";
+    function p(l, f, h) {
+      var u;
+      if ((P(l), !f)) return;
+      f.classList.add("selected");
+      let k = (u = f.getAttribute("data-value")) == null ? void 0 : u.trim();
+      ((f.style.borderColor = h[k] || Fe),
+        f.setAttribute("aria-pressed", "true"));
     }
-    function m() {
-      var x, T;
-      let i = r('#top-section input[name="onset"]:checked'),
-        c = (x = r("#distanceVA")) == null ? void 0 : x.value,
-        l = r('#top-section input[name="eyes"]:checked'),
-        y = (T = r("#ageBand")) == null ? void 0 : T.value;
-      return !!(i && y !== "" && c !== "" && l);
-    }
-    function o() {
-      var c;
-      if (!u) return;
-      let i =
-        ((c = r('#top-section input[name="eyes"]:checked')) == null
+    function s() {
+      var f;
+      if (!i) return;
+      let l =
+        ((f = o('#top-section input[name="eyes"]:checked')) == null
           ? void 0
-          : c.value) || "";
-      u.textContent =
-        i === "one" ? "Affected VA:" : i === "two" ? "Worse VA:" : "Eye VA:";
+          : f.value) || "";
+      i.textContent =
+        l === "one" ? "Affected VA:" : l === "two" ? "Worse VA:" : "Eye VA:";
     }
-    function P(i) {
-      i.forEach((c) => {
-        (c.classList.remove("selected"),
-          (c.style.borderColor = Le),
-          c.setAttribute("aria-pressed", "false"));
+    function P(l) {
+      l.forEach((f) => {
+        (f.classList.remove("selected"),
+          (f.style.borderColor = Fe),
+          f.setAttribute("aria-pressed", "false"));
       });
     }
-    function X(i, c, l, y = "") {
-      i &&
-        (i.classList.toggle("disabled", c),
-        i.setAttribute("aria-disabled", c ? "true" : "false"),
-        te("button, input, select, textarea", i).forEach((x) => {
-          "disabled" in x && (x.disabled = c);
+    function K(l, f, h, k = "") {
+      l &&
+        (l.classList.toggle("disabled", f),
+        l.setAttribute("aria-disabled", f ? "true" : "false"),
+        ae("button, input, select, textarea", l).forEach((u) => {
+          "disabled" in u && (u.disabled = f);
         }),
-        l && ((l.textContent = c ? y : ""), (l.hidden = !c)));
+        h && ((h.textContent = f ? k : ""), (h.hidden = !f)));
     }
-    function W() {
-      let i = te('#top-section input[type="radio"]');
-      i.length !== 0 &&
-        i.forEach((c) => {
-          let l = () => {
-            c.dataset.wasChecked = c.checked ? "1" : "0";
+    function H() {
+      let l = ae('#top-section input[type="radio"]');
+      l.length !== 0 &&
+        l.forEach((f) => {
+          let h = () => {
+            f.dataset.wasChecked = f.checked ? "1" : "0";
           };
-          (c.addEventListener("pointerdown", l),
-            c.addEventListener("mousedown", l),
-            c.addEventListener(
+          (f.addEventListener("pointerdown", h),
+            f.addEventListener("mousedown", h),
+            f.addEventListener(
               "touchstart",
               () => {
-                l();
+                h();
               },
               { passive: !0 },
             ));
-          let y = c.closest("label");
-          (y &&
-            (y.addEventListener("pointerdown", l),
-            y.addEventListener("mousedown", l),
-            y.addEventListener(
+          let k = f.closest("label");
+          (k &&
+            (k.addEventListener("pointerdown", h),
+            k.addEventListener("mousedown", h),
+            k.addEventListener(
               "touchstart",
               () => {
-                l();
+                h();
               },
               { passive: !0 },
             )),
-            c.addEventListener("keydown", (x) => {
-              (x.key === " " || x.key === "Spacebar" || x.key === "Enter") &&
-                c.checked &&
-                (c.dataset.wasChecked = "1");
+            f.addEventListener("keydown", (u) => {
+              (u.key === " " || u.key === "Spacebar" || u.key === "Enter") &&
+                f.checked &&
+                (f.dataset.wasChecked = "1");
             }),
-            c.addEventListener("click", (x) => {
-              let T = c.dataset.wasChecked === "1";
-              ((c.dataset.wasChecked = "0"),
-                T &&
-                  (x.stopPropagation(),
+            f.addEventListener("click", (u) => {
+              let L = f.dataset.wasChecked === "1";
+              ((f.dataset.wasChecked = "0"),
+                L &&
+                  (u.stopPropagation(),
                   window.requestAnimationFrame(() => {
-                    ((c.checked = !1),
-                      c.dispatchEvent(new Event("change", { bubbles: !0 })));
+                    ((f.checked = !1),
+                      f.dispatchEvent(new Event("change", { bubbles: !0 })));
                   })));
             }));
         });
     }
-    function se() {
-      let i = t == null ? void 0 : t.querySelector("h2");
-      if (!i || i.querySelector("#fundal-message")) return;
-      let l = document.createElement("span");
-      ((l.textContent = be.fundalHint),
-        (l.style.color = "black"),
-        (l.style.fontSize = "14px"),
-        (l.style.marginLeft = "20px"),
-        (l.style.display = "inline-block"),
-        (l.id = "fundal-message"),
-        (l.style.animation = "zoomAnimation 4s forwards"),
-        i.appendChild(l),
+    function ue() {
+      let l = t == null ? void 0 : t.querySelector("h2");
+      if (!l || l.querySelector("#fundal-message")) return;
+      let h = document.createElement("span");
+      ((h.textContent = Ne.fundalHint),
+        (h.style.display = "inline-block"),
+        (h.style.transformOrigin = "left center"),
+        (h.id = "fundal-message"),
+        (h.style.animation = "zoomAnimation 4s forwards"),
+        l.appendChild(h),
         window.setTimeout(() => {
-          l.remove();
+          h.remove();
         }, 4e3));
     }
     function n() {
-      te(".recheck-flash").forEach((i) => {
-        i.classList.remove("recheck-flash");
+      ae(".recheck-flash").forEach((l) => {
+        l.classList.remove("recheck-flash");
       });
     }
-    function d(i) {
-      if ((n(), !Array.isArray(i) || i.length === 0)) return;
-      let c = {
-          age: [h],
-          distanceVA: [f],
-          near: [j],
+    function c(l) {
+      if ((n(), !Array.isArray(l) || l.length === 0)) return;
+      let f = {
+          age: [g],
+          distanceVA: [m],
+          near: [ie],
           fundal: [t],
           back: [a],
-          onset: p.map((y) => y.parentElement),
-          eyes: v.map((y) => y.parentElement),
-          pain: [b, R],
-          pupil: [q, B],
-          front: [L, S],
-          afferent: [M, I],
-          rapd: [M, I],
-          light: [M, I],
+          onset: d.map((k) => k.parentElement),
+          eyes: v.map((k) => k.parentElement),
+          pain: [w, I],
+          pupil: [D, B],
+          front: [T, S],
+          afferent: [W, R],
+          rapd: [W, R],
+          light: [W, R],
         },
-        l = new Set();
-      (i.forEach((y) => {
-        (c[y] || []).forEach((T) => {
-          T && l.add(T);
+        h = new Set();
+      (l.forEach((k) => {
+        (f[k] || []).forEach((L) => {
+          L && h.add(L);
         });
       }),
-        l.forEach((y) => {
-          (y.classList.remove("recheck-flash"),
-            y.offsetWidth,
-            y.classList.add("recheck-flash"));
+        h.forEach((k) => {
+          (k.classList.remove("recheck-flash"),
+            k.offsetWidth,
+            k.classList.add("recheck-flash"));
         }));
     }
-    function C() {
-      var pe, de, ve;
-      let i = r('#top-section input[name="onset"]:checked');
-      if (!_) return (_ && (_.innerHTML = ""), n(), !1);
-      let c = r(".fundal-btn.selected"),
-        l = r(".back-btn.selected"),
-        y = (c == null ? void 0 : c.getAttribute("data-value")) || "",
-        x = (l == null ? void 0 : l.getAttribute("data-value")) || "",
-        T = r('#top-section input[name="eyes"]:checked'),
-        le = T ? T.value : "",
-        ke = (R == null ? void 0 : R.value) || "",
-        he = (B == null ? void 0 : B.value) || "",
-        k = (S == null ? void 0 : S.value) || "",
-        H = (I == null ? void 0 : I.value) || "",
-        K = qe({
-          onsetValue: (i == null ? void 0 : i.value) || "",
-          ageBand: ((pe = r("#ageBand")) == null ? void 0 : pe.value) || "",
+    let b = {
+        onset: "onset",
+        eyes: "number of eyes",
+        age: "age",
+        distanceVA: "distance VA",
+        fundal: "fundal reflex",
+        back: "back of eye",
+      },
+      x = "",
+      X = o("#compactTrigger");
+    function Z() {
+      var Re, Ie, Ae;
+      let l = o('#top-section input[name="onset"]:checked');
+      if (!_) return (n(), !1);
+      let f = o(".fundal-btn.selected"),
+        h = o(".back-btn.selected"),
+        k = (f == null ? void 0 : f.getAttribute("data-value")) || "",
+        u = (h == null ? void 0 : h.getAttribute("data-value")) || "",
+        L = o('#top-section input[name="eyes"]:checked'),
+        _e = L ? L.value : "",
+        C = (I == null ? void 0 : I.value) || "",
+        N = (B == null ? void 0 : B.value) || "",
+        ge = (S == null ? void 0 : S.value) || "",
+        he = (R == null ? void 0 : R.value) || "",
+        O = Ye({
+          onsetValue: (l == null ? void 0 : l.value) || "",
+          ageBand: ((Re = o("#ageBand")) == null ? void 0 : Re.value) || "",
           distanceVA:
-            ((de = r("#distanceVA")) == null ? void 0 : de.value) || "",
-          nearVAValue: ((ve = r("#nearVA")) == null ? void 0 : ve.value) || "",
-          eyes: le,
-          painYes: ke === "yes",
-          painRecorded: !!ke,
-          pupilSelected: !!he,
-          pupilRecorded: !!he,
-          pupilAbnormal: he === "abnormal",
-          frontPresent: k === "present",
-          frontRecorded: !!k,
-          afferentConcern: H === "concern",
-          afferentRecorded: !!H,
-          fundalSelection: y,
-          backSelection: x,
+            ((Ie = o("#distanceVA")) == null ? void 0 : Ie.value) || "",
+          nearVAValue: ((Ae = o("#nearVA")) == null ? void 0 : Ae.value) || "",
+          eyes: _e,
+          painYes: C === "yes",
+          painRecorded: !!C,
+          pupilSelected: !!N,
+          pupilRecorded: !!N,
+          pupilAbnormal: N === "abnormal",
+          frontPresent: ge === "present",
+          frontRecorded: !!ge,
+          afferentConcern: he === "concern",
+          afferentRecorded: !!he,
+          fundalSelection: k,
+          backSelection: u,
         });
-      if (!K.hasResult)
+      if (
+        ((x = O.missingFields.length
+          ? "Still needed: " +
+            O.missingFields.map((le) => b[le]).join(", ") +
+            "."
+          : ""),
+        X &&
+          ((X.hidden = !O.actionText),
+          (X.onclick = () => {
+            let le = (Pe) => {
+                let be = o("#" + Pe);
+                return be != null && be.value
+                  ? be.selectedOptions[0].textContent
+                  : "";
+              },
+              te = le("ageBand"),
+              xe = le("distanceVA"),
+              de = le("nearVA"),
+              Se = [
+                C === "yes" && "pain/redness",
+                N === "abnormal" && "abnormal pupils",
+                ge === "present" && "scar/distortion",
+                he === "concern" && "RAPD/poor light response",
+              ].filter(Boolean);
+            window.ArclightNote.open([
+              O.actionText,
+              O.cataractType && "Pattern: " + O.cataractType,
+              !O.hasResult && "Incomplete: " + x.replace("Still needed: ", ""),
+              te && "Age band " + te,
+              [
+                l == null ? void 0 : l.value,
+                _e === "one" ? "one eye" : _e === "two" ? "both eyes" : "",
+              ]
+                .filter(Boolean)
+                .join(" "),
+              xe && (_e === "two" ? "Worse VA " : "VA ") + xe,
+              de && "Near " + de,
+              f &&
+                "Reflex " +
+                  f.parentElement.querySelector(".button-label").textContent,
+              h &&
+                "Back " +
+                  h.parentElement.querySelector(".button-label").textContent,
+              Se.join(", "),
+              ...O.actionNotes,
+            ]);
+          })),
+        !O.hasResult)
+      )
         return (
-          (_.innerHTML = K.actionText
-            ? `<div class="result-detail-block"><p class="result-label">Not assessed</p><p class="action-text action-${K.actionColour}">${K.actionText}</p>${K.actionNotes.map((ge) => `<p class="action-note-line">${ge}</p>`).join("")}</div>`
+          (_.innerHTML = O.actionText
+            ? `<div class="result-detail-block"><p class="result-label">Assessment incomplete</p><p class="action-text action-${O.actionColour}">${O.actionText}</p>${O.actionNotes.map((le) => `<p class="action-note-line">${le}</p>`).join("")}<p class="action-note-line">${x}</p></div>`
             : ""),
           n(),
-          !!K.actionText
+          !!O.actionText
         );
-      let E = '<div class="result-summary result-summary--compact">';
-      ((E += `
+      let ye = '<div class="result-summary result-summary--compact">';
+      ((ye += `
       <div class="result-card result-pattern">
-        <p class="result-label">${be.result.cataractTypeLabel}</p>
-        <p class="result-value">${K.cataractType}</p>
+        <p class="result-label">${Ne.result.cataractTypeLabel}</p>
+        <p class="result-value">${O.cataractType}</p>
       </div>
     `),
-        (E += `
+        (ye += `
       <div class="result-card result-action">
-        <p class="result-label">${be.result.nextStepLabel}</p>
-        <p class="result-value action-text action-${K.actionColour}">${K.actionText}</p>
+        <p class="result-label">${Ne.result.nextStepLabel}</p>
+        <p class="result-value action-text action-${O.actionColour}">${O.actionText}</p>
       </div>
     `),
-        (E += "</div>"));
-      let O = Ct(K);
-      if (O.length > 0) {
-        let ge = O.map((fe) => `<p class="action-note-line">${fe}</p>`).join(
-          "",
-        );
-        E += `
-        <div class="result-detail-block result-note-block checks-${K.actionColour}">
-          <p class="result-label">${be.result.checkLabel}</p>
-          <div class="action-notes">${ge}</div>
+        (ye += "</div>"));
+      let ve = Et(O);
+      if (ve.length > 0) {
+        let le = ve
+          .map((te) => `<p class="action-note-line">${te}</p>`)
+          .join("");
+        ye += `
+        <div class="result-detail-block result-note-block checks-${O.actionColour}">
+          <p class="result-label">${Ne.result.checkLabel}</p>
+          <div class="action-notes">${le}</div>
         </div>
       `;
       }
-      return ((_.innerHTML = E), d(K.recheckFieldKeys), !0);
+      return ((_.innerHTML = ye), c(O.recheckFieldKeys), !0);
     }
-    function w() {
-      var T;
-      let i = !!(t != null && t.classList.contains("disabled"));
-      (X(t, !1, Y), i && !J && (se(), (J = !0)));
-      let c = r(".fundal-btn.selected");
-      if (!c) {
-        (P($),
+    function Y() {
+      var C;
+      let l = !!(t != null && t.classList.contains("disabled"));
+      (K(t, !1, U), l && !j && (ue(), (j = !0)));
+      let f = o(".fundal-btn.selected");
+      if (!f) {
+        (P(q),
           n(),
-          X(a, !0, ie, "Select one fundal reflex to unlock."),
-          X(s, !C(), G, "Select fundal reflex and back of eye."));
+          K(a, !0, ce, "Select one fundal reflex to unlock."),
+          K(r, !Z(), G, x));
         return;
       }
+      let h = (C = f.getAttribute("data-value")) == null ? void 0 : C.trim();
+      K(a, !1, ce);
+      let k = Nt(h, $),
+        u = q.find((N) => N.dataset.value === k);
+      p(q, u, xt);
+      let L = q.find((N) => N.dataset.value === "normal");
       if (
-        ((T = c.getAttribute("data-value")) == null ? void 0 : T.trim()) ===
-        "white"
+        (L && (L.disabled = h === "white"),
+        ce &&
+          k !== $ &&
+          ((ce.textContent =
+            "Dense reflex defaults to Poor view. Select any visible abnormality."),
+          (ce.hidden = !1)),
+        Z())
       ) {
-        let le = r('.back-btn[data-value="poor view"]');
-        (le && !r(".back-btn.selected") && U($, le, $e), X(a, !1, ie));
-      } else X(a, !1, ie);
-      if (C()) {
-        X(s, !1, G);
+        K(r, !1, G);
         return;
       }
-      let x = !!r(".back-btn.selected");
-      X(
-        s,
-        !0,
-        G,
-        x
-          ? "Complete required fields to show result."
-          : "Select one back-of-eye finding.",
-      );
+      K(r, !0, G, x);
     }
-    function Q() {
-      let i = r("#onset-sudden");
-      if (i) {
-        let l = i.parentElement;
-        i.checked
-          ? l == null || l.classList.add("serious")
-          : l == null || l.classList.remove("serious");
+    function ee() {
+      let l = o("#onset-sudden");
+      if (l) {
+        let h = l.parentElement;
+        l.checked
+          ? h == null || h.classList.add("serious")
+          : h == null || h.classList.remove("serious");
       }
       [
         {
-          select: R,
-          label: b,
-          concern: (R == null ? void 0 : R.value) === "yes",
-          recorded: !!(R != null && R.value),
+          select: I,
+          label: w,
+          concern: (I == null ? void 0 : I.value) === "yes",
+          recorded: !!(I != null && I.value),
           className: "serious",
         },
         {
           select: B,
-          label: q,
+          label: D,
           concern: (B == null ? void 0 : B.value) === "abnormal",
           recorded: !!(B != null && B.value),
           className: "serious",
         },
         {
           select: S,
-          label: L,
+          label: T,
           concern: (S == null ? void 0 : S.value) === "present",
           recorded: !!(S != null && S.value),
           className: "warning",
         },
         {
-          select: I,
-          label: M,
-          concern: (I == null ? void 0 : I.value) === "concern",
-          recorded: !!(I != null && I.value),
+          select: R,
+          label: W,
+          concern: (R == null ? void 0 : R.value) === "concern",
+          recorded: !!(R != null && R.value),
           className: "serious",
         },
       ].forEach(
-        ({ select: l, label: y, concern: x, recorded: T, className: le }) => {
-          (l == null || l.classList.toggle("is-recorded-concern", x),
-            l == null || l.classList.toggle("is-recorded-normal", T && !x),
-            y == null || y.classList.toggle(le, x));
+        ({ select: h, label: k, concern: u, recorded: L, className: _e }) => {
+          (h == null || h.classList.toggle("is-recorded-concern", u),
+            h == null || h.classList.toggle("is-recorded-normal", L && !u),
+            k == null || k.classList.toggle(_e, u));
         },
       );
     }
     function z() {
-      (Z !== null && (window.clearTimeout(Z), (Z = null)),
-        N &&
-          ((N.dataset.confirming = "false"),
-          N.classList.remove("is-confirming"),
-          (N.textContent = "New assessment")));
+      (J !== null && (window.clearTimeout(J), (J = null)),
+        A &&
+          ((A.dataset.confirming = "false"),
+          A.classList.remove("is-confirming"),
+          (A.textContent = "New assessment")));
     }
-    function ee() {
-      N &&
-        ((N.dataset.confirming = "true"),
-        N.classList.add("is-confirming"),
-        (N.textContent = "Clear assessment?"),
-        D && (D.textContent = "Press again to clear the current assessment."),
-        (Z = window.setTimeout(() => {
-          (z(), D && (D.textContent = "Clear cancelled."));
+    function Q() {
+      A &&
+        ((A.dataset.confirming = "true"),
+        A.classList.add("is-confirming"),
+        (A.textContent = "Clear assessment?"),
+        M && (M.textContent = "Press again to clear the current assessment."),
+        (J = window.setTimeout(() => {
+          (z(), M && (M.textContent = "Clear cancelled."));
         }, 1e4)));
     }
-    function re() {
+    function ne() {
       (e == null || e.reset(),
-        P(A),
-        P($),
-        F.forEach((i) => {
-          delete i.dataset.wasChecked;
+        ($ = ""),
+        P(E),
+        F.forEach((l) => {
+          delete l.dataset.wasChecked;
         }),
-        (J = !1),
+        (j = !1),
         (_.innerHTML = ""),
         n(),
-        Q(),
-        o(),
-        w(),
+        ee(),
+        s(),
+        Y(),
         z(),
-        D && (D.textContent = "Assessment cleared."));
+        M && (M.textContent = "Assessment cleared."));
     }
-    (F.forEach((i) => {
-      i.addEventListener("change", () => {
-        (o(), Q(), w());
+    (F.forEach((l) => {
+      l.addEventListener("change", () => {
+        (s(), ee(), Y());
       });
     }),
-      A.forEach((i) => {
-        i.addEventListener("click", () => {
-          (U(A, i, vt), w());
+      E.forEach((l) => {
+        l.addEventListener("click", () => {
+          (p(E, l, wt), Y());
         });
       }),
-      $.forEach((i) => {
-        i.addEventListener("click", () => {
-          (a != null && a.classList.contains("disabled")) || (U($, i, $e), w());
+      q.forEach((l) => {
+        l.addEventListener("click", () => {
+          (a != null && a.classList.contains("disabled")) ||
+            (($ = l.dataset.value), Y());
         });
-      }),
-      j && j.addEventListener("change", w),
-      N == null ||
-        N.addEventListener("click", () => {
-          if (N.dataset.confirming === "true") {
-            re();
+      }));
+    function fe() {
+      (A == null ? void 0 : A.dataset.confirming) === "true" &&
+        (z(), M && (M.textContent = "Clear cancelled."));
+    }
+    (A && ((re = window.ArclightNote) == null || re.cancelOnLeave(A, fe)),
+      A == null ||
+        A.addEventListener("click", () => {
+          if (A.dataset.confirming === "true") {
+            ne();
             return;
           }
-          ee();
+          Q();
         }),
-      document.addEventListener("keydown", (i) => {
-        i.key === "Escape" &&
-          (N == null ? void 0 : N.dataset.confirming) === "true" &&
-          (z(), D && (D.textContent = "Clear cancelled."));
-      }),
-      W(),
-      o(),
-      Q(),
-      w());
+      H(),
+      s(),
+      ee(),
+      Y());
   }
-  var Ue = 500;
-  function He() {
+  var Qe = 500;
+  function Ke() {
     let e,
       t = null,
       a = !1;
-    function s(f) {
-      let u = document.getElementById("image-popup");
-      (u ||
-        ((u = document.createElement("div")),
-        (u.id = "image-popup"),
-        (u.className = "image-preview-dialog"),
-        u.setAttribute("role", "dialog"),
-        u.setAttribute("aria-modal", "true"),
-        u.setAttribute("aria-label", "Enlarged illustrative image"),
-        (u.hidden = !0),
-        u.addEventListener("contextmenu", (b) => {
-          b.preventDefault();
+    function r(m) {
+      let i = document.getElementById("image-popup");
+      (i ||
+        ((i = document.createElement("div")),
+        (i.id = "image-popup"),
+        (i.className = "image-preview-dialog"),
+        i.setAttribute("role", "dialog"),
+        i.setAttribute("aria-modal", "true"),
+        i.setAttribute("aria-label", "Enlarged illustrative image"),
+        (i.hidden = !0),
+        i.addEventListener("contextmenu", (w) => {
+          w.preventDefault();
         }),
-        u.addEventListener("click", (b) => {
-          b.target === u && _();
+        i.addEventListener("click", (w) => {
+          w.target === i && _();
         }),
-        document.body.appendChild(u)),
-        (u.innerHTML = ""));
-      let p = document.createElement("button");
-      ((p.type = "button"),
-        (p.className = "image-preview-close"),
-        p.setAttribute("aria-label", "Close enlarged image"),
-        (p.textContent = "\xD7"),
-        p.addEventListener("click", _),
-        u.appendChild(p));
-      let v = f.querySelector("img");
+        document.body.appendChild(i)),
+        (i.innerHTML = ""));
+      let d = document.createElement("button");
+      ((d.type = "button"),
+        (d.className = "image-preview-close"),
+        d.setAttribute("aria-label", "Close enlarged image"),
+        (d.textContent = "\xD7"),
+        d.addEventListener("click", _),
+        i.appendChild(d));
+      let v = m.querySelector("img");
       if (v) {
-        let b = v.cloneNode(!0);
-        ((b.draggable = !1),
-          b.addEventListener("contextmenu", (q) => q.preventDefault()),
-          (b.className = "image-preview-image"),
-          u.appendChild(b),
-          (u.hidden = !1),
+        let w = v.cloneNode(!0);
+        ((w.draggable = !1),
+          w.addEventListener("contextmenu", (D) => D.preventDefault()),
+          (w.className = "image-preview-image"),
+          i.appendChild(w),
+          (i.hidden = !1),
           document.body.classList.add("modal-open"),
-          (t = f),
+          (t = m),
           (a = !0),
-          p.focus());
+          d.focus());
       }
     }
     function _() {
       clearTimeout(e);
-      let f = document.getElementById("image-popup");
-      (f &&
-        !f.hidden &&
-        ((f.hidden = !0),
+      let m = document.getElementById("image-popup");
+      (m &&
+        !m.hidden &&
+        ((m.hidden = !0),
         document.body.classList.remove("modal-open"),
         t == null || t.focus()),
         (t = null));
     }
-    (te(".button-item button").forEach((f) => {
-      (f.addEventListener("contextmenu", (u) => {
-        u.preventDefault();
+    (ae(".button-item button").forEach((m) => {
+      (m.addEventListener("contextmenu", (i) => {
+        i.preventDefault();
       }),
-        f.addEventListener("mousedown", () => {
-          e = setTimeout(() => s(f), Ue);
+        m.addEventListener("mousedown", () => {
+          e = setTimeout(() => r(m), Qe);
         }),
-        f.addEventListener("mouseup", () => clearTimeout(e)),
-        f.addEventListener("mouseleave", () => clearTimeout(e)),
-        f.addEventListener(
+        m.addEventListener("mouseup", () => clearTimeout(e)),
+        m.addEventListener("mouseleave", () => clearTimeout(e)),
+        m.addEventListener(
           "touchstart",
           () => {
-            e = setTimeout(() => s(f), Ue);
+            e = setTimeout(() => r(m), Qe);
           },
           { passive: !0 },
         ),
-        f.addEventListener("touchend", () => clearTimeout(e)),
-        f.addEventListener("touchcancel", () => clearTimeout(e)),
-        f.addEventListener(
+        m.addEventListener("touchend", () => clearTimeout(e)),
+        m.addEventListener("touchcancel", () => clearTimeout(e)),
+        m.addEventListener(
           "click",
-          (u) => {
-            a && ((a = !1), u.preventDefault(), u.stopImmediatePropagation());
+          (i) => {
+            a && ((a = !1), i.preventDefault(), i.stopImmediatePropagation());
           },
           !0,
         ));
     }),
-      document.addEventListener("keydown", (f) => {
-        f.key === "Escape" && _();
+      document.addEventListener("keydown", (m) => {
+        m.key === "Escape" && _();
       }));
   }
-  var Ae = {
+  var Le = {
     result: {
-      cataractTypeLabel: "Cataract Type",
-      nextStepLabel: "Next Step",
+      cataractTypeLabel: "Cataract pattern",
+      nextStepLabel: "Next step",
       checkLabel: "Check",
     },
     fundalHint: "Dilate pupils for best view",
     infoPopup: {
       intro:
-        "Use this while examining the patient: you enter the history, VA, safety findings, fundal reflex and back-of-eye view. It suggests a cataract pattern and next step; it does not make a final diagnosis.",
+        "Enter the history, visual acuity (VA), safety checks and what you see in the eye. The result suggests a pattern and next step, not a diagnosis.",
       bullets: [
-        "History + VA: onset, one or two eyes, age and affected or worse-eye VA.",
+        "History: when did vision change? Record age, one or both eyes and the affected or worse-eye VA.",
         "Safety checks: pain/redness, pupils, front eye and RAPD/light response.",
         "Reflex: Normal, Dull, Patches, Spots or Dense.",
         "Back: Normal, Cupped, DR/Scar, Detached or Poor view.",
-        "Result: cataract type, next step and short re-checks.",
+        "Result: check any missing or conflicting findings.",
       ],
-      outro:
-        "Teaching aid, not final diagnosis. Look for non-cataract disease when features are atypical or urgent.",
+      outro: "Look beyond cataract if the findings are unusual or urgent.",
     },
   };
-  function Fe() {
-    let e = r("#info-icon"),
-      t = r("#info-popup"),
-      a = r("#info-close"),
-      s = r("#sideMenu"),
-      _ = r("#burger-icon"),
-      h = !1;
-    function f() {
-      let p = r("#info-copy-intro"),
-        v = r("#info-copy-outro"),
-        b = [
-          r("#info-copy-bullet-1"),
-          r("#info-copy-bullet-2"),
-          r("#info-copy-bullet-3"),
-          r("#info-copy-bullet-4"),
-          r("#info-copy-bullet-5"),
-        ];
-      (p && (p.textContent = Ae.infoPopup.intro),
-        Ae.infoPopup.bullets.forEach((q, L) => {
-          let M = b[L];
-          M && (M.textContent = q);
+  function ze() {
+    let e = o("#info-icon"),
+      t = o("#info-popup"),
+      a = o("#info-close"),
+      r = o("#sideMenu"),
+      _ = o("#burger-icon"),
+      g = !1;
+    function m() {
+      let d = o("#info-copy-intro"),
+        v = o("#info-copy-outro");
+      (d && (d.textContent = Le.infoPopup.intro),
+        Le.infoPopup.bullets.forEach((w, D) => {
+          let T = o("#info-copy-bullet-" + (D + 1));
+          T && (T.textContent = w);
         }),
-        v && (v.textContent = Ae.infoPopup.outro));
+        v && (v.textContent = Le.infoPopup.outro));
     }
-    function u(p, v = {}) {
+    function i(d, v = {}) {
       if (t) {
         if (
-          (p &&
-            s &&
-            (s.classList.remove("open"),
-            s.setAttribute("aria-hidden", "true"),
-            s.setAttribute("inert", ""),
+          (d &&
+            r &&
+            (r.classList.remove("open"),
+            r.setAttribute("aria-hidden", "true"),
+            r.setAttribute("inert", ""),
             _ && _.setAttribute("aria-expanded", "false")),
-          (t.hidden = !p),
-          e && e.setAttribute("aria-expanded", p ? "true" : "false"),
-          p)
+          (t.hidden = !d),
+          e && e.setAttribute("aria-expanded", d ? "true" : "false"),
+          d)
         ) {
-          ((h = !0),
+          ((g = !0),
             window.requestAnimationFrame(() =>
               a == null ? void 0 : a.focus(),
             ));
           return;
         }
-        h && v.restoreFocus !== !1
-          ? ((h = !1), e == null || e.focus())
-          : p || (h = !1);
+        g && v.restoreFocus !== !1
+          ? ((g = !1), e == null || e.focus())
+          : d || (g = !1);
       }
     }
     return (
       e &&
         t &&
-        e.addEventListener("click", (p) => {
-          (p.preventDefault(), p.stopPropagation(), u(t.hidden));
+        e.addEventListener("click", (d) => {
+          (d.preventDefault(), d.stopPropagation(), i(t.hidden));
         }),
       a &&
         a.addEventListener("click", () => {
-          u(!1);
+          i(!1);
         }),
-      document.addEventListener("click", (p) => {
+      document.addEventListener("click", (d) => {
         if (!t || t.hidden) return;
-        let v = t.contains(p.target),
-          b = e && e.contains(p.target);
-        !v && !b && u(!1);
+        let v = t.contains(d.target),
+          w = e && e.contains(d.target);
+        !v && !w && i(!1);
       }),
-      document.addEventListener("keydown", (p) => {
-        p.key === "Escape" && u(!1);
+      document.addEventListener("keydown", (d) => {
+        d.key === "Escape" && i(!1);
       }),
-      f(),
-      { close: () => u(!1) }
+      m(),
+      { close: () => i(!1) }
     );
   }
-  var Re = "cataract_mcq_progress_v1",
-    Ge = {
+  var Ve = "cataract_mcq_progress_v1",
+    je = {
       "nhs-adult-cataract-2025": {
         label: "NHS cataracts in adults",
         url: "https://www.nhs.uk/conditions/cataracts/",
@@ -1523,7 +1562,7 @@
         status: "pending-independent-clinical-sign-off",
       },
     },
-    At = [
+    Tt = [
       {
         name: "Primary",
         totalQuestions: 5,
@@ -1534,31 +1573,32 @@
             prompt:
               "What is the safest interpretation of a white pupil reflex?",
             options: [
-              "An abnormal sign needing eye assessment",
-              "Proof of mature cataract",
-              "Normal ageing",
-              "No action if painless",
+              "Abnormal; needs assessment",
+              "Definite lens opacity",
+              "A normal age change",
+              "A harmless reflection if painless",
             ],
             answerIndex: 0,
           },
           {
             prompt:
-              "If fundal reflex is normal and VA is 6/6, the most likely action is:",
+              "An adult has no visual symptoms, a normal reflex, VA 6/6 and no other concerns. What does this suggest?",
             options: [
-              "Urgent surgery",
-              "Routine surgery",
+              "An urgent lens assessment",
+              "Routine referral for lens surgery",
               "No cataract referral needed",
-              "Immediate retinal referral",
+              "An immediate retinal assessment",
             ],
             answerIndex: 2,
           },
           {
-            prompt: "Best first step before deciding cataract referral is to:",
+            prompt:
+              "A patient reports blur. What should you do before deciding on cataract referral?",
             options: [
-              "Only inspect lens colour",
-              "Check history and vision carefully",
-              "Skip back-of-eye check",
-              "Refer everyone with blur",
+              "Inspect lens colour",
+              "Take a history and check VA",
+              "Assess glare alone",
+              "Judge by the fundal reflex alone",
             ],
             answerIndex: 1,
           },
@@ -1569,12 +1609,13 @@
             answerIndex: 3,
           },
           {
-            prompt: "Pain/red eye with sudden one-eye loss should trigger:",
+            prompt:
+              "One eye suddenly becomes painful and red with loss of vision. What takes priority?",
             options: [
-              "Routine cataract pathway",
-              "No action",
-              "Urgent investigation for other pathology",
-              "Yearly review only",
+              "Routine cataract review",
+              "Refraction first",
+              "Urgent assessment for another cause",
+              "Repeat VA at a routine visit",
             ],
             answerIndex: 2,
           },
@@ -1590,22 +1631,22 @@
             answerIndex: 2,
           },
           {
-            prompt: "What does the Back of Eye section check for?",
+            prompt: "What does examining the back of the eye help detect?",
             options: [
-              "Only lens colour",
-              "Other disease behind the lens",
-              "Phone brightness",
-              "Age band only",
+              "Lens density",
+              "Disease behind the lens",
+              "Corneal curvature",
+              "Anterior chamber depth",
             ],
             answerIndex: 1,
           },
           {
-            prompt: "A normal fundal reflex usually means the pupil glow is:",
+            prompt: "How does a normal fundal reflex usually appear?",
             options: [
               "Bright and clear",
-              "Always white",
-              "Always black",
-              "Hidden by default",
+              "Centrally white",
+              "Dark in patches",
+              "Uniformly dull",
             ],
             answerIndex: 0,
           },
@@ -1620,23 +1661,23 @@
             answerIndex: 2,
           },
           {
-            prompt: "Why does the app ask for Dist VA?",
+            prompt: "Why measure distance visual acuity (VA)?",
             options: [
-              "To judge vision severity",
-              "To change the title",
-              "To unlock the menu",
-              "To replace all examination",
+              "To assess distance vision",
+              "To locate the lens opacity",
+              "To estimate eye pressure",
+              "To identify the cause of blur",
             ],
             answerIndex: 0,
           },
           {
             prompt:
-              "If the result asks for re-checks, the safest response is to:",
+              "The app highlights conflicting findings. What should you do first?",
             options: [
-              "Ignore them",
-              "Re-check the highlighted findings",
-              "Clear the browser",
-              "Choose the fastest referral only",
+              "Use the better result",
+              "Repeat those checks",
+              "Keep the first value",
+              "Choose the most likely pattern",
             ],
             answerIndex: 1,
           },
@@ -1649,52 +1690,57 @@
         timeSeconds: 80,
         questions: [
           {
-            prompt: "White reflex with a poor back view means:",
+            prompt:
+              "You see a white reflex but cannot see the fundus. What can you conclude?",
             options: [
-              "Posterior disease cannot be excluded",
-              "Dense cataract is confirmed",
-              "No eye assessment is needed",
-              "The retina is normal",
+              "Retinal disease is still possible",
+              "A mature cataract explains the entire loss",
+              "The macula is unaffected",
+              "Retinal disease is the only explanation",
             ],
             answerIndex: 0,
           },
           {
-            prompt: "Back-of-eye finding of detached retina should usually be:",
+            prompt:
+              "A lens opacity is present but the retina looks detached. What comes first?",
             options: [
-              "Routine cataract surgery",
-              "No referral",
-              "Managed as non-cataract urgent retinal disease",
-              "Observed yearly",
+              "Routine lens surgery",
+              "Repeat refraction",
+              "Urgent retinal assessment",
+              "Review after lens surgery",
             ],
             answerIndex: 2,
           },
           {
-            prompt: "Near VA deterioration (e.g. N18/N36) in this app:",
+            prompt:
+              "Distance VA is unchanged but near VA has fallen to N18. How is that used here?",
             options: [
-              "Is ignored completely",
-              "Adds context to referral wording",
-              "Cancels distance VA",
-              "Always means no cataract",
+              "It replaces distance VA",
+              "It adds context to the referral",
+              "It identifies the cause",
+              "It determines urgency alone",
             ],
             answerIndex: 1,
           },
           {
-            prompt: "Abnormal pupils in this workflow are treated as:",
+            prompt:
+              "Pupils are abnormal in an eye with a cloudy lens. What should you consider?",
             options: [
-              "Simple cataract only",
-              "Possible non-cataract pathology",
-              "Always normal",
-              "Not relevant to triage",
+              "A measure of cataract density",
+              "Another cause of visual loss",
+              "A prediction of surgical benefit",
+              "An estimate of near vision",
             ],
             answerIndex: 1,
           },
           {
-            prompt: "Front-of-eye scar/distortion should lead to:",
+            prompt:
+              "A corneal scar is also visible. What should the patient be told about the likely result of cataract surgery?",
             options: [
-              "Guarded outcome warning",
-              "Automatic discharge",
-              "No change",
-              "Primary care only",
+              "The outcome is less certain",
+              "Lens explains all blur",
+              "No improvement possible",
+              "Scar clears after surgery",
             ],
             answerIndex: 0,
           },
@@ -1702,40 +1748,43 @@
             prompt:
               "If the reflex is white and the fundus cannot be seen, the safest record is:",
             options: [
-              "Poor view; posterior disease not excluded",
-              "Normal back of eye",
-              "Definite mature cataract only",
-              "No further assessment required",
+              "Poor view; cause uncertain",
+              "Normal retina",
+              "Definite lens opacity only",
+              "Posterior disease excluded",
             ],
             answerIndex: 0,
           },
           {
-            prompt: "A dense reflex with relatively good VA should make you:",
+            prompt:
+              "The reflex looks dense but distance VA is 6/6. What should you do first?",
             options: [
-              "Ignore the mismatch",
+              "Trust the reflex",
               "Re-check reflex and VA",
-              "Always discharge",
-              "Skip Back of Eye",
+              "Use near VA instead",
+              "Change the grade to match VA",
             ],
             answerIndex: 1,
           },
           {
-            prompt: "Distance poor but near good usually means:",
+            prompt:
+              "Distance VA is poor but near VA is good. What is worth checking again?",
             options: [
-              "The result is automatically normal",
-              "VA method or refraction should be re-checked",
-              "Cataract is impossible",
-              "Age band should be deleted",
+              "Lens density from near VA alone",
+              "VA technique or refraction",
+              "The age band instead of VA",
+              "Whether near VA can replace distance VA",
             ],
             answerIndex: 1,
           },
           {
-            prompt: "A normal reflex with very poor VA should prompt:",
+            prompt:
+              "An adult has a normal reflex but very poor vision. What next?",
             options: [
-              "No further thought",
+              "Routine lens surgery",
               "Early specialist review for another cause",
-              "Routine cataract surgery only",
-              "Ignore the back view",
+              "Wait for a dull reflex",
+              "Repeat near VA alone",
             ],
             answerIndex: 1,
           },
@@ -1743,29 +1792,31 @@
             prompt: "Deep cupping in Back of Eye points towards:",
             options: [
               "Glaucoma review first",
-              "Mature cataract only",
-              "Normal result",
-              "Near-vision testing only",
+              "Retinal detachment review",
+              "Corneal scar assessment",
+              "Lens assessment first",
             ],
             answerIndex: 0,
           },
           {
-            prompt: "DR/Scar in Back of Eye means:",
+            prompt:
+              "A patient has both a lens opacity and retinal scarring. What should the referral reflect?",
             options: [
-              "Retinal disease may limit cataract benefit",
-              "The lens is definitely clear",
-              "No referral can be needed",
-              "The result must be green",
+              "Retinal disease may limit benefit",
+              "A clear retina is likely",
+              "The scar grades the lens",
+              "Improvement is unlikely from any cause",
             ],
             answerIndex: 0,
           },
           {
-            prompt: "A child with cataract-pattern signs should usually get:",
+            prompt:
+              "A child has signs suggesting cataract. Which route is appropriate?",
             options: [
-              "Yearly adult review",
+              "Adult cataract list",
               "Prompt paediatric referral",
-              "No action until age 18",
-              "Reading glasses only",
+              "Annual review",
+              "Refraction first",
             ],
             answerIndex: 1,
           },
@@ -1778,53 +1829,55 @@
         timeSeconds: 75,
         questions: [
           {
-            prompt: "Most safety-critical trap in cataract triage is:",
+            prompt:
+              "An older patient reports new blur. Which assumption is most likely to hide another cause?",
             options: [
-              "Over-documenting history",
-              "Assuming all blur is cataract",
-              "Checking pupils",
-              "Using fundal images",
+              "History affects priority",
+              "The lens explains all the blur",
+              "Pupils need checking",
+              "The view may be limited",
             ],
             answerIndex: 1,
           },
           {
             prompt:
-              "If back-of-eye shows diabetic/retinal pathology, cataract surgery in this app is:",
+              "An adult has a cloudy lens and signs of retinal disease. Which takes priority?",
             options: [
-              "Always urgent",
-              "Usually not the primary immediate pathway",
-              "Guaranteed to restore vision",
-              "Always first-line",
+              "Prioritise lens surgery",
+              "Consider retinal disease first",
+              "Grade by lens density",
+              "Wait for a white reflex",
             ],
             answerIndex: 1,
           },
           {
             prompt: "Sudden + painful visual loss should bias toward:",
             options: [
-              "Elective cataract list",
-              "Urgent diagnostic escalation",
-              "Annual follow-up only",
-              "Reassure and discharge",
+              "Elective cataract referral",
+              "Urgent assessment",
+              "Scheduled refraction",
+              "Routine follow-up",
             ],
             answerIndex: 1,
           },
           {
             prompt: "The main role of this tool is to:",
             options: [
-              "Replace specialist diagnosis",
-              "Support rapid triage and safe signposting",
-              "Provide final surgical booking",
-              "Assess refractive error only",
+              "Confirm the diagnosis",
+              "Help the examiner decide the next step",
+              "Book surgery",
+              "Choose spectacles",
             ],
             answerIndex: 1,
           },
           {
-            prompt: "Best interpretation of poor Back of Eye view is:",
+            prompt:
+              "The fundus cannot be seen through an opacity. What does this mean for the assessment?",
             options: [
-              "Definitely simple cataract only",
-              "Needs further assessment for alternate pathology",
-              "Always normal",
-              "Ignore if near VA is good",
+              "Retina likely clear",
+              "Further assessment is needed",
+              "Lens explains all blur",
+              "Near VA excludes disease",
             ],
             answerIndex: 1,
           },
@@ -1832,10 +1885,10 @@
             prompt:
               "When two findings conflict (e.g. cataract-like reflex but retinal red flags), priority should be:",
             options: [
-              "The least severe interpretation",
-              "Safety-first escalation for red flags",
-              "Ignore retinal signs",
-              "Wait 12 months",
+              "Use the milder sign",
+              "Act on the red flags",
+              "Prioritise the lens",
+              "Defer until refraction",
             ],
             answerIndex: 1,
           },
@@ -1843,69 +1896,71 @@
             prompt:
               "RAPD or poor light direction should make the app consider:",
             options: [
-              "Optic nerve or retinal disease first",
-              "Only routine cataract",
-              "No vision problem",
-              "Near VA only",
+              "Optic nerve or retinal disease",
+              "An isolated refractive error",
+              "Uncomplicated age-related lens change",
+              "Loss of near focus with age",
+            ],
+            answerIndex: 0,
+          },
+          {
+            prompt: "Why can a retinal finding take priority over a cataract?",
+            options: [
+              "It may threaten sight urgently",
+              "It establishes cataract severity without checking vision",
+              "It predicts the refraction after surgery",
+              "It confirms the lens is clear",
             ],
             answerIndex: 0,
           },
           {
             prompt:
-              "Why does the engine keep posterior override ahead of cataract type?",
+              "Sudden painful visual loss accompanies a white reflex. Which route takes priority?",
             options: [
-              "Posterior disease can be urgent or vision-limiting",
-              "It makes the MCQ shorter",
-              "It hides all cataract signs",
-              "It avoids taking history",
-            ],
-            answerIndex: 0,
-          },
-          {
-            prompt: "Sudden painful white reflex is handled as:",
-            options: [
-              "Routine cataract only",
+              "Elective lens assessment",
               "Urgent same-day investigation",
-              "No cataract pathway",
-              "Back section hidden forever",
+              "Routine refraction",
+              "Review after lens changes",
             ],
             answerIndex: 1,
           },
           {
-            prompt: "Which wording is safest for a red-flag result?",
+            prompt:
+              "A colleague is reading an urgent referral on a phone. What matters most in the first line?",
             options: [
-              "Urgent action, brief reason and next step",
-              "A long differential with no action",
-              "Definite cataract diagnosis",
-              "Reassurance before referral",
+              "Urgency, reason and action",
+              "Possible causes",
+              "Lens grade and prognosis",
+              "Method and date",
             ],
             answerIndex: 0,
           },
           {
             prompt:
-              "If abnormal reflex and VA 6/6 appear together, the app should:",
+              "A patient reads 6/6 despite a dense white reflex. What prompt should still appear?",
             options: [
               "Show a re-check warning",
-              "Force urgent surgery",
-              "Delete the reflex choice",
-              "Ignore VA",
+              "Treat VA as unrecorded",
+              "Reclassify the reflex as normal",
+              "Use the near reading instead",
             ],
             answerIndex: 0,
           },
           {
-            prompt: "A non-cataract-first pathway should avoid:",
+            prompt:
+              "Retinal disease may be contributing to the visual loss. Which wording should be avoided?",
             options: [
-              "Over-stating cataract as the definite cause",
-              "Mentioning safety",
-              "Checking the back of eye",
-              "Using plain language",
+              "Cataract is the sole cause",
+              "Limited retinal view",
+              "Other causes possible",
+              "Lens contribution uncertain",
             ],
             answerIndex: 0,
           },
         ],
       },
     ],
-    Et = {
+    Lt = {
       Primary: [
         "white-reflex",
         "routine",
@@ -1949,7 +2004,7 @@
         "safety-scope",
       ],
     },
-    Nt = {
+    Rt = {
       "white-reflex": {
         explanation:
           "A white reflex is abnormal but does not prove mature cataract. Record the visual context and arrange eye assessment because posterior causes must not be missed.",
@@ -2051,48 +2106,48 @@
         source: "cataract-app-triage-v1",
       },
     },
-    me = At.map((e) => ({
+    we = Tt.map((e) => ({
       ...e,
       questions: e.questions.map((t, a) => {
-        let s = Et[e.name][a],
-          _ = Nt[s];
+        let r = Lt[e.name][a],
+          _ = Rt[r];
         return {
           ...t,
           id: `cataract-${e.name.toLowerCase()}-${String(a + 1).padStart(2, "0")}`,
-          topic: s,
+          topic: r,
           explanation: _.explanation,
           source: _.source,
         };
       }),
     }));
-  function Se(e) {
+  function De(e) {
     let t = e.slice();
     for (let a = t.length - 1; a > 0; a -= 1) {
-      let s = Math.floor(Math.random() * (a + 1)),
+      let r = Math.floor(Math.random() * (a + 1)),
         _ = t[a];
-      ((t[a] = t[s]), (t[s] = _));
+      ((t[a] = t[r]), (t[r] = _));
     }
     return t;
   }
-  function Xe(e, t) {
+  function Je(e, t) {
     if (!e || typeof e != "object")
       return { unlockedLevelIndex: 0, completedLevels: [] };
     let a = Number.isInteger(e.unlockedLevelIndex)
         ? Math.max(0, Math.min(t - 1, e.unlockedLevelIndex))
         : 0,
-      s = Array.isArray(e.completedLevels)
+      r = Array.isArray(e.completedLevels)
         ? e.completedLevels
             .filter((_) => Number.isInteger(_) && _ >= 0 && _ < t)
-            .filter((_, h, f) => f.indexOf(_) === h)
+            .filter((_, g, m) => m.indexOf(_) === g)
         : [];
-    return { unlockedLevelIndex: a, completedLevels: s };
+    return { unlockedLevelIndex: a, completedLevels: r };
   }
-  function Qe(e, t, a) {
-    let s = 0,
+  function Ze(e, t, a) {
+    let r = 0,
       _ = 0;
-    for (let h = 0; h < e.length; h += 1) {
-      let f = t[h];
-      if (f == null) {
+    for (let g = 0; g < e.length; g += 1) {
+      let m = t[g];
+      if (m == null) {
         if (!a)
           return {
             isComplete: !1,
@@ -2102,16 +2157,16 @@
           };
         continue;
       }
-      ((_ += 1), Number(f) === e[h].answerIndex && (s += 1));
+      ((_ += 1), Number(m) === e[g].answerIndex && (r += 1));
     }
     return {
       isComplete: !0,
-      score: s,
+      score: r,
       total: e.length,
       unansweredCount: e.length - _,
     };
   }
-  function Ke(e, t) {
+  function et(e, t) {
     try {
       let a = window.localStorage.getItem(e);
       return a ? JSON.parse(a) : t;
@@ -2119,276 +2174,282 @@
       return t;
     }
   }
-  function ze(e, t) {
+  function tt(e, t) {
     try {
       window.localStorage.setItem(e, JSON.stringify(t));
     } catch (a) {}
   }
-  var Tt = { unlockedLevelIndex: 0, completedLevels: [] };
-  function Lt(e) {
-    let t = Se(e.options.map((a, s) => ({ label: a, originalIndex: s })));
+  var It = { unlockedLevelIndex: 0, completedLevels: [] };
+  function St(e) {
+    let t = De(e.options.map((a, r) => ({ label: a, originalIndex: r })));
     return {
       ...e,
       options: t.map((a) => a.label),
       answerIndex: t.findIndex((a) => a.originalIndex === e.answerIndex),
     };
   }
-  function je() {
-    let e = r("#burger-icon"),
-      t = r("#sideMenu"),
-      a = te(".mcq-level-button"),
-      s = r("#mcqModal"),
-      _ = r("#closeMcqModal"),
-      h = r("#mcqTitle"),
-      f = r("#mcqTimer"),
-      u = r("#mcqContainer"),
-      p = r("#submitMcqButton"),
-      v = r("#mcqResult"),
-      b = r("#info-popup"),
-      q = r("#info-icon"),
-      L = Xe(Ke(Re, Tt), me.length),
-      M = null,
-      R = [],
+  function at() {
+    let e = o("#burger-icon"),
+      t = o("#sideMenu"),
+      a = ae(".mcq-level-button"),
+      r = o("#mcqModal"),
+      _ = o("#closeMcqModal"),
+      g = o("#mcqTitle"),
+      m = o("#mcqTimer"),
+      i = o("#mcqContainer"),
+      d = o("#submitMcqButton"),
+      v = o("#mcqResult"),
+      w = o("#info-popup"),
+      D = o("#info-icon"),
+      T = Je(et(Ve, It), we.length),
+      W = null,
+      I = [],
       B = null,
       S = 0,
-      I = null,
-      A = !1;
-    function $() {
-      return s
+      R = null,
+      E = !1;
+    function q() {
+      return r
         ? Array.from(
-            s.querySelectorAll(
+            r.querySelectorAll(
               'button:not(:disabled), input:not(:disabled), select:not(:disabled), [tabindex]:not([tabindex="-1"])',
             ),
           ).filter((n) => !n.hidden && n.getClientRects().length > 0)
         : [];
     }
     function F() {
-      ze(Re, L);
+      tt(Ve, T);
     }
-    function j(n) {
-      return n <= L.unlockedLevelIndex;
+    function ie(n) {
+      return n <= T.unlockedLevelIndex;
     }
-    function Y(n) {
-      return L.completedLevels.includes(n);
+    function U(n) {
+      return T.completedLevels.includes(n);
     }
-    function ie() {
+    function ce() {
       a.forEach((n) => {
-        let d = Number(n.dataset.levelIndex),
-          C = j(d),
-          w = Y(d);
-        ((n.disabled = !C), n.classList.toggle("is-complete", w));
+        let c = Number(n.dataset.levelIndex),
+          b = ie(c),
+          x = U(c);
+        ((n.disabled = !b), n.classList.toggle("is-complete", x));
       });
     }
     function G(n) {
-      var d;
+      var c;
       t &&
         (n &&
-          b &&
-          ((b.hidden = !0), q && q.setAttribute("aria-expanded", "false")),
+          w &&
+          ((w.hidden = !0), D && D.setAttribute("aria-expanded", "false")),
         t.classList.toggle("open", n),
         t.setAttribute("aria-hidden", n ? "false" : "true"),
         n
           ? (t.removeAttribute("inert"),
-            (d = t.querySelector("button:not([disabled])")) == null ||
-              d.focus({ preventScroll: !0 }))
+            (c = t.querySelector("button:not([disabled])")) == null ||
+              c.focus({ preventScroll: !0 }))
           : t.setAttribute("inert", ""),
         e &&
           (e.setAttribute("aria-expanded", n ? "true" : "false"),
           e.setAttribute("aria-label", n ? "Close menu" : "Open menu")));
     }
-    function N() {
+    function A() {
       t && G(!t.classList.contains("open"));
     }
-    function D() {
+    function M() {
       B !== null && (clearInterval(B), (B = null));
     }
-    function J() {
-      if (!f) return;
+    function j() {
+      if (!m) return;
       let n = Math.floor(S / 60),
-        d = S % 60,
-        C = me[M],
-        w = C ? `Pass ${C.passScore}/${C.totalQuestions}` : "";
-      f.textContent = `${w} \xB7 ${String(n).padStart(2, "0")}:${String(d).padStart(2, "0")}`;
+        c = S % 60,
+        b = we[W],
+        x = b ? `Pass mark ${b.passScore}/${b.totalQuestions}` : "";
+      m.textContent = `${x} \xB7 ${String(n).padStart(2, "0")}:${String(c).padStart(2, "0")}`;
     }
-    function Z(n = !1) {
-      var z;
-      let d = me[M];
-      if (!d || !v) return;
-      if (A) {
-        X(M);
+    function J(n = !1) {
+      var Z;
+      let c = we[W];
+      if (!c || !v) return;
+      if (E) {
+        K(W);
         return;
       }
-      let C = W(),
-        w = Qe(R, C, !!n);
-      if (!w.isComplete) {
+      let b = H(),
+        x = Ze(I, b, !!n);
+      if (!x.isComplete) {
         ((v.textContent = "Please answer all questions before submitting."),
           (v.className = "mcq-result is-review"));
-        let ee = C.findIndex((re) => !Number.isInteger(re));
-        (z =
-          u == null ? void 0 : u.querySelector(`input[name="mcq_q_${ee}"]`)) ==
-          null || z.focus();
+        let Y = b.findIndex((ee) => !Number.isInteger(ee));
+        (Z =
+          i == null ? void 0 : i.querySelector(`input[name="mcq_q_${Y}"]`)) ==
+          null || Z.focus();
         return;
       }
-      D();
-      let Q = w.unansweredCount === 0 && w.score >= d.passScore;
-      (Q && (se(M), ie()),
-        (v.textContent = `${d.name}: ${w.score}/${w.total}. ${Q ? "Pass." : "Review and retry."}`),
-        (v.className = `mcq-result ${Q ? "is-pass" : "is-review"}`),
-        R.forEach((ee, re) => {
-          let i = C[re],
-            c =
-              u == null
+      M();
+      let X = x.unansweredCount === 0 && x.score >= c.passScore;
+      (X &&
+        (ue(W),
+        ce(),
+        W === 2 && document.dispatchEvent(new Event("arclight:advanced-pass"))),
+        (v.textContent = `${c.name}: ${x.score}/${x.total}. ${X ? "Pass." : "Review and retry."}`),
+        (v.className = `mcq-result ${X ? "is-pass" : "is-review"}`),
+        I.forEach((Y, ee) => {
+          let z = b[ee],
+            Q =
+              i == null
                 ? void 0
-                : u.querySelector(`[data-question-id="${ee.id}"]`);
-          c == null ||
-            c.querySelectorAll('input[type="radio"]').forEach((y) => {
-              y.disabled = !0;
-              let x = y.closest(".mcq-option"),
-                T = Number(y.value);
-              (x == null ||
-                x.classList.toggle("is-correct", T === ee.answerIndex),
-                x == null ||
-                  x.classList.toggle(
+                : i.querySelector(`[data-question-id="${Y.id}"]`);
+          Q == null ||
+            Q.querySelectorAll('input[type="radio"]').forEach((fe) => {
+              fe.disabled = !0;
+              let re = fe.closest(".mcq-option"),
+                l = Number(fe.value);
+              (re == null ||
+                re.classList.toggle("is-correct", l === Y.answerIndex),
+                re == null ||
+                  re.classList.toggle(
                     "is-wrong",
-                    T === i && T !== ee.answerIndex,
+                    l === z && l !== Y.answerIndex,
                   ));
             });
-          let l = c == null ? void 0 : c.querySelector(".mcq-explanation");
-          l && (l.hidden = !1);
+          let ne = Q == null ? void 0 : Q.querySelector(".mcq-explanation");
+          ne && (ne.hidden = !1);
         }),
-        (A = !0),
-        p &&
-          ((p.disabled = !1),
-          (p.textContent = Q ? "New attempt" : "Try again")));
+        (E = !0),
+        i && (i.scrollTop = 0),
+        v.focus({ preventScroll: !0 }),
+        d &&
+          ((d.disabled = !1),
+          (d.textContent = X ? "New attempt" : "Try again")));
     }
-    function U(n) {
-      if ((D(), !f)) return;
-      let d = Number(n.timeSeconds) || 0;
-      if (d <= 0) {
-        ((f.hidden = !0), (f.textContent = ""));
+    function $(n) {
+      if ((M(), !m)) return;
+      let c = Number(n.timeSeconds) || 0;
+      if (c <= 0) {
+        ((m.hidden = !0), (m.textContent = ""));
         return;
       }
-      ((S = d),
-        (f.hidden = !1),
-        J(),
+      ((S = c),
+        (m.hidden = !1),
+        j(),
         (B = setInterval(() => {
-          ((S -= 1), J(), S <= 0 && (D(), Z(!0)));
+          ((S -= 1), j(), S <= 0 && (M(), J(!0)));
         }, 1e3)));
     }
-    function m() {
-      s &&
-        ((I = e),
-        s.classList.add("open"),
-        s.setAttribute("aria-hidden", "false"),
+    function p() {
+      r &&
+        ((R = e),
+        r.classList.add("open"),
+        r.setAttribute("aria-hidden", "false"),
         document.body.classList.add("modal-open"),
         window.requestAnimationFrame(() => (_ == null ? void 0 : _.focus())));
     }
-    function o() {
-      s &&
-        (D(),
-        s.classList.remove("open"),
-        s.setAttribute("aria-hidden", "true"),
+    function s() {
+      r &&
+        (M(),
+        r.classList.remove("open"),
+        r.setAttribute("aria-hidden", "true"),
         document.body.classList.remove("modal-open"),
-        (M = null),
-        (R = []),
-        (A = !1),
-        p && ((p.textContent = "Submit"), (p.disabled = !1)),
-        I == null || I.focus(),
-        (I = null));
+        (W = null),
+        (I = []),
+        (E = !1),
+        d && ((d.textContent = "Submit"), (d.disabled = !1)),
+        R == null || R.focus(),
+        (R = null));
     }
     function P(n) {
-      u &&
-        ((u.innerHTML = ""),
-        n.forEach((d, C) => {
-          let w = document.createElement("fieldset");
-          ((w.className = "mcq-question"), (w.dataset.questionId = d.id));
-          let Q = document.createElement("legend");
-          ((Q.textContent = `${C + 1}. ${d.prompt}`),
-            w.appendChild(Q),
-            d.options.forEach((ee, re) => {
-              let i = document.createElement("label");
-              i.className = "mcq-option";
-              let c = document.createElement("input");
-              ((c.type = "radio"),
-                (c.name = `mcq_q_${C}`),
-                (c.value = String(re)));
-              let l = document.createElement("span");
-              ((l.textContent = ee),
-                i.appendChild(c),
-                i.appendChild(l),
-                w.appendChild(i));
+      i &&
+        ((i.scrollTop = 0),
+        i.replaceChildren(),
+        n.forEach((c, b) => {
+          let x = document.createElement("fieldset");
+          ((x.className = "mcq-question"), (x.dataset.questionId = c.id));
+          let X = document.createElement("legend");
+          ((X.textContent = `${b + 1}. ${c.prompt}`),
+            x.appendChild(X),
+            c.options.forEach((Y, ee) => {
+              let z = document.createElement("label");
+              z.className = "mcq-option";
+              let Q = document.createElement("input");
+              ((Q.type = "radio"),
+                (Q.name = `mcq_q_${b}`),
+                (Q.value = String(ee)));
+              let ne = document.createElement("span");
+              ((ne.textContent = Y),
+                z.appendChild(Q),
+                z.appendChild(ne),
+                x.appendChild(z));
             }));
-          let z = document.createElement("p");
-          ((z.className = "mcq-explanation"),
-            (z.textContent = `Why: ${d.explanation}`),
-            (z.hidden = !0),
-            z.setAttribute("aria-live", "polite"),
-            w.appendChild(z),
-            u.appendChild(w));
+          let Z = document.createElement("p");
+          ((Z.className = "mcq-explanation"),
+            (Z.textContent = `Why: ${c.explanation}`),
+            (Z.hidden = !0),
+            Z.setAttribute("aria-live", "polite"),
+            x.appendChild(Z),
+            i.appendChild(x));
         }));
     }
-    function X(n) {
-      let d = me[n];
-      d &&
-        ((M = n),
-        (A = !1),
-        (R = Se(d.questions).slice(0, d.totalQuestions).map(Lt)),
-        h && (h.textContent = `${d.name} MCQ`),
+    function K(n) {
+      let c = we[n];
+      c &&
+        ((W = n),
+        (E = !1),
+        (I = De(c.questions).slice(0, c.totalQuestions).map(St)),
+        g && (g.textContent = `${c.name} MCQ`),
         v && ((v.textContent = ""), (v.className = "mcq-result")),
-        p && ((p.textContent = "Submit"), (p.disabled = !1)),
-        P(R),
-        m(),
-        U(d));
+        d && ((d.textContent = "Submit"), (d.disabled = !1)),
+        P(I),
+        p(),
+        $(c));
     }
-    function W() {
-      return R.map((n, d) => {
-        let C = document.querySelector(`input[name="mcq_q_${d}"]:checked`);
-        return C ? Number(C.value) : null;
+    function H() {
+      return I.map((n, c) => {
+        let b = document.querySelector(`input[name="mcq_q_${c}"]:checked`);
+        return b ? Number(b.value) : null;
       });
     }
-    function se(n) {
-      (L.completedLevels.includes(n) || L.completedLevels.push(n),
-        (L.unlockedLevelIndex = Math.max(
-          L.unlockedLevelIndex,
-          Math.min(me.length - 1, n + 1),
+    function ue(n) {
+      (T.completedLevels.includes(n) || T.completedLevels.push(n),
+        (T.unlockedLevelIndex = Math.max(
+          T.unlockedLevelIndex,
+          Math.min(we.length - 1, n + 1),
         )),
         F());
     }
     return (
       e &&
         e.addEventListener("click", (n) => {
-          (n.preventDefault(), n.stopPropagation(), N());
+          (n.preventDefault(), n.stopPropagation(), A());
         }),
       a.forEach((n) => {
         n.addEventListener("click", () => {
-          let d = Number(n.dataset.levelIndex);
-          j(d) && (G(!1), X(d));
+          let c = Number(n.dataset.levelIndex);
+          ie(c) && (G(!1), K(c));
         });
       }),
-      p &&
-        p.addEventListener("click", () => {
-          Z(!1);
+      d &&
+        d.addEventListener("click", () => {
+          J(!1);
         }),
-      _ && _.addEventListener("click", o),
+      _ && _.addEventListener("click", s),
       document.addEventListener("keydown", (n) => {
-        if (n.key === "Tab" && s != null && s.classList.contains("open")) {
-          let d = $(),
-            C = d[0],
-            w = d[d.length - 1];
-          if (C && w) {
-            if (n.shiftKey && document.activeElement === C) {
-              (n.preventDefault(), w.focus());
+        if (n.key === "Tab" && r != null && r.classList.contains("open")) {
+          let c = q(),
+            b = c[0],
+            x = c[c.length - 1];
+          if (b && x) {
+            if (n.shiftKey && document.activeElement === b) {
+              (n.preventDefault(), x.focus());
               return;
             }
-            if (!n.shiftKey && document.activeElement === w) {
-              (n.preventDefault(), C.focus());
+            if (!n.shiftKey && document.activeElement === x) {
+              (n.preventDefault(), b.focus());
               return;
             }
           }
         }
         if (n.key === "Escape") {
-          if (s && s.classList.contains("open")) {
-            o();
+          if (r && r.classList.contains("open")) {
+            s();
             return;
           }
           t &&
@@ -2398,26 +2459,26 @@
       }),
       document.addEventListener("click", (n) => {
         if (t && t.classList.contains("open")) {
-          let d = t.contains(n.target),
-            C = e && e.contains(n.target);
-          !d && !C && G(!1);
+          let c = t.contains(n.target),
+            b = e && e.contains(n.target);
+          !c && !b && G(!1);
         }
-        s && s.classList.contains("open") && n.target === s && o();
+        r && r.classList.contains("open") && n.target === r && s();
       }),
-      ie(),
-      me.forEach((n) => {
-        n.questions.forEach((d) => {
-          (!d.id || !d.explanation || !Ge[d.source]) &&
-            console.warn(`Invalid MCQ metadata: ${d.id || d.prompt}`);
+      ce(),
+      we.forEach((n) => {
+        n.questions.forEach((c) => {
+          (!c.id || !c.explanation || !je[c.source]) &&
+            console.warn(`Invalid MCQ metadata: ${c.id || c.prompt}`);
         });
       }),
-      { closeMcqModal: o, setSideMenuOpen: G }
+      { closeMcqModal: s, setSideMenuOpen: G }
     );
   }
-  function Je() {
-    (Fe(), je(), Ye(), He());
+  function nt() {
+    (ze(), at(), Xe(), Ke());
   }
   document.readyState === "loading"
-    ? document.addEventListener("DOMContentLoaded", Je, { once: !0 })
-    : Je();
+    ? document.addEventListener("DOMContentLoaded", nt, { once: !0 })
+    : nt();
 })();

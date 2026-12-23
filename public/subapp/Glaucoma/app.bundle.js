@@ -3,25 +3,25 @@
   function g(e, t = document) {
     return t.querySelector(e);
   }
-  function S(e, t = document) {
+  function R(e, t = document) {
     return Array.from(t.querySelectorAll(e));
   }
-  function W(e, t, n) {
+  function V(e, t, n) {
     return Math.min(n, Math.max(t, e));
   }
-  function ae(e, t = Math.random) {
+  function oe(e, t = Math.random) {
     let n = [...e];
     for (let s = n.length - 1; s > 0; s -= 1) {
       let i = Number(t()),
         u = 1 - Number.EPSILON,
-        m = Number.isFinite(i) ? W(i, 0, u) : 0,
-        d = Math.floor(m * (s + 1)),
+        p = Number.isFinite(i) ? V(i, 0, u) : 0,
+        d = Math.floor(p * (s + 1)),
         h = n[s];
       ((n[s] = n[d]), (n[d] = h));
     }
     return n;
   }
-  function Ve(e) {
+  function ze(e) {
     if (e == null || (typeof e == "string" && e.trim() === "")) return null;
     let t = Number(e);
     return Number.isInteger(t) && t >= 0 ? t : null;
@@ -29,28 +29,30 @@
   function ye({ questions: e, selectedAnswers: t, allowUnanswered: n = !1 }) {
     if (!Array.isArray(e) || !Array.isArray(t))
       return { isComplete: !1, score: 0, total: 0 };
-    let s = 0;
-    for (let i = 0; i < e.length; i += 1) {
-      let u = Ve(t[i]);
-      if (u == null) {
+    let s = 0,
+      i = 0;
+    for (let u = 0; u < e.length; u += 1) {
+      let p = ze(t[u]);
+      if (p == null) {
         if (!n) return { isComplete: !1, score: 0, total: e.length };
+        i += 1;
         continue;
       }
-      u === e[i].answerIndex && (s += 1);
+      p === e[u].answerIndex && (s += 1);
     }
-    return { isComplete: !0, score: s, total: e.length };
+    return { isComplete: !0, score: s, total: e.length, unansweredCount: i };
   }
   function re(e, t) {
     let n = Math.max(1, Number(t) || 1);
     if (!e || typeof e != "object")
       return { unlockedLevelIndex: 0, completedLevels: [] };
     let s = Number.isInteger(e.unlockedLevelIndex)
-        ? W(e.unlockedLevelIndex, 0, n - 1)
+        ? V(e.unlockedLevelIndex, 0, n - 1)
         : 0,
       i = Array.isArray(e.completedLevels)
         ? e.completedLevels
             .filter((u) => Number.isInteger(u) && u >= 0 && u < n)
-            .filter((u, m, d) => d.indexOf(u) === m)
+            .filter((u, p, d) => d.indexOf(u) === p)
         : [];
     return { unlockedLevelIndex: s, completedLevels: i };
   }
@@ -64,13 +66,13 @@
         (s.completedLevels.includes(t) || s.completedLevels.push(t),
         (s.unlockedLevelIndex = Math.max(
           s.unlockedLevelIndex,
-          W(t + 1, 0, Math.max(0, i - 1)),
+          V(t + 1, 0, Math.max(0, i - 1)),
         ))),
       s
     );
   }
   var ce = "glaucoma_mcq_progress_v1",
-    We = {
+    He = {
       "nice-ng81-2022": {
         title: "NICE NG81: Glaucoma diagnosis and management",
         url: "https://www.nice.org.uk/guidance/ng81/chapter/Recommendations",
@@ -90,7 +92,7 @@
         status: "internal-engineering-review",
       },
     },
-    He = [
+    Ue = [
       {
         name: "Primary",
         passScore: 3,
@@ -108,8 +110,13 @@
             answerIndex: 1,
           },
           {
-            prompt: "A small crowded disc tends to:",
-            options: ["Increase concern", "Always be normal", "Hide all risk"],
+            prompt:
+              "At the same cup-to-disc ratio, how does a small disc affect this grid?",
+            options: [
+              "Increase concern",
+              "Reduce concern",
+              "Leave risk unchanged",
+            ],
             answerIndex: 0,
           },
           {
@@ -135,7 +142,7 @@
           {
             prompt: "A cup-disc ratio describes:",
             options: [
-              "Cup size relative to disc size",
+              "Cup size relative to the disc",
               "Pressure relative to age",
               "VA relative to field",
               "Pupil size relative to cornea",
@@ -145,7 +152,7 @@
           {
             prompt: "A visible rim notch is recorded as:",
             options: [
-              "A suspicious structural sign",
+              "A structural warning",
               "A normal pressure value",
               "A visual acuity category",
               "A pupil measurement",
@@ -164,9 +171,9 @@
           },
           {
             prompt:
-              "An initially abnormal visual field may be repeated before referral when:",
+              "A visual field looks abnormal on a first attempt. When might you repeat it before referral?",
             options: [
-              "There is no urgent concern and confirmation is needed",
+              "When confirmation is needed and there is no urgent concern",
               "It already agrees with clear disc damage",
               "The pressure is definitely high",
               "Visual acuity is reduced",
@@ -176,10 +183,10 @@
           {
             prompt: "The safest response to uncertain findings is to:",
             options: [
-              "Record the uncertainty and use clinical judgement",
-              "Mark every item normal",
-              "Ignore the finding",
-              "Use the lowest urgency",
+              "Document uncertainty and use judgement",
+              "Record normal unless the same sign appears in both eyes",
+              "Select the nearest normal category",
+              "Base the priority on acuity alone",
             ],
             answerIndex: 0,
           },
@@ -215,7 +222,7 @@
             prompt:
               "Which set best matches NICE case-finding assessment before referral?",
             options: [
-              "Visual fields, optic nerve assessment, GAT and anterior chamber assessment",
+              "Fields, optic nerve, GAT and anterior chamber",
               "Visual acuity, colour vision and pupil size only",
               "Non-contact tonometry and symptoms only",
               "Corneal thickness and family history only",
@@ -226,10 +233,10 @@
             prompt:
               "Risk factors (age, family history, myopia, etc.) should be used to:",
             options: [
-              "Ignore pressure and optic-disc findings",
+              "Override pressure findings",
               "Refine urgency",
-              "Replace optic disc findings",
-              "Avoid referral decisions",
+              "Replace disc findings",
+              "Set urgency alone",
             ],
             answerIndex: 1,
           },
@@ -245,19 +252,20 @@
             answerIndex: 2,
           },
           {
-            prompt: "High IOP with a suspicious rim should be interpreted as:",
+            prompt:
+              "Pressure is raised and the rim looks abnormal. What does the combination indicate?",
             options: [
-              "Combined pressure and structural concern",
-              "Pressure concern only",
-              "A normal combination",
-              "A visual acuity result",
+              "Pressure and structural concern",
+              "Pressure alone",
+              "Acuity alone",
+              "A normal variation",
             ],
             answerIndex: 0,
           },
           {
             prompt: "A normal-looking field does not by itself:",
             options: [
-              "Exclude structural concern",
+              "Rule out disc damage",
               "Provide useful context",
               "Need recording",
               "Support comparison",
@@ -268,7 +276,7 @@
             prompt:
               "Why is stereoscopic optic nerve head assessment useful when available?",
             options: [
-              "It helps evaluate cup and rim morphology",
+              "It shows cup and rim contour",
               "It measures corneal thickness",
               "It replaces visual-field testing",
               "It determines visual acuity",
@@ -278,17 +286,17 @@
           {
             prompt: "If the view is not reliable, the result should:",
             options: [
-              "Remain cautious rather than reassuring",
-              "Automatically become low risk",
-              "Discard all context",
-              "Confirm glaucoma",
+              "Avoid false reassurance",
+              "Use the clearest part to grade the whole disc",
+              "Use the fellow eye as a substitute",
+              "Assign the nearest cup image",
             ],
             answerIndex: 0,
           },
           {
             prompt: "Myopia and family history are best understood as:",
             options: [
-              "Context that modifies concern",
+              "Risk modifiers",
               "Definitive diagnoses",
               "Visual field results",
               "IOP categories",
@@ -298,7 +306,7 @@
           {
             prompt: "Central corneal thickness is best used as:",
             options: [
-              "Risk and diagnostic context, not a referral decision on its own",
+              "Context for risk and diagnosis",
               "A stand-alone diagnosis of glaucoma",
               "A replacement for visual fields",
               "A measure of optic nerve damage",
@@ -340,7 +348,7 @@
             prompt:
               "In the app\u2019s sparse-information LMIC triage model, a dark grey end-stage appearance should prompt:",
             options: [
-              "No further assessment",
+              "Review just the fellow eye and defer action on the affected eye",
               "Escalation of the affected eye and assessment of the fellow eye",
               "Reassurance based on visual acuity",
               "Pressure measurement only",
@@ -352,7 +360,7 @@
             prompt:
               "Why can a focal rim notch in a small optic disc be important?",
             options: [
-              "Localised rim loss may be suspicious despite a modest cup-disc ratio",
+              "Focal loss matters even with a modest cup",
               "Small discs cannot develop glaucoma",
               "Disc size determines IOP",
               "A notch confirms the visual field is normal",
@@ -362,11 +370,11 @@
           },
           {
             prompt:
-              "Why should elevated IOP be interpreted alongside disc and field findings?",
+              "A patient has raised pressure but a normal first field test. Why also assess the disc?",
             options: [
-              "The findings provide complementary risk information",
+              "Structure and function give different information",
               "IOP alone confirms glaucoma",
-              "A normal field always excludes structural damage",
+              "A normal field rules out rim damage",
               "Disc size alone determines urgency",
               "The tests are interchangeable",
             ],
@@ -374,13 +382,13 @@
           },
           {
             prompt:
-              "A suspicious optic nerve appearance with a normal visual field should usually lead to:",
+              "The optic disc looks suspicious but the visual field is normal. What is appropriate?",
             options: [
-              "Further assessment rather than dismissal",
-              "Automatic discharge",
-              "A diagnosis based on visual acuity",
-              "Ignoring the optic nerve finding",
-              "Treatment without confirmation",
+              "Further assessment of the disc and field",
+              "Discharge based on the field",
+              "Rely on the acuity result",
+              "Repeat acuity rather than examining the disc",
+              "Start treatment without confirmation",
             ],
             answerIndex: 0,
           },
@@ -388,8 +396,8 @@
             prompt:
               "Which visual-field method does NICE include in glaucoma diagnosis?",
             options: [
-              "Standard automated perimetry using a central thresholding test",
-              "Confrontation alone in every case",
+              "Automated central threshold perimetry",
+              "Confrontation testing of the peripheral field",
               "Amsler testing",
               "Colour vision plates",
               "Visual acuity alone",
@@ -400,7 +408,7 @@
             prompt:
               "Which statement best separates triage support from diagnosis?",
             options: [
-              "The estimate supports referral reasoning but does not diagnose glaucoma",
+              "It helps triage but cannot diagnose glaucoma",
               "The estimate confirms glaucoma without examination",
               "The estimate selects treatment",
               "The estimate replaces specialist review",
@@ -412,21 +420,21 @@
             prompt:
               "If the first visual field is unreliable and there is no urgent concern, the next step is usually to:",
             options: [
-              "Repeat the field to seek a reliable result",
-              "Record it as normal",
-              "Replace it with visual acuity",
-              "Ignore any disc abnormality",
+              "Repeat for a reliable result",
+              "Mark the result as normal",
+              "Rely on central acuity",
+              "Grade the disc from that field alone",
             ],
             answerIndex: 0,
           },
           {
             prompt:
-              "Can glaucoma-related optic nerve damage occur when IOP is not raised?",
+              "Can glaucoma-related nerve damage occur when measured pressure is not raised?",
             options: [
-              "Yes, pressure must be interpreted with structural and functional findings",
-              "No, raised IOP is always required",
-              "Only when visual acuity is poor",
-              "Only in a large optic disc",
+              "Yes; consider disc and field findings",
+              "No; the pressure must be above the normal range",
+              "Only if central VA has fallen",
+              "Only if the disc is unusually large",
             ],
             answerIndex: 0,
           },
@@ -434,8 +442,8 @@
             prompt:
               "Why should the fellow eye still be assessed when one eye is high risk?",
             options: [
-              "Bilateral comparison may alter interpretation and planning",
-              "The high-risk eye becomes normal",
+              "It can change the assessment and plan",
+              "Only the fellow eye determines referral priority",
               "Only the fellow eye determines IOP",
               "It removes the need for referral",
             ],
@@ -443,11 +451,11 @@
           },
           {
             prompt:
-              "A strong family history with borderline structural findings should:",
+              "A patient has a strong family history and borderline structural findings. What should the history do?",
             options: [
-              "Increase caution without becoming a diagnosis by itself",
-              "Confirm glaucoma automatically",
-              "Be ignored",
+              "Increase caution, not confirm disease",
+              "Establish a diagnosis despite borderline findings",
+              "Be treated as a field defect",
               "Replace pressure measurement",
             ],
             answerIndex: 0,
@@ -476,12 +484,12 @@
           },
           {
             prompt:
-              "How often does NICE recommend measuring central corneal thickness?",
+              "A patient has had central corneal thickness measured at diagnosis. When is a repeat measurement appropriate?",
             options: [
-              "At diagnosis, with repeat measurement only when clinically indicated",
+              "When clinically indicated",
               "At every pressure check",
-              "Only after visual-field loss",
-              "Never if gonioscopy is available",
+              "At each change in field strategy",
+              "At each annual review regardless of findings",
             ],
             answerIndex: 0,
           },
@@ -490,9 +498,9 @@
               "When uncertainty and red flags coexist, the safer principle is:",
             options: [
               "The higher concern should dominate",
-              "Uncertainty should always downgrade",
-              "Use the first field only",
-              "Ignore red flags",
+              "Use the lower priority",
+              "Use only the first field",
+              "Wait for a full history",
             ],
             answerIndex: 0,
           },
@@ -500,8 +508,8 @@
             prompt:
               "Which group of tests forms an appropriate glaucoma diagnostic baseline?",
             options: [
-              "GAT, gonioscopy, CCT, visual fields and optic nerve assessment",
-              "Visual acuity and colour vision only",
+              "GAT, gonioscopy, corneal thickness, fields and disc assessment",
+              "VA, refraction, contrast sensitivity and colour vision alone",
               "Non-contact tonometry alone",
               "Symptoms and family history without examination",
             ],
@@ -510,7 +518,7 @@
         ],
       },
     ],
-    ze = {
+    je = {
       iop: {
         explanation:
           "Goldmann-type applanation IOP is one part of glaucoma case-finding. Higher pressure increases concern but must be interpreted with the rest of the assessment.",
@@ -652,7 +660,7 @@
         source: "glaucoma-app-scope-v1",
       },
     },
-    Ue = [
+    Qe = [
       [
         "iop",
         "disc",
@@ -698,38 +706,38 @@
         "diagnostic-baseline",
       ],
     ],
-    X = He.map((e, t) => ({
+    U = Ue.map((e, t) => ({
       ...e,
       questions: e.questions.map((n, s) => {
-        let i = Ue[t][s],
-          u = ze[i];
+        let i = Qe[t][s],
+          u = je[i];
         return {
           id: `glaucoma-${e.name.toLowerCase()}-${String(s + 1).padStart(2, "0")}`,
           ...n,
           topic: i,
           ...u,
-          reviewStatus: We[u.source].status,
+          reviewStatus: He[u.source].status,
         };
       }),
     }));
-  function Qe(e) {
-    let t = ae(e.options.map((n, s) => ({ label: n, originalIndex: s })));
+  function Ke(e) {
+    let t = oe(e.options.map((n, s) => ({ label: n, originalIndex: s })));
     return {
       ...e,
       options: t.map((n) => n.label),
       answerIndex: t.findIndex((n) => n.originalIndex === e.answerIndex),
     };
   }
-  function je() {
+  function Ye() {
     let e = { unlockedLevelIndex: 0, completedLevels: [] };
     try {
       let t = localStorage.getItem(ce);
-      return t ? re(JSON.parse(t), X.length) : e;
+      return t ? re(JSON.parse(t), U.length) : e;
     } catch (t) {
       return e;
     }
   }
-  function Ke(e) {
+  function Xe(e) {
     try {
       localStorage.setItem(ce, JSON.stringify(e));
     } catch (t) {}
@@ -737,45 +745,45 @@
   function Ie(e = document) {
     let t = g("#burger-icon", e),
       n = g("#sideMenu", e),
-      s = S(".mcq-level-button", e),
+      s = R(".mcq-level-button", e),
       i = g("#mcqModal", e),
       u = g("#closeMcqModal", e),
-      m = g("#mcqTitle", e),
+      p = g("#mcqTitle", e),
       d = g("#mcqTimer", e),
       h = g("#mcqContainer", e),
       w = g("#submitMcqButton", e),
       b = g("#retryMcqButton", e),
-      x = g("#mcqResult", e),
+      I = g("#mcqResult", e),
       r = g("#info-popup", e),
-      o = g("#info-icon", e);
-    if (!n || !i || !h || !w || !x) return;
-    let l = je(),
-      f = null,
-      L = [],
-      R = null,
-      E = 0,
-      k = null,
-      A = null;
+      a = g("#info-icon", e);
+    if (!n || !i || !h || !w || !I) return;
+    let l = Ye(),
+      m = null,
+      A = [],
+      P = null,
+      k = 0,
+      E = null,
+      L = null;
     function C(c) {
       return c <= l.unlockedLevelIndex;
     }
     function _(c) {
       return l.completedLevels.includes(c);
     }
-    function a() {
+    function o() {
       s.forEach((c) => {
-        let p = Number(c.dataset.levelIndex),
-          I = C(p),
-          O = _(p);
-        ((c.disabled = !I), c.classList.toggle("is-complete", O));
+        let f = Number(c.dataset.levelIndex),
+          v = C(f),
+          S = _(f);
+        ((c.disabled = !v), c.classList.toggle("is-complete", S));
       });
     }
     function y(c) {
-      var p;
+      var f;
       (c &&
         r &&
         (r.classList.remove("active"),
-        o == null || o.setAttribute("aria-expanded", "false")),
+        a == null || a.setAttribute("aria-expanded", "false")),
         n.classList.toggle("open", c),
         n.setAttribute("aria-hidden", c ? "false" : "true"),
         c ? n.removeAttribute("inert") : n.setAttribute("inert", ""),
@@ -784,187 +792,198 @@
         t == null ||
           t.setAttribute("aria-label", c ? "Close menu" : "Open menu"),
         c
-          ? ((A = e.activeElement),
-            (p = s.find((I) => !I.disabled)) == null || p.focus())
-          : A instanceof HTMLElement && (A.focus(), (A = null)));
+          ? ((L = e.activeElement),
+            (f = s.find((v) => !v.disabled)) == null || f.focus())
+          : L instanceof HTMLElement && (L.focus(), (L = null)));
     }
-    function v() {
+    function x() {
       y(!n.classList.contains("open"));
     }
     function M() {
       var c;
-      (i.classList.contains("open") || (k = e.activeElement),
+      (i.classList.contains("open") || (E = e.activeElement),
         i.classList.add("open"),
         i.setAttribute("aria-hidden", "false"),
         (c = i.querySelector(".modal-content")) == null || c.focus());
     }
     function q() {
-      R !== null && (clearInterval(R), (R = null));
+      P !== null && (clearInterval(P), (P = null));
     }
     function D() {
       (q(),
         i.classList.remove("open"),
         i.setAttribute("aria-hidden", "true"),
-        (f = null),
-        (L = []),
-        k instanceof HTMLElement && k.focus(),
-        (k = null));
+        (m = null),
+        (A = []),
+        E instanceof HTMLElement && E.focus(),
+        (E = null));
     }
-    function P() {
+    function O() {
       if (!d) return;
-      let c = Math.floor(E / 60),
-        p = E % 60;
-      d.textContent = `Time: ${String(c).padStart(2, "0")}:${String(p).padStart(2, "0")}`;
+      let c = Math.floor(k / 60),
+        f = k % 60,
+        v = U[m];
+      d.textContent = `Pass mark ${v.passScore}/${v.totalQuestions} \xB7 ${String(c).padStart(2, "0")}:${String(f).padStart(2, "0")}`;
     }
     function B(c) {
       if ((q(), !d)) return;
-      let p = Number(c.timeSeconds) || 0;
-      if (p <= 0) {
-        ((d.hidden = !0), (d.textContent = ""));
+      let f = Number(c.timeSeconds) || 0;
+      if (f <= 0) {
+        ((d.hidden = !1),
+          (d.textContent = `Pass mark ${c.passScore}/${c.totalQuestions}`));
         return;
       }
-      ((E = p),
+      ((k = f),
         (d.hidden = !1),
-        P(),
-        (R = setInterval(() => {
-          ((E -= 1), P(), E <= 0 && (q(), K({ allowUnanswered: !0 })));
+        O(),
+        (P = setInterval(() => {
+          ((k -= 1), O(), k <= 0 && (q(), Y({ allowUnanswered: !0 })));
         }, 1e3)));
     }
     function J(c) {
-      let p = c.map((I, O) => {
+      let f = c.map((v, S) => {
         let $ = document.createElement("fieldset");
-        (($.className = "mcq-question"), ($.dataset.questionId = I.id));
-        let Y = document.createElement("legend");
+        (($.className = "mcq-question"), ($.dataset.questionId = v.id));
+        let X = document.createElement("legend");
         return (
-          (Y.textContent = `${O + 1}. ${I.prompt}`),
-          $.appendChild(Y),
-          I.options.forEach((T, z) => {
+          (X.textContent = `${S + 1}. ${v.prompt}`),
+          $.appendChild(X),
+          v.options.forEach((T, H) => {
             let N = document.createElement("label");
             N.className = "mcq-option";
             let F = document.createElement("input");
             ((F.type = "radio"),
-              (F.name = `mcq_q_${O}`),
-              (F.value = String(z)));
-            let V = document.createElement("span");
-            ((V.textContent = T),
+              (F.name = `mcq_q_${S}`),
+              (F.value = String(H)));
+            let W = document.createElement("span");
+            ((W.textContent = T),
               N.appendChild(F),
-              N.appendChild(V),
+              N.appendChild(W),
               $.appendChild(N));
           }),
           $
         );
       });
-      h.replaceChildren(...p);
+      h.replaceChildren(...f);
     }
     function ee(c) {
-      let p = X[c];
-      p &&
-        ((f = c),
-        (L = ae(p.questions).slice(0, p.totalQuestions).map(Qe)),
-        (m.textContent = `MCQ - ${p.name}`),
-        (x.textContent = ""),
+      let f = U[c];
+      f &&
+        ((m = c),
+        (A = oe(f.questions).slice(0, f.totalQuestions).map(Ke)),
+        (p.textContent = `${f.name} MCQ`),
+        (h.scrollTop = 0),
+        (I.textContent = ""),
+        (I.className = "mcq-result"),
+        (w.hidden = !1),
         (w.disabled = !1),
         b && (b.hidden = !0),
-        J(L),
+        J(A),
         M(),
-        B(p));
+        B(f));
     }
     function ie() {
-      return L.map((c, p) => {
-        let I = e.querySelector(`input[name="mcq_q_${p}"]:checked`);
-        return I ? Number(I.value) : null;
+      return A.map((c, f) => {
+        let v = e.querySelector(`input[name="mcq_q_${f}"]:checked`);
+        return v ? Number(v.value) : null;
       });
     }
-    function K(c = {}) {
-      var Y;
-      let p = X[f];
-      if (!p) return;
-      let I = ie(),
-        O = ye({
-          questions: L,
-          selectedAnswers: I,
+    function Y(c = {}) {
+      var X;
+      let f = U[m];
+      if (!f) return;
+      let v = ie(),
+        S = ye({
+          questions: A,
+          selectedAnswers: v,
           allowUnanswered: !!c.allowUnanswered,
         });
-      if (!O.isComplete) {
-        ((x.textContent = "Please answer all questions before submitting."),
-          (x.className = "mcq-result is-review"));
-        let T = I.findIndex((z) => z === null);
-        (Y = e.querySelector(`input[name="mcq_q_${T}"]`)) == null || Y.focus();
+      if (!S.isComplete) {
+        ((I.textContent = "Please answer all questions before submitting."),
+          (I.className = "mcq-result is-review"));
+        let T = v.findIndex((H) => H === null);
+        (X = e.querySelector(`input[name="mcq_q_${T}"]`)) == null || X.focus();
         return;
       }
       q();
-      let $ = O.score >= p.passScore;
-      ($ && ((l = ve(l, f, X.length)), Ke(l), a()),
-        (x.textContent = `${p.name}: ${O.score}/${O.total}. ${$ ? "Pass." : "Review the feedback and try a new set."}`),
-        (x.className = `mcq-result ${$ ? "is-pass" : "is-review"}`),
+      let $ = S.unansweredCount === 0 && S.score >= f.passScore;
+      ($ &&
+        ((l = ve(l, m, U.length)),
+        Xe(l),
+        o(),
+        m === 2 && document.dispatchEvent(new Event("arclight:advanced-pass"))),
+        (I.textContent = `${f.name}: ${S.score}/${S.total}. ${$ ? "Pass." : S.unansweredCount ? "Time expired. Answer every question to pass." : "Review and retry."}`),
+        (I.className = `mcq-result ${$ ? "is-pass" : "is-review"}`),
         h.querySelectorAll('input[type="radio"]').forEach((T) => {
           T.disabled = !0;
         }),
-        h.querySelectorAll(".mcq-question").forEach((T, z) => {
+        h.querySelectorAll(".mcq-question").forEach((T, H) => {
           var ge, he;
-          let N = L[z],
-            F = I[z],
-            V = F === N.answerIndex;
-          (T.classList.toggle("is-correct", V),
-            T.classList.toggle("is-incorrect", !V));
+          let N = A[H],
+            F = v[H],
+            W = F === N.answerIndex;
+          (T.classList.toggle("is-correct", W),
+            T.classList.toggle("is-incorrect", !W));
           let fe = [...T.querySelectorAll(".mcq-option")];
           ((ge = fe[N.answerIndex]) == null || ge.classList.add("is-correct"),
             Number.isInteger(F) &&
-              !V &&
+              !W &&
               ((he = fe[F]) == null || he.classList.add("is-wrong")));
-          let oe = document.createElement("p");
-          ((oe.className = "mcq-answer-review"),
-            (oe.textContent = V
+          let ae = document.createElement("p");
+          ((ae.className = "mcq-answer-review"),
+            (ae.textContent = W
               ? `Correct. Why: ${N.explanation}`
               : `Incorrect. Correct answer: ${N.options[N.answerIndex]}. Why: ${N.explanation}`),
-            T.appendChild(oe));
+            T.appendChild(ae));
         }),
         (w.disabled = !0),
+        (w.hidden = !0),
+        (h.scrollTop = 0),
         b && (b.hidden = !1),
-        x.focus({ preventScroll: !0 }));
+        I.focus({ preventScroll: !0 }));
     }
     (t &&
       t.addEventListener("click", (c) => {
-        (c.stopPropagation(), v());
+        (c.stopPropagation(), x());
       }),
       s.forEach((c) => {
         c.addEventListener("click", () => {
-          let p = Number(c.dataset.levelIndex);
-          C(p) && (y(!1), ee(p));
+          let f = Number(c.dataset.levelIndex);
+          C(f) && (y(!1), ee(f));
         });
       }),
-      w.addEventListener("click", () => K()),
+      w.addEventListener("click", () => Y()),
       b == null ||
         b.addEventListener("click", () => {
           var c;
-          f !== null &&
-            (ee(f),
+          m !== null &&
+            (ee(m),
             (c = h.querySelector('input[type="radio"]')) == null ||
               c.focus({ preventScroll: !0 }));
         }),
       u && u.addEventListener("click", D),
       e.addEventListener("click", (c) => {
         if (n.classList.contains("open")) {
-          let p = n.contains(c.target),
-            I = !!(t && t.contains(c.target));
-          !p && !I && y(!1);
+          let f = n.contains(c.target),
+            v = !!(t && t.contains(c.target));
+          !f && !v && y(!1);
         }
         i.classList.contains("open") && c.target === i && D();
       }),
       e.addEventListener("keydown", (c) => {
         if (c.key === "Tab" && i.classList.contains("open")) {
-          let p = [
+          let f = [
               ...i.querySelectorAll(
                 'button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
               ),
             ],
-            I = p[0],
-            O = p[p.length - 1];
-          c.shiftKey && e.activeElement === I
-            ? (c.preventDefault(), O == null || O.focus())
+            v = f[0],
+            S = f[f.length - 1];
+          c.shiftKey && e.activeElement === v
+            ? (c.preventDefault(), S == null || S.focus())
             : !c.shiftKey &&
-              e.activeElement === O &&
-              (c.preventDefault(), I == null || I.focus());
+              e.activeElement === S &&
+              (c.preventDefault(), v == null || v.focus());
           return;
         }
         if (c.key === "Escape") {
@@ -975,13 +994,13 @@
           n.classList.contains("open") && y(!1);
         }
       }),
-      a());
+      o());
   }
-  var H = "Medium",
+  var z = "Medium",
     le = { gte30: 1, "25-29": 2, "21-24": 3, lte20: 4 },
     de = { "0-0.2": 1, "0.3-0.5": 2, "0.6-0.8": 3, "0.9-1": 4 },
     te = { "6/12": 0.25, "6/36": 0.5, "6/60": 0.75, HM: 1 },
-    U = {
+    j = {
       normal: {
         iopBand: "21-24",
         points: 1,
@@ -1010,24 +1029,24 @@
   function Q(e) {
     return Number.isInteger(e) ? String(e) : e.toFixed(2).replace(/\.?0+$/, "");
   }
-  var Ye = [
-      `Normal +${Q(U.normal.points)} (treated as 21-24)`,
-      `Firm +${Q(U.firm.points)}`,
-      `Rock +${Q(U.rock.points)}`,
+  var Ze = [
+      `Normal +${Q(j.normal.points)} (treated as 21-24)`,
+      `Firm +${Q(j.firm.points)}`,
+      `Rock +${Q(j.rock.points)}`,
     ].join(", "),
-    Xe = Object.entries(te)
+    Je = Object.entries(te)
       .filter(([, e]) => e > 0)
       .map(([e, t]) => `${e} +${Q(t)}`)
       .join(", "),
     we = [
       "Grid needs pressure + C/D. Concerning findings still give advice if the grid is incomplete.",
       "Pressure points: \u226420 +0, 21-24 +1, 25-29 +2, \u226530 +3.",
-      `Without tonometer, palp substitutes pressure: ${Ye}.`,
-      `Add-ons: Thin rim +1, Susp fields +1, Susp pupils +0.5, VA up to +1 (${Xe}), each risk factor +${Q(ne)}.`,
+      `Without tonometer, palp substitutes pressure: ${Ze}.`,
+      `Add-ons: Thin rim +1, Susp fields +1, Susp pupils +0.5, VA up to +1 (${Je}), each risk factor +${Q(ne)}.`,
       `If add-ons (not pressure/disc size) total >=${Q(pe)}, one IOP row shifts up.`,
       "Disc size: Small +2 and right-shift from low C/D bands; Large -2 and left-shift except C/D 0.9-1. Measured IOP overrides palpation.",
     ],
-    be = "v1 \xB7 30/9/2026",
+    be = "v1 \xB7 13/12/2026",
     Ce = [
       ["orange", "red", "red", "red"],
       ["orange", "orange", "red", "darkgrey"],
@@ -1053,53 +1072,53 @@
         textColour: "black",
       },
     };
-  function Ee(e, t) {
+  function ke(e, t) {
     let n = t.getBoundingClientRect(),
       s = window.scrollY + n.bottom + 5,
       i = e.offsetWidth,
       u = n.width,
-      m = window.scrollX + n.left - (i - u) - 5,
+      p = window.scrollX + n.left - (i - u) - 5,
       d = window.scrollX + 8,
       h = window.scrollX + window.innerWidth - i - 8;
-    ((m = Math.max(d, Math.min(m, h))),
+    ((p = Math.max(d, Math.min(p, h))),
       (e.style.top = `${s}px`),
-      (e.style.left = `${m}px`));
+      (e.style.left = `${p}px`));
   }
-  function Ze(e) {
+  function et(e) {
     var i;
     let t = g("#info-logic-list", e),
       n = g("#info-logic-version", e),
       s = (i = e.ownerDocument) != null ? i : e;
     if (t) {
-      let u = we.map((m) => {
+      let u = we.map((p) => {
         let d = s.createElement("li");
-        return ((d.textContent = m), d);
+        return ((d.textContent = p), d);
       });
       t.replaceChildren(...u);
     }
     n && (n.textContent = be);
   }
-  function ke(e = document) {
+  function Ee(e = document) {
     let t = g("#info-icon", e),
       n = g("#info-popup", e),
       s = g("#sideMenu", e),
       i = g("#burger-icon", e),
-      u = S(".popup", e),
-      m = null,
+      u = R(".popup", e),
+      p = null,
       d = null;
-    if ((Ze(e), !t && u.length === 0)) return;
+    if ((et(e), !t && u.length === 0)) return;
     function h() {
-      (u.forEach((o) => o.classList.remove("active")),
-        S(".info-icon[data-popup-target]", e).forEach((o) =>
-          o.setAttribute("aria-expanded", "false"),
+      (u.forEach((a) => a.classList.remove("active")),
+        R(".info-icon[data-popup-target]", e).forEach((a) =>
+          a.setAttribute("aria-expanded", "false"),
         ));
     }
     function w() {
       n &&
         (n.classList.remove("active"),
         t == null || t.setAttribute("aria-expanded", "false"),
-        m instanceof HTMLElement && m.focus(),
-        (m = null));
+        p instanceof HTMLElement && p.focus(),
+        (p = null));
     }
     function b() {
       s &&
@@ -1110,46 +1129,46 @@
         i == null || i.setAttribute("aria-expanded", "false"),
         i == null || i.setAttribute("aria-label", "Open menu"));
     }
-    function x() {
+    function I() {
       (h(), w());
     }
-    function r(o) {
-      var R;
-      let l = o.dataset.popupTarget;
+    function r(a) {
+      var P;
+      let l = a.dataset.popupTarget;
       if (!l) return;
-      let f = e.getElementById(l);
-      if (!f) return;
-      let L = f.classList.contains("active");
-      (x(),
-        !L &&
-          (f.classList.add("active"),
-          o.setAttribute("aria-expanded", "true"),
-          (d = o),
-          Ee(f, o),
-          (R = f.querySelector(".popup-close-button")) == null || R.focus()));
+      let m = e.getElementById(l);
+      if (!m) return;
+      let A = m.classList.contains("active");
+      (I(),
+        !A &&
+          (m.classList.add("active"),
+          a.setAttribute("aria-expanded", "true"),
+          (d = a),
+          ke(m, a),
+          (P = m.querySelector(".popup-close-button")) == null || P.focus()));
     }
     (t &&
       n &&
-      t.addEventListener("click", (o) => {
-        var f;
-        (o.preventDefault(), o.stopPropagation());
+      t.addEventListener("click", (a) => {
+        var m;
+        (a.preventDefault(), a.stopPropagation());
         let l = n.classList.contains("active");
         (h(),
           b(),
           n.classList.toggle("active", !l),
           t.setAttribute("aria-expanded", l ? "false" : "true"),
           l ||
-            ((m = t),
-            (f = n.querySelector(".popup-close-button")) == null || f.focus()));
+            ((p = t),
+            (m = n.querySelector(".popup-close-button")) == null || m.focus()));
       }),
-      e.addEventListener("click", (o) => {
-        var A;
-        let l = o.target,
-          f = l.closest(".popup-close-button");
-        if (f) {
-          (o.preventDefault(), o.stopPropagation());
+      e.addEventListener("click", (a) => {
+        var L;
+        let l = a.target,
+          m = l.closest(".popup-close-button");
+        if (m) {
+          (a.preventDefault(), a.stopPropagation());
           let C =
-            (A = f.closest(".popup")) != null ? A : f.closest("#info-popup");
+            (L = m.closest(".popup")) != null ? L : m.closest("#info-popup");
           C === n
             ? w()
             : C &&
@@ -1158,39 +1177,39 @@
               (d = null));
           return;
         }
-        let L = l.closest(".info-icon[data-popup-target]");
-        if (L) {
-          (o.preventDefault(), o.stopPropagation(), r(L));
+        let A = l.closest(".info-icon[data-popup-target]");
+        if (A) {
+          (a.preventDefault(), a.stopPropagation(), r(A));
           return;
         }
-        let R = !!l.closest(".popup"),
-          E = !!l.closest("#info-popup"),
-          k = !!(t && (l === t || t.contains(l)));
-        (R || h(), !E && !k && w());
+        let P = !!l.closest(".popup"),
+          k = !!l.closest("#info-popup"),
+          E = !!(t && (l === t || t.contains(l)));
+        (P || h(), !k && !E && w());
       }),
       window.addEventListener("resize", () => {
-        let o = e.querySelector(".popup.active");
-        if (!o) return;
-        let l = e.querySelector(`.info-icon[data-popup-target="${o.id}"]`);
-        l && Ee(o, l);
+        let a = e.querySelector(".popup.active");
+        if (!a) return;
+        let l = e.querySelector(`.info-icon[data-popup-target="${a.id}"]`);
+        l && ke(a, l);
       }),
-      e.addEventListener("keydown", (o) => {
-        if (o.key !== "Escape") return;
+      e.addEventListener("keydown", (a) => {
+        if (a.key !== "Escape") return;
         let l = !!(n != null && n.classList.contains("active")),
-          f = !!e.querySelector(".popup.active");
-        (x(),
-          f && d instanceof HTMLElement && d.focus(),
+          m = !!e.querySelector(".popup.active");
+        (I(),
+          m && d instanceof HTMLElement && d.focus(),
           (d = null),
-          (l || f) && o.preventDefault());
+          (l || m) && a.preventDefault());
       }));
   }
-  function Le(e) {
+  function Ae(e) {
     return Math.round(e * 100) / 100;
   }
   function se(e) {
     return Number.isInteger(e) ? String(e) : e.toFixed(2).replace(/\.?0+$/, "");
   }
-  function j(e) {
+  function K(e) {
     return String(e).replace(/[&<>"']/g, (t) => {
       switch (t) {
         case "&":
@@ -1208,10 +1227,10 @@
       }
     });
   }
-  function Je(e, t) {
+  function tt(e, t) {
     return !e || !t ? "white" : Ce[e - 1][t - 1];
   }
-  function et(e, t) {
+  function nt(e, t) {
     return e === null
       ? null
       : t === "Small" && (e === 1 || e === 2)
@@ -1220,25 +1239,25 @@
           ? e - 1
           : e;
   }
-  function Ae(e) {
+  function Le(e) {
     return typeof e == "string" && Object.prototype.hasOwnProperty.call(le, e);
   }
   function Se(e) {
-    return typeof e == "string" && Object.prototype.hasOwnProperty.call(U, e);
+    return typeof e == "string" && Object.prototype.hasOwnProperty.call(j, e);
   }
   function Re(e) {
     return typeof e == "string" && Object.prototype.hasOwnProperty.call(de, e);
   }
-  function tt(e) {
-    return ["Small", "Medium", "Large"].includes(e) ? e : H;
+  function st(e) {
+    return ["Small", "Medium", "Large"].includes(e) ? e : z;
   }
-  function nt(e) {
+  function it(e) {
     return Array.isArray(e)
       ? e.filter((t, n, s) => xe.includes(t) && s.indexOf(t) === n)
       : [];
   }
   function Pe({ iop: e, palpation: t }) {
-    let n = Ae(e),
+    let n = Le(e),
       s = Se(t);
     if (n)
       return {
@@ -1249,7 +1268,7 @@
         hasConflict: s,
         hasInvalidInput: !1,
       };
-    let i = s ? U[t] : null;
+    let i = s ? j[t] : null;
     return i
       ? {
           iopBand: i.iopBand,
@@ -1275,10 +1294,10 @@
     thinRim: s,
     suspiciousFields: i,
     suspiciousPupils: u,
-    vision: m,
+    vision: p,
   }) {
-    var x;
-    let d = Ae(e),
+    var I;
+    let d = Le(e),
       h = Se(t),
       w = Re(n);
     if (!d && t === "rock" && h) return !0;
@@ -1286,7 +1305,7 @@
     return s ||
       i ||
       u ||
-      ((x = te[m]) != null ? x : 0) > 0 ||
+      ((I = te[p]) != null ? I : 0) > 0 ||
       n === "0.9-1" ||
       ["25-29", "gte30"].includes(b.iopBand)
       ? !0
@@ -1299,98 +1318,98 @@
     discSize: s = "Medium",
     thinRim: i = !1,
     suspiciousFields: u = !1,
-    suspiciousPupils: m = !1,
+    suspiciousPupils: p = !1,
     vision: d = "",
     riskFactors: h = [],
   }) {
-    var K, c, p;
-    let w = nt(h),
+    var Y, c, f;
+    let w = it(h),
       b = Re(n) ? n : null,
-      x = tt(s),
+      I = st(s),
       r = Pe({ iop: e, palpation: t }),
-      o = 0,
+      a = 0,
       l = [],
-      f = [];
-    (i && ((o += 1), l.push("Thin Rim: +1")),
+      m = [];
+    (i && ((a += 1), l.push("Thin Rim: +1")),
       r.hasConflict && l.push("Measured IOP selected; palpation ignored"),
       r.isProvisional && r.reasoning
-        ? ((o += r.points), l.push(`${r.reasoning}: +${se(r.points)}`))
+        ? ((a += r.points), l.push(`${r.reasoning}: +${se(r.points)}`))
         : r.iopBand === "gte30"
-          ? ((o += 3), l.push("IOP \u226530: +3"))
+          ? ((a += 3), l.push("IOP \u226530: +3"))
           : r.iopBand === "25-29"
-            ? ((o += 2), l.push("IOP 25-29: +2"))
-            : r.iopBand === "21-24" && ((o += 1), l.push("IOP 21-24: +1")),
-      u && ((o += 1), l.push("Suspect Fields: +1")),
-      m && ((o += 0.5), l.push("Suspect Pupils: +0.5")));
-    let L = (K = te[d]) != null ? K : 0;
-    L > 0 && ((o += L), l.push(`Vision ${d}: +${se(L)}`));
-    let R = w.length * ne;
+            ? ((a += 2), l.push("IOP 25-29: +2"))
+            : r.iopBand === "21-24" && ((a += 1), l.push("IOP 21-24: +1")),
+      u && ((a += 1), l.push("Suspect Fields: +1")),
+      p && ((a += 0.5), l.push("Suspect Pupils: +0.5")));
+    let A = (Y = te[d]) != null ? Y : 0;
+    A > 0 && ((a += A), l.push(`Vision ${d}: +${se(A)}`));
+    let P = w.length * ne;
     (w.length > 0 &&
-      ((o += R),
-      w.forEach((I) => {
-        f.push(`${I}: +${se(ne)}`);
+      ((a += P),
+      w.forEach((v) => {
+        m.push(`${v}: +${se(ne)}`);
       })),
-      x === "Small"
-        ? ((o += 2), l.push("Small disc: +2"))
-        : x === "Large" && ((o -= 2), l.push("Large disc: -2")));
-    let E = r.iopBand && (c = le[r.iopBand]) != null ? c : null,
-      k = b ? de[b] : null,
-      A = 0;
-    (i && (A += 1),
-      u && (A += 1),
-      m && (A += 0.5),
-      (A += L),
-      (A += R),
-      A >= pe && E !== null && (E -= 1),
-      E !== null && (E = W(E, 1, 4)),
-      (k = et(k, x)),
-      k !== null && (k = W(k, 1, 4)));
-    let C = Je(E, k),
-      _ = (p = G[C]) != null ? p : G.white,
-      a = E && k ? `cell_r${E}_c${k}` : null,
-      y = E !== null && k !== null,
-      v = r.isProvisional && t === "rock",
+      I === "Small"
+        ? ((a += 2), l.push("Small disc: +2"))
+        : I === "Large" && ((a -= 2), l.push("Large disc: -2")));
+    let k = r.iopBand && (c = le[r.iopBand]) != null ? c : null,
+      E = b ? de[b] : null,
+      L = 0;
+    (i && (L += 1),
+      u && (L += 1),
+      p && (L += 0.5),
+      (L += A),
+      (L += P),
+      L >= pe && k !== null && (k -= 1),
+      k !== null && (k = V(k, 1, 4)),
+      (E = nt(E, I)),
+      E !== null && (E = V(E, 1, 4)));
+    let C = tt(k, E),
+      _ = (f = G[C]) != null ? f : G.white,
+      o = k && E ? `cell_r${k}_c${E}` : null,
+      y = k !== null && E !== null,
+      x = r.isProvisional && t === "rock",
       M = b === "0.9-1",
       q = i || u,
       D = q && (C === "white" || C === "green");
     D &&
       ((_ = G.orange),
       l.push("Referral floor applied: suspicious rim or field finding"));
-    let P = "",
+    let O = "",
       B = "black";
-    (v
-      ? ((P = ue.message), (B = ue.textColour))
+    (x
+      ? ((O = ue.message), (B = ue.textColour))
       : y
-        ? ((P = r.isProvisional ? `${Z}${_.message}` : _.message),
+        ? ((O = r.isProvisional ? `${Z}${_.message}` : _.message),
           (B = _.textColour))
         : r.hasInvalidInput
-          ? (P = "INCOMPLETE: Select a valid pressure input")
-          : (P = r.isProvisional
+          ? (O = "INCOMPLETE: Select a valid pressure input")
+          : (O = r.isProvisional
               ? `${Z}Select C/D to complete risk grid`
               : "INCOMPLETE: Select C/D to complete risk grid"),
-      !v &&
+      !x &&
         !y &&
         (q || ["25-29", "gte30"].includes(r.iopBand)
-          ? ((P = `${r.isProvisional ? Z : ""}${G.orange.message}`),
+          ? ((O = `${r.isProvisional ? Z : ""}${G.orange.message}`),
             (B = G.orange.textColour))
           : !r.iopBand &&
             !r.hasInvalidInput &&
-            (P = "INCOMPLETE: Record pressure and C/D where available")),
+            (O = "INCOMPLETE: Record pressure and C/D where available")),
       M &&
-        (v || C === "red"
-          ? (P += " \xB7 END-STAGE: Assess fellow eye")
-          : ((P = `${r.isProvisional ? Z : ""}${G.darkgrey.message}`),
+        (x || C === "red"
+          ? (O += " \xB7 END-STAGE: Assess fellow eye")
+          : ((O = `${r.isProvisional ? Z : ""}${G.darkgrey.message}`),
             (B = G.darkgrey.textColour))));
-    let J = m || L > 0;
+    let J = p || A > 0;
     if (J) {
-      let I =
+      let v =
         "Assess reduced vision or abnormal pupils; cause may not be glaucoma.";
-      !v &&
+      !x &&
       !M &&
       ((!y && !q && !["25-29", "gte30"].includes(r.iopBand)) ||
         (y && !D && ["white", "green"].includes(C)))
-        ? ((P = `CHECK: ${I}`), (B = "orange"))
-        : (P += ` \xB7 ${I}`);
+        ? ((O = `CHECK: ${v}`), (B = "orange"))
+        : (O += ` \xB7 ${v}`);
     }
     let ee = y
         ? D || (J && ["white", "green"].includes(C))
@@ -1404,26 +1423,26 @@
             ? "palpation"
             : "tonometry";
     return {
-      riskScore: Le(o),
+      riskScore: Ae(a),
       reasoningDetails: l,
-      riskFactorStrings: f,
-      rowNum: E,
-      colNum: k,
-      cellId: a,
+      riskFactorStrings: m,
+      rowNum: k,
+      colNum: E,
+      cellId: o,
       cellColour: C,
-      urgencyMessage: P,
+      urgencyMessage: O,
       urgencyTextColour: B,
       isProvisionalPressure: r.isProvisional,
-      isRockAcuteWarning: v,
+      isRockAcuteWarning: x,
       hasPressureConflict: r.hasConflict,
       hasReferralFloor: D,
       isEndStage: M,
       gridNote: ee,
       pressureSource: ie,
       resolvedIopBand: r.iopBand,
-      togglePoints: Le(A),
+      togglePoints: Ae(L),
       cupDiscRatio: b,
-      discSize: x,
+      discSize: I,
     };
   }
   function Ne({
@@ -1433,18 +1452,18 @@
     reasoningDetails: s,
     riskFactorStrings: i,
     riskScore: u,
-    gridNote: m = "",
+    gridNote: p = "",
   }) {
     let d = [];
-    (e && d.push(`Eye: ${j(e)}`),
-      t && d.push(`C/D: ${j(t)}`),
-      d.push(`DS: ${j(n)}`),
-      s.length > 0 && d.push(s.map(j).join("; ")),
-      i.length > 0 && d.push(`Risks: (${i.map(j).join(", ")})`));
+    (e && d.push(`Eye: ${K(e)}`),
+      t && d.push(`C/D: ${K(t)}`),
+      d.push(`DS: ${K(n)}`),
+      s.length > 0 && d.push(s.map(K).join("; ")),
+      i.length > 0 && d.push(`Risks: (${i.map(K).join(", ")})`));
     let h = d.length > 0 ? d.join("; ") : "";
-    return `${m ? `${j(m)}<br>` : ""}${h}; Supporting points (C/D shown on chart): <b>${se(u)}</b>`;
+    return `${p ? `${K(p)}<br>` : ""}${h}; Supporting points (C/D shown on chart): <b>${se(u)}</b>`;
   }
-  function st(e, t) {
+  function at(e, t) {
     let n = t.querySelector(`input[name="${e}"]:checked`);
     return n ? n.value : null;
   }
@@ -1452,11 +1471,11 @@
     let n = t.querySelector(`input[name="${e}"]`);
     return !!(n && n.checked);
   }
-  function it(e, t) {
-    return S(`input[name="${e}"]:checked`, t).map((n) => n.value);
+  function ot(e, t) {
+    return R(`input[name="${e}"]:checked`, t).map((n) => n.value);
   }
-  function ot(e) {
-    S('input[type="radio"][data-toggleable="true"]', e).forEach((n) => {
+  function rt(e) {
+    R('input[type="radio"][data-toggleable="true"]', e).forEach((n) => {
       n.addEventListener("click", () => {
         if (n.checked && n.dataset.toggled === "true") {
           ((n.checked = !1),
@@ -1464,14 +1483,14 @@
             n.dispatchEvent(new Event("change", { bubbles: !0 })));
           return;
         }
-        (S(`input[name="${n.name}"]`, e).forEach((s) => {
+        (R(`input[name="${n.name}"]`, e).forEach((s) => {
           s.dataset.toggled = "false";
         }),
           (n.dataset.toggled = "true"));
       });
     });
   }
-  function at({ clearPalpationSelection: e, recalculateRisk: t }) {
+  function ct({ clearPalpationSelection: e, recalculateRisk: t }) {
     return (n) => {
       let s = n == null ? void 0 : n.target;
       ((s == null ? void 0 : s.name) === "iop" && s.checked && e(), t());
@@ -1483,177 +1502,177 @@
       n = g("#final-message", e),
       s = g("#reasoning-window", e),
       i = g("#reportButton", e),
-      u = S('input[name="iop"]', e),
-      m = S(".eye-button", e),
-      d = S(".ratio-button", e),
-      h = S(".disc-button", e),
-      w = S(".palpation-button", e),
-      b = S(".risk-cell", e),
-      x = g("#vision", e);
+      u = R('input[name="iop"]', e),
+      p = R(".eye-button", e),
+      d = R(".ratio-button", e),
+      h = R(".disc-button", e),
+      w = R(".palpation-button", e),
+      b = R(".risk-cell", e),
+      I = g("#vision", e);
     if (!t || !n || !s) return;
-    let r = h.find((a) => a.classList.contains("selected")),
-      o = {
+    let r = h.find((o) => o.classList.contains("selected")),
+      a = {
         selectedEye: null,
         selectedRatio: null,
-        selectedSize: (_ = r == null ? void 0 : r.dataset.size) != null ? _ : H,
+        selectedSize: (_ = r == null ? void 0 : r.dataset.size) != null ? _ : z,
         selectedPalpation: null,
       },
       l = null;
-    ot(e);
-    function f() {
-      (b.forEach((a) => a.classList.remove("highlight")),
+    rt(e);
+    function m() {
+      (b.forEach((o) => o.classList.remove("highlight")),
         (n.textContent = ""),
         (n.style.color = "black"),
         (s.textContent = ""),
         (l = null),
         i && (i.disabled = !0));
     }
-    function L() {
-      ((o.selectedPalpation = null),
-        w.forEach((a) => {
-          (a.classList.remove("is-active"),
-            a.setAttribute("aria-pressed", "false"));
+    function A() {
+      ((a.selectedPalpation = null),
+        w.forEach((o) => {
+          (o.classList.remove("is-active"),
+            o.setAttribute("aria-pressed", "false"));
         }));
     }
-    function R() {
-      u.forEach((a) => {
-        a.checked = !1;
+    function P() {
+      u.forEach((o) => {
+        o.checked = !1;
       });
     }
-    function E() {
-      ((o.selectedEye = null),
-        (o.selectedRatio = null),
-        (o.selectedSize = H),
-        (o.selectedPalpation = null),
-        m.forEach((a) => {
-          (a.classList.remove("selected"),
-            a.setAttribute("aria-pressed", "false"));
+    function k() {
+      ((a.selectedEye = null),
+        (a.selectedRatio = null),
+        (a.selectedSize = z),
+        (a.selectedPalpation = null),
+        p.forEach((o) => {
+          (o.classList.remove("selected"),
+            o.setAttribute("aria-pressed", "false"));
         }),
         delete t.dataset.eye,
-        d.forEach((a) => {
-          (a.classList.remove("selected"),
-            a.setAttribute("aria-pressed", "false"));
+        d.forEach((o) => {
+          (o.classList.remove("selected"),
+            o.setAttribute("aria-pressed", "false"));
         }),
-        h.forEach((a) => {
-          let y = a.dataset.size === H;
-          (a.classList.toggle("selected", y),
-            a.setAttribute("aria-pressed", String(y)));
+        h.forEach((o) => {
+          let y = o.dataset.size === z;
+          (o.classList.toggle("selected", y),
+            o.setAttribute("aria-pressed", String(y)));
         }),
-        w.forEach((a) => {
-          (a.classList.remove("is-active"),
-            a.setAttribute("aria-pressed", "false"));
+        w.forEach((o) => {
+          (o.classList.remove("is-active"),
+            o.setAttribute("aria-pressed", "false"));
         }),
-        S("input", t).forEach((a) => {
-          ((a.type === "radio" || a.type === "checkbox") && (a.checked = !1),
-            a.dataset.toggled && (a.dataset.toggled = "false"));
+        R("input", t).forEach((o) => {
+          ((o.type === "radio" || o.type === "checkbox") && (o.checked = !1),
+            o.dataset.toggled && (o.dataset.toggled = "false"));
         }),
-        x && (x.value = ""),
-        f());
+        I && (I.value = ""),
+        m());
     }
-    function k() {
+    function E() {
       return {
-        eye: o.selectedEye,
-        iop: st("iop", e),
-        palpation: o.selectedPalpation,
-        cupDiscRatio: o.selectedRatio,
-        discSize: o.selectedSize,
+        eye: a.selectedEye,
+        iop: at("iop", e),
+        palpation: a.selectedPalpation,
+        cupDiscRatio: a.selectedRatio,
+        discSize: a.selectedSize,
         thinRim: me("thin_rims", e),
         suspiciousFields: me("field_of_vision_problem", e),
         suspiciousPupils: me("suspect_pupils", e),
-        vision: x ? x.value : "",
-        riskFactors: it("other_risk_factors", e),
+        vision: I ? I.value : "",
+        riskFactors: ot("other_risk_factors", e),
       };
     }
-    function A(a, y) {
-      if ((b.forEach((v) => v.classList.remove("highlight")), a.cellId)) {
-        let v = e.getElementById(a.cellId);
-        v && v.classList.add("highlight");
+    function L(o, y) {
+      if ((b.forEach((x) => x.classList.remove("highlight")), o.cellId)) {
+        let x = e.getElementById(o.cellId);
+        x && x.classList.add("highlight");
       }
-      ((n.textContent = a.urgencyMessage),
-        (n.style.color = a.urgencyTextColour),
-        (s.innerHTML = Ne({ ...a, eye: o.selectedEye })),
+      ((n.textContent = o.urgencyMessage),
+        (n.style.color = o.urgencyTextColour),
+        (s.innerHTML = Ne({ ...o, eye: a.selectedEye })),
         (l = {
           inputs: { ...y, riskFactors: [...y.riskFactors] },
           outcome: {
-            ...a,
-            reasoningDetails: [...a.reasoningDetails],
-            riskFactorStrings: [...a.riskFactorStrings],
+            ...o,
+            reasoningDetails: [...o.reasoningDetails],
+            riskFactorStrings: [...o.riskFactorStrings],
           },
         }),
         i && (i.disabled = !1));
     }
     function C() {
-      let a = k();
-      if (!Oe(a)) {
-        f();
+      let o = E();
+      if (!Oe(o)) {
+        m();
         return;
       }
-      let y = Me(a);
-      A(y, a);
+      let y = Me(o);
+      L(y, o);
     }
     return (
-      m.forEach((a) => {
-        a.addEventListener("click", () => {
+      p.forEach((o) => {
+        o.addEventListener("click", () => {
           var y;
-          (m.forEach((v) => {
-            let M = v === a;
-            (v.classList.toggle("selected", M),
-              v.setAttribute("aria-pressed", String(M)));
+          (p.forEach((x) => {
+            let M = x === o;
+            (x.classList.toggle("selected", M),
+              x.setAttribute("aria-pressed", String(M)));
           }),
-            (o.selectedEye = (y = a.dataset.eye) != null ? y : null),
-            o.selectedEye
-              ? (t.dataset.eye = o.selectedEye)
+            (a.selectedEye = (y = o.dataset.eye) != null ? y : null),
+            a.selectedEye
+              ? (t.dataset.eye = a.selectedEye)
               : delete t.dataset.eye,
             C());
         });
       }),
-      d.forEach((a) => {
-        a.addEventListener("click", () => {
+      d.forEach((o) => {
+        o.addEventListener("click", () => {
           (d.forEach((y) => {
-            let v = y === a;
-            (y.classList.toggle("selected", v),
-              y.setAttribute("aria-pressed", String(v)));
+            let x = y === o;
+            (y.classList.toggle("selected", x),
+              y.setAttribute("aria-pressed", String(x)));
           }),
-            (o.selectedRatio = a.dataset.ratio),
+            (a.selectedRatio = o.dataset.ratio),
             C());
         });
       }),
-      h.forEach((a) => {
-        a.addEventListener("click", () => {
+      h.forEach((o) => {
+        o.addEventListener("click", () => {
           var y;
-          (h.forEach((v) => v.classList.remove("selected")),
-            h.forEach((v) => v.setAttribute("aria-pressed", "false")),
-            a.classList.add("selected"),
-            a.setAttribute("aria-pressed", "true"),
-            (o.selectedSize = (y = a.dataset.size) != null ? y : H),
+          (h.forEach((x) => x.classList.remove("selected")),
+            h.forEach((x) => x.setAttribute("aria-pressed", "false")),
+            o.classList.add("selected"),
+            o.setAttribute("aria-pressed", "true"),
+            (a.selectedSize = (y = o.dataset.size) != null ? y : z),
             C());
         });
       }),
-      w.forEach((a) => {
-        a.addEventListener("click", () => {
-          var v;
-          let y = (v = a.dataset.palpation) != null ? v : null;
-          (o.selectedPalpation === y
-            ? ((o.selectedPalpation = null),
-              a.classList.remove("is-active"),
-              a.setAttribute("aria-pressed", "false"))
-            : (R(),
+      w.forEach((o) => {
+        o.addEventListener("click", () => {
+          var x;
+          let y = (x = o.dataset.palpation) != null ? x : null;
+          (a.selectedPalpation === y
+            ? ((a.selectedPalpation = null),
+              o.classList.remove("is-active"),
+              o.setAttribute("aria-pressed", "false"))
+            : (P(),
               w.forEach((M) => {
                 (M.classList.remove("is-active"),
                   M.setAttribute("aria-pressed", "false"));
               }),
-              a.classList.add("is-active"),
-              a.setAttribute("aria-pressed", "true"),
-              (o.selectedPalpation = y)),
+              o.classList.add("is-active"),
+              o.setAttribute("aria-pressed", "true"),
+              (a.selectedPalpation = y)),
             C());
         });
       }),
       t.addEventListener(
         "change",
-        at({ clearPalpationSelection: L, recalculateRisk: C }),
+        ct({ clearPalpationSelection: A, recalculateRisk: C }),
       ),
       C(),
-      { resetAssessment: E, readRiskInputs: k, getReportData: () => l }
+      { resetAssessment: k, readRiskInputs: E, getReportData: () => l }
     );
   }
   var _e = {
@@ -1667,10 +1686,10 @@
       firm: "Firm by palpation (provisional, no tonometer)",
       rock: "Rock-hard by palpation (emergency warning)",
     };
-  function rt(e) {
+  function lt(e) {
     return `${e.getDate()}/${e.getMonth() + 1}/${e.getFullYear()}`;
   }
-  function ct(e) {
+  function dt(e) {
     let t = [];
     return (
       e.thinRim && t.push("Thin/notched rim or related disc sign"),
@@ -1679,26 +1698,26 @@
       t.length > 0 ? t.join("; ") : "None marked"
     );
   }
-  function lt(e) {
+  function qe(e) {
     return e.iop && _e[e.iop]
       ? `Measured IOP ${_e[e.iop]}`
       : e.palpation && $e[e.palpation]
         ? $e[e.palpation]
         : "Not recorded";
   }
-  function qe({ inputs: e, outcome: t, date: n = new Date() }) {
+  function De({ inputs: e, outcome: t, date: n = new Date() }) {
     if (!e || !(t != null && t.urgencyMessage)) return "";
     let s =
       Array.isArray(e.riskFactors) && e.riskFactors.length > 0
         ? e.riskFactors.join("; ")
         : "None recorded";
     return [
-      `Glaucoma report - ${rt(n)}`,
+      `Glaucoma report - ${lt(n)}`,
       `Eye: ${e.eye || "Not recorded"}`,
-      `Pressure: ${lt(e)}`,
+      `Pressure: ${qe(e)}`,
       `C/D ratio: ${e.cupDiscRatio || "Not recorded"}`,
       `Disc size: ${t.discSize || e.discSize || "Not recorded"}`,
-      `Additional findings: ${ct(e)}`,
+      `Additional findings: ${dt(e)}`,
       `VA: ${e.vision || "Not recorded"}`,
       `Risk factors: ${s}`,
       "",
@@ -1711,7 +1730,27 @@
     ].join(`
 `);
   }
-  function De(e, t) {
+  function Be({ inputs: e, outcome: t }) {
+    var s;
+    let n = [
+      e.thinRim && "rim/disc sign",
+      e.suspiciousFields && "suspicious fields",
+      e.suspiciousPupils && "suspicious pupils",
+    ].filter(Boolean);
+    return [
+      "Glaucoma " + (e.eye || "eye not recorded"),
+      t.urgencyMessage,
+      e.iop || e.palpation ? qe(e) : "IOP not recorded",
+      e.cupDiscRatio && "C/D " + e.cupDiscRatio,
+      e.discSize && "Grid disc size " + e.discSize,
+      e.vision && "VA " + e.vision,
+      n.join(", "),
+      ((s = e.riskFactors) == null ? void 0 : s.length) &&
+        "Risks: " + e.riskFactors.join(", "),
+      t.gridNote,
+    ];
+  }
+  function Fe(e, t) {
     var i;
     let n = (i = t.ownerDocument) != null ? i : t,
       s = n.createElement("textarea");
@@ -1731,14 +1770,14 @@
       s.remove();
     }
   }
-  function Be(e, t = document) {
+  function Ge(e, t = document) {
     let n = g("#reportButton", t),
       s = g("#reportModal", t),
       i = g("#closeReportModal", t),
       u = g("#copyReportButton", t),
-      m = g("#reportText", t),
+      p = g("#reportText", t),
       d = g("#reportCopyStatus", t);
-    if (!e || !n || !s || !m) return;
+    if (!e || !n || !s || !p) return;
     let h = null;
     function w() {
       (s.classList.remove("open"),
@@ -1748,33 +1787,34 @@
         (h = null));
     }
     function b() {
-      var l;
+      var m;
       let r = e.getReportData(),
-        o = qe(r != null ? r : {});
-      o &&
-        ((h = t.activeElement),
-        (m.textContent = o),
+        a = De(r != null ? r : {});
+      if (!a) return;
+      ((h = t.activeElement), (p.textContent = a));
+      let l = g("#compactTrigger", t);
+      (l && (l.onclick = () => window.ArclightNote.open(Be(r))),
         d && (d.textContent = ""),
         s.classList.add("open"),
         s.setAttribute("aria-hidden", "false"),
-        (l = s.querySelector(".modal-content")) == null || l.focus());
+        (m = s.querySelector(".modal-content")) == null || m.focus());
     }
-    async function x() {
-      let r = m.textContent;
+    async function I() {
+      let r = p.textContent;
       if (!r) return;
-      let o = !1;
+      let a = !1;
       try {
         navigator.clipboard && window.isSecureContext
-          ? (await navigator.clipboard.writeText(r), (o = !0))
-          : (o = De(r, t));
+          ? (await navigator.clipboard.writeText(r), (a = !0))
+          : (a = Fe(r, t));
       } catch (l) {
-        o = De(r, t);
+        a = Fe(r, t);
       }
-      d && (d.textContent = o ? "Copied." : "Copy unavailable.");
+      d && (d.textContent = a ? "Copied." : "Copy unavailable.");
     }
     (n.addEventListener("click", b),
       i == null || i.addEventListener("click", w),
-      u == null || u.addEventListener("click", x),
+      u == null || u.addEventListener("click", I),
       s.addEventListener("click", (r) => {
         r.target === s && w();
       }),
@@ -1785,25 +1825,25 @@
           return;
         }
         if (r.key !== "Tab") return;
-        let o = [
+        let a = [
             ...s.querySelectorAll(
               'button:not([disabled]), [tabindex]:not([tabindex="-1"])',
             ),
           ],
-          l = o[0],
-          f = o[o.length - 1];
+          l = a[0],
+          m = a[a.length - 1];
         r.shiftKey && t.activeElement === l
-          ? (r.preventDefault(), f == null || f.focus())
+          ? (r.preventDefault(), m == null || m.focus())
           : !r.shiftKey &&
-            t.activeElement === f &&
+            t.activeElement === m &&
             (r.preventDefault(), l == null || l.focus());
       }));
   }
-  function dt(e = window.location, t = navigator) {
+  function ut(e = window.location, t = navigator) {
     return "serviceWorker" in t && ["http:", "https:"].includes(e.protocol);
   }
-  function Fe() {
-    dt() &&
+  function We() {
+    ut() &&
       window.addEventListener(
         "load",
         () => {
@@ -1816,7 +1856,8 @@
         { once: !0 },
       );
   }
-  function ut(e) {
+  function pt(e) {
+    var p;
     let t = document.getElementById("newAssessmentButton"),
       n = document.getElementById("newAssessmentStatus");
     if (!t || !n || !e) return;
@@ -1829,27 +1870,31 @@
           i && window.clearTimeout(i),
           (i = null));
       };
-    t.addEventListener("click", () => {
-      if (!s) {
-        ((s = !0),
-          (t.textContent = "Confirm new assessment"),
-          (n.textContent = "Press again to clear the assessment."),
-          (i = window.setTimeout(u, 8e3)));
-        return;
-      }
-      (i && window.clearTimeout(i),
-        (i = null),
-        e.resetAssessment(),
-        (s = !1),
-        (t.textContent = "New assessment"),
-        (n.textContent = "Assessment cleared."));
-    });
+    ((p = window.ArclightNote) == null ||
+      p.cancelOnLeave(t, () => {
+        s && u();
+      }),
+      t.addEventListener("click", () => {
+        if (!s) {
+          ((s = !0),
+            (t.textContent = "Confirm new assessment"),
+            (n.textContent = "Press again to clear the assessment."),
+            (i = window.setTimeout(u, 8e3)));
+          return;
+        }
+        (i && window.clearTimeout(i),
+          (i = null),
+          e.resetAssessment(),
+          (s = !1),
+          (t.textContent = "New assessment"),
+          (n.textContent = "Assessment cleared."));
+      }));
   }
-  function Ge() {
+  function Ve() {
     let e = Te(document);
-    (Be(e, document), ke(document), Ie(document), ut(e), Fe());
+    (Ge(e, document), Ee(document), Ie(document), pt(e), We());
   }
   document.readyState === "loading"
-    ? document.addEventListener("DOMContentLoaded", Ge, { once: !0 })
-    : Ge();
+    ? document.addEventListener("DOMContentLoaded", Ve, { once: !0 })
+    : Ve();
 })();

@@ -1,9 +1,10 @@
+import { validateEntry } from "./spinner-validation.js";
 import {
   checkOrangeFlag,
   transposePrescription,
 } from "../prescription-logic.js?v=20260310-17";
 import { computePrescriptionCase } from "../prescription-engine.js?v=20260310-17";
-import { RULE_CATALOGUE } from "../prescribing-rule-catalogue.js";
+import { estimateSummary } from "./estimate-summary.js";
 import {
   getSignedValue,
   readAxisValue,
@@ -16,14 +17,32 @@ import { syncVisualPlaceholder } from "./visual-placeholders.js?v=20260310-14";
 const SECTION_NAMES = ["current", "objective"];
 const EYE_NAMES = ["re", "le"];
 
-export function formatRuleSentences(ids, catalogue = RULE_CATALOGUE) {
-  return ids
-    .map((id) => {
-      const rule = catalogue.find((entry) => entry[0] === id);
-      const description = (rule ? rule[2] : id).trim();
-      return /[.!?]$/.test(description) ? description : `${description}.`;
-    })
-    .join(" ");
+function renderSummary(input, output) {
+  const { rows, warnings, notes } = estimateSummary(input, output);
+  const review = document.getElementById("prescribing-review");
+  const details = document.getElementById("prescribing-rules");
+  const list = document.getElementById("prescribing-rule-list");
+  review.hidden = !rows.length && !warnings.length;
+  details.hidden = !rows.length;
+  review.replaceChildren();
+  list.replaceChildren();
+  function line(parent, label, text, style) {
+    const p = document.createElement("p");
+    if (style) p.className = style;
+    if (label) {
+      const strong = document.createElement("strong");
+      strong.textContent = label;
+      p.append(strong, " ");
+    }
+    p.append(text);
+    parent.append(p);
+  }
+  for (const text of warnings) line(review, "", text, "estimate-warning");
+  for (const { label, action, reason } of rows) {
+    line(review, label, action);
+    line(list, label + ":", reason);
+  }
+  for (const text of notes) line(list, "", text);
 }
 
 export function prescriptionInputSignature(root = document) {
@@ -32,6 +51,7 @@ export function prescriptionInputSignature(root = document) {
       (input) => [
         input.id,
         input.value,
+        Boolean(input.validity?.badInput),
         Boolean(input.checked),
         input.closest(".spinner-container")?.dataset.sign ?? "",
       ],
@@ -75,7 +95,7 @@ export function createPrescriptionFormController() {
 
   function attachRecalculationListeners() {
     document.querySelectorAll("input, select").forEach((input) => {
-      if (input.tagName !== "SELECT")
+      if (input.tagName !== "SELECT" && input.id !== "toggle-simple")
         input.addEventListener("input", recalcPrescription);
       // Legacy sign and validation helpers dispatch change without input.
       // The input signature below avoids recalculating twice for both events.
@@ -95,14 +115,11 @@ export function createPrescriptionFormController() {
   }
 
   function handleTranspose() {
+    if (validateEntry().length) return;
     SECTION_NAMES.forEach((section) => {
       EYE_NAMES.forEach((eye) => {
         transposeInputGroup(section, eye);
       });
-    });
-
-    SECTION_NAMES.forEach((section) => {
-      normalizeSectionCylinderSigns(section);
     });
 
     recalcPrescription();
@@ -120,27 +137,6 @@ export function createPrescriptionFormController() {
 
     const transposed = transposePrescription(prescription);
     writeEyePrescription(section, eye, transposed);
-  }
-
-  function normalizeSectionCylinderSigns(section) {
-    const rightEye = buildEyePrescription(section, "re");
-    const leftEye = buildEyePrescription(section, "le");
-
-    if (
-      Number.isNaN(rightEye.cyl) ||
-      Number.isNaN(leftEye.cyl) ||
-      rightEye.cyl * leftEye.cyl >= 0
-    ) {
-      return;
-    }
-
-    const normalizedRightEye =
-      rightEye.cyl > 0 ? transposePrescription(rightEye) : rightEye;
-    const normalizedLeftEye =
-      leftEye.cyl > 0 ? transposePrescription(leftEye) : leftEye;
-
-    writeEyePrescription(section, "re", normalizedRightEye);
-    writeEyePrescription(section, "le", normalizedLeftEye);
   }
 
   function writeEyePrescription(section, eye, prescription) {
@@ -163,11 +159,31 @@ export function createPrescriptionFormController() {
     };
   }
 
+  function clearOutput() {
+    for (const field of document.querySelectorAll(
+      ".results-section input[readonly]",
+    )) {
+      updateOutputWithSign(field.id, null);
+      field.classList.remove("orange-bg");
+    }
+    const review = document.getElementById("prescribing-review");
+    review.hidden = true;
+    review.textContent = "";
+    document.getElementById("prescribing-rules").hidden = true;
+    document.getElementById("prescribing-rule-list").replaceChildren();
+  }
+
   function recalcPrescription() {
     const inputSignature = prescriptionInputSignature();
     if (inputSignature === renderedInputSignature) return;
     renderedInputSignature = inputSignature;
     const context = readPrescriptionContext();
+    const issues = validateEntry();
+    const warning = document.getElementById("entry-issue");
+    warning.textContent = issues.map((issue) => issue.message).join(" ");
+    warning.hidden = !issues.length;
+    document.getElementById("transpose-btn").disabled =
+      context.simple || issues.length > 0;
     const qualityState = document.getElementById("measurement-quality-state");
     if (qualityState) {
       qualityState.textContent =
@@ -175,16 +191,24 @@ export function createPrescriptionFormController() {
           ? ""
           : `RE ${context.rightQuality ?? "switch"} · LE ${context.leftQuality ?? "switch"}`;
     }
+    if (issues.length) {
+      clearOutput();
+      return;
+    }
     const readEye = (section, eye) => {
       const rx = buildEyePrescription(section, eye);
-      return context.simple ? { sph: rx.sph, cyl: NaN, axis: NaN } : rx;
+      if (!context.simple) return rx;
+      // Preserve the full discrepancy check until this projection is edited.
+      const saved = advancedValues.get(section + "-" + eye);
+      if (saved && saved.projected === rx.sph) return saved.rx;
+      return { sph: rx.sph, cyl: NaN, axis: NaN };
     };
     const currentRightEye = readEye("current", "re");
     const currentLeftEye = readEye("current", "le");
     const objectiveRightEye = readEye("objective", "re");
     const objectiveLeftEye = readEye("objective", "le");
     const ageValue = document.getElementById("age")?.value;
-    const output = computePrescriptionCase({
+    const input = {
       age: ageValue,
       context,
       currentRightEye,
@@ -193,7 +217,8 @@ export function createPrescriptionFormController() {
       objectiveLeftEye,
       currentAdd: getSignedValue("current-le-add"),
       objectiveAdd: getSignedValue("objective-le-add"),
-    });
+    };
+    const output = computePrescriptionCase(input);
 
     updateOutputWithSign("output-re-sph", output.rightEye.sph);
     updateOutputWithSign("output-re-cyl", output.rightEye.cyl);
@@ -204,28 +229,7 @@ export function createPrescriptionFormController() {
     updateOutputAxis("output-re-axis", output.rightEye.axis);
     updateOutputAxis("output-le-axis", output.leftEye.axis);
     updateOrangeState(output.rightEye.sph, output.leftEye.sph, context.precise);
-    const hasData = [
-      currentRightEye,
-      currentLeftEye,
-      objectiveRightEye,
-      objectiveLeftEye,
-    ].some((rx) => Number.isFinite(rx.sph));
-    const review = document.getElementById("prescribing-review");
-    if (review) {
-      review.textContent = hasData ? output.review.join(" ") : "";
-      review.hidden = !review.textContent;
-    }
-    const details = document.getElementById("prescribing-rules");
-    const list = document.getElementById("prescribing-rule-list");
-    if (details && list) {
-      details.hidden = !hasData;
-      list.replaceChildren();
-      for (const [side, ids] of Object.entries(output.trace)) {
-        const item = document.createElement("p");
-        item.textContent = `${side === "right" ? "RE" : side === "left" ? "LE" : "Add"}: ${formatRuleSentences(ids)}`;
-        list.append(item);
-      }
-    }
+    renderSummary(input, output);
   }
 
   function updateOutputAxis(outputId, axis) {
@@ -252,6 +256,11 @@ export function createPrescriptionFormController() {
   }
 
   function changeEntryMode(advanced) {
+    const issues = validateEntry(document, !advanced);
+    if (issues.length) {
+      issues[0].input.focus();
+      return false;
+    }
     SECTION_NAMES.forEach((section) => {
       EYE_NAMES.forEach((eye) => {
         const key = `${section}-${eye}`;
@@ -278,7 +287,7 @@ export function createPrescriptionFormController() {
       });
     });
 
-    recalcPrescription();
+    return true;
   }
 
   return {

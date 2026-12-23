@@ -1,17 +1,17 @@
 const CACHE_PREFIX = "arclight-cataract-";
-const RELEASE_VERSION = "20260930-clinical2-perf1";
+const RELEASE_VERSION = "20261213b-host";
 const CACHE_NAME = `${CACHE_PREFIX}v1.1-${RELEASE_VERSION}`;
 
 const APP_SHELL = [
   "../i18n-lo.js?v=20260901-2",
   "./",
   "./index.html",
-  "./fleet-ui-refinements.css?v=20260930-ui2",
-  "./style.css?v=20260930-clinical2-perf1",
+  "./fleet-ui-refinements.css?v=20261213b",
+  "./style.css?v=20261213b",
   "./mcq-ui.css?v=20260726-mcqquality2",
-  "./cup-achievement.css",
-  "./app.bundle.js?v=20260930-clinical2-perf1",
-  "./cup-achievement.js",
+  "./cup-achievement.css?v=20260722-1",
+  "./app.bundle.js?v=20261213b",
+  "./cup-achievement.js?v=20261213b",
   "./pwa-register.js",
   "./manifest.webmanifest",
   "./favicon.svg",
@@ -27,6 +27,8 @@ const APP_SHELL = [
   "./assets/images/drscar.webp",
   "./assets/images/detached.webp",
   "./assets/images/poorview.webp",
+  "./compact-note.js?v=20261213b",
+  "./compact-note.css?v=20261213b",
 ];
 
 self.addEventListener("install", (event) => {

@@ -79,6 +79,7 @@ export function initMenuMcq({ state, dom, onBeforeOpenMcq }) {
     mcqTitle.textContent = `${meta.title} MCQ`;
     mcqIntro.textContent = `${state.activeMcqQuestions.length} questions. Pass mark ${meta.passMark}.`;
     renderMcqQuestions(mcqContainer, state.activeMcqQuestions);
+    mcqContainer.scrollTop = 0;
     mcqResult.textContent = "";
     mcqResult.className = "result-text";
     mcqResult.hidden = true;
@@ -132,6 +133,8 @@ export function initMenuMcq({ state, dom, onBeforeOpenMcq }) {
     const passMark = MCQ_LEVEL_META[state.activeMcqLevel].passMark;
     const didPass = score >= passMark;
     if (didPass) {
+      if (state.activeMcqLevel === "advanced")
+        document.dispatchEvent(new Event("arclight:advanced-pass"));
       const star = document.createElement("span");
       star.className = "result-star";
       star.setAttribute("aria-label", "star earned");
@@ -149,6 +152,8 @@ export function initMenuMcq({ state, dom, onBeforeOpenMcq }) {
       mcqResult.className = "result-text is-review";
     }
     mcqGraded = true;
+    mcqContainer.scrollTop = 0;
+    mcqResult.focus({ preventScroll: true });
     submitMcqButton.textContent = didPass ? "New attempt" : "Try again";
     submitMcqButton.disabled = false;
   });

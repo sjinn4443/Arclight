@@ -84,6 +84,8 @@ export function initMenuMcq({ state, dom, onBeforeOpenMcq }) {
     mcqTitle.textContent = `${meta.title} MCQ`;
     mcqIntro.textContent = `${state.activeMcqQuestions.length} questions. Pass mark ${meta.passMark}.`;
     renderMcqQuestions(mcqContainer, state.activeMcqQuestions);
+    mcqContainer.scrollTop = 0;
+    submitMcqButton.hidden = false;
     mcqResult.textContent = "";
     mcqResult.style.color = "";
     submitMcqButton.disabled = false;
@@ -128,6 +130,8 @@ export function initMenuMcq({ state, dom, onBeforeOpenMcq }) {
     const score = gradeMcq(state.activeMcqQuestions, answers);
     revealMcqFeedback(mcqContainer, state.activeMcqQuestions, answers);
     submitMcqButton.disabled = true;
+    submitMcqButton.hidden = true;
+    mcqContainer.scrollTop = 0;
     if (retryMcqButton) {
       retryMcqButton.hidden = false;
     }
@@ -135,6 +139,8 @@ export function initMenuMcq({ state, dom, onBeforeOpenMcq }) {
     const passMark = MCQ_LEVEL_META[state.activeMcqLevel].passMark;
     const didPass = score >= passMark;
     if (didPass) {
+      if (state.activeMcqLevel === "advanced")
+        document.dispatchEvent(new Event("arclight:advanced-pass"));
       const star = document.createElement("span");
       star.className = "result-star";
       star.setAttribute("aria-label", "star earned");

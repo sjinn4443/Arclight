@@ -121,7 +121,9 @@ test("cataract folder preserves the simulator and restores on return", async ({
     await guide.getByRole("button", { name, exact: true }).click();
   const frame = page.frameLocator("#cataractSimulatorPage iframe");
   await expect(frame.locator("#fundal-section")).toBeAttached();
-  await frame.locator("#arclightEmbeddedBackButton").click();
+  await page
+    .locator(".va-bar:visible a, .mobile-learning-back:visible")
+    .click();
   await expect(panel).toBeVisible();
   await panel.locator(".see-all-toggle").click();
   await expect(folder).toBeFocused();

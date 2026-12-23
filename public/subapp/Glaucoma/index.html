@@ -8,7 +8,7 @@
       content="Glaucoma is a teaching tool for optic disc assessment, IOP context, risk scoring and referral decisions."
     />
     <meta name="author" content="WJW" />
-    <meta name="date" content="18/5/2026" />
+    <meta name="date" content="2026-12-13" />
     <meta name="application-name" content="Glaucoma" />
     <meta name="theme-color" content="#000000" />
     <title>Glaucoma</title>
@@ -17,11 +17,13 @@
     <!-- Local CSS -->
     <link rel="stylesheet" href="styles.css?v=20261204-guide" />
     <link rel="stylesheet" href="cup-achievement.css" />
-    <link rel="stylesheet" href="fleet-ui-refinements.css?v=20260930-ui2" />
+    <link rel="stylesheet" href="fleet-ui-refinements.css?v=20261213b" />
     <link
       rel="stylesheet"
       href="../miniapp-intro.css?v=20261208-guide-four-cases"
     />
+    <link rel="stylesheet" href="compact-note.css?v=20261213b" />
+    <script src="compact-note.js?v=20261213b"></script>
   </head>
   <body data-miniapp-intro="glaucoma">
     <div class="container">
@@ -93,9 +95,7 @@
         >
           <span class="cup-achievement-icon" aria-hidden="true">&#9733;</span>
           <span class="cup-achievement-details">
-            <span id="cupAchievementLabel"
-              >Cup locked: complete Advanced MCQ</span
-            >
+            <span id="cupAchievementLabel">Cup locked: pass Advanced MCQ</span>
             <span
               id="cupAchievementCode"
               class="cup-achievement-code"
@@ -140,10 +140,9 @@
               Glaucoma risk
             </p>
             <p class="info-purpose-copy">
-              Use this when examination information is limited: you select the
-              closest disc appearance, IOP or palpation and the risk signs you
-              observed. The app gives an approximate risk and referral prompt;
-              it does not diagnose glaucoma.
+              Select the closest disc image. Record measured pressure or how the
+              eye feels on palpation and any risk signs. The app suggests a
+              referral priority, not a diagnosis.
             </p>
           </section>
           <hr class="info-divider" />
@@ -224,7 +223,9 @@
             text-align: right;
             white-space: nowrap;
           "
-        ></p>
+        >
+          v1 · 13/12/2026
+        </p>
       </div>
 
       <main class="main questionnaire">
@@ -757,7 +758,7 @@
             Submit answers
           </button>
           <button id="retryMcqButton" type="button" class="mcq-submit" hidden>
-            New set
+            Try again
           </button>
         </div>
       </div>
@@ -789,6 +790,9 @@
           aria-label="Generated report text"
         ></pre>
         <div class="report-modal-actions">
+          <button type="button" id="compactTrigger" aria-haspopup="dialog">
+            Compact referral
+          </button>
           <button
             id="copyReportButton"
             class="report-copy-button"
@@ -807,8 +811,8 @@
     </div>
 
     <!-- External Calculator Script -->
-    <script src="app.bundle.js?v=20260930-clinical2-perf1"></script>
-    <script src="cup-achievement.js?v=20260723-round1"></script>
+    <script src="app.bundle.js?v=20261213b"></script>
+    <script src="cup-achievement.js?v=20261213b"></script>
     <script src="../i18n-lo.js?v=20260901-2" defer></script>
     <script
       src="../miniapp-intro.js?v=20261208-guide-four-cases"

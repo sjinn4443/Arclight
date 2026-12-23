@@ -154,6 +154,14 @@ function buildDisplayNotes(decision) {
   return showNotes;
 }
 
+// A dense reflex can change the displayed view, never the recorded finding.
+export function effectiveBackView(reflex, recorded) {
+  if (!reflex) return "";
+  return reflex === "white" && (!recorded || recorded === "normal")
+    ? "poor view"
+    : recorded;
+}
+
 export function initCataractController() {
   const cataractForm = $("#cataractForm");
   const fundalSection = $("#fundal-section");
@@ -184,27 +192,15 @@ export function initCataractController() {
   const resetStatus = $("#case-reset-status");
   let hasShownFundalHint = false;
   let resetConfirmationTimer = null;
+  let recordedBackView = "";
 
   function setButtonGroupSelection(buttons, selectedButton, colorMap) {
-    buttons.forEach((button) => {
-      button.classList.remove("selected");
-      button.style.borderColor = NEUTRAL_BORDER_COLOR;
-      button.setAttribute("aria-pressed", "false");
-    });
+    clearButtonGroupSelection(buttons);
+    if (!selectedButton) return;
     selectedButton.classList.add("selected");
     const value = selectedButton.getAttribute("data-value")?.trim();
     selectedButton.style.borderColor = colorMap[value] || NEUTRAL_BORDER_COLOR;
     selectedButton.setAttribute("aria-pressed", "true");
-  }
-
-  function checkTopSectionCompletion() {
-    const onsetSelected = $('#top-section input[name="onset"]:checked');
-    const distanceVA = $("#distanceVA")?.value;
-    const eyesSelected = $('#top-section input[name="eyes"]:checked');
-    const ageBand = $("#ageBand")?.value;
-    return Boolean(
-      onsetSelected && ageBand !== "" && distanceVA !== "" && eyesSelected,
-    );
   }
 
   function syncDistanceVALabel() {
@@ -328,10 +324,8 @@ export function initCataractController() {
 
     const message = document.createElement("span");
     message.textContent = UI_COPY.fundalHint;
-    message.style.color = "black";
-    message.style.fontSize = "14px";
-    message.style.marginLeft = "20px";
     message.style.display = "inline-block";
+    message.style.transformOrigin = "left center";
     message.id = "fundal-message";
     message.style.animation = "zoomAnimation 4s forwards";
     fundalTitle.appendChild(message);
@@ -387,12 +381,19 @@ export function initCataractController() {
     });
   }
 
+  const requiredLabels = {
+    onset: "onset",
+    eyes: "number of eyes",
+    age: "age",
+    distanceVA: "distance VA",
+    fundal: "fundal reflex",
+    back: "back of eye",
+  };
+  let pendingHint = "";
+  const compact = $("#compactTrigger");
   function calculateResult() {
     const onsetElem = $('#top-section input[name="onset"]:checked');
     if (!resultDiv) {
-      if (resultDiv) {
-        resultDiv.innerHTML = "";
-      }
       clearRecheckHighlights();
       return false;
     }
@@ -427,9 +428,56 @@ export function initCataractController() {
       backSelection,
     });
 
+    pendingHint = decision.missingFields.length
+      ? "Still needed: " +
+        decision.missingFields.map((key) => requiredLabels[key]).join(", ") +
+        "."
+      : "";
+    if (compact) {
+      compact.hidden = !decision.actionText;
+      compact.onclick = () => {
+        const selected = (id) => {
+          const input = $("#" + id);
+          return input?.value ? input.selectedOptions[0].textContent : "";
+        };
+        const age = selected("ageBand");
+        const va = selected("distanceVA");
+        const near = selected("nearVA");
+        const concerns = [
+          painStatus === "yes" && "pain/redness",
+          pupilStatus === "abnormal" && "abnormal pupils",
+          frontStatus === "present" && "scar/distortion",
+          afferentStatus === "concern" && "RAPD/poor light response",
+        ].filter(Boolean);
+        window.ArclightNote.open([
+          decision.actionText,
+          decision.cataractType && "Pattern: " + decision.cataractType,
+          !decision.hasResult &&
+            "Incomplete: " + pendingHint.replace("Still needed: ", ""),
+          age && "Age band " + age,
+          [
+            onsetElem?.value,
+            eyes === "one" ? "one eye" : eyes === "two" ? "both eyes" : "",
+          ]
+            .filter(Boolean)
+            .join(" "),
+          va && (eyes === "two" ? "Worse VA " : "VA ") + va,
+          near && "Near " + near,
+          fundalBtn &&
+            "Reflex " +
+              fundalBtn.parentElement.querySelector(".button-label")
+                .textContent,
+          backBtn &&
+            "Back " +
+              backBtn.parentElement.querySelector(".button-label").textContent,
+          concerns.join(", "),
+          ...decision.actionNotes,
+        ]);
+      };
+    }
     if (!decision.hasResult) {
       resultDiv.innerHTML = decision.actionText
-        ? `<div class="result-detail-block"><p class="result-label">Not assessed</p><p class="action-text action-${decision.actionColour}">${decision.actionText}</p>${decision.actionNotes.map((note) => `<p class="action-note-line">${note}</p>`).join("")}</div>`
+        ? `<div class="result-detail-block"><p class="result-label">Assessment incomplete</p><p class="action-text action-${decision.actionColour}">${decision.actionText}</p>${decision.actionNotes.map((note) => `<p class="action-note-line">${note}</p>`).join("")}<p class="action-note-line">${pendingHint}</p></div>`
         : "";
       clearRecheckHighlights();
       return Boolean(decision.actionText);
@@ -493,24 +541,26 @@ export function initCataractController() {
         resultSection,
         !calculateResult(),
         resultLockHint,
-        "Select fundal reflex and back of eye.",
+        pendingHint,
       );
       return;
     }
 
     const fundalValue = selectedFundalButton.getAttribute("data-value")?.trim();
-    if (fundalValue === "white") {
-      const poorViewButton = $('.back-btn[data-value="poor view"]');
-      if (poorViewButton && !$(".back-btn.selected")) {
-        setButtonGroupSelection(
-          backButtons,
-          poorViewButton,
-          BACK_BORDER_COLORS,
-        );
-      }
-      setSectionDisabledState(backSection, false, backLockHint);
-    } else {
-      setSectionDisabledState(backSection, false, backLockHint);
+    setSectionDisabledState(backSection, false, backLockHint);
+    const view = effectiveBackView(fundalValue, recordedBackView);
+    const selected = backButtons.find(
+      (button) => button.dataset.value === view,
+    );
+    setButtonGroupSelection(backButtons, selected, BACK_BORDER_COLORS);
+    const normal = backButtons.find(
+      (button) => button.dataset.value === "normal",
+    );
+    if (normal) normal.disabled = fundalValue === "white";
+    if (backLockHint && view !== recordedBackView) {
+      backLockHint.textContent =
+        "Dense reflex defaults to Poor view. Select any visible abnormality.";
+      backLockHint.hidden = false;
     }
 
     const hasResult = calculateResult();
@@ -519,15 +569,7 @@ export function initCataractController() {
       return;
     }
 
-    const hasBackSelection = Boolean($(".back-btn.selected"));
-    setSectionDisabledState(
-      resultSection,
-      true,
-      resultLockHint,
-      hasBackSelection
-        ? "Complete required fields to show result."
-        : "Select one back-of-eye finding.",
-    );
+    setSectionDisabledState(resultSection, true, resultLockHint, pendingHint);
   }
 
   function updateCriticalStyling() {
@@ -612,8 +654,8 @@ export function initCataractController() {
 
   function clearAssessment() {
     cataractForm?.reset();
+    recordedBackView = "";
     clearButtonGroupSelection(fundalButtons);
-    clearButtonGroupSelection(backButtons);
     topInputs.forEach((input) => {
       delete input.dataset.wasChecked;
     });
@@ -649,14 +691,18 @@ export function initCataractController() {
       if (backSection?.classList.contains("disabled")) {
         return;
       }
-      setButtonGroupSelection(backButtons, button, BACK_BORDER_COLORS);
+      recordedBackView = button.dataset.value;
       syncProgressiveState();
     });
   });
 
-  if (nearVAInput) {
-    nearVAInput.addEventListener("change", syncProgressiveState);
+  function cancelReset() {
+    if (resetButton?.dataset.confirming !== "true") return;
+    disarmReset();
+    if (resetStatus) resetStatus.textContent = "Clear cancelled.";
   }
+
+  if (resetButton) window.ArclightNote?.cancelOnLeave(resetButton, cancelReset);
 
   resetButton?.addEventListener("click", () => {
     if (resetButton.dataset.confirming === "true") {
@@ -664,15 +710,6 @@ export function initCataractController() {
       return;
     }
     armReset();
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && resetButton?.dataset.confirming === "true") {
-      disarmReset();
-      if (resetStatus) {
-        resetStatus.textContent = "Clear cancelled.";
-      }
-    }
   });
 
   setupClearableTopRadios();

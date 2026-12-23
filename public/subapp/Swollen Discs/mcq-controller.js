@@ -1,30 +1,37 @@
 const DEFAULT_MCQ_TIER = {
-  name: 'Advanced',
-  className: 'advanced-star',
+  name: "Advanced",
+  className: "advanced-star",
   questionCount: 7,
   optionCount: 5,
   passRatio: 0.7,
   timeLimitSeconds: 0,
   questionIds: [],
-  questionPrompts: []
+  questionPrompts: [],
 };
 
 function normalizeTierConfig(rawTier, index) {
-  const tier = rawTier && typeof rawTier === 'object' ? rawTier : {};
+  const tier = rawTier && typeof rawTier === "object" ? rawTier : {};
   const normalizedName = String(tier.name || `Level ${index + 1}`);
-  const normalizedClassName = String(tier.className || '');
+  const normalizedClassName = String(tier.className || "");
   const normalizedQuestionCount = Math.max(1, Number(tier.questionCount) || 7);
   const normalizedOptionCount = Math.max(2, Number(tier.optionCount) || 5);
-  const normalizedPassRatio = Math.min(1, Math.max(0.5, Number(tier.passRatio) || 0.7));
-  const normalizedTimeLimitSeconds = Math.max(0, Number(tier.timeLimitSeconds) || 0);
+  const normalizedPassRatio = Math.min(
+    1,
+    Math.max(0.5, Number(tier.passRatio) || 0.7),
+  );
+  const normalizedTimeLimitSeconds = Math.max(
+    0,
+    Number(tier.timeLimitSeconds) || 0,
+  );
   const normalizedQuestionIds = Array.isArray(tier.questionIds)
     ? tier.questionIds.filter(
-        (questionId) => typeof questionId === 'string' && questionId.trim().length > 0
+        (questionId) =>
+          typeof questionId === "string" && questionId.trim().length > 0,
       )
     : [];
   const normalizedQuestionPrompts = Array.isArray(tier.questionPrompts)
     ? tier.questionPrompts.filter(
-        (prompt) => typeof prompt === 'string' && prompt.trim().length > 0
+        (prompt) => typeof prompt === "string" && prompt.trim().length > 0,
       )
     : [];
 
@@ -36,7 +43,7 @@ function normalizeTierConfig(rawTier, index) {
     passRatio: normalizedPassRatio,
     timeLimitSeconds: normalizedTimeLimitSeconds,
     questionIds: normalizedQuestionIds,
-    questionPrompts: normalizedQuestionPrompts
+    questionPrompts: normalizedQuestionPrompts,
   };
 }
 
@@ -49,17 +56,22 @@ function normalizeProgressState(rawState, tierCount) {
     ? Math.max(0, Math.min(safeTierCount, Math.floor(rawNextTierIndex)))
     : 0;
   const maxUnlockedForNext =
-    nextTierIndex >= safeTierCount ? safeTierCount - 1 : Math.max(-1, nextTierIndex - 1);
+    nextTierIndex >= safeTierCount
+      ? safeTierCount - 1
+      : Math.max(-1, nextTierIndex - 1);
   const unlockedTierIndex = Number.isFinite(rawUnlockedTierIndex)
     ? Math.min(
         maxUnlockedForNext,
-        Math.max(-1, Math.min(safeTierCount - 1, Math.floor(rawUnlockedTierIndex)))
+        Math.max(
+          -1,
+          Math.min(safeTierCount - 1, Math.floor(rawUnlockedTierIndex)),
+        ),
       )
     : -1;
 
   return {
     nextTierIndex,
-    unlockedTierIndex
+    unlockedTierIndex,
   };
 }
 
@@ -70,21 +82,25 @@ function buildQuestionCatalog(questionBank) {
 
   return questionBank
     .map((sourceQuestion, index) => {
-      if (!sourceQuestion || typeof sourceQuestion !== 'object') {
+      if (!sourceQuestion || typeof sourceQuestion !== "object") {
         return null;
       }
 
-      const fallbackId = `q${String(index + 1).padStart(2, '0')}`;
+      const fallbackId = `q${String(index + 1).padStart(2, "0")}`;
       const id =
-        typeof sourceQuestion.id === 'string' && sourceQuestion.id.trim().length > 0
+        typeof sourceQuestion.id === "string" &&
+        sourceQuestion.id.trim().length > 0
           ? sourceQuestion.id
           : fallbackId;
-      const prompt = typeof sourceQuestion.question === 'string' ? sourceQuestion.question : '';
+      const prompt =
+        typeof sourceQuestion.question === "string"
+          ? sourceQuestion.question
+          : "";
 
       return {
         id,
         prompt,
-        sourceQuestion
+        sourceQuestion,
       };
     })
     .filter(Boolean);
@@ -94,10 +110,10 @@ function formatSeconds(totalSeconds) {
   const safeSeconds = Math.max(0, Number(totalSeconds) || 0);
   const minutes = Math.floor(safeSeconds / 60)
     .toString()
-    .padStart(2, '0');
+    .padStart(2, "0");
   const seconds = Math.floor(safeSeconds % 60)
     .toString()
-    .padStart(2, '0');
+    .padStart(2, "0");
   return `${minutes}:${seconds}`;
 }
 
@@ -121,7 +137,7 @@ export function createMcqController({
   mcqTimer,
   mcqTierConfigs,
   initialProgressState,
-  onProgressChange
+  onProgressChange,
 }) {
   const doc = testContainer.ownerDocument || document;
   const tierConfigs =
@@ -131,10 +147,13 @@ export function createMcqController({
   const questionCatalog = buildQuestionCatalog(questionBank);
   const normalizedInitialProgress = normalizeProgressState(
     initialProgressState,
-    tierConfigs.length
+    tierConfigs.length,
   );
 
-  let activeTierIndex = Math.min(normalizedInitialProgress.nextTierIndex, tierConfigs.length - 1);
+  let activeTierIndex = Math.min(
+    normalizedInitialProgress.nextTierIndex,
+    tierConfigs.length - 1,
+  );
   let unlockedTierIndex = normalizedInitialProgress.unlockedTierIndex;
   let nextTierIndex = normalizedInitialProgress.nextTierIndex;
   let mcqCountdownTimerId = null;
@@ -165,9 +184,11 @@ export function createMcqController({
   function validateTierQuestionPools() {
     tierConfigs.forEach((tierConfig) => {
       const hasQuestionIds =
-        Array.isArray(tierConfig.questionIds) && tierConfig.questionIds.length > 0;
+        Array.isArray(tierConfig.questionIds) &&
+        tierConfig.questionIds.length > 0;
       const hasQuestionPrompts =
-        Array.isArray(tierConfig.questionPrompts) && tierConfig.questionPrompts.length > 0;
+        Array.isArray(tierConfig.questionPrompts) &&
+        tierConfig.questionPrompts.length > 0;
 
       if (!hasQuestionIds && !hasQuestionPrompts) {
         return;
@@ -178,7 +199,7 @@ export function createMcqController({
         : getQuestionsByPrompts(tierConfig.questionPrompts);
       if (configuredPool.length < tierConfig.questionCount) {
         throw new Error(
-          `MCQ tier "${tierConfig.name}" has ${configuredPool.length} configured questions but requires at least ${tierConfig.questionCount}.`
+          `MCQ tier "${tierConfig.name}" has ${configuredPool.length} configured questions but requires at least ${tierConfig.questionCount}.`,
         );
       }
     });
@@ -187,14 +208,15 @@ export function createMcqController({
   validateTierQuestionPools();
 
   function notifyProgressChange() {
-    if (typeof onProgressChange === 'function') {
+    if (typeof onProgressChange === "function") {
       onProgressChange(getLevelProgress());
     }
   }
 
   function resolveRequestedTierIndex(tierIndex) {
     const fallbackTierIndex = Math.min(nextTierIndex, tierConfigs.length - 1);
-    const requestedTierIndex = typeof tierIndex === 'number' ? tierIndex : fallbackTierIndex;
+    const requestedTierIndex =
+      typeof tierIndex === "number" ? tierIndex : fallbackTierIndex;
 
     if (!Number.isInteger(requestedTierIndex)) {
       return null;
@@ -212,7 +234,10 @@ export function createMcqController({
   }
 
   function getActiveTierConfig() {
-    return tierConfigs[Math.min(activeTierIndex, tierConfigs.length - 1)] || DEFAULT_MCQ_TIER;
+    return (
+      tierConfigs[Math.min(activeTierIndex, tierConfigs.length - 1)] ||
+      DEFAULT_MCQ_TIER
+    );
   }
 
   function clearMcqTimer() {
@@ -230,23 +255,26 @@ export function createMcqController({
     const tierConfig = getActiveTierConfig();
     if (state.mcq.lastResult) {
       mcqTimer.hidden = true;
-      mcqTimer.textContent = '';
-      mcqTimer.classList.remove('is-warning');
+      mcqTimer.textContent = "";
+      mcqTimer.classList.remove("is-warning");
       return;
     }
 
-    const passThreshold = Math.max(1, Math.ceil(tierConfig.questionCount * tierConfig.passRatio));
+    const passThreshold = Math.max(
+      1,
+      Math.ceil(tierConfig.questionCount * tierConfig.passRatio),
+    );
     mcqTimer.hidden = false;
     if (tierConfig.timeLimitSeconds <= 0) {
       mcqTimer.textContent = `Pass mark ${passThreshold}/${tierConfig.questionCount} · Untimed`;
-      mcqTimer.classList.remove('is-warning');
+      mcqTimer.classList.remove("is-warning");
       return;
     }
 
     mcqTimer.textContent = `Pass mark ${passThreshold}/${tierConfig.questionCount} · ${formatSeconds(
-      secondsRemaining
+      secondsRemaining,
     )} left`;
-    mcqTimer.classList.toggle('is-warning', secondsRemaining <= 15);
+    mcqTimer.classList.toggle("is-warning", secondsRemaining <= 15);
   }
 
   function startMcqTimer() {
@@ -283,9 +311,9 @@ export function createMcqController({
   }
 
   function resetAttemptUi() {
-    testResultDiv.textContent = '';
-    testResultDiv.className = 'result-text';
-    testResultDiv.removeAttribute?.('tabindex');
+    testResultDiv.textContent = "";
+    testResultDiv.className = "result-text";
+    testResultDiv.removeAttribute?.("tabindex");
     submitTestButton.hidden = false;
     submitTestButton.disabled = false;
     if (retryTestButton) {
@@ -295,7 +323,7 @@ export function createMcqController({
   }
 
   function openTestModal({ beforeOpen, tierIndex } = {}) {
-    if (typeof beforeOpen === 'function') {
+    if (typeof beforeOpen === "function") {
       beforeOpen();
     }
 
@@ -325,7 +353,7 @@ export function createMcqController({
     stateMachine.endMcqSession();
     clearMcqTimer();
     setModalState(testModal, false, null);
-    testContainer.innerHTML = '';
+    testContainer.innerHTML = "";
     updateTimerDisplay();
   }
 
@@ -336,7 +364,7 @@ export function createMcqController({
       sourceQuestionPool,
       tierConfig.questionCount,
       Math.random,
-      tierConfig.optionCount
+      tierConfig.optionCount,
     );
     renderQuestions();
   }
@@ -346,11 +374,17 @@ export function createMcqController({
       return [];
     }
 
-    if (Array.isArray(tierConfig.questionIds) && tierConfig.questionIds.length > 0) {
+    if (
+      Array.isArray(tierConfig.questionIds) &&
+      tierConfig.questionIds.length > 0
+    ) {
       return getQuestionsByIds(tierConfig.questionIds);
     }
 
-    if (!Array.isArray(tierConfig.questionPrompts) || tierConfig.questionPrompts.length === 0) {
+    if (
+      !Array.isArray(tierConfig.questionPrompts) ||
+      tierConfig.questionPrompts.length === 0
+    ) {
       return questionBank;
     }
 
@@ -358,27 +392,28 @@ export function createMcqController({
   }
 
   function renderQuestions() {
-    testContainer.innerHTML = '';
+    testContainer.scrollTop = 0;
+    testContainer.innerHTML = "";
 
     state.mcq.selectedQuestions.forEach((question, index) => {
-      const questionFieldset = doc.createElement('fieldset');
-      questionFieldset.className = 'question';
+      const questionFieldset = doc.createElement("fieldset");
+      questionFieldset.className = "question";
       questionFieldset.dataset.questionId = question.id;
 
-      const prompt = doc.createElement('legend');
+      const prompt = doc.createElement("legend");
       prompt.textContent = `${index + 1}. ${question.prompt}`;
       questionFieldset.appendChild(prompt);
 
-      const optionsDiv = doc.createElement('div');
-      optionsDiv.className = 'options';
+      const optionsDiv = doc.createElement("div");
+      optionsDiv.className = "options";
 
       question.choices.forEach((choice, choiceIndex) => {
-        const label = doc.createElement('label');
-        const radio = doc.createElement('input');
+        const label = doc.createElement("label");
+        const radio = doc.createElement("input");
         const optionPrefix = String.fromCharCode(65 + choiceIndex);
-        const optionText = doc.createElement('span');
+        const optionText = doc.createElement("span");
 
-        radio.type = 'radio';
+        radio.type = "radio";
         radio.name = `question${index}`;
         radio.value = choice.id;
 
@@ -390,33 +425,34 @@ export function createMcqController({
 
       questionFieldset.appendChild(optionsDiv);
 
-      const explanation = doc.createElement('p');
-      explanation.className = 'answer-explanation';
+      const explanation = doc.createElement("p");
+      explanation.className = "answer-explanation";
       explanation.hidden = true;
       questionFieldset.appendChild(explanation);
       testContainer.appendChild(questionFieldset);
     });
   }
 
-  function calculateTierProgression({ passed, score, maxScore, passThreshold }) {
-    let starLine = '';
+  function calculateTierProgression({ passed, maxScore, passThreshold }) {
+    let starLine = "";
     let progressionChanged = false;
 
-    if (passed && activeTierIndex === nextTierIndex && nextTierIndex < tierConfigs.length) {
+    if (
+      passed &&
+      activeTierIndex === nextTierIndex &&
+      nextTierIndex < tierConfigs.length
+    ) {
       unlockedTierIndex = Math.max(unlockedTierIndex, nextTierIndex);
       starLine = `Unlocked ${tierConfigs[nextTierIndex].name} star.`;
       nextTierIndex += 1;
       progressionChanged = true;
     } else if (nextTierIndex >= tierConfigs.length) {
       unlockedTierIndex = tierConfigs.length - 1;
-      starLine = 'All MCQ levels already unlocked.';
+      starLine = "All MCQ levels already unlocked.";
     } else {
-      const nextTier = tierConfigs[Math.min(nextTierIndex, tierConfigs.length - 1)];
+      const nextTier =
+        tierConfigs[Math.min(nextTierIndex, tierConfigs.length - 1)];
       starLine = `Need ${passThreshold}/${maxScore} to unlock ${nextTier.name}.`;
-    }
-
-    if (!passed) {
-      starLine = `Scored ${score}/${maxScore}. ${starLine}`;
     }
 
     if (progressionChanged) {
@@ -432,7 +468,7 @@ export function createMcqController({
       .map((tier) => {
         return `<span class="${tier.className}" aria-label="${tier.name} star">&#9733; ${tier.name}</span>`;
       })
-      .join(' ');
+      .join(" ");
   }
 
   function handleSubmitTest({ autoSubmitted = false } = {}) {
@@ -441,7 +477,9 @@ export function createMcqController({
     }
 
     const selectedChoiceIds = state.mcq.selectedQuestions.map((_, index) => {
-      const chosen = testContainer.querySelector(`input[name="question${index}"]:checked`);
+      const chosen = testContainer.querySelector(
+        `input[name="question${index}"]:checked`,
+      );
       return chosen ? chosen.value : null;
     });
 
@@ -449,37 +487,45 @@ export function createMcqController({
     const evaluation = evaluateMcqSubmission(
       state.mcq.selectedQuestions,
       selectedChoiceIds,
-      tierConfig.passRatio
+      tierConfig.passRatio,
     );
 
     if (!evaluation.isComplete && !autoSubmitted) {
-      const firstUnansweredIndex = selectedChoiceIds.findIndex((choiceId) => !choiceId);
-      testResultDiv.textContent = 'Please answer all questions before submitting.';
-      testResultDiv.className = 'test-result is-review';
-      testContainer.querySelector(`input[name="question${firstUnansweredIndex}"]`)?.focus();
+      const firstUnansweredIndex = selectedChoiceIds.findIndex(
+        (choiceId) => !choiceId,
+      );
+      testResultDiv.textContent =
+        "Please answer all questions before submitting.";
+      testResultDiv.className = "test-result is-review";
+      testContainer
+        .querySelector(`input[name="question${firstUnansweredIndex}"]`)
+        ?.focus();
       return;
     }
 
     evaluation.details.forEach((detail) => {
-      const questionFieldset = testContainer.querySelectorAll('.question')[detail.index];
+      const questionFieldset =
+        testContainer.querySelectorAll(".question")[detail.index];
       if (detail.selectedChoiceId && !detail.isCorrect) {
         const selectedRadio = testContainer.querySelector(
-          `input[name="question${detail.index}"][value="${detail.selectedChoiceId}"]`
+          `input[name="question${detail.index}"][value="${detail.selectedChoiceId}"]`,
         );
         if (selectedRadio) {
-          selectedRadio.parentElement.classList.add('wrong-answer-label');
+          selectedRadio.parentElement.classList.add("wrong-answer-label");
         }
       }
 
       const correctRadio = testContainer.querySelector(
-        `input[name="question${detail.index}"][value="${detail.correctChoiceId}"]`
+        `input[name="question${detail.index}"][value="${detail.correctChoiceId}"]`,
       );
 
       if (correctRadio) {
-        correctRadio.parentElement.classList.add('correct-answer-label');
+        correctRadio.parentElement.classList.add("correct-answer-label");
       }
 
-      const explanation = questionFieldset?.querySelector('.answer-explanation');
+      const explanation = questionFieldset?.querySelector(
+        ".answer-explanation",
+      );
       if (explanation) {
         explanation.textContent = detail.explanation;
         explanation.hidden = false;
@@ -500,25 +546,25 @@ export function createMcqController({
       tierName: tierConfig.name,
       tierIndex: activeTierIndex,
       timed: tierConfig.timeLimitSeconds > 0,
-      timedOut: autoSubmitted
+      timedOut: autoSubmitted,
     };
 
     const progression = calculateTierProgression({
       passed: evaluation.passed,
-      score: evaluation.score,
       maxScore: evaluation.maxScore,
-      passThreshold: evaluation.passThreshold
+      passThreshold: evaluation.passThreshold,
     });
 
     submitTestButton.hidden = true;
     if (retryTestButton) {
       retryTestButton.hidden = false;
-      retryTestButton.textContent = 'Try again';
+      retryTestButton.textContent = "Try again";
     }
+    testContainer.scrollTop = 0;
     showTestResult(state.mcq.lastResult, progression.starLine);
     saveResultButton.hidden = false;
     updateTimerDisplay();
-    testResultDiv.setAttribute?.('tabindex', '-1');
+    testResultDiv.setAttribute?.("tabindex", "-1");
     testResultDiv.focus?.();
   }
 
@@ -542,9 +588,9 @@ export function createMcqController({
     }
 
     const content = formatMcqResultText(state.mcq.lastResult);
-    const blob = new Blob([content], { type: 'text/plain' });
+    const blob = new Blob([content], { type: "text/plain" });
     const url = URL.createObjectURL(blob);
-    const a = doc.createElement('a');
+    const a = doc.createElement("a");
 
     a.href = url;
     a.download = getResultFilename(state.mcq.lastResult.completedAt);
@@ -556,21 +602,19 @@ export function createMcqController({
 
   function showTestResult(result, starLine) {
     const unlockedStarsMarkup = renderUnlockedTierStars();
-    let resultText = `Level ${result.tierIndex + 1} (${result.tierName}): ${result.score}/${
-      result.maxScore
-    }. `;
+    let resultText = `${result.tierName}: ${result.score}/${result.maxScore}. `;
 
     if (result.passed) {
-      resultText += 'Pass. ';
+      resultText += "Pass. ";
       if (result.passCode) {
         resultText += `Code: ${result.passCode}. `;
       }
     } else {
-      resultText += 'Fail. ';
+      resultText += "Fail. ";
     }
 
     if (result.timed && result.timedOut) {
-      resultText += 'Time expired. ';
+      resultText += "Time expired. ";
     }
 
     resultText += starLine;
@@ -584,8 +628,8 @@ export function createMcqController({
 
   function getResultFilename(completedAtIsoString) {
     const timestamp = completedAtIsoString
-      ? completedAtIsoString.replace(/[:-]/g, '').replace(/\.\d{3}Z$/, 'Z')
-      : 'unknown';
+      ? completedAtIsoString.replace(/[:-]/g, "").replace(/\.\d{3}Z$/, "Z")
+      : "unknown";
 
     return `mcq_result_${timestamp}.txt`;
   }
@@ -596,14 +640,14 @@ export function createMcqController({
       name: tier.name,
       unlocked: index <= nextTierIndex,
       completed: index <= unlockedTierIndex,
-      active: index === Math.min(nextTierIndex, tierConfigs.length - 1)
+      active: index === Math.min(nextTierIndex, tierConfigs.length - 1),
     }));
   }
 
   function getProgressState() {
     return {
       nextTierIndex,
-      unlockedTierIndex
+      unlockedTierIndex,
     };
   }
 
@@ -618,13 +662,13 @@ export function createMcqController({
     destroy: () => {
       clearMcqTimer();
       stateMachine.endMcqSession();
-      testContainer.innerHTML = '';
-      testResultDiv.textContent = '';
+      testContainer.innerHTML = "";
+      testResultDiv.textContent = "";
       updateTimerDisplay();
       unlockedTierIndex = -1;
       nextTierIndex = 0;
       activeTierIndex = 0;
       notifyProgressChange();
-    }
+    },
   };
 }

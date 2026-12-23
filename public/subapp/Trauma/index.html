@@ -8,7 +8,7 @@
       content="Trauma is an ocular trauma calculator for estimating visual outcome and practising injury scoring."
     />
     <meta name="author" content="WJW" />
-    <meta name="date" content="18/5/2026" />
+    <meta name="date" content="2026-12-13" />
     <meta name="application-name" content="Trauma" />
     <meta name="theme-color" content="#000000" />
     <title>Trauma</title>
@@ -18,7 +18,9 @@
 
     <link rel="stylesheet" href="styles.css?v=20260928-ui1" />
     <link rel="stylesheet" href="cup-achievement.css" />
-    <link rel="stylesheet" href="fleet-ui-refinements.css?v=20260930-ui2" />
+    <link rel="stylesheet" href="fleet-ui-refinements.css?v=20261213b" />
+    <link rel="stylesheet" href="compact-note.css?v=20261213b" />
+    <script src="compact-note.js?v=20261213b"></script>
   </head>
   <body>
     <header class="app-bar">
@@ -81,9 +83,7 @@
         >
           <span class="cup-achievement-icon" aria-hidden="true">&#9733;</span>
           <span class="cup-achievement-details">
-            <span id="cupAchievementLabel"
-              >Cup locked: complete Advanced MCQ</span
-            >
+            <span id="cupAchievementLabel">Cup locked: pass Advanced MCQ</span>
             <span
               id="cupAchievementCode"
               class="cup-achievement-code"
@@ -162,6 +162,9 @@
           </div>
           <div id="calculationContent" class="calculation-content" hidden></div>
           <div id="calculationActions" class="calculation-actions" hidden>
+            <button type="button" id="compactTrigger" aria-haspopup="dialog">
+              Compact referral
+            </button>
             <div
               class="result-actions"
               role="group"
@@ -238,7 +241,12 @@
         <h2 id="mcqModalTitle">MCQ Test</h2>
         <p id="mcqModalIntro" class="mcq-modal-intro"></p>
         <form id="mcqForm" class="mcq-form"></form>
-        <div id="mcqResult" class="mcq-result" aria-live="polite"></div>
+        <div
+          id="mcqResult"
+          class="mcq-result"
+          aria-live="polite"
+          tabindex="-1"
+        ></div>
         <div class="mcq-actions">
           <button id="submitMcqButton" class="mcq-action-button" type="button">
             Submit answers
@@ -273,16 +281,15 @@
           &times;
         </button>
         <div class="info-popup-header">
-          <h2 id="infoModalTitle">Ocular Trauma Score</h2>
+          <h2 id="infoModalTitle">Quick guide</h2>
         </div>
         <div class="info-popup-body">
           <section class="info-look-section info-look-section--intro">
             <p class="info-section-title">Purpose</p>
             <p class="info-purpose-copy">
-              Use this after an eye-injury assessment: you select the presenting
-              VA and risk findings you observed. The app estimates visual
-              prognosis using its configured OTS-style calculation. It does not
-              determine treatment urgency or replace trauma management.
+              Enter the presenting visual acuity (VA) and risk factors. The
+              Ocular Trauma Score estimates visual outcome. It does not
+              determine treatment urgency or replace trauma care.
             </p>
             <p>
               Published OTS estimates are about 80% accurate for mechanical
@@ -326,16 +333,16 @@
               white-space: nowrap;
             "
           >
-            v1 · 30/9/2026
+            v1 · 13/12/2026
           </p>
         </div>
       </div>
     </div>
 
     <script src="scoring-engine.js?v=20260929-ots1"></script>
-    <script src="script.js?v=20260929-ots1"></script>
+    <script src="script.js?v=20261213b"></script>
     <script src="shell-controller.js?v=20260726-refactor1"></script>
-    <script src="cup-achievement.js?v=20260723-round1"></script>
+    <script src="cup-achievement.js?v=20261213b"></script>
     <script src="pwa.js"></script>
     <script src="../i18n-lo.js?v=20260901-2" defer></script>
   </body>

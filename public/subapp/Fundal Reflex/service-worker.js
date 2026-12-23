@@ -1,4 +1,4 @@
-const CACHE_NAME = "fundal-reflex-v1-1-20261208-guide-four-cases";
+const CACHE_NAME = "fundal-reflex-v1-1-20261213b-host";
 const APP_SHELL = [
   "../i18n-lo.js?v=20260901-2",
   "./i18n-lo.js?v=20260828-6",
@@ -13,14 +13,14 @@ const APP_SHELL = [
   "../../guide-previews/fundal-quiz.webp",
   "./assets/case-thumbnails/zero.webp",
   "../../images/full-pupil/arclight-held.webp",
-  "./fleet-ui-refinements.css?v=20261204-demo",
+  "./fleet-ui-refinements.css?v=20261213b",
   "./style.css?v=20261002-host1",
   "./cup-achievement.css",
-  "./app.bundle.js?v=20261002-host1",
+  "./app.bundle.js?v=20261213b",
   "./eye-fullscreen.js?v=20261204-feedback",
   "./manifest.webmanifest",
   "./favicon.svg",
-  "./cup-achievement.js?v=20260723-round1",
+  "./cup-achievement.js?v=20261213b",
   "./styles/base.css",
   "./styles/menus.css",
   "./styles/controls-results.css",

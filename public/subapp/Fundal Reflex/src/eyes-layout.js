@@ -77,14 +77,10 @@ export function applyIrisLayoutPosition(iris) {
 
   const caseOffset = iris.caseOffset || { x: 0, y: 0 };
   const manualOffset = iris.manualOffset || { x: 0, y: 0 };
-  iris.style.setProperty(
-    "--iris-layout-x",
-    `${caseOffset.x + manualOffset.x}px`,
-  );
-  iris.style.setProperty(
-    "--iris-layout-y",
-    `${caseOffset.y + manualOffset.y}px`,
-  );
+  const { halfWidthPx, halfHeightPx } = getIrisHalfSize(iris);
+
+  iris.style.left = `calc(50% - ${halfWidthPx}px + ${caseOffset.x + manualOffset.x}px)`;
+  iris.style.top = `calc(50% - ${halfHeightPx}px + ${caseOffset.y + manualOffset.y}px)`;
 }
 
 export function setManualDragReflexBoost(iris, factor) {

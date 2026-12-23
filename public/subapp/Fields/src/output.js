@@ -921,6 +921,9 @@ function updateAnalysisOutput(eyeState) {
   const siteEl = document.getElementById("analysis-site");
   if (!analysisEl || !siteEl || !outEl) return;
 
+  const compact = document.getElementById("compactTrigger");
+  if (compact && typeof hasCurrentAssessmentData === "function")
+    compact.disabled = !hasCurrentAssessmentData();
   const assessmentIsExplicitlyIncomplete =
     eyeState &&
     typeof eyeState === "object" &&

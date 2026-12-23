@@ -10,9 +10,11 @@ export function initializeSimpleModeToggle(onModeChange) {
   updateSimpleMode(simpleToggleCheckbox.checked);
 
   simpleToggleCheckbox.addEventListener("change", () => {
+    if (onModeChange && !onModeChange(simpleToggleCheckbox.checked)) {
+      simpleToggleCheckbox.checked = !simpleToggleCheckbox.checked;
+      return;
+    }
     updateSimpleMode(simpleToggleCheckbox.checked);
-    if (typeof onModeChange === "function")
-      onModeChange(simpleToggleCheckbox.checked);
   });
 }
 

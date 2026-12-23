@@ -495,7 +495,7 @@
       {
         id: "tp5",
         prompt:
-          "Left half is missing in both eyes. Which back-pathway side is likely affected?",
+          "A patient misses the left half of the chart with either eye covered. Which side of the back pathway fits?",
         answer: "rightPost",
         options: [
           { key: "rightPost", label: "Right brain pathway" },
@@ -519,7 +519,8 @@
       },
       {
         id: "ti2",
-        prompt: "Right homonymous hemianopia usually localizes to:",
+        prompt:
+          "Testing shows right-sided field loss in both eyes. Where does this pattern localise?",
         answer: "leftPost",
         options: [
           { key: "leftPost", label: "Left post-chiasmal pathway" },
@@ -530,13 +531,11 @@
       },
       {
         id: "ti3",
-        prompt: "Left superior quadrantanopia is most consistent with:",
+        prompt:
+          "The upper left quadrant is missing in both eyes. Which fibres fit this pattern?",
         answer: "rightMeyer",
         options: [
-          {
-            key: "rightMeyer",
-            label: "Right temporal radiations (Meyer loop)",
-          },
+          { key: "rightMeyer", label: "Right temporal radiations" },
           { key: "rightParietal", label: "Right parietal radiations" },
           { key: "leftMeyer", label: "Left temporal radiations (Meyer loop)" },
           { key: "chiasm", label: "Optic chiasm" },
@@ -560,10 +559,13 @@
         options: [
           {
             key: "rare",
-            label:
-              "Rare bilateral ocular/optic-nerve or lateral chiasmal causes",
+            label: "Bilateral eye, nerve or lateral chiasm disease",
           },
-          { key: "leftPost", label: "Left post-chiasmal lesion" },
+          {
+            key: "leftPost",
+            label:
+              "An isolated left-sided post-chiasmal lesion affecting both eyes",
+          },
           { key: "rightPost", label: "Right post-chiasmal lesion" },
           { key: "chiasm", label: "Classic central chiasmal compression" },
         ],
@@ -583,7 +585,8 @@
       },
       {
         id: "ta2",
-        prompt: "Left optic tract lesion classically causes:",
+        prompt:
+          "A lesion affects the left optic tract. Which field defect would you expect?",
         answer: "rightHom",
         options: [
           { key: "rightHom", label: "Right homonymous hemianopia" },
@@ -616,10 +619,11 @@
       },
       {
         id: "ta5",
-        prompt: "Homonymous hemianopia usually indicates:",
+        prompt:
+          "Both eyes miss the same side of the visual field. Which part of the pathway fits?",
         answer: "post",
         options: [
-          { key: "post", label: "Post-chiasmal pathway lesion" },
+          { key: "post", label: "Behind the optic chiasm" },
           { key: "chiasm", label: "Optic chiasm compression" },
           { key: "single", label: "Single optic nerve lesion" },
           { key: "retina", label: "Retinal disease only" },
