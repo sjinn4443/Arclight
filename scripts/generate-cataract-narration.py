@@ -29,22 +29,6 @@ def localized_cues(script, language):
     return cues
 
 
-def match_fundoscopy_voice(ffmpeg, master, duration):
-    """Match synthesized English to the original How to Examine recording."""
-    output = master.with_name("fundoscopy-matched.wav")
-    filters = (
-        "rubberband=pitch=0.850:formant=preserved:transients=crisp:pitchq=quality,"
-        "highpass=f=85,lowshelf=f=275:g=0.4,"
-        "equalizer=f=1450:t=o:w=1.65:g=-2.7,"
-        "equalizer=f=2800:t=o:w=1.4:g=2.1,volume=1.55dB,apad"
-    )
-    pipeline.run([
-        str(ffmpeg), "-y", "-loglevel", "error", "-i", str(master),
-        "-af", filters, "-t", str(duration), "-c:a", "pcm_s16le", str(output),
-    ])
-    return output
-
-
 def add_exam_recording(ffmpeg, master, script, language):
     """Insert the original guide recording after any TTS processing."""
     excerpt = script["recordedExcerpt"]
@@ -77,8 +61,13 @@ async def main():
             cues = [cue for cue in cues if cue["id"] in selected_ids]
             if {c["id"] for c in cues} != selected_ids:
                 raise ValueError("Unknown requested cue IDs")
-        recorded_ids = set(script["recordedExcerpt"]["cueIds"])
-        include_exam = not selected_ids or bool(selected_ids & recorded_ids)
+        # English uses the same synthesis pipeline for every cue.
+        recorded_ids = (
+            set(script["recordedExcerpt"]["cueIds"]) if language != "en" else set()
+        )
+        include_exam = bool(recorded_ids) and (
+            not selected_ids or bool(selected_ids & recorded_ids)
+        )
         if include_exam and selected_ids:
             # Replace the entire continuous recording in one pass.
             cues = [c for c in localized_cues(script, language) if c["id"] in selected_ids | recorded_ids]
@@ -89,8 +78,6 @@ async def main():
             await pipeline.generate_tts_cues(script, language, synthesized, work)
         master = work / "master.wav"
         qa = pipeline.mix_language(ffmpeg, script, language, synthesized, work, master)
-        if language == "en" and synthesized:
-            master = match_fundoscopy_voice(ffmpeg, master, script["durationSeconds"])
         if include_exam:
             master = add_exam_recording(ffmpeg, master, script, language)
         track = folder / f"{language}.m4a"

@@ -13,6 +13,7 @@ const deferredShellAsset =
 const deferredCataractArtwork =
   /^\/scrolly\/conditions\/cataract\/images\/(?:[^/]+\.(?:png|jpg)|bubble-[^/]+\.webp)$/;
 
+/** @param {string} url */
 function isDeferredShellAsset(url) {
   return deferredShellAsset.test(url) || deferredCataractArtwork.test(url);
 }
