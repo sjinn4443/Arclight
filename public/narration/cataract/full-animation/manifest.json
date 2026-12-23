@@ -1,41 +1,38 @@
 {
   "schemaVersion": 1,
-  "durationSeconds": 331,
+  "durationSeconds": 304,
   "tracks": {
     "en": {
       "src": "en.m4a",
       "label": "English",
       "voice": "en-GB-SoniaNeural",
-      "bytes": 1458488,
-      "sha256": "6ecee51ba93204b944ea37359b09c728a7724ef37aed5f57b6a7243fa19e30dc",
-      "durationSeconds": 331.01
+      "bytes": 1149122,
+      "sha256": "f19ff24e649f2bdfe17f39b77290cc4344960187f10006f592a7b2173fbcf4b9",
+      "durationSeconds": 304.0
     },
     "ko": {
       "src": "ko.m4a",
       "label": "한국어",
       "voice": "ko-KR-SunHiNeural",
-      "bytes": 1519858,
-      "sha256": "43c5e678a4850aa6e61a1122ad2b827fadc005c61ecf7e2e9958c959deec8bf1",
-      "durationSeconds": 331.01
+      "bytes": 1196393,
+      "sha256": "8b3ba321ac5ff9dd99338edb186a4de0e9b5a98de8a47b6c1b6cb14f125beb3d",
+      "durationSeconds": 304.0
     },
     "ur": {
       "src": "ur.m4a",
-      "captions": "ur.vtt",
-      "bytes": 1505913,
-      "sha256": "259b1f455624bb042c644f3880c5734082f699b7add59a80e794b0543c2c6e86",
       "label": "اردو",
       "voice": "ur-PK-UzmaNeural",
-      "durationSeconds": 331
+      "bytes": 1189810,
+      "sha256": "036cd17a68702f7182fb5806ea4f3192b394a972561e92b7040e5d8ed0f50466",
+      "durationSeconds": 304.0
     },
     "ny": {
       "src": "ny.m4a",
-      "captions": "ny.vtt",
       "label": "Chichewa",
       "voice": "facebook/mms-tts-nya",
-      "durationSeconds": 331.01,
-      "bytes": 589367,
-      "sha256": "c46e13051b9f651219128cc1866266edcc17d69fef5c0b67d4547cc5063e7252",
-      "modelLicense": "CC-BY-NC-4.0"
+      "bytes": 1712364,
+      "sha256": "6fa0e0bc2589be526d95204110b938ce53ce87fd495651c2edb6f13f2a4e7639",
+      "durationSeconds": 304.0
     }
   }
 }

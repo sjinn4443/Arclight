@@ -14,7 +14,12 @@ function writeCaptions(
       if (!text) return [];
       const last = script.cues.find((c) => c.id === cue.captionUntil);
       return [
-        { id: cue.id, start: cue.start, end: last?.end ?? cue.end, text },
+        {
+          id: cue.id,
+          start: cue.startByLanguage?.[language] ?? cue.start,
+          end: last?.end ?? cue.endByLanguage?.[language] ?? cue.end,
+          text,
+        },
       ];
     });
     cues.push(

@@ -3776,6 +3776,20 @@ function scheduleStagePosterHideCheck(controller, options = {}) {
   controller.posterHideCheckRafId = requestAnimationFrame(tick);
 }
 
+function setSectionShortcutText(link, cfg, language, title) {
+  const text = cfg.getSectionShortcutLabel?.(language, title) || "Open guide";
+  const copy = link.querySelector("span");
+  copy.replaceChildren();
+  text.split("\n").forEach((line, i) => {
+    const tag = document.createElement(
+      line === title || !text.includes("\n") ? "strong" : "small",
+    );
+    tag.textContent = line;
+    if (i) copy.append(" ");
+    copy.append(tag);
+  });
+}
+
 function buildAnimationSlots(listEl, label, count, cfg = null) {
   if (!listEl) return [];
 
@@ -3841,10 +3855,18 @@ function buildAnimationSlots(listEl, label, count, cfg = null) {
         const shortcut = document.createElement("a");
         shortcut.className = "fundal-reflex-section-shortcut";
         shortcut.href = sectionMeta.shortcut;
-        shortcut.textContent =
-          cfg?.getSectionShortcutLabel?.(getFundalTextLanguage(cfg)) ||
-          "Open guide";
-        shortcut.dataset.sectionShortcut = "true";
+        const copy = document.createElement("span");
+        const arrow = document.createElement("i");
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = ">";
+        shortcut.append(copy, arrow);
+        setSectionShortcutText(
+          shortcut,
+          cfg,
+          getFundalTextLanguage(cfg),
+          titleEl.textContent,
+        );
+        shortcut.dataset.sectionShortcut = sectionMeta.title;
         shortcut.dataset.i18nSkip = "true";
         if (sectionMeta.shortcut.startsWith("#/videos/")) {
           shortcut.dataset.page = sectionMeta.shortcut.split("/")[2];
@@ -3920,6 +3942,22 @@ function buildAnimationSlots(listEl, label, count, cfg = null) {
 
     item.appendChild(stage);
     item.appendChild(segmentText);
+    if (
+      cfg.repeatSectionShortcut &&
+      (sectionStarts.has(i + 1) || i === count - 1)
+    ) {
+      const shortcut = currentListEl
+        .closest(".fundal-reflex-examination-section")
+        ?.querySelector(
+          ".fundal-reflex-section-divider .fundal-reflex-section-shortcut",
+        );
+      if (shortcut) {
+        const link = shortcut.cloneNode(true);
+        link.classList.add("fundal-reflex-section-shortcut--end");
+        link.hidden = true;
+        item.appendChild(link);
+      }
+    }
     item.appendChild(downArrow);
     currentListEl.appendChild(item);
     stages.push(stage);
@@ -8733,17 +8771,20 @@ function initializeStageAutoplayMode(
 
   const setScrollHostTop = (targetTop, metrics = getScrollHostMetrics()) => {
     const safeTop = Math.max(0, Math.round(Number(targetTop) || 0));
+    // Resolve the final position before the playback lock samples scrollTop.
+    const behavior =
+      cfg.pageId === CATARACT_SCROLL_CONFIG.pageId ? "instant" : "auto";
 
     if (metrics.type === "page" && pageContent) {
       if (typeof pageContent.scrollTo === "function") {
-        pageContent.scrollTo({ top: safeTop, behavior: "auto" });
+        pageContent.scrollTo({ top: safeTop, behavior });
       } else {
         pageContent.scrollTop = safeTop;
       }
       return;
     }
 
-    window.scrollTo({ top: safeTop, behavior: "auto" });
+    window.scrollTo({ top: safeTop, behavior });
   };
 
   const states = stages.map((stage, idx) => {
@@ -8770,6 +8811,11 @@ function initializeStageAutoplayMode(
         topNavEl?.querySelector("[data-fundal-page-next-btn='1']") || null,
       replayBtn: null,
       segmentTextEl,
+      endShortcut: cfg.repeatSectionShortcut
+        ? stage.parentElement.querySelector(
+            ".fundal-reflex-section-shortcut--end",
+          )
+        : null,
       segmentStartTexts: [],
       segmentTextTriggerFrames: [],
       finalSummaryBulletLines: [],
@@ -8967,8 +9013,10 @@ function initializeStageAutoplayMode(
     let nextIndex = -1;
     const narrationCues = cfg.getNarrationCues?.(state.fileIndex);
     if (cfg.narrationTimeline && narrationCues?.length) {
+      const language = stageNarration?.getLanguage();
       narrationCues.forEach((cue, idx) => {
-        if (Number(state.timelineTime) >= cue.start) nextIndex = idx;
+        const start = cue.startByLanguage?.[language] ?? cue.start;
+        if (Number(state.timelineTime) >= start) nextIndex = idx;
       });
       if (nextIndex < 0) return;
     } else if (Array.isArray(state.segmentTextTriggerFrames)) {
@@ -9061,6 +9109,7 @@ function initializeStageAutoplayMode(
 
   function hideStageControls(state) {
     if (!state) return;
+    if (state.endShortcut) state.endShortcut.hidden = true;
     const replayBtn = ensureStageReplayButtonElement(
       state.stage,
       state.replayBtn,
@@ -9097,6 +9146,7 @@ function initializeStageAutoplayMode(
   function showStageControls(state) {
     if (!state) return;
     if (cfg.narrationTimeline && state.playing) return;
+
     const replayBtn = ensureStageReplayButtonElement(
       state.stage,
       state.replayBtn,
@@ -9126,6 +9176,7 @@ function initializeStageAutoplayMode(
       arrowEl.disabled = !showAdvance;
       arrowEl.classList.toggle("is-visible", showAdvance);
     }
+    if (state.endShortcut) state.endShortcut.hidden = !state.completed;
     updateStageControlAnchors(state);
     updateTopStageNavigation(state);
   }
@@ -9430,6 +9481,36 @@ function initializeStageAutoplayMode(
       return getFirstStageStartScrollTop(metrics);
     const baseTop = getBaseCenteredScrollTopForStage(stage, metrics);
     if (!cfg.fitCaptionsInViewport && !cfg.centerPlaybackGroup) return baseTop;
+    // Centre the visible stage below the fixed lesson header.
+    if (
+      cfg.pageId === CATARACT_SCROLL_CONFIG.pageId &&
+      getComputedStyle(stage.parentElement).display === "grid"
+    ) {
+      stage.style.removeProperty("--cataract-stage-width");
+      stage.parentElement
+        .querySelector(".childhood-fundal-segment-text")
+        ?.style.removeProperty("min-height");
+      const bar = document.querySelector("#visualAcuityWorkspace .va-bar");
+      const inset = Math.max(
+        0,
+        (bar?.getBoundingClientRect().bottom ?? getTopbarHeight()) -
+          metrics.topOffset,
+      );
+      const rect = stage.getBoundingClientRect();
+      const room = Math.max(0, metrics.viewportHeight - inset - rect.height);
+      // On a chapter's first scene keep the title and shortcut in view too.
+      const item = stage.parentElement;
+      const header =
+        !item.previousElementSibling &&
+        item
+          .closest(".fundal-reflex-examination-section")
+          ?.querySelector(".fundal-reflex-section-divider");
+      const headerSpace = header
+        ? rect.top - header.getBoundingClientRect().top + 10
+        : 0;
+      const gap = Math.max(room / 2, Math.min(headerSpace, room));
+      return Math.max(0, getAbsoluteTopForStage(stage, metrics) - inset - gap);
+    }
     const state = states[Number(stage.dataset.fileIndex)];
     const caption = state?.segmentTextEl;
     if (
@@ -9463,6 +9544,57 @@ function initializeStageAutoplayMode(
     const captionHeight = measure.getBoundingClientRect().height;
     measure.remove();
     const gap = parseFloat(getComputedStyle(caption).marginTop) || 0;
+    if (
+      cfg.fitCaptionsInViewport &&
+      cfg.repeatSectionShortcut &&
+      page.hasAttribute("data-mobile-learning")
+    ) {
+      // Allow for the fixed navigation and for controls which appear on completion.
+      const top = Math.max(metrics.topOffset, getTopbarHeight()) + 8;
+      const dock = document.querySelector(
+        ".mobile-learning-dock:not([hidden])",
+      );
+      const bottom = Math.min(
+        metrics.topOffset + metrics.viewportHeight,
+        dock?.getBoundingClientRect().top || window.innerHeight,
+      );
+      if (state === states.at(-1))
+        caption.style.minHeight = captionHeight + "px";
+      let reserved = captionHeight + gap + 16;
+      if (state.arrowEl && hasAdvanceControl(state))
+        reserved += 24 + state.arrowEl.getBoundingClientRect().height;
+      if (state.endShortcut) {
+        const link = state.endShortcut.cloneNode(true);
+        link.hidden = false;
+        link.style.cssText = "visibility:hidden;position:absolute";
+        caption.parentElement.appendChild(link);
+        const style = getComputedStyle(link);
+        reserved +=
+          link.getBoundingClientRect().height +
+          parseFloat(style.marginTop) +
+          parseFloat(style.marginBottom);
+        link.remove();
+      }
+      const header = stage.parentElement.previousElementSibling
+        ? null
+        : stage
+            .closest(".fundal-reflex-examination-section")
+            ?.querySelector(".fundal-reflex-section-divider");
+      const headerHeight = header?.getBoundingClientRect().height || 0;
+      const room = bottom - top - reserved - headerHeight;
+      stage.style.setProperty(
+        "--cataract-stage-width",
+        Math.max(158, (room * 1169) / 1280) + "px",
+      );
+      const spare = Math.max(0, room - stage.getBoundingClientRect().height);
+      return Math.max(
+        0,
+        getAbsoluteTopForStage(stage, metrics) -
+          (top - metrics.topOffset) -
+          headerHeight -
+          spare / 2,
+      );
+    }
     if (cfg.centerPlaybackGroup) {
       caption.style.minHeight = `${captionHeight}px`;
       return getCenteredGroupScrollTop(stage, metrics, captionHeight, gap);
@@ -9486,6 +9618,12 @@ function initializeStageAutoplayMode(
   function getFirstStageStartScrollTop(metrics = getScrollHostMetrics()) {
     const firstStage = stages[0];
     if (!firstStage) return 0;
+    // The unheaded introduction also needs room for its captions and Next.
+    if (
+      cfg.pageId === CATARACT_SCROLL_CONFIG.pageId &&
+      page.hasAttribute("data-mobile-learning")
+    )
+      return getCenteredScrollTopForStage(firstStage, metrics);
     // Start the desktop lesson at the top of its card, including the rounded frame.
     if (page.dataset.vaView === "guide") return 0;
     if (cfg.centerPlaybackGroup && !cfg.topAlignedFirstStage)
@@ -10652,16 +10790,15 @@ function initializeStageAutoplayMode(
     let narrationFinishedAt = null;
     const tick = () => {
       if (sessionDisposed || !state.playing) return;
+      const language = stageNarration.getLanguage();
+      const timeline =
+        cfg.narrationTimelineByLanguage?.[language]?.[state.fileIndex] ??
+        originalPoints;
       const localizedEnd =
-        cfg.narrationClipsByFile?.[state.fileIndex]?.endByLanguage?.[
-          stageNarration.getLanguage()
-        ];
+        cfg.narrationClipsByFile?.[state.fileIndex]?.endByLanguage?.[language];
       const points = Number.isFinite(localizedEnd)
-        ? [
-            ...originalPoints.slice(0, -1),
-            [localizedEnd, originalPoints.at(-1)[1]],
-          ]
-        : originalPoints;
+        ? [...timeline.slice(0, -1), [localizedEnd, timeline.at(-1)[1]]]
+        : timeline;
       const visualEnd =
         points[points.length - 1][0] +
         Math.max(0, Number(cfg.narrationCompletionPauseSeconds) || 0);
@@ -10891,8 +11028,12 @@ function initializeStageAutoplayMode(
         );
       });
       page.querySelectorAll("[data-section-shortcut]").forEach((shortcut) => {
-        shortcut.textContent =
-          cfg.getSectionShortcutLabel?.(language) || "Open guide";
+        setSectionShortcutText(
+          shortcut,
+          cfg,
+          language,
+          cfg.getSectionTitle(shortcut.dataset.sectionShortcut, language),
+        );
       });
     }
     states.forEach((state) => {

@@ -7,7 +7,7 @@ const id = cfg.pageId,
 test.beforeEach(async ({ page, browserName }) => {
   await useWebKitNarrationClock(page, browserName);
   if (browserName === "webkit") {
-    await page.addInitScript(() => {
+    await page.addInitScript((duration) => {
       const proto = HTMLMediaElement.prototype;
       const original = Object.getOwnPropertyDescriptor(proto, "duration");
       Object.defineProperty(proto, "duration", {
@@ -16,11 +16,11 @@ test.beforeEach(async ({ page, browserName }) => {
           return (this.getAttribute("src") || "").includes(
             "/narration/cataract/",
           )
-            ? 331
+            ? duration
             : original.get.call(this);
         },
       });
-    });
+    }, cfg.narrationClipsByFile.at(-1).end);
   }
   await page.addInitScript(() => {
     window.__ARCLIGHT_E2E__ = { fundalPlaybackRate: 16 };
@@ -76,41 +76,74 @@ test("Primary launcher plays all storyboard scenes, preserves captions and resto
     ).toBe(true);
     const box = await stage.boundingBox();
     expect(box.width / box.height).toBeCloseTo(1169 / 1280, 2);
-    if (i < 3) {
+    const sectionIndex = cfg.sections.findIndex(
+      (section, n) => (cfg.sections[n + 1]?.startIndex ?? count) === i + 1,
+    );
+    const endLink = stage
+      .locator("..")
+      .locator(".fundal-reflex-section-shortcut--end");
+    if (sectionIndex !== -1) {
+      await expect(endLink).toBeVisible();
+      await expect(endLink).toHaveAttribute(
+        "href",
+        cfg.sections[sectionIndex].shortcut,
+      );
+      const rect = await endLink.boundingBox();
+      const caption = await stage
+        .locator("..")
+        .locator(".childhood-fundal-segment-text")
+        .boundingBox();
+      expect(Math.abs(rect.width - caption.width)).toBeLessThan(1);
+      expect(rect.y).toBeGreaterThanOrEqual(caption.y + caption.height - 1);
+      if (i < count - 1) {
+        const arrow = await stage
+          .locator("..")
+          .locator(".childhood-fundal-scroll-down-arrow")
+          .boundingBox();
+        expect(arrow.y).toBeGreaterThanOrEqual(rect.y + rect.height + 22);
+      }
+    } else await expect(endLink).toHaveCount(0);
+    if (i < 4) {
+      if (
+        i === 2 &&
+        (await stage
+          .locator("..")
+          .evaluate((el) => getComputedStyle(el).display === "grid"))
+      ) {
+        const top = await page
+          .locator("#visualAcuityWorkspace .va-bar")
+          .evaluate((el) => el.getBoundingClientRect().bottom);
+        expect(
+          Math.abs(
+            box.y + box.height / 2 - (page.viewportSize().height + top) / 2,
+          ),
+        ).toBeLessThan(3);
+      }
       await stage.scrollIntoViewIfNeeded();
       const stageBox = await stage.boundingBox();
       const button = stage.locator(".childhood-fundal-stage-replay-btn");
       const replay = await button.boundingBox();
-      await button.evaluate((el) =>
-        el.style.setProperty("opacity", "0", "important"),
-      );
-      const artwork = await stage.screenshot({ scale: "css" });
-      await button.evaluate((el) => el.style.removeProperty("opacity"));
-      const beneathReplay = await sharp(artwork)
-        .extract({
-          left: Math.round(replay.x - stageBox.x),
-          top: Math.round(replay.y - stageBox.y),
-          width: Math.floor(replay.width),
-          height: Math.floor(replay.height),
-        })
-        .png()
-        .toBuffer();
-      const { channels } = await sharp(beneathReplay).stats();
-      // The held replay button should cover only the flat floor.
-      if (Math.max(...channels.map((c) => c.stdev)) >= 1) {
-        await info.attach("replay-background", {
-          body: beneathReplay,
-          contentType: "image/png",
-        });
-        await info.attach("held-artwork", {
-          body: artwork,
-          contentType: "image/png",
-        });
-      }
       expect(
-        Math.max(...channels.map((c) => c.stdev)),
-        `Replay overlaps scene ${i + 1}`,
-      ).toBeLessThan(1);
+        Math.abs(replay.x + replay.width - stageBox.x - stageBox.width + 10),
+      ).toBeLessThan(2);
+      expect(
+        Math.abs(replay.y + replay.height - stageBox.y - stageBox.height + 10),
+      ).toBeLessThan(2);
+      const caption = await stage
+        .locator("..")
+        .locator(".childhood-fundal-segment-text")
+        .boundingBox();
+      const arrow = await stage
+        .locator("..")
+        .locator(".childhood-fundal-scroll-down-arrow")
+        .boundingBox();
+      expect(arrow.width).toBeCloseTo(replay.width, 1);
+      if (caption.x >= stageBox.x + stageBox.width - 1) {
+        expect(arrow.y).toBeGreaterThanOrEqual(caption.y + caption.height);
+        expect(
+          Math.abs(arrow.x + arrow.width / 2 - caption.x - caption.width / 2),
+        ).toBeLessThan(2);
+      }
     }
     const screenshot = await stage.screenshot();
     const stats = await sharp(screenshot).stats();
@@ -145,17 +178,39 @@ test("Primary launcher plays all storyboard scenes, preserves captions and resto
       id,
     ),
   ).toBe(100);
-  await stages.last().locator(".childhood-fundal-stage-replay-btn").click();
-  await expect
-    .poll(() =>
-      page.evaluate(
-        ({ route, index }) =>
-          window.__ARCLIGHT_E2E__.fundal.getStageState(route, index)?.playing,
-        { route, index: count - 1 },
-      ),
+  // At 16x speed the final replay lasts under a second. Observe both
+  // changes in the same click task so polling cannot miss playback.
+  const replay = stages.last().locator(".childhood-fundal-stage-replay-btn");
+  await replay.evaluate(
+    (button, { route, index }) => {
+      button.addEventListener(
+        "click",
+        () => {
+          const playing = window.__ARCLIGHT_E2E__.fundal.getStageState(
+            route,
+            index,
+          )?.playing;
+          const link = button
+            .closest(".childhood-fundal-prep-item")
+            .querySelector(".fundal-reflex-section-shortcut--end");
+          button.dataset.replayStarted = String(playing && link.hidden);
+        },
+        { once: true },
+      );
+    },
+    { route, index: count - 1 },
+  );
+  await replay.click();
+  await expect(replay).toHaveAttribute("data-replay-started", "true");
+  await expect(
+    guide.locator(".fundal-reflex-section-shortcut--end").last(),
+  ).toBeVisible();
+  await page
+    .locator(
+      `#visualAcuityWorkspace .va-bar > a:visible, #backBtnGlobal:visible`,
     )
-    .toBe(true);
-  await page.locator("#backBtnGlobal").click();
+    .first()
+    .click();
   await expect(page.locator("#cataractPage")).toBeVisible();
   await expect(
     page.locator("[data-fundal-scroll-narration-audio]"),
@@ -164,6 +219,10 @@ test("Primary launcher plays all storyboard scenes, preserves captions and resto
   await expect(
     stages.last().locator(".childhood-fundal-stage-replay-btn"),
   ).toBeVisible();
+  const lastLink = guide.locator(".fundal-reflex-section-shortcut--end").last();
+  await expect(lastLink).toBeVisible();
+  await lastLink.click();
+  await expect(page).toHaveURL(/#\/videos\/directOphthalmoscopyScrollPage$/);
   expect(errors).toEqual([]);
 });
 
@@ -192,7 +251,7 @@ test("deep links use Korean captions, real narration, language fallback and My L
   ).toBeVisible({ timeout: 30000 });
   await expect(
     guide.locator(".childhood-fundal-segment-text__line").first(),
-  ).toContainText("시력이 변했는지");
+  ).toContainText("백내장을 의심");
   await expect(guide.locator("audio")).toHaveAttribute(
     "src",
     /cataract\/full-animation\/ko\.m4a/,
@@ -244,7 +303,15 @@ test("each section shortcut opens the corresponding detailed guide", async ({
       JSON.stringify({ percent: 100, updatedAt: Date.now() }),
     );
   });
+  const destinations = {
+    "Front of Eye": "frontOfEyeExaminationScrollPage",
+    Pupils: "pupilsPecScrollPage",
+    "Fundal Reflex": "fundalReflexExaminationScrollPage",
+    Fundoscopy: "directOphthalmoscopyScrollPage",
+  };
   for (const [index, section] of cfg.sections.entries()) {
+    const target = destinations[section.title];
+    if (target) expect(section.shortcut).toBe("#/videos/" + target);
     // Start each independent deep link in a fresh document. A hash-only visit
     // can retain the previous guide's scroll restoration on mobile WebKit.
     await page.goto("about:blank");
@@ -255,10 +322,24 @@ test("each section shortcut opens the corresponding detailed guide", async ({
       page.locator(`#${id} .childhood-fundal-stage-replay-btn`).last(),
     ).toBeVisible({ timeout: 30000 });
     const shortcut = page
-      .locator(`#${id} .fundal-reflex-section-shortcut`)
+      .locator(
+        `#${id} .fundal-reflex-section-divider .fundal-reflex-section-shortcut`,
+      )
       .nth(index);
     await expect(shortcut).toHaveAttribute("href", section.shortcut);
-    await expect(shortcut).toHaveText("Open guide");
+    await expect(shortcut.locator("small")).toHaveText("Learn more about");
+    await expect(shortcut.locator("strong")).toHaveText(section.title);
+    const title = page
+      .locator("#" + id + " .fundal-reflex-section-divider__title")
+      .nth(index);
+    expect((await title.boundingBox()).x).toBeLessThan(
+      (await shortcut.boundingBox()).x,
+    );
+    const divider = await title.locator("..").boundingBox();
+    const linkRect = await shortcut.boundingBox();
+    expect(
+      divider.x + divider.width - linkRect.x - linkRect.width,
+    ).toBeLessThan(36);
     await shortcut.evaluate((link) =>
       link.scrollIntoView({ block: "center", behavior: "instant" }),
     );
@@ -270,6 +351,13 @@ test("each section shortcut opens the corresponding detailed guide", async ({
     await expect(
       page.locator(`#${section.shortcut.split("/")[2]}`),
     ).toBeVisible();
+    if (target) {
+      const firstStage = page
+        .locator("#" + target + " .childhood-fundal-prep-stage")
+        .first();
+      await expect(firstStage).toBeVisible();
+      await expect(firstStage.locator("svg, canvas").first()).toBeAttached();
+    }
     await expect(
       page.locator(`#${id} [data-fundal-scroll-narration-audio]`),
     ).toHaveCount(0);

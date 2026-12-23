@@ -10,11 +10,17 @@ const {
 
 const deferredShellAsset =
   /^\/(?:subapp\/[^/]+\/assets\/guide\/|images\/full-pupil\/patient-detail-\d+\.webp$)/;
+const deferredCataractArtwork =
+  /^\/scrolly\/conditions\/cataract\/images\/(?:[^/]+\.(?:png|jpg)|bubble-[^/]+\.webp)$/;
+
+function isDeferredShellAsset(url) {
+  return deferredShellAsset.test(url) || deferredCataractArtwork.test(url);
+}
 
 // Keep original URLs across the shell and the separately deployable content tree.
 /** @param {string} url */
 function isPackAsset(url) {
-  if (deferredShellAsset.test(url)) return false;
+  if (isDeferredShellAsset(url)) return false;
   return (
     /^\/documents\/ears\//.test(url) ||
     /^\/(?:videos|video-hls|video-subtitles|narration|subapp|scrolly|scrolls|AnteriorSegmentQuiz)\//.test(
@@ -83,7 +89,7 @@ async function packageDistribution(root) {
   const shell = await collectOfflineAssetManifest(root);
   const media = await collectOfflineAssetManifest(mediaRoot);
   const deferredAssets = shell.assets.filter(
-    ({ url }) => lazyCaptions.has(url) || deferredShellAsset.test(url),
+    ({ url }) => lazyCaptions.has(url) || isDeferredShellAsset(url),
   );
   const deferredUrls = new Set(deferredAssets.map(({ url }) => url));
   /** @type {Record<string, string>} */

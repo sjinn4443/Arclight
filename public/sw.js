@@ -5,7 +5,7 @@ if (typeof importScripts === "function") {
 }
 const CACHE_NAME =
   typeof __BUILD_CACHE_NAME__ === "undefined"
-    ? "arclight-static-v195"
+    ? "arclight-static-v196"
     : __BUILD_CACHE_NAME__;
 const MAX_MESSAGE_CACHE_URLS = 10000;
 const SHELL_MANIFEST = "/shell-assets.json";
@@ -383,6 +383,23 @@ self.addEventListener("fetch", (event) => {
     (url.pathname.endsWith(".m3u8") ||
       url.pathname.endsWith(".ts") ||
       url.pathname.endsWith(".vtt"));
+
+  if (url.pathname === "/narration/cataract/full-animation/en.m4a") {
+    event.respondWith(
+      (async () => {
+        // A downloaded pack may still contain the previous English recording.
+        const fresh = await fetch(req, { cache: "no-cache" }).catch(() => null);
+        if (fresh?.ok) return fresh;
+        const cache = await caches.open(CACHE_NAME);
+        const cached = await matchCachedMedia(cache, req);
+        if (!cached) return fresh || Response.error();
+        return req.headers.has("range")
+          ? createRangeResponse(req, cached)
+          : cached;
+      })(),
+    );
+    return;
+  }
 
   // Safari media playback is sensitive to malformed range responses, so only
   // answer range requests when a full cached media file is available.

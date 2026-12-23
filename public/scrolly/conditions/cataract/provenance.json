@@ -530,6 +530,7 @@
     }
   },
   "stages": [
+    "introduction",
     "history-method",
     "history-gradual",
     "history-urgent",
@@ -542,12 +543,11 @@
     "front-comparison",
     "pupils-method",
     "pupils-response",
-    "pupils-comparison",
     "reflex-method",
     "reflex-opacity",
-    "reflex-patterns",
     "reflex-comparison",
     "fundoscopy-method",
+    "fundoscopy-examine",
     "fundoscopy-comparison"
   ],
   "readingOrder": "Read each row from examination to the illustrated response to assessment/referral. The centre column has row-specific meaning. Row 5 shows four cataract examples."

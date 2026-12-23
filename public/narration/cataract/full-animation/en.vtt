@@ -1,153 +1,137 @@
 WEBVTT
 
+intro-cataract
+00:00:01.000 --> 00:00:06.020
+A green circle marks findings that are suggestive of cataract.
+
+intro-other
+00:00:06.070 --> 00:00:10.760
+The red circle icon suggests there may be another cause.
+
+intro-causes
+00:00:10.810 --> 00:00:16.720
+Check the front and back of the eye, and consider uncorrected refractive error.
+
 history-onset
-00:00:01.000 --> 00:00:10.000
+00:00:22.000 --> 00:00:27.690
 Ask if the vision has changed and whether it has worsened gradually or suddenly.
 
 history-symptoms
-00:00:10.000 --> 00:00:19.000
+00:00:27.740 --> 00:00:35.190
 Ask about pain, redness, one or both eyes, and difficulty with everyday activities.
 
 history-gradual
-00:00:19.000 --> 00:00:28.000
+00:00:43.000 --> 00:00:48.140
 Cataract usually causes gradual, painless blurring of vision.
 
 history-both
-00:00:28.000 --> 00:00:37.000
+00:00:48.190 --> 00:00:53.600
 It may affect both eyes, but the symptoms can be different in each eye.
 
 history-sudden
-00:00:37.000 --> 00:00:46.000
+00:01:01.000 --> 00:01:08.090
 Sudden loss of vision may indicate a problem at the front or back of the eye and needs urgent assessment.
 
 history-pain
-00:00:46.000 --> 00:00:55.000
-Pain or a red eye suggests a problem at the front of the eye. Arrange referral rather than assuming cataract.
+00:01:08.140 --> 00:01:14.220
+Pain or a red eye suggests a problem at the front of the eye. Refer.
 
 acuity-distance
-00:00:55.000 --> 00:01:03.000
-Measure distance vision in each eye separately, using the patient's usual distance glasses.
+00:01:20.000 --> 00:01:29.800
+Test distance visual acuity at three metres, one eye at a time. If the patient wears distance glasses, leave them on.
 
 acuity-method-pinhole
-00:01:03.000 --> 00:01:09.000
+00:01:30.000 --> 00:01:35.140
 If distance vision is reduced, repeat the test with a pinhole.
 
 acuity-near
-00:01:09.000 --> 00:01:15.000
+00:01:39.000 --> 00:01:42.920
 Then check near vision using a reading chart.
 
 acuity-reduced
-00:01:15.000 --> 00:01:22.000
-Distance vision is reduced.
-
-acuity-pinhole
-00:01:22.000 --> 00:01:28.000
-A pinhole does not improve the vision.
-
-acuity-cataract-near
-00:01:28.000 --> 00:01:35.000
-Near vision is also reduced. Together, these findings may suggest cataract.
+00:01:47.000 --> 00:01:53.990
+Poor distance and near vision, with no improvement through a pinhole, may suggest cataract.
 
 acuity-improves
-00:01:35.000 --> 00:01:44.000
+00:01:55.000 --> 00:02:01.630
 Improvement with a pinhole suggests that a refractive error contributes to the reduced vision.
 
 acuity-refraction
-00:01:44.000 --> 00:01:53.000
-Arrange refraction and assess the remaining findings. Cataract and refractive error can occur together.
+00:02:01.680 --> 00:02:06.170
+Arrange refraction and assess the remaining findings.
 
 front-examine
-00:01:53.000 --> 00:02:01.000
-Use the Arclight to inspect the front of each eye with its examination light.
+00:02:13.000 --> 00:02:16.920
+Use the Arclight to inspect the front of each eye.
 
 front-compare
-00:02:01.000 --> 00:02:09.000
+00:02:16.970 --> 00:02:23.410
 Compare the eyes and look for redness, corneal clouding and other visible abnormalities.
 
-front-quiet
-00:02:09.000 --> 00:02:17.000
-The front of the eye may look quiet, without redness or an obvious surface abnormality.
+front-grey
+00:02:31.000 --> 00:02:36.260
+With cataract, one or both pupils may look grey or white.
 
-front-not-excluded
-00:02:17.000 --> 00:02:25.000
-A normal-looking front of eye does not exclude a cataract behind the pupil.
-
-front-opacity
-00:02:25.000 --> 00:02:34.000
-A visible opacity or another abnormal appearance needs further eye assessment.
-
-front-red
-00:02:34.000 --> 00:02:43.000
-A red or painful eye is not explained by an uncomplicated cataract. Assess and refer appropriately.
+front-other
+00:02:36.310 --> 00:02:41.260
+If both pupils look normal, consider other causes too.
 
 pupil-direct
-00:02:43.000 --> 00:02:52.000
-Shine the light into each eye in turn and observe the direct and consensual pupil responses.
+00:02:45.000 --> 00:02:49.760
+Shine the light into one eye and watch that pupil constrict.
 
-pupil-swing
-00:02:52.000 --> 00:03:01.000
-Compare the responses as the light moves between the eyes.
-
-pupil-constrict
-00:03:01.000 --> 00:03:09.000
-In the illustrated normal responses, the pupils become smaller when light is shone into the eyes.
+pupil-consensual
+00:02:54.000 --> 00:03:00.510
+The other pupil should also constrict. This is the consensual response.
 
 pupil-cataract
-00:03:09.000 --> 00:03:17.000
-Normal pupil reactions can be present in a patient with cataract.
+00:03:03.000 --> 00:03:08.310
+Cataract alone usually leaves the pupil’s response to light normal.
 
 pupil-abnormal
-00:03:17.000 --> 00:03:26.000
-A weak, absent or unequal pupil response needs further assessment.
-
-pupil-rapd
-00:03:26.000 --> 00:03:35.000
-An afferent pupil defect suggests disease beyond a simple cataract. Arrange referral.
+00:03:08.860 --> 00:03:16.260
+Refer for a weak or absent response. It may indicate a problem at the back of the eye.
 
 reflex-position
-00:03:35.000 --> 00:03:44.000
+00:03:18.000 --> 00:03:24.410
 In a dim room, look through the Arclight from a distance and compare the fundal reflexes.
 
 reflex-observe
-00:03:44.000 --> 00:03:53.000
+00:03:33.000 --> 00:03:38.190
 Look for the brightness, colour and any shadows within each pupil.
 
 reflex-opacity
-00:03:53.000 --> 00:04:04.000
-This green-column example is an exception: it shows lens opacity and dark interruptions consistent with cataract, not normal findings.
-
-reflex-patterns
-00:04:04.000 --> 00:04:15.000
-The appearance varies with the position and density of the opacity. Assess it together with the history and vision.
+00:03:42.000 --> 00:03:46.760
+These four fundal reflexes can all occur with cataract.
 
 reflex-white
-00:04:15.000 --> 00:04:25.000
+00:03:48.000 --> 00:03:56.290
 A white, unusually pale, absent or asymmetric reflex must not automatically be labelled cataract.
 
 reflex-referral
-00:04:25.000 --> 00:04:35.000
-Other eye disease may cause an abnormal reflex. Arrange eye assessment; a white pupil in a child needs urgent referral.
+00:03:56.340 --> 00:04:00.690
+Other conditions may cause an abnormal reflex too.
 
 fundus-close
-00:04:35.000 --> 00:04:44.000
+00:04:11.000 --> 00:04:16.600
 Move closer for fundoscopy, keeping the Arclight aligned with the pupil.
 
-fundus-view
-00:04:44.000 --> 00:04:53.000
-Assess the view through the lens and inspect the optic disc and retina when visible.
+examine-02
+00:04:20.000 --> 00:04:24.000
+Start at the optic disc.
+
+examine-03
+00:04:24.000 --> 00:04:42.400
+Follow each of the four main retinal vessel branches. Start at the optic disc, follow one branch, return to the optic disc and then follow the next branch. Repeat this for all four branches.
+
+examine-04
+00:04:42.600 --> 00:04:49.050
+Finish at the macula and fovea, then repeat the examination in the other eye.
 
 fundus-hazy
-00:04:53.000 --> 00:05:02.000
-Lens opacity can make the fundus look hazy or prevent a clear view.
-
-fundus-limits
-00:05:02.000 --> 00:05:11.000
-An obscured fundus does not prove that the retina is healthy. Consider specialist assessment.
+00:04:50.000 --> 00:04:54.280
+Cataract may blur or block the view of the fundus.
 
 fundus-abnormal
-00:05:11.000 --> 00:05:21.000
-Visible abnormalities of the optic disc or retina may explain vision loss and require referral.
-
-fundus-combine
-00:05:21.000 --> 00:05:31.000
-Combine all six parts of the examination. Cataract can coexist with other disease, so refer according to the complete findings.
+00:04:54.280 --> 00:04:59.040
+Refer if you see retinal or optic disc abnormalities.

@@ -124,7 +124,7 @@ test("Front of Eye opens in order, holds every final frame and restores completi
   ).toBeVisible({ timeout: 30_000 });
   await page
     .getByRole("link", { name: "Back to Front of Eye", exact: true })
-    .or(page.getByRole("button", { name: "Go back", exact: true }))
+    .or(page.getByRole("button", { name: /^(Back to Front of Eye|Go back)$/ }))
     .click();
   await expect(page.locator("#frontOfEyePage")).toBeVisible();
   await expect(guide.locator("audio")).toHaveCount(0);
@@ -144,6 +144,8 @@ test("Front of Eye narration, translated guidance, replay and exit controls", as
   await expect(replay).toBeVisible();
   await replay.click();
   await expect(replay).toBeVisible();
+  const lessonOptions = page.getByRole("button", { name: "In this lesson" });
+  if (await lessonOptions.isVisible()) await lessonOptions.click();
   await language.selectOption("ko");
   await expect(lines).toContainText(/[가-힣]/);
   await expect(audio).toHaveAttribute(
@@ -165,10 +167,16 @@ test("Front of Eye narration, translated guidance, replay and exit controls", as
   await expect(
     guide.locator("[data-fundal-scroll-narration-toggle]"),
   ).toHaveAttribute("aria-pressed", "false");
+  if (await lessonOptions.isVisible()) await lessonOptions.click();
   await language.selectOption("es-419");
   await expect(lines).not.toContainText(/[가-힣]/);
   await expect(lines).not.toHaveText(cfg.segmentStartTexts[0][0]);
-  await guide.locator('[data-page="frontOfEyePage"]').click();
+  const done = guide.getByRole("button", { name: "Done", exact: true });
+  if (await done.isVisible()) await done.click();
+  await page
+    .getByRole("link", { name: "Back to Front of Eye", exact: true })
+    .or(page.getByRole("button", { name: /^(Back to Front of Eye|Go back)$/ }))
+    .click();
   await expect(page.locator("#frontOfEyePage")).toBeVisible();
   await expect(audio).toHaveCount(0);
 });
