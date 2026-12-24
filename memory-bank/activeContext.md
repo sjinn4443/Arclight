@@ -1,5 +1,14 @@
 # Active Context
 
+## Working tree reviewed on 24 December 2026
+
+- Cataract uses 19 scenes, six guide shortcuts, and 34 cues over 304 seconds in English, Korean, Urdu and Chichewa. Keep the board IDs from `CATARACT_BOARDS`, the language-specific frame timing and `lessonProgress:cataractScrollPage` aligned. The restored fundoscopy examination reuses an excerpt from Direct Ophthalmoscopy. [Lesson configuration](../public/js/cataractScroll.js) · [Narration source](../public/narration/cataract/full-animation/script.json).
+- Video playback settings keep narration and subtitles independent. Check original audio, automatic captions and caption-only languages on both phone and desktop when changing the shared controls. [Video language browser spec](../tests-e2e/video-language-controls.spec.js).
+- Full Pupil App opens from Interactive Learning and returns to the Pupils folder that launched it. Use its six-step intro as the visual reference for page and app explainers, and use the target’s own controls and copy. [Explainer popup skill](../docs/skills/arclight-explainer-popup/SKILL.md) · [Hosted app browser spec](../tests-e2e/interactive-miniapps-host.spec.js).
+- Amsler, Cataract, Discs, Fields, Glaucoma and Trauma load app-local compact referral controls. Keep displayed findings, copied notes and local cache revisions aligned when editing the app’s output.
+- On phones, Visual Acuity uses lesson tabs and the app navigation dock. Workshop folders should still close after title translation. [Mobile learning browser spec](../tests-e2e/mobile-learning.spec.js).
+- The working tree includes production reports and database configuration changes plus a private cloud reporting service that reads aggregate views. See [technical context](techContext.md#key-environment-variables) for the relevant settings and CI workflows.
+
 ## Accessible names and locale coverage — 4 December 2026
 
 - Name controls with visible text or native labels where available. Link dialogs and named regions to their rendered headings, and bind icon-only action labels to locale keys. Route menu buttons also support Enter and Space.
@@ -8,15 +17,15 @@
 - Use `npm run check-translations -- --strict-english --coverage` before claiming dictionary or video catalogue parity. The coverage check fails on missing keys, scanned runtime lookups, template variables or media references. Static ARIA findings and untranslated strings outside these sources require separate review.
 - Urdu Front of Eye uses **پتلی** in the script, soundtrack and subtitle for cue `structures-06`. The corrected cue uses the original `ur-PK-UzmaNeural` voice. Keep its 81.5–85.7 s window and retain the other cue recordings.
 
-## Current working tree — 27 November 2026
+## Working tree on 27 November 2026
 
 - Interactive Learning's For Test section exposes the Cataract simulator and
   three quiz levels, plus separate RAPD Practice and Test launches. Follow the
   return handling in `videos.js` and `cataractCaseQuiz.js` when adding shared quiz
   rows. The shared fundus case quiz uses three visible question cards. Its
   Paediatric caller still supplies its own colour and return context.
-- Cataract now has 19 replayable scenes across six sections. Preserve the
-  38-cue English/Korean timeline and `lessonProgress:cataractScrollPage`.
+- The November Cataract edition had 19 replayable scenes across six sections,
+  a 38-cue English/Korean timeline and `lessonProgress:cataractScrollPage`.
   [Cataract authoring record](../docs/cataract-scroll.md).
 - Apply Eye Pad / Shield follows the PEC video in six scenes and eleven cues.
   Keep the shared caption/audio timeline across English, Korean, Urdu and
@@ -42,10 +51,9 @@
   panel order and square the gallery and eyelid eversion corners. The reader
   uses `public/js/frontOfEyePdfTest.js`; Back returns to the Front of Eye list.
   See [reader behavior and regeneration](../README.md#experimental-front-of-eye-pdf-reader).
-- Cataract's Visual Acuity sequence is distance, pinhole and near. The
-  method and cataract-compatible findings stages have separate bilingual cues
-  for each step. Preserve all 18 scenes, six guide shortcuts, original asset
-  dependencies and the English fallback for other narration languages. See
+- The 18-scene Cataract edition separated distance, pinhole and near vision.
+  Each step had bilingual method and findings cues. The lesson had six guide
+  shortcuts and used English for unsupported narration languages. See
   [the Cataract authoring record](../docs/cataract-scroll.md).
 
 ## Apply camera, reel axis and seated pose — 19 November 2026

@@ -1,11 +1,19 @@
 # Agent Notes
 
-Last refreshed on 2026-12-04
+Last refreshed on 2026-12-24
 
 When adding an illustrated scrolly below an existing real-life procedure video,
 follow the [video-to-scrolly authoring guide](./docs/real-life-video-to-scrolly.md).
 It traces the Apply lesson from source footage and original artwork through
 cue timing, narration, row placement and playback checks.
+
+## Page and app explainer popups
+
+Follow [the Arclight explainer popup skill](./docs/skills/arclight-explainer-popup/SKILL.md)
+when creating or updating an explainer. The six-step Full Pupil App intro in
+Interactive Learning → Pupil App is the visual reference. Use the requested
+app’s own controls and wording for the demonstrations. Resolve the launch level
+before styling the popup, and test the actual entry point and Back path.
 
 ## Graphics and illustration: read before artwork work
 
@@ -65,7 +73,7 @@ This applies to app graphics generally, as well as scrolly pages.
 - Telemetry profile identity is server-derived from a signed HttpOnly cookie. Client identity and detailed-location fields are ignored.
 - PostgreSQL intentionally stores raw client IP, resolved `country_name`, and `ts` only. GPS remains browser-local and, after disclosure, is sent directly to BigDataCloud for reverse geocoding rather than Arclight.
 - Pinned Lottie, Leaflet, html2canvas, and Font Awesome assets are self-hosted and synchronized by `scripts/sync-vendor-assets.cjs` before builds.
-- App-video subtitles are synchronized by `public/js/videoSubtitles.js` from `public/video-localization/app-video-subtitles.json`; Childhood Eye Screening video pages also use `public/video-localization/childhood-eye-screening.json` and VTT files under `public/video-subtitles/`.
+- App-video subtitles are synchronized by `public/js/videoSubtitles.js` from `public/video-localization/app-video-subtitles.json`. Childhood Eye Screening video pages also use `public/video-localization/childhood-eye-screening.json` and VTT files under `public/video-subtitles/`. Keep independent audio and subtitle selections in `videos.js` and `videoSubtitles.js`. Auto subtitles can follow audio, and an explicit subtitle choice survives audio changes. Use `tests-e2e/video-language-controls.spec.js`.
 - Lao (`lo`) is a first-class locale across the main dictionary, shared subapps, Fundal Reflex, and supported app/Childhood video subtitles. The runtime also translates dynamically created labels/cards/dialogs and applies targeted Lao clinical-term cleanup for legacy literal strings.
 - Eight Full Animation MP4 lessons use hidden pages in `public/html/videos.html`, `VIDEO_PAGE_SOURCES` in `public/js/videos.js` and media under `public/videos/FullAnim/`. All eight have captions in 26 languages. Narration has 11 variants per lesson except Pupils Advanced, which has four. Front of Eye uses the `FrontofEyeFullAnim_timed` pair with ten encoded holds. BIO and Direct Ophthalmoscopy use runtime holds. The combined `fundalReflexExaminationScrollPage` reuses the 11 Fundal Reflex tracks as 22 stage clips. See [Narration and caption maintenance](#narration-and-caption-maintenance).
 - Shared lesson progress lives in `public/js/lessonProgress.js` and `public/js/lessonCompletionTick.js`; rows with progress bars are updated from compatible `lessonProgress:`, `videoProgress:`, `childhoodWorkshop:progress:`, `diabeticWorkshop:progress:`, and `glaucomaWorkshop:progress:` storage keys and receive completion ticks at completion.
@@ -120,9 +128,12 @@ This applies to app graphics generally, as well as scrolly pages.
   with `directOphthalmoscopyBookData.js`. Keep all 15 derivatives in the
   Ophthalmoscopy offline pack. See the
   [mobile PDF viewer rulebook](./docs/mobile-pdf-viewer-rulebook.md).
-- For Cataract, keep the 19 replay points, six detailed-guide shortcuts,
-  bilingual cues and `condition-cataract` offline dependencies aligned. See the
-  [Cataract authoring guide](./docs/cataract-scroll.md).
+- For Cataract, keep the 19 replay points, six detailed-guide shortcuts, 34 cue
+  IDs and `condition-cataract` offline dependencies aligned. The 304-second
+  English, Korean, Urdu and Chichewa tracks share scene starts. Each language
+  has its own speech-driven frame timing. Read `public/js/cataractScroll.js` and
+  `public/narration/cataract/full-animation/` before editing. Run
+  `tests/cataract-scroll.test.js` and `tests-e2e/cataract-scroll.spec.js`.
 - For Apply Eye Pad / Shield, keep the six scenes and eleven cues on the shared
   media clock across English, Korean, Urdu and Chichewa. End each scene with its
   complete captions. See the [Apply authoring guide](./docs/apply-eye-pad-shield-scroll.md).
@@ -346,10 +357,9 @@ This applies to app graphics generally, as well as scrolly pages.
 
 ## Current docs baseline
 
-- Root docs: `README.md`
-- Persistent project context: `memory-bank/`
-- Test docs: `tests/README.md`
-- Reports/security docs: `reports/README.md`, `security/README.md`, `security/EMERGENCY_PLAN.md`
+- Use [README.md](./README.md) for setup and current feature entry points. Update [active context](./memory-bank/activeContext.md) for the working baseline, [progress](./memory-bank/progress.md) for dated changes, and [technical context](./memory-bank/techContext.md) for runtime and validation details.
+- Use [test documentation](./tests/README.md) for local checks. Read [push CI](./.github/workflows/ci-cd.yml) and [full validation](./.github/workflows/full-validation.yml) for the current workflow and release gates.
+- Use [reports](./reports/README.md), [security](./security/README.md), and the [emergency runbook](./security/EMERGENCY_PLAN.md) for dashboard operations. The [cloud reporting service](./cloud-reporting/README.md) uses its own aggregate database role.
 
 ## Security Updates (2026-06-29 to 2026-07-15)
 

@@ -1,5 +1,11 @@
 # Progress
 
+## Repository documentation refresh — 24 December 2026
+
+- Recorded the early December mobile learning changes, including Visual Acuity lesson tabs, the phone navigation dock and translated workshop folder controls. [Mobile learning browser spec](../tests-e2e/mobile-learning.spec.js).
+- Recorded the current Cataract configuration and four-language narration, independent video audio and subtitle controls, and the Full Pupil App explainer and launch flow. [README](../README.md#video-subtitles-and-progress) · [Current learning context](activeContext.md#working-tree-reviewed-on-24-december-2026).
+- Updated the technical notes for the faster push and pull request checks, scheduled full validation, app database readiness, and the private cloud reporting service’s aggregate views. [Technical context](techContext.md#key-environment-variables).
+
 ## Accessibility and translation audit — 4 December 2026
 
 - Expanded the static audit to 177 tracked HTML files. Fixed names on the RAPD and Cataract dialogs, the flashcard tour, and mini-app switches and referral note fields. Long-form lesson and workshop regions can inherit their names from visible headings.

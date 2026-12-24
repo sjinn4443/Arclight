@@ -58,7 +58,7 @@ Readers retain source-page selection and zoom on a white document surface.
 Lessons use the shared wide Previous/Next controls and their level colour.
 
 - App docs (this file): setup, scripts, env vars
-- CI/CD: [`.github/README.md`](./.github/README.md)
+- CI/CD: [CI and release validation](#ci-and-release-validation)
 - Tests: [`tests/README.md`](./tests/README.md)
 - Telemetry / Reports: [`reports/README.md`](./reports/README.md)
 - Security notes: [`security/README.md`](./security/README.md)
@@ -67,6 +67,7 @@ Lessons use the shared wide Previous/Next controls and their level colour.
 - VS Code launcher extension: [`vscode-alanui-launcher/README.md`](./vscode-alanui-launcher/README.md)
 - Memory bank: [`memory-bank/`](./memory-bank/)
 - Agent notes: [`agent.md`](./agent.md)
+- Page and app explainers: [Full Pupil App authoring reference](./docs/skills/arclight-explainer-popup/SKILL.md)
 - Desktop dashboard and embedded routes: [Workspace layout](#desktop-dashboard-workspace)
 - Experimental Front of Eye PDF reader: [Reader and source assets](#experimental-front-of-eye-pdf-reader)
 - Direct Ophthalmoscopy mobile reader: [Reader and source assets](#direct-ophthalmoscopy-mobile-reader)
@@ -313,6 +314,11 @@ production CSS minifier preserves relative imports used by split stylesheets.
 Clinical sign-off, physical-device acceptance and native Share remain
 unverified in the integration record; new copy may use English fallback.
 
+Amsler, Cataract, Discs, Fields, Glaucoma and Trauma offer a compact referral
+note with a preview and **Copy note** action. Hosted walkthroughs use the launch
+context for their level and Back destination. Use the [host integration
+spec](./tests-e2e/interactive-miniapps-host.spec.js) when changing those paths.
+
 ## Lesson progress accessibility
 
 Lesson progress bars in the Videos, Childhood Eye Screening, Diabetic Retinopathy,
@@ -495,8 +501,11 @@ Source of truth: `security01`, `security02`, and `security03` on `main`. These s
 
 ## Quick start
 
+Use Node.js 24.22.3 to match CI and the production image. Fetch the Git LFS
+assets before running the app or building offline packs.
+
 ```bash
-npm install
+npm ci
 npm run dev
 # open http://localhost:3000
 ```
@@ -596,6 +605,12 @@ Build output notes:
 - The shared mini-app literal translation script reads French, Hausa, Igbo, Lao, Luganda, Nepali, Spanish, Urdu, and Yoruba. Individual mini-apps can have their own language support.
 - All 120 entries in the general video subtitle catalog and all 41 entries in the Childhood catalog include 26 languages. The eight Full Animations gained 127 caption tracks, including their translated section titles. Existing audio variants remain available by lesson.
 - Production Chrome checks opened all eight Full Animations with a newly added caption language and verified the loaded cues and English audio fallback. The production manifest contains all 127 additional tracks with cache revisions.
+
+## CI and release validation
+
+- [CI on pushes and pull requests to `main`](./.github/workflows/ci-cd.yml) runs formatting, type and clinical checks, npm audits, the production build, accessibility, Jest and a Front of Eye playback smoke test.
+- [Nightly and manual full validation](./.github/workflows/full-validation.yml) also verifies the production container, scans its image, and runs the responsive Chromium and WebKit matrix, offline and examination journeys, and Lighthouse. The clinical release-readiness check gates upload of the app shell, media packs and source maps.
+- [Cloud reporting CI](./.github/workflows/cloud-reporting.yml) validates the separate Python service. See the [cloud reporting setup](./cloud-reporting/README.md) for its database role and readiness checks.
 
 ## Environment variables
 
@@ -711,6 +726,19 @@ on resume. `tests/download-options.test.cjs` and
 browser spec uses a mocked worker and does not establish real-network recovery.
 
 ## Video subtitles and progress
+
+Playback settings let learners choose narration and subtitles independently on
+supported videos. Auto subtitles follow the selected narration when that caption
+track exists. An explicit subtitle choice stays active when narration changes.
+Caption-only languages appear in the subtitle selector. Mobile Phone Attachment
+offers the original English audio, Urdu and Chichewa dubs, and 26 subtitle
+languages. Direct Ophthalmoscopy Full Animation offers 11 narration languages
+and 26 subtitle languages.
+
+Where **Download video** is available, the MP4 export offers quality, audio, and
+optional subtitles. The server uses FFmpeg to prepare the file. The production
+image includes FFmpeg. The PWA download packs use the offline controls described
+above.
 
 - `public/js/videoSubtitles.js` applies localized caption tracks to app videos using `public/video-localization/app-video-subtitles.json`.
 - `public/js/videos.js` also owns the Childhood Eye Screening subtitle/HLS pilot through `public/video-localization/childhood-eye-screening.json` and VTT files under `public/video-subtitles/`.
@@ -1037,11 +1065,13 @@ videos/pupilsAdvancedScrollPage is published. Track its dedicated configuration,
 ### Cataract examination scroll lesson
 
 The Primary **Cataract** lesson sits above **Simulator** and opens at
-`#/videos/cataractScrollPage`. Its 19 replayable scenes cover six examination
-sections, each with a shortcut to the detailed guide. Visual Acuity gives
-distance, pinhole and near vision their own replay points. The Cataract download
-includes the lesson and its English and Korean narration. See
-[Cataract authoring and verification](./docs/cataract-scroll.md).
+`#/videos/cataractScrollPage`. The lesson follows `Cataract_Edit5.pdf` across 19
+replayable scenes and six examination sections, each with a shortcut to the
+detailed guide. The 304-second narration tracks and captions are available in
+English, Korean, Urdu and Chichewa. Unsupported narration languages fall back to
+English. The Cataract offline pack includes the lesson assets. See [scene and
+language timing](./public/js/cataractScroll.js) and the [November authoring
+record](./docs/cataract-scroll.md).
 
 ### Apply an Eye Pad and Eye Shield
 
@@ -1050,10 +1080,19 @@ video in six scenes and eleven cues, including the eyelid tape and the far-side
 shield strip. English, Korean, Urdu and Chichewa playback use a shared media
 timeline. See the [Apply authoring guide](./docs/apply-eye-pad-shield-scroll.md).
 
+## Mobile learning layout
+
+On phones, Visual Acuity places lesson tabs above its content and the app
+navigation dock below it. The chapters panel gives access to scrolly sections
+and narration controls. Full Pupil App keeps its case tabs above the proportional
+room. Workshop folder controls stay usable after translation.
+[Mobile learning browser coverage](./tests-e2e/mobile-learning.spec.js).
+
 ## Desktop dashboard workspace
 
-At widths of 1024px and above, Dashboard uses a dark branded sidebar and a
-shared topbar for search, language, the profile avatar and notifications.
+The Dashboard workspace uses a dark branded sidebar and a shared topbar for
+search, language, the profile avatar and notifications. It starts at 600px
+wide, with a 600px minimum height on touch-first screens.
 Overview contains Eyes/Ears/Skin specialty tiles, quick tools, four recommended
 lessons and an offline-learning panel. Smaller screens show the original
 category carousel and two recommendations. The same search control moves
@@ -1122,7 +1161,7 @@ Regenerate `public/js/atomsCardOutlines.js` with
 `node scripts/build-atoms-card-outlines.cjs` after changing the source images.
 Reopening cancels a
 pending close timer; topic/tab selection, previous/next, close and Escape retain
-consistent state. Crossing the 1024px breakpoint moves live route nodes
-between the workspace and the original mobile layout, preserving their current
+consistent state. Crossing the workspace breakpoint moves live route nodes
+between the workspace and the phone layout, preserving their current
 tab, search and zoom controls. `public/js/desktopWorkspaceRoutes.js` owns this
 mounting behavior. Read `public/sw.js` for the current source cache version.

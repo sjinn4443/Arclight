@@ -42,7 +42,7 @@ prove physical-device audio quality. Documentation edits require no cache bump.
 
 ## Development Setup
 
-- Install deps: `npm install`
+- Use Node.js 24.22.3 to match CI and Docker. Fetch Git LFS assets and install dependencies with `npm ci`.
 - Dev server (watch): `npm run dev`
 - Start server: `npm start`
 - Build: `npm run build`
@@ -172,5 +172,6 @@ The repo root is ESM (`"type": "module"`), but server and many tests are CommonJ
 
 ## CI/CD
 
-- GitHub Actions workflow: `.github/workflows/ci-cd.yml`
-- Runs format check, build, accessibility checks and Jest; uploads `dist/`, `dist-media/` and `dist-sourcemaps/` as separate artifacts.
+- [Push and pull request CI](../.github/workflows/ci-cd.yml) runs format, types, clinical checks, npm audits, build, accessibility, Jest and the Front of Eye playback smoke tests on `main`.
+- [Full validation](../.github/workflows/full-validation.yml) runs nightly and on demand. It adds the production container checks, image scan, Chromium and WebKit coverage, offline and examination journeys, and Lighthouse. The release-readiness step gates the separate `dist/`, `dist-media/` and `dist-sourcemaps/` uploads.
+- [Cloud reporting CI](../.github/workflows/cloud-reporting.yml) runs independently of the app browser workflow.
