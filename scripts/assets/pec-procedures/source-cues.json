@@ -1,88 +1,116 @@
 {
   "clean_eye": [
     {
-      "sourceStart": 3.7,
-      "sourceEnd": 6.7,
-      "ur": "یہ ویڈیو آنکھ صاف کرنے کا طریقہ دکھاتی ہے۔",
-      "ny": "Vidiyoyi ikusonyeza mmene mungayeretsere diso."
-    },
-    {
       "sourceStart": 6.7,
-      "sourceEnd": 14,
+      "sourceEnd": 15.4,
+      "seconds": 5.3,
       "ur": "ہاتھ دھوئیں اور ذاتی حفاظتی سامان پہنیں۔",
       "ny": "Sambani m'manja ndi kuvala zipangizo zodzitetezera."
     },
     {
-      "sourceStart": 14,
-      "sourceEnd": 22.24,
+      "sourceStart": 15.4,
+      "sourceEnd": 22,
+      "seconds": 7,
       "ur": "گوج، روئی والی تیلی، کپ، اور نمکین محلول یا صاف پانی تیار رکھیں۔",
-      "ny": "Konzani gauze, timitengo ta thonje, kapu ndi madzi amchere oyera kapena madzi oyera."
+      "ny": "Mufunika gauze, timitengo ta thonje, kapu ndi saline kapena madzi oyera."
     },
     {
-      "sourceStart": 22.24,
-      "sourceEnd": 24.8,
+      "sourceStart": 22,
+      "sourceEnd": 24.3,
+      "seconds": 5.2,
       "ur": "طریقہ سمجھائیں اور رضامندی لیں۔",
       "ny": "Fotokozerani wodwala zimene muchite ndipo pemphani chilolezo."
     },
     {
-      "sourceStart": 24.8,
-      "sourceEnd": 27.24,
+      "sourceStart": 24.3,
+      "sourceEnd": 29,
+      "seconds": 7.4,
       "ur": "تہ کیا ہوا گوج یا روئی والی تیلی نم کریں۔",
       "ny": "Nyowetsani gauze yopindidwa kapena kathonje."
     },
     {
-      "sourceStart": 27.24,
+      "sourceStart": 29,
       "sourceEnd": 31.65,
+      "seconds": 4.4,
       "ur": "مریض سے دونوں آنکھیں بند کرنے کو کہیں۔",
       "ny": "Pemphani wodwala kuti atseke maso onse awiri."
     },
     {
       "sourceStart": 31.65,
       "sourceEnd": 37.65,
+      "seconds": 8.1,
       "ur": "اوپری اور نچلی پلکوں کی جڑ پر ہلکا دباؤ دیں۔ اندرونی کونے سے بیرونی کونے تک صاف کریں۔",
       "ny": "Kanikizani mofatsa pamizu ya tsitsi la zikope zonse. Yambani pakona yamkati n'kupita yakunja."
     },
     {
       "sourceStart": 37.65,
       "sourceEnd": 41.65,
+      "seconds": 6.4,
       "ur": "گوج پھینک دیں اور صاف گوج یا تیلی سے صفائی دہرائیں۔",
-      "ny": "Tayani gauze kapena kathonje kogwiritsidwako. Bwerezani ndi katsopano mpaka paukhondo."
+      "ny": "Tayani. Bwerezani ndi chatsopano mpaka paukhondo."
     },
     {
       "sourceStart": 41.65,
       "sourceEnd": 45.65,
+      "seconds": 6.3,
       "ur": "پلک کے کنارے صاف کرتے وقت قرنیے کو نہ چھوئیں۔",
-      "ny": "Yeretsani m'mphepete mwa zikope. Musakhudze cornea, khungu lowonekera kutsogolo kwa diso."
+      "ny": "Yeretsani m'mphepete mwa zikope mosamala. Musakhudze cornea."
     },
     {
       "sourceStart": 45.65,
+      "sourceEnd": 48.65,
+      "seconds": 5.4,
+      "ur": "نچلی پلک کے لیے مریض کو اوپر دیکھنے کو کہیں۔",
+      "ny": "Pa chikope chapansi, auzeni ayang'ane mmwamba."
+    },
+    {
+      "sourceStart": 48.65,
       "sourceEnd": 50.65,
-      "ur": "نچلی پلک کے لیے مریض کو اوپر دیکھنے کو کہیں اور پلک آہستہ سے نیچے کھینچیں۔",
-      "ny": "Pa chikope chapansi, pemphani wodwala kuti ayang'ane mmwamba. Kokani chikopecho pansi mofatsa."
+      "seconds": 3.9,
+      "ur": "نیچے والی پلک کو آہستہ سے نیچے کھینچیں۔",
+      "ny": "Kokani chikopecho pansi mofatsa."
     },
     {
       "sourceStart": 50.65,
       "sourceEnd": 55.65,
+      "seconds": 6.8,
       "ur": "نچلی پلک کا کنارہ اندرونی کونے سے بیرونی کونے کی طرف آہستہ سے پونچھیں۔",
-      "ny": "Pukutani m'mphepete mwa chikope chapansi mofatsa, kuchokera pakona yamkati kupita yakunja."
+      "ny": "Pukutani m'mphepete mwa chikope chapansi mofatsa, kuchokera mkati kupita kunja."
     },
     {
       "sourceStart": 55.65,
       "sourceEnd": 59.65,
-      "ur": "صاف گوج یا تیلی سے دہرائیں، جب تک کنارہ صاف ہو جائے۔",
-      "ny": "Tayani zomwe mwagwiritsa ntchito ndipo bwerezani ndi zatsopano mpaka paukhondo."
+      "seconds": 6.4,
+      "ur": "گوج پھینک دیں اور صاف گوج یا تیلی سے صفائی دہرائیں۔",
+      "ny": "Tayani. Bwerezani ndi chatsopano mpaka paukhondo."
     },
     {
       "sourceStart": 59.65,
+      "sourceEnd": 62.65,
+      "seconds": 5.3,
+      "ur": "اوپری پلک کے لیے مریض کو نیچے دیکھنے کو کہیں۔",
+      "ny": "Pa chikope chakumtunda, pemphani wodwala kuti ayang'ane pansi."
+    },
+    {
+      "sourceStart": 62.65,
       "sourceEnd": 68.65,
-      "ur": "اوپری پلک کے لیے مریض کو نیچے دیکھنے کو کہیں۔ انگوٹھے سے جلد کو آہستہ دبا کر اوپر اٹھائیں تاکہ کنارہ باہر ہو جائے۔",
-      "ny": "Pa chikope chakumtunda, pemphani wodwala kuti ayang'ane pansi. Kanikizani ndi kukweza khungu la chikope ndi chala chachikulu kuti m'mphepete mwake mutembenukire kunja."
+      "seconds": 7.7,
+      "ur": "اپنے انگوٹھے سے اوپری پلک کی جلد کو نرمی سے دبا کر اٹھائیں تاکہ کنارہ باہر کی طرف مڑ جائے۔",
+      "ny": "Ndi chala chachikulu, kanikizani pang'ono ndi kukweza khungu kuti m'mphepete mutembenukire kunja."
     },
     {
       "sourceStart": 68.65,
+      "sourceEnd": 72.65,
+      "seconds": 6.7,
+      "ur": "اوپری پلک کا کنارہ اندر سے باہر کی طرف آہستہ سے پونچھیں۔",
+      "ny": "Pukutani m'mphepete mwa chikope chakumtunda mofatsa kuchokera mkati kupita kunja."
+    },
+    {
+      "sourceStart": 72.65,
       "sourceEnd": 76.65,
-      "ur": "اوپری پلک کا کنارہ اندر سے باہر کی طرف پونچھیں۔ صاف گوج یا تیلی سے دہرائیں۔",
-      "ny": "Pukutani m'mphepete mwa chikope chakumtunda kuchokera mkati kupita kunja. Bwerezani ndi gauze kapena kathonje katsopano mpaka paukhondo."
+      "seconds": 6.4,
+      "ur": "گوج پھینک دیں اور صاف گوج یا تیلی سے صفائی دہرائیں۔",
+      "ny": "Tayani. Bwerezani ndi chatsopano mpaka paukhondo."
     }
   ],
   "warm_compress": [

@@ -1,35 +1,35 @@
 {
   "schemaVersion": 1,
-  "durationSeconds": 72.95,
+  "durationSeconds": 98.7,
   "script": "script.json",
   "tracks": {
     "en": {
       "src": "en.m4a",
       "captions": "en.vtt",
-      "voice": "Original PEC English narration",
-      "bytes": 137553,
-      "sha256": "e9c05b1899ed626eaa4a98d86ed976173b2be74dfd3d3afbc7a635215809f2b1"
+      "voice": "en-GB-SoniaNeural",
+      "bytes": 409428,
+      "sha256": "c42be10f4cdb708058483028a0eb9d16ed94650210f6521d2b53ca8f6cad3872"
     },
     "ko": {
       "src": "ko.m4a",
       "captions": "ko.vtt",
-      "voice": "Microsoft Heami Desktop",
-      "bytes": 123987,
-      "sha256": "e7bb5446297072c932bbab1544af3f45819dd54092b4d226b52ddabf2bc02ae4"
+      "voice": "ko-KR-SunHiNeural",
+      "bytes": 497154,
+      "sha256": "91b4b0858eab57ceafa94a38d40bdb857a3686c38e5f9a84bc61deefdcbf017c"
     },
     "ur": {
       "src": "ur.m4a",
       "captions": "ur.vtt",
-      "voice": "Original PEC Urdu dub",
-      "bytes": 141305,
-      "sha256": "6b27af507f1224f6c03829a7b123a27183e49087635ac63a66424005f530158b"
+      "voice": "ur-PK-UzmaNeural",
+      "bytes": 397597,
+      "sha256": "6f87d8db9faa5e45915d746ea5c8011b0805ae63e0ad04ddbe3ab7925b127149"
     },
     "ny": {
       "src": "ny.m4a",
       "captions": "ny.vtt",
-      "voice": "Original PEC Chichewa dub (MMS)",
-      "bytes": 150751,
-      "sha256": "59929d77bc6fdbfacdaf4d8d4834b741c0d7541ae378f6127bac07215aeb2731",
+      "voice": "facebook/mms-tts-nya",
+      "bytes": 550711,
+      "sha256": "a05daefe30a73b3fb4c2d89d650e12e484fb8b773856eb20422c794aebb31499",
       "modelLicense": "CC-BY-NC-4.0"
     }
   }

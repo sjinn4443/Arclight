@@ -65,7 +65,7 @@ const catalogue = {
     "11.GuideBlindPerson",
   ],
 };
-const voices = {
+const sourceVoices = {
   en: "Original PEC English narration",
   ko: "Microsoft Heami Desktop",
   ur: "Original PEC Urdu dub",
@@ -102,7 +102,11 @@ function readStoryboard() {
     } else {
       const [art, en, ko] = line.split(" | ");
       if (!art || !en || !ko) throw Error("Incomplete storyboard row: " + line);
-      stages.push({ title, rows: [{ art, en, ko }] });
+      if (art.startsWith("+")) {
+        if (stages.at(-1)?.title !== title)
+          throw Error("Missing stage for " + art);
+        stages.at(-1).rows.push({ art: art.slice(1), en, ko });
+      } else stages.push({ title, rows: [{ art, en, ko }] });
     }
   }
   return lessons;
@@ -128,10 +132,26 @@ async function build(key, stages) {
   if (rows.length !== sourceCues.length)
     throw Error("Dub cue count for " + title);
   const first = sourceCues[0].sourceStart;
+  const clean = key === "clean_eye";
+  const languages = clean
+    ? require("../public/narration/front-of-eye/full-animation/script.json")
+        .languages
+    : null;
+  const voices = clean
+    ? Object.fromEntries(
+        Object.keys(labels).map((lang) => [lang, languages[lang].voice]),
+      )
+    : sourceVoices;
+  // Keep the film times for provenance. Synthesised speech has its own clock.
+  const bounds = [0];
+  for (const c of sourceCues)
+    bounds.push(
+      frameTime(clean ? bounds.at(-1) + c.seconds : c.sourceEnd - first),
+    );
   const cues = rows.map(({ en, ko }, i) => ({
     id: key + "-" + (i + 1),
-    start: frameTime(sourceCues[i].sourceStart - first),
-    end: frameTime(sourceCues[i].sourceEnd - first),
+    start: clean ? bounds[i] : frameTime(sourceCues[i].sourceStart - first),
+    end: bounds[i + 1],
     en,
     ko,
     ur: sourceCues[i].ur,
@@ -148,7 +168,7 @@ async function build(key, stages) {
     languages: Object.fromEntries(
       Object.entries(voices).map(([lang, voice]) => [
         lang,
-        { label: labels[lang], voice },
+        clean ? languages[lang] : { label: labels[lang], voice },
       ]),
     ),
     cues,
@@ -172,7 +192,29 @@ async function build(key, stages) {
     ]),
   );
   json(delivery + "/script.json", script);
-  if (!process.argv.includes("--art-only")) {
+  const artOnly = process.argv.includes("--art-only");
+  if (clean && !artOnly) {
+    execFileSync(
+      process.env.PYTHON || "python",
+      [
+        "scripts/generate-fundal-narration.py",
+        "--script",
+        delivery + "/script.json",
+        "--work-dir",
+        "tmp/clean-eye-narration",
+        "--public-dir",
+        delivery,
+        "--artifacts-dir",
+        ".codex-artifacts/clean-eye",
+        "--asset-stem",
+        "clean-eye",
+        "--skip-review-video",
+        "--ffmpeg",
+        ffmpeg,
+      ],
+      { stdio: "inherit" },
+    );
+  } else if (!artOnly) {
     for (const [lang, input] of [
       ["en", source],
       ["ur", ur + ".m4a"],
@@ -315,7 +357,8 @@ async function build(key, stages) {
       entries.at(-1).end,
       entries.map((c) => c.id),
     ]);
-    await renderStage({
+    const render = clean ? require("./lib/clean-eye-art.cjs") : renderStage;
+    await render({
       stage: s + 1,
       entries,
       sceneDir,
@@ -343,8 +386,12 @@ async function build(key, stages) {
     ),
     stages: stages.map((stage, i) => ({
       title: stage.title,
-      sourceStart: frameTime(first + timeline[i][1]),
-      sourceEnd: frameTime(first + timeline[i][2]),
+      sourceStart:
+        sourceCues[cues.findIndex((c) => c.id === timeline[i][3][0])]
+          .sourceStart,
+      sourceEnd:
+        sourceCues[cues.findIndex((c) => c.id === timeline[i][3].at(-1))]
+          .sourceEnd,
       art: stage.rows.map((r) => r.art),
     })),
   });
@@ -353,7 +400,18 @@ async function build(key, stages) {
 async function main() {
   const board = readStoryboard(),
     lessons = [];
+  const only = process.argv
+    .find((a) => a.startsWith("--lesson="))
+    ?.split("=")[1];
+  if (only && !board[only]) throw Error("Unknown lesson " + only);
+  const existing = only
+    ? (await import("../public/js/pecProcedureTimeline.js")).procedureTimeline
+    : [];
   for (const [key, stages] of Object.entries(board)) {
+    if (only && only !== key) {
+      lessons.push(existing.find((l) => l.key === key));
+      continue;
+    }
     console.log("Building " + key);
     lessons.push(await build(key, stages));
   }

@@ -42,7 +42,9 @@ export const procedureScrollLessons = procedureTimeline.map((lesson) => {
     lazyInitialStageCount: 1,
     skipRouteImageWarmup: true,
     progressStoragePrefix: "lessonProgress:",
-    stageAspectRatioByFile: lesson.stages.map(() => "4 / 3"),
+    stageAspectRatioByFile: lesson.stages.map(() =>
+      lesson.key === "clean_eye" ? "1169 / 1280" : "4 / 3",
+    ),
     paths: lesson.stages.map(
       (_, i) =>
         "/scrolly/eyeprocedures/" + lesson.slug + "/" + (i + 1) + "/data.json",

@@ -1,79 +1,71 @@
 {
   "sourceVideo": "/videos/Workshop/PEC/1.Cleananeye_720p.mp4",
-  "sourceStart": 3.7,
+  "sourceStart": 6.7,
   "sourceHashes": {
     "videos/Workshop/PEC/1.Cleananeye_720p.mp4": "e75c86fa252e76b097f6efa1a671fc74566f3a87c6ba054a4d25af59f0966ae8",
-    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-base.webp": "e23272fce92dc9e249e2b7824651469f0dff2987a27c888eaef941415cd29b31",
+    "scrolly/coreexam/fundalreflex/prep/1/data.json": "c033d41ddb0e4af38cd0f0d6ac896809cc9e2acdc370b8f725079a88d19da0a1",
+    "scrolly/coreexam/fundalreflex/prep/1/images/img_0.png": "4ce77a1d7e1351e25b6b86acfa5e6c28441ba141f9001be9dda5c1a11b6f0eb5",
+    "scrolly/coreexam/fundalreflex/prep/1/images/img_1.png": "9690aee9de92da89711d6fba38c5c4bd0c99105676ef4222bd0aeea41eed6d9d",
+    "scrolly/coreexam/fundalreflex/prep/1/images/img_2.png": "1d7d74763060a7c21a1475094afc899aed8e550cc2fd680378bfca8f8f4f272c",
+    "scrolly/coreexam/fundalreflex/prep/1/images/img_3.png": "a8cc3b08c505eabea044280e00d3992397636464ee608aa92592d8afe8fbf1f4",
+    "scrolly/coreexam/fundalreflex/prep/1/images/img_4.png": "71ca6217fd434cfded3af84354ce93fbb49761829443616a71db95f4b47f1bd0",
+    "scrolly/coreexam/fundalreflex/prep/1/images/img_5.png": "62c6682bbb830ea3853636f8e7eae0bec62d27650fc177781ff717d1469b8cab",
+    "scrolly/eyeprocedures/make-eye-pad-shield/images/01background.webp": "dd9f30e73f36a23325507ca78018408ce52fda9198efbec02af787f65ef05093",
+    "scrolly/coreexam/frontofeye/04UpperEyelidEversion/images/img_10.png": "80b01affb9371bec7c290bf5cd275a8eb0f97b060a1b76927f391dd5d0857360",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/2/data.json": "8e7540a6060b1be0d67cad911bece6a2b41b0f7277c6e2312a2ea7292c5dc8cc",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-seated.webp": "67f57900eb62f8010113059c3f4a837ada62382ef1aed5a81efb24bba9f202da",
     "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-left-eye.webp": "bb785fee605cd284dbae4a7b4d582a2fe6250f4ba3b08c676d25633f1d51553a",
     "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-right-eye.webp": "7dd4a0409f6f2a47021af3c75e51ee761a0efb2034d9087aa24c76ac4d0a7ecc",
-    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-closed-lid.webp": "909844126ed4d19bbcc50e40064811b4add390e6811f358d906c99af8379bb95",
-    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-nose.webp": "ea09d9f9c10c7d800d98a3748c48576c62381e115ebccc5cd567da18847a03fe",
-    "scrolly/eyeprocedures/make-eye-pad-shield/images/03and04foldedgauze.webp": "fcb3ac645e187e31f1d8a3b4d7133c41fc88cd8624b52e1e6cddd9d34614f7c4",
-    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-seated.webp": "67f57900eb62f8010113059c3f4a837ada62382ef1aed5a81efb24bba9f202da",
     "scrolly/eyeprocedures/apply-eye-pad-shield/images/examiner.webp": "f0a7c6cd834a5bf9ce2f55189105534695e495533b0a50781fbffb6b27ccec74",
     "scrolly/eyeprocedures/apply-eye-pad-shield/images/examiner-arm.webp": "44e8f928f19ef1302a6b3e12ee832865351f8b1033d488df8e0b9938c8488dec",
-    "images/pdf/Workshop/CoreExamination/front-of-eye-book/eye-examination-hd.webp": "bad45e5b72c07293c8351fd25822e7d79204e150df6f69e5eb16798fac1cff2a"
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-base.webp": "e23272fce92dc9e249e2b7824651469f0dff2987a27c888eaef941415cd29b31",
+    "scrolly/eyeprocedures/apply-eye-pad-shield/images/patient-closed-lid.webp": "909844126ed4d19bbcc50e40064811b4add390e6811f358d906c99af8379bb95",
+    "scrolly/coreexam/frontofeye/01ObservationandMagnifiedExamination/3/data.json": "fafac8240050ffdf48e6f6b9d12e8dd064e5161b659f1ed026b6dc08cda22f07",
+    "scrolly/coreexam/frontofeye/01ObservationandMagnifiedExamination/3/images/img_13.png": "ee169dd33851e65e0ac2252b500697f4c11719e327afa8a613659cde1ef290d7",
+    "scrolly/coreexam/frontofeye/01ObservationandMagnifiedExamination/3/images/img_12.png": "1817006791297a66541641e49310a3fa1a46f763f33b1e556d51fd57e3cd3321",
+    "scrolly/coreexam/frontofeye/01ObservationandMagnifiedExamination/3/images/img_11.png": "4bd51385e4f185d45dc696c13e1e5952171af640cb9dc4a26e15118a3f58c6e7",
+    "scrolly/coreexam/frontofeye/01ObservationandMagnifiedExamination/3/images/img_10.png": "9297dad87b880d9e6bbb5bc0b1d42d49789769573139fc81e6dbcacffa08166b",
+    "scrolly/coreexam/frontofeye/01ObservationandMagnifiedExamination/3/images/img_9.png": "70dd844a7f064545114a45d63b1864a680ac9dbe7801bac49f79f815daa1fd98",
+    "scrolly/coreexam/frontofeye/01ObservationandMagnifiedExamination/3/images/img_4.png": "2318bb2f4331fe926a2839386df821df6157d0d01b20687baf92953faaf7130d",
+    "scrolly/coreexam/frontofeye/01ObservationandMagnifiedExamination/3/images/img_8.png": "bfd08d726a18f9cc5a118149e222dbbf4e7d297bc833b5ec8a8a26cbd98f5df3",
+    "scrolly/coreexam/frontofeye/01ObservationandMagnifiedExamination/3/images/img_1.png": "34fa4d2c29db75babbfd90ee87699b3f82a113df08f93b230a0c8ddc3ca000be"
   },
   "stages": [
     {
       "title": "Preparation",
-      "sourceStart": 3.7,
-      "sourceEnd": 6.7,
-      "art": ["wipeClosed"]
-    },
-    {
-      "title": "Preparation",
       "sourceStart": 6.7,
-      "sourceEnd": 14,
-      "art": ["hygiene"]
+      "sourceEnd": 15.4,
+      "art": ["washHands"]
     },
     {
       "title": "Preparation",
-      "sourceStart": 14,
-      "sourceEnd": 22.24,
+      "sourceStart": 15.4,
+      "sourceEnd": 22,
       "art": ["cleanKit"]
     },
     {
       "title": "Preparation",
-      "sourceStart": 22.24,
-      "sourceEnd": 24.8,
+      "sourceStart": 22,
+      "sourceEnd": 24.3,
       "art": ["consent"]
     },
     {
       "title": "Clean the lash line",
-      "sourceStart": 24.8,
-      "sourceEnd": 27.24,
+      "sourceStart": 24.3,
+      "sourceEnd": 29,
       "art": ["moisten"]
     },
     {
       "title": "Clean the lash line",
-      "sourceStart": 27.24,
-      "sourceEnd": 31.65,
-      "art": ["close"]
-    },
-    {
-      "title": "Clean the lash line",
-      "sourceStart": 31.65,
-      "sourceEnd": 37.65,
-      "art": ["wipeClosed"]
-    },
-    {
-      "title": "Clean the lash line",
-      "sourceStart": 37.65,
+      "sourceStart": 29,
       "sourceEnd": 41.65,
-      "art": ["freshBud"]
+      "art": ["close", "wipeClosed", "freshBud"]
     },
     {
       "title": "Lower lid margin",
       "sourceStart": 41.65,
-      "sourceEnd": 45.65,
-      "art": ["lower"]
-    },
-    {
-      "title": "Lower lid margin",
-      "sourceStart": 45.65,
       "sourceEnd": 50.65,
-      "art": ["lower"]
+      "art": ["avoidCornea", "lookUp", "lower"]
     },
     {
       "title": "Lower lid margin",
@@ -85,19 +77,25 @@
       "title": "Lower lid margin",
       "sourceStart": 55.65,
       "sourceEnd": 59.65,
-      "art": ["freshBud"]
+      "art": ["repeatLower"]
     },
     {
       "title": "Upper lid margin",
       "sourceStart": 59.65,
       "sourceEnd": 68.65,
-      "art": ["upper"]
+      "art": ["lookDown", "upper"]
     },
     {
       "title": "Upper lid margin",
       "sourceStart": 68.65,
-      "sourceEnd": 76.65,
+      "sourceEnd": 72.65,
       "art": ["wipeUpper"]
+    },
+    {
+      "title": "Upper lid margin",
+      "sourceStart": 72.65,
+      "sourceEnd": 76.65,
+      "art": ["repeatUpper"]
     }
   ]
 }

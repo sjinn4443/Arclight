@@ -982,6 +982,13 @@ export function matchesOfflineCatalog(url, catalogId, includeAliases = true) {
       assetPath.startsWith("/narration/binocular-indirect-ophthalmoscopy/")
     );
   }
+  if (
+    catalogId === "procedure-lid-hygiene" &&
+    /^\/scrolly\/coreexam\/(?:fundalreflex\/prep\/1\/images\/img_[0-5]|frontofeye\/01observationandmagnifiedexamination\/3\/images\/img_1[0-2])\.png$/.test(
+      assetPath,
+    )
+  )
+    return true;
   const sharedProcedureImage = assetPath.match(
     /^\/scrolly\/eyeprocedures\/(?:apply|make)-eye-pad-shield\/images\/([^/]+)\.webp$/,
   );

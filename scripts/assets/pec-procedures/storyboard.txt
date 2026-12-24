@@ -1,24 +1,26 @@
-# Brackets group stages by topic. Each row is one learner-controlled illustration. Each row follows one timed cue in the source dub.
+# Brackets group stages by topic. Each row is one cue. A + joins it to the preceding illustration.
 # artwork | English caption | Korean caption and narration
 @ clean_eye
 [Preparation]
-wipeClosed | This video shows how to clean an eye. | 눈을 청결하게 닦는 방법입니다.
-hygiene | Wash your hands and put on personal protective equipment. | 손을 씻고 개인 보호 장비를 착용합니다.
-cleanKit | Prepare gauze, cotton buds, a cup and saline or clean water. | 거즈, 면봉, 컵과 식염수 또는 깨끗한 물을 준비합니다.
-consent | Explain the procedure and obtain consent. | 절차를 설명하고 동의를 구합니다.
+washHands | Wash your hands and don PPE. | 손을 씻고 개인 보호 장비를 착용합니다.
+cleanKit | You will need gauze, cotton buds, cup and saline or clean water. | 거즈, 면봉, 컵과 식염수 또는 깨끗한 물을 준비합니다.
+consent | Explain what you are going to do and gain consent. | 무엇을 할 것인지 설명하고 동의를 구합니다.
 [Clean the lash line]
-moisten | Moisten folded gauze or a cotton bud. | 접은 거즈나 면봉을 적십니다.
-close | Ask the patient to close both eyes. | 양쪽 눈을 감도록 합니다.
-wipeClosed | Gently wipe the upper and lower lash lines from the inner corner outwards. | 위아래 속눈썹 뿌리를 눈 안쪽에서 바깥쪽으로 부드럽게 닦습니다.
-freshBud | Discard the used swab and repeat with a fresh one until clean. | 사용한 거즈나 면봉은 버리고 새것으로 깨끗해질 때까지 반복합니다.
+moisten | Moisten a folded gauze swab or cotton bud. | 접은 거즈나 면봉을 적십니다.
+close | Ask the patient to close both eyes. | 환자에게 양쪽 눈을 감도록 합니다.
++wipeClosed | Gently press on the lash line of upper and lower lids and move from inner to outer canthus. | 위아래 속눈썹 뿌리를 살짝 누르고 눈 안쪽에서 바깥쪽으로 닦습니다.
++freshBud | Discard and repeat with fresh gauze or bud until it looks clean. | 사용한 거즈나 면봉은 버리고 새것으로 깨끗해질 때까지 반복합니다.
 [Lower lid margin]
-lower | Clean the lid margins carefully, avoiding the cornea. | 각막에 닿지 않게 눈꺼풀 가장자리를 닦습니다.
-lower | Ask the patient to look up and gently pull the lower lid down. | 위를 보도록 하고 아래 눈꺼풀을 살짝 내립니다.
-wipeLower | Gently wipe the lower lid margin from the inner corner outwards. | 아래 눈꺼풀 가장자리를 안쪽에서 바깥쪽으로 닦습니다.
-freshBud | Discard the swab and repeat with a fresh one until clean. | 사용한 면봉은 버리고 새 면봉으로 반복합니다.
+avoidCornea | Clean the lid margins next, being careful to avoid touching the cornea. | 다음으로 각막에 닿지 않도록 주의하며 눈꺼풀 가장자리를 닦습니다.
++lookUp | For the bottom lid, ask the patient to look up. | 아래 눈꺼풀을 닦을 때는 환자에게 위를 보도록 합니다.
++lower | Gently pull the lower lid downwards. | 아래 눈꺼풀을 살짝 내립니다.
+wipeLower | Gently wipe along the lower lid margin from inner to outer canthus. | 아래 눈꺼풀 가장자리를 따라 눈 안쪽에서 바깥쪽으로 부드럽게 닦습니다.
+repeatLower | Discard and repeat with fresh gauze or bud until it looks clean. | 사용한 거즈나 면봉은 버리고 새것으로 깨끗해질 때까지 반복합니다.
 [Upper lid margin]
-upper | Ask the patient to look down. Gently lift the upper lid skin with your thumb to turn the margin out. | 아래를 보도록 하고 엄지로 위 눈꺼풀 피부를 부드럽게 들어 가장자리가 밖을 향하게 합니다.
-wipeUpper | Wipe the upper lid margin from the inner corner outwards. Repeat with fresh gauze or a fresh bud until clean. | 위 눈꺼풀 가장자리를 안쪽에서 바깥쪽으로 닦습니다. 새 거즈나 면봉으로 깨끗해질 때까지 반복합니다.
+lookDown | For the upper lid, ask the patient to look down. | 위 눈꺼풀을 닦을 때는 환자에게 아래를 보도록 합니다.
++upper | Using your thumb, gently press on and lift the skin of the upper lid to evert the margin. | 엄지로 위 눈꺼풀 피부를 살짝 누르고 들어 올려 가장자리가 밖을 향하게 합니다.
+wipeUpper | Gently wipe along the upper lid margin from inner to outer canthus. | 위 눈꺼풀 가장자리를 따라 눈 안쪽에서 바깥쪽으로 부드럽게 닦습니다.
+repeatUpper | Discard and repeat with fresh gauze or bud until it looks clean. | 사용한 거즈나 면봉은 버리고 새것으로 깨끗해질 때까지 반복합니다.
 
 @ warm_compress
 [Preparation]
