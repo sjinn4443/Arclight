@@ -12,5 +12,7 @@ if [ -n "${REPORTS_DB_CA_CERT:-}" ]; then
 fi
 mkdir -p "${REPORT_OUTPUT_DIR:-/data/reports}"
 chown -R arclight:arclight "${REPORT_OUTPUT_DIR:-/data/reports}"
-exec gosu arclight python -m arclight_reporting
+export HOME=/app
+exec setpriv --reuid=arclight --regid=arclight --init-groups --no-new-privs \
+    python -m arclight_reporting
 

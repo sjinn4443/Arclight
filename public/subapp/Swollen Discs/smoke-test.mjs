@@ -115,7 +115,7 @@ function run() {
   assert(manifest.scope === './', 'Manifest scope must remain local to Swollen Discs');
   const serviceWorker = readTextFile('service-worker.js');
   assert(
-    serviceWorker.includes("PREFIX = 'arclight-swollen-discs'"),
+    /\bconst\s+PREFIX\s*=\s*(['"])arclight-swollen-discs\1\s*;/.test(serviceWorker),
     'Service worker cache must be app-scoped'
   );
 

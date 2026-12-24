@@ -47,11 +47,29 @@ jobs:
       - uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
         with:
           context: cloud-reporting
+          pull: true
           push: false
           load: true
           tags: arclight-cloud-reporting:test
           cache-from: type=gha
           cache-to: type=gha,mode=max
+      - name: Verify the production image starts as the reporting user
+        shell: bash
+        run: |
+          set -euo pipefail
+          container_name=arclight-reporting-test
+          trap 'docker rm --force "$container_name" >/dev/null 2>&1 || true' EXIT
+          docker run --detach --name "$container_name" --publish 127.0.0.1:8000:8000 arclight-cloud-reporting:test
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:8000/healthz; then
+              reporting_uid="$(docker exec "$container_name" id -u arclight)"
+              docker top "$container_name" -eo uid,args | grep -E "^[[:space:]]*${reporting_uid}[[:space:]]+python -m arclight_reporting"
+              exit 0
+            fi
+            sleep 1
+          done
+          docker logs "$container_name"
+          exit 1
       - name: Scan production image
         uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # v7
         with:

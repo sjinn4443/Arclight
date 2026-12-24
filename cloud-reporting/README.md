@@ -49,7 +49,8 @@ Keep `CONTROL_PLANE_API_KEY` and `CONTROL_PLANE_TUNNEL_ID` as Railway secrets. P
 
 Set the same `REPORTS_MCP_TOKEN` secret on both services before deploying the
 authentication change. On the tunnel worker set
-`MCP_EXTRA_HEADERS=X-Arclight-Reporting-Token: env:REPORTS_MCP_TOKEN`.
+both `MCP_EXTRA_HEADERS` and `MCP_DISCOVERY_EXTRA_HEADERS` to
+`X-Arclight-Reporting-Token: env:REPORTS_MCP_TOKEN`.
 The reporting service requires this header on MCP requests and its `/readyz`
 probe. The Railway `/healthz` probe stays available without a credential. Configure backup alerts to notify the on-call team when `backup` is degraded or unknown. A healthy backup requires a daily schedule and a backup no more than 36 hours old.
 
