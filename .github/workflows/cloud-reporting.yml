@@ -69,6 +69,7 @@ jobs:
                 python -c "from docx import Document; document = Document(); document.add_paragraph(\"Fixture\"); document.save(\"/tmp/fixture.docx\")"
                 libreoffice -env:UserInstallation=file:///tmp/office-profile --headless --convert-to pdf --outdir /tmp /tmp/fixture.docx
                 test -s /tmp/fixture.pdf
+                python -c "import sqlite3; db = sqlite3.connect(\":memory:\"); assert sqlite3.sqlite_version == \"3.54.1\"; assert db.execute(\"SELECT sqlite_compileoption_used(?)\", (\"ENABLE_FTS5\",)).fetchone() == (0,); assert not any(name == \"fts5\" for name, in db.execute(\"PRAGMA module_list\")); print(\"SQLite 3.54.1 verified without FTS5\")"
                 test ! -e /usr/sbin/cupsd
                 test ! -e /usr/lib/cups/backend/dnssd
                 test ! -e /usr/libexec/cups/backend/dnssd

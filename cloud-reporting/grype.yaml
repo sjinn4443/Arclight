@@ -8,3 +8,15 @@ ignore:
       type: apk
       name: cups-libs
       version: 2.4.21-r0
+  # The container rebuilds this exact Alpine package without FTS5. CI checks
+  # both the loaded library's compile options and its registered modules.
+  - vulnerability: CVE-2026-154739
+    package:
+      type: apk
+      name: sqlite-libs
+      version: 3.54.1-r1
+  - vulnerability: CVE-2026-154740
+    package:
+      type: apk
+      name: sqlite-libs
+      version: 3.54.1-r1
