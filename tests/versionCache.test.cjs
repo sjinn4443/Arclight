@@ -28,7 +28,10 @@ test("computes Git-backed version metadata once at server startup", async () => 
     }
     return "2026-07-15T10:00:00Z\n";
   });
-  jest.doMock("child_process", () => ({ execSync }));
+  jest.doMock("child_process", () => ({
+    ...jest.requireActual("child_process"),
+    execSync,
+  }));
   jest.doMock("../storage/index.cjs", () => ({
     init: jest.fn().mockResolvedValue(undefined),
     saveProfile: jest.fn(),
