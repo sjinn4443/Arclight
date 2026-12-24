@@ -1,0 +1,10 @@
+# The legacy finding covers the Ubuntu CUPS daemon's AppArmor profile.
+# Only the client library ships in this Alpine image. The image smoke test
+# verifies that the daemon and its DNS-SD backend are absent.
+# https://ubuntu.com/security/CVE-2018-6553
+ignore:
+  - vulnerability: CVE-2018-6553
+    package:
+      type: apk
+      name: cups-libs
+      version: 2.4.21-r0

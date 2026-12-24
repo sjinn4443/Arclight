@@ -68,6 +68,10 @@ jobs:
                 python -c "from docx import Document; document = Document(); document.add_paragraph(\"Fixture\"); document.save(\"/tmp/fixture.docx\")"
                 libreoffice -env:UserInstallation=file:///tmp/office-profile --headless --convert-to pdf --outdir /tmp /tmp/fixture.docx
                 test -s /tmp/fixture.pdf
+                test ! -e /usr/sbin/cupsd
+                test ! -e /usr/lib/cups/backend/dnssd
+                test ! -e /usr/libexec/cups/backend/dnssd
+                if apk info --installed cups; then exit 1; fi
               '
               exit 0
             fi
@@ -79,6 +83,7 @@ jobs:
         uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # v7
         with:
           image: arclight-cloud-reporting:test
+          config: cloud-reporting/grype.yaml
           fail-build: true
           severity-cutoff: high
           output-format: table
