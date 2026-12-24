@@ -1,4 +1,5 @@
 const { URL } = require("url");
+const { isIP } = require("node:net");
 const { readAdminPasswords } = require("./report-admin-auth.cjs");
 
 const LOCAL_DB_HOSTS = new Set(["localhost", "127.0.0.1", "::1"]);
@@ -82,7 +83,34 @@ function parseTrustProxy(value) {
   return { valid: true, value: hops };
 }
 
+function parseTrustedProxyCidrs(value) {
+  const entries = splitCsv(value);
+  return entries.every((entry) => {
+    const [address, length, remainder] = entry.split("/");
+    const family = isIP(address);
+    const maxBits = family === 4 ? 32 : 128;
+    return (
+      family &&
+      remainder === undefined &&
+      (length === undefined ||
+        (/^\d+$/.test(length) &&
+          Number(length) >= 1 &&
+          Number(length) <= maxBits)) &&
+      address !== "0.0.0.0" &&
+      address !== "::"
+    );
+  })
+    ? entries
+    : null;
+}
+
 function resolveTrustProxy(env = process.env) {
+  const trustedRanges = parseTrustedProxyCidrs(env.TRUST_PROXY_CIDRS);
+  if (trustedRanges === null)
+    throw new Error(
+      "TRUST_PROXY_CIDRS requires explicit proxy IP addresses or CIDRs",
+    );
+  if (trustedRanges.length) return trustedRanges;
   // The documented Railway deployment has one HTTPS edge proxy. Explicit
   // TRUST_PROXY values always take precedence, including an intentional 0.
   const railwayDefault =
@@ -160,6 +188,11 @@ function validateRuntimeConfig(env = process.env) {
     }
   }
 
+  if (parseTrustedProxyCidrs(env.TRUST_PROXY_CIDRS) === null) {
+    errors.push(
+      "TRUST_PROXY_CIDRS requires explicit proxy IP addresses or CIDRs",
+    );
+  }
   if (!parseTrustProxy(env.TRUST_PROXY).valid) {
     errors.push(
       "TRUST_PROXY must be disabled or a trusted proxy hop count from 1 to 10",
@@ -186,9 +219,16 @@ function validateRuntimeConfig(env = process.env) {
         break;
       }
     }
-    if (production && (!admins.size || !splitCsv(env.ADMIN_ALLOWED_IPS).length))
+    if (
+      production &&
+      (!env.REPORTS_OIDC_ISSUER ||
+        !env.REPORTS_OIDC_AUDIENCE ||
+        !env.REPORTS_OIDC_JWKS_URL ||
+        !env.REPORTS_ADMIN_HOSTS ||
+        !splitCsv(env.ADMIN_ALLOWED_IPS).length)
+    )
       warnings.push(
-        "production reports access requires REPORTS_ADMIN_PASSWORDS and ADMIN_ALLOWED_IPS",
+        "production reports access requires an MFA identity gateway and ADMIN_ALLOWED_IPS",
       );
   } catch (error) {
     errors.push(error.message);

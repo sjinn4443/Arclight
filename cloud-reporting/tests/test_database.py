@@ -1,91 +1,40 @@
+from contextlib import nullcontext
 from datetime import UTC, datetime
+from unittest.mock import Mock
 
-from arclight_reporting.database import IpRow, UserRow, validate_pairing
-
-NOW = datetime(2026, 8, 24, 9, 0, tzinfo=UTC)
-
-
-def user(profile_id: str) -> UserRow:
-    return UserRow(profile_id, "Name", "contact", "en", NOW, NOW, 2)
+from arclight_reporting.database import DatabaseClient, LocationCount, UsageWindow
 
 
-def ip(value: str) -> IpRow:
-    return IpRow(value, "United Kingdom", NOW)
+def test_report_reads_only_aggregate_views(monkeypatch):
+    now = datetime(2026, 12, 22, tzinfo=UTC)
+    connection = Mock()
+    connection.execute.return_value.fetchone.return_value = {"as_of": now}
+    connection.execute.return_value.fetchall.side_effect = [
+        [{"country": "United States", "events": 1, "total_events": 5}],
+        [
+            {
+                "period": "24_hours",
+                "hours": 24,
+                "total_profiles": 2,
+                "new_profiles": 1,
+                "active_profiles": 2,
+                "refresh_count_on_active_profiles": 4,
+                "ip_events": 3,
+                "unique_ips": 2,
+                "countries": 1,
+            }
+        ],
+    ]
+    database = DatabaseClient("test-database")
+    monkeypatch.setattr(database, "_connect", lambda: nullcontext(connection))
 
+    report = database.report_snapshot()
+    assert report.as_of == now
+    assert report.usage == {"24_hours": UsageWindow(24, 2, 1, 2, 4, 3, 2, 1)}
+    assert report.location_events == 5
+    assert report.locations == (LocationCount("United States", 1),)
 
-def validate(users_first, users_second, ips_first, ips_second, **overrides):
-    defaults = {
-        "total_users": len(users_first),
-        "total_latest_ips": len(ips_first),
-        "view_shapes_valid": True,
-        "users_within_limit": True,
-        "ips_within_limit": True,
-    }
-    defaults.update(overrides)
-    return validate_pairing(
-        tuple(users_first),
-        tuple(users_second),
-        tuple(ips_first),
-        tuple(ips_second),
-        **defaults,
-    )
-
-
-def test_pairing_passes_only_when_all_checks_pass():
-    users = [user("profile-a"), user("profile-b")]
-    ips = [ip("203.0.113.10"), ip("203.0.113.11")]
-    result = validate(users, users, ips, ips)
-    assert result.passed is True
-    assert result.exceptions == ()
-
-
-def test_pairing_fails_on_count_mismatch():
-    users = [user("profile-a")]
-    ips = [ip("203.0.113.10")]
-    result = validate(
-        users,
-        users,
-        ips,
-        ips,
-        total_users=1,
-        total_latest_ips=2,
-    )
-    assert result.passed is False
-    assert "row_count_mismatch" in result.exceptions
-
-
-def test_pairing_fails_on_duplicate_profile_ids():
-    users = [user("profile-a"), user("profile-a")]
-    ips = [ip("203.0.113.10"), ip("203.0.113.11")]
-    result = validate(users, users, ips, ips)
-    assert result.passed is False
-    assert "duplicate_profile_id" in result.exceptions
-
-
-def test_pairing_fails_on_unstable_order():
-    users = [user("profile-a"), user("profile-b")]
-    ips = [ip("203.0.113.10"), ip("203.0.113.11")]
-    result = validate(users, list(reversed(users)), ips, list(reversed(ips)))
-    assert result.passed is False
-    assert "unstable_user_order" in result.exceptions
-    assert "unstable_ip_order" in result.exceptions
-
-
-def test_pairing_fails_on_unexpected_views_or_limits():
-    users = [user("profile-a")]
-    ips = [ip("203.0.113.10")]
-    result = validate(
-        users,
-        users,
-        ips,
-        ips,
-        view_shapes_valid=False,
-        users_within_limit=False,
-        ips_within_limit=False,
-    )
-    assert result.passed is False
-    assert set(result.exceptions) == {
-        "unexpected_view_definition",
-        "user_limit_exceeded",
-        "ip_limit_exceeded",
-    }
+    commands = [call.args[0] for call in connection.execute.call_args_list]
+    assert any("public.arclight_usage_summary" in sql for sql in commands)
+    assert any("public.arclight_location_summary" in sql for sql in commands)
+    assert not any("app_users" in sql or "ip_logs" in sql for sql in commands)

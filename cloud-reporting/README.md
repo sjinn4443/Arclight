@@ -8,32 +8,34 @@ Private, read-only MCP reporting service intended for Railway private networking
 - `usage_statistics`
 - `generate_postgres_docx`
 
-The first four tools return no raw personal data. The DOCX tool reads personal data inside the service, generates and validates a Word document, then returns only aggregate QA details and an MCP resource link. Raw database values are never written to application logs or ordinary MCP tool text.
+The DOCX contains aggregate usage and location counts. The service reads country totals and usage metrics from two database views. The tool returns aggregate QA details and an MCP resource link. Previously issued links for row-level DOCX files expire with the upgrade.
 
 ## Required Railway configuration
 
-Create a dedicated PostgreSQL role with `CONNECT`, schema `USAGE` and `SELECT` on `app_users`, `ip_logs`, `app_users_latest_first` and `ip_logs_latest_first`. It must have no write, DDL, role, replication, bypass-RLS or superuser rights. Store its credentials only as Railway variables. Prefer the split `REPORTS_DB_*` variables so the password can be entered separately. `REPORTS_READ_DATABASE_URL` remains available as an alternative. The application writer `DATABASE_URL` is deliberately never used as a fallback.
+Apply [the aggregate SQL and role](sql/readonly_role.sql) as the schema owner. Create a distinct login and grant it `arclight_reporting_aggregate`. Verify that the login can select both aggregate views and has no read or write privileges on the base tables. Populate the service with that login's credentials. Keep the old login available until the replacement service passes its readiness check.
 
 Set these variables on the reporting service:
 
-| Variable                      | Purpose                                                                                |
-| ----------------------------- | -------------------------------------------------------------------------------------- |
-| `REPORTS_READ_DATABASE_URL`   | Optional dedicated read-only PostgreSQL connection string                              |
-| `REPORTS_DB_HOST`             | Read-only PostgreSQL host when using split variables                                   |
-| `REPORTS_DB_PORT`             | Read-only PostgreSQL port when using split variables                                   |
-| `REPORTS_DB_NAME`             | Read-only PostgreSQL database name when using split variables                          |
-| `REPORTS_DB_USER`             | Dedicated read-only PostgreSQL login                                                   |
-| `REPORTS_DB_PASSWORD`         | Dedicated read-only login password, stored as a Railway secret                         |
-| `REPORTS_DB_SSLMODE`          | Optional libpq SSL mode suitable for the Railway network path                          |
-| `REPORT_OUTPUT_DIR`           | Final report directory, normally `/data/reports`                                       |
-| `REPORT_RETENTION_HOURS`      | Report lifetime before downloads stop and cleanup removes the file, default 168        |
-| `REPORTS_MCP_TOKEN`           | Independent service credential. Generate 32 random bytes as hex and store as a secret. |
-| `POSTGRES_VOLUME_INSTANCE_ID` | Railway Postgres volume instance for backup checks                                     |
-| `RAILWAY_PROJECT_TOKEN`       | Project-scoped token used only for read-only Railway GraphQL checks                    |
-| `GEOIP_DB_PATH`               | Optional authorised offline MaxMind-compatible City MMDB                               |
-| `MCP_ALLOWED_HOSTS`           | Comma-separated private MCP Host values if automatic Railway values are insufficient   |
+| Variable                      | Purpose                                                                              |
+| ----------------------------- | ------------------------------------------------------------------------------------ |
+| `REPORTS_READ_DATABASE_URL`   | Optional dedicated read-only PostgreSQL connection string                            |
+| `REPORTS_DB_HOST`             | Read-only PostgreSQL host when using split variables                                 |
+| `REPORTS_DB_PORT`             | Read-only PostgreSQL port when using split variables                                 |
+| `REPORTS_DB_NAME`             | Read-only PostgreSQL database name when using split variables                        |
+| `REPORTS_DB_USER`             | Dedicated read-only PostgreSQL login                                                 |
+| `REPORTS_DB_PASSWORD`         | Dedicated read-only login password, stored as a Railway secret                       |
+| `REPORTS_DB_CA_CERT`          | PEM CA certificate for a database using a private CA                                 |
+| `REPORT_OUTPUT_DIR`           | Final report directory, normally `/data/reports`                                     |
+| `REPORT_RETENTION_HOURS`      | Report lifetime before downloads stop and cleanup removes the file, default 168      |
+| `REPORTS_MCP_TOKEN`           | Allows aggregate tools, aggregate DOCX generation and download                       |
+| `REPORTS_MCP_AGGREGATE_TOKEN` | Optional distinct token for status and usage tools only                              |
+| `POSTGRES_VOLUME_INSTANCE_ID` | Railway Postgres volume instance for backup checks                                   |
+| `RAILWAY_PROJECT_TOKEN`       | Project-scoped token used only for read-only Railway GraphQL checks                  |
+| `MCP_ALLOWED_HOSTS`           | Comma-separated private MCP Host values if automatic Railway values are insufficient |
 
-Attach a Railway volume at `/data/reports`. Reports are mode `0600`; staging PDF and page images are deleted after every render-and-inspect pass. If no authorised offline City database is mounted, the report uses the stored country and marks city as unavailable. It never sends raw IPs to a third-party lookup service.
+Database connections use `sslmode=verify-full`. Use a hostname listed on the server certificate. Supply the trusted CA as multiline PEM in `REPORTS_DB_CA_CERT` for a private CA, or set `REPORTS_DB_CA_FILE` to an existing CA file in the container.
+
+Attach a Railway volume at `/data/reports`. Reports are mode `0600`; staging PDF and page images are deleted after every render-and-inspect pass. The report includes country totals and does not query individual IP addresses.
 
 ## Secure MCP Tunnel worker
 
@@ -49,7 +51,7 @@ Set the same `REPORTS_MCP_TOKEN` secret on both services before deploying the
 authentication change. On the tunnel worker set
 `MCP_EXTRA_HEADERS=X-Arclight-Reporting-Token: env:REPORTS_MCP_TOKEN`.
 The reporting service requires this header on MCP requests and its `/readyz`
-probe. The Railway `/healthz` probe stays available without a credential.
+probe. The Railway `/healthz` probe stays available without a credential. Configure backup alerts to notify the on-call team when `backup` is degraded or unknown. A healthy backup requires a daily schedule and a backup no more than 36 hours old.
 
 ## Verification
 

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import logging
 from contextlib import asynccontextmanager
 from typing import Any
 
@@ -12,7 +13,7 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse
 
 from . import __version__
-from .auth import ReportingAuthentication
+from .auth import ReportingAuthentication, report_access
 from .config import Settings
 from .database import DatabaseClient, ReportingDatabaseError
 from .railway_api import RailwayStatusClient
@@ -30,6 +31,9 @@ READ_ONLY = ToolAnnotations(
     idempotentHint=True,
     openWorldHint=False,
 )
+_report_generation_limit = anyio.CapacityLimiter(1)
+_report_audit = logging.getLogger("uvicorn.error")
+
 GENERATES_FILE = ToolAnnotations(
     readOnlyHint=False,
     destructiveHint=False,
@@ -92,7 +96,13 @@ def usage_statistics() -> dict[str, Any]:
 
 @mcp.tool(annotations=GENERATES_FILE, structured_output=False)
 async def generate_postgres_docx() -> CallToolResult:
-    """Generate, render, inspect and attach the private PostgreSQL DOCX report."""
+    """Generate and attach the private aggregate PostgreSQL DOCX report."""
+    if report_access.get() != "export":
+        _report_audit.info("report_generation denied")
+        return CallToolResult(
+            is_error=True,
+            content=[TextContent(text=json.dumps(public_error("report_export_forbidden")))],
+        )
     settings = Settings.from_env()
 
     def create_artifact():
@@ -105,16 +115,12 @@ async def generate_postgres_docx() -> CallToolResult:
                 error_code="reports_read_database_url_not_configured",
             )
         try:
-            snapshot = DatabaseClient(settings.database_url).report_snapshot(
-                max_users=settings.max_users,
-                max_ip_history=settings.max_ip_history,
-            )
+            snapshot = DatabaseClient(settings.database_url).report_snapshot()
             return generate_report(
                 snapshot,
                 output_dir=settings.report_output_dir,
                 retention_hours=settings.report_retention_hours,
                 timezone_name=settings.timezone,
-                geoip_db_path=settings.geoip_db_path,
                 soffice_binary=settings.soffice_binary,
             )
         except ReportingDatabaseError:
@@ -125,6 +131,14 @@ async def generate_postgres_docx() -> CallToolResult:
                 soffice_binary=settings.soffice_binary,
                 error_code="database_unreachable",
             )
+
+    try:
+        _report_generation_limit.acquire_nowait()
+    except anyio.WouldBlock:
+        return CallToolResult(
+            is_error=True,
+            content=[TextContent(text=json.dumps(public_error("report_generation_busy")))],
+        )
 
     try:
         artifact = await anyio.to_thread.run_sync(create_artifact)
@@ -141,13 +155,17 @@ async def generate_postgres_docx() -> CallToolResult:
             ],
         )
 
+    finally:
+        _report_generation_limit.release()
+
+    _report_audit.info("report_generation completed")
     summary = {
         "status": "ok",
         "filename": artifact.display_name,
         "size_bytes": artifact.size,
         "sha256": artifact.sha256,
         "page_count": artifact.page_count,
-        "linked_rows_included": artifact.validation_passed,
+        "linked_rows_included": False,
         "validation_exceptions": list(artifact.validation_exceptions),
     }
     return CallToolResult(
@@ -158,7 +176,7 @@ async def generate_postgres_docx() -> CallToolResult:
                 title=artifact.display_name,
                 uri=f"arclight-report://{artifact.report_id}",
                 description=(
-                    "Private PostgreSQL report. Download without reproducing personal data in chat."
+                    "Private aggregate PostgreSQL report."
                 ),
                 mime_type=(
                     "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
@@ -177,13 +195,18 @@ async def generate_postgres_docx() -> CallToolResult:
     mime_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
 )
 def postgres_report_resource(report_id: str) -> bytes:
+    if report_access.get() != "export":
+        _report_audit.info("report_download denied")
+        raise PermissionError("report_export_forbidden")
     settings = Settings.from_env()
     path = find_report(
         settings.report_output_dir, report_id, settings.report_retention_hours
     )
     if path is None:
         raise FileNotFoundError("report_not_found")
-    return path.read_bytes()
+    content = path.read_bytes()
+    _report_audit.info("report_download completed")
+    return content
 
 
 @mcp.custom_route("/healthz", methods=["GET"], include_in_schema=False)
@@ -215,6 +238,8 @@ app = mcp.streamable_http_app(
     streamable_http_path="/mcp",
     json_response=False,
     stateless_http=False,
+    session_idle_timeout=900,
+    max_sessions=64,
     host="0.0.0.0",
     transport_security=TransportSecuritySettings(
         enable_dns_rebinding_protection=True,

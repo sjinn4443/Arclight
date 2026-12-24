@@ -2,7 +2,7 @@ const { getReminderStore } = require("../storage/reminder-store.cjs");
 const { writesAllowed } = require("../security/emergency-mode.cjs");
 const { resolvePushConfig } = require("./web-push-config.cjs");
 const {
-  deliverNotification,
+  deliverQueuedNotification,
   sendPush,
 } = require("./notification-delivery.cjs");
 const { dueMilestone } = require("./practice-reminder-policy.cjs");
@@ -18,43 +18,34 @@ async function dispatchPracticeReminders({
   campaign = null,
 }) {
   if (!writesAllowed()) return 0;
-  let sent = 0;
-  for (const id of await store.ids({ campaign })) {
-    if (!writesAllowed()) break;
-    await store.mutate(id, async (record) => {
-      if (!writesAllowed() || !record?.subscription) return record;
-      if (record.pendingActivationId || !record.welcomeSentAt) {
-        const next = await deliverNotification(record, { send, now });
-        if (
-          record.pendingActivationId
-            ? next.activationSentId === record.pendingActivationId
-            : next.welcomeSentAt
-        ) {
-          sent += 1;
-          // One welcome satisfies the broadcast too; don't send two at once.
+  return store.runDispatchBatch(async () => {
+    let sent = 0;
+    for (const id of await store.ids({ campaign, limit: 100, now })) {
+      if (!writesAllowed()) break;
+      const result = await deliverQueuedNotification({
+        store,
+        id,
+        send,
+        now,
+        batch: true,
+        choose(record) {
+          if (record.pendingActivationId || !record.welcomeSentAt)
+            return {
+              creditCampaign: eligibleForCampaign(record, campaign)
+                ? campaign.id
+                : null,
+            };
           if (eligibleForCampaign(record, campaign))
-            next.campaigns = { ...next.campaigns, [campaign.id]: now };
-        }
-        return next;
-      }
-      if (eligibleForCampaign(record, campaign)) {
-        const next = await deliverNotification(record, {
-          send,
-          now,
-          campaignId: campaign.id,
-        });
-        if (next.campaigns?.[campaign.id]) sent += 1;
-        return next;
-      }
-      if (now - (record.lastNotificationAt || 0) < 86400000) return record;
-      const milestone = dueMilestone(record, now);
-      if (!milestone) return record;
-      const next = await deliverNotification(record, { send, now, milestone });
-      if (next.sentMilestone === milestone) sent += 1;
-      return next;
-    });
-  }
-  return sent;
+            return { campaignId: campaign.id };
+          if (now - (record.lastNotificationAt || 0) < 86400000) return null;
+          const milestone = dueMilestone(record, now);
+          return milestone ? { milestone } : null;
+        },
+      });
+      if (result.sent) sent += 1;
+    }
+    return sent;
+  });
 }
 
 function startPracticeReminderScheduler() {

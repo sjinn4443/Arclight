@@ -6,13 +6,7 @@ from zipfile import ZipFile
 
 import pytest
 
-from arclight_reporting.database import (
-    IpRow,
-    ReportSnapshot,
-    UsageWindow,
-    UserRow,
-    ValidationResult,
-)
+from arclight_reporting.database import LocationCount, ReportSnapshot, UsageWindow
 from arclight_reporting.reporting import (
     _scrub_docx_metadata,
     build_report_document,
@@ -24,49 +18,19 @@ from arclight_reporting.reporting import (
 NOW = datetime(2026, 8, 24, 9, 0, tzinfo=UTC)
 
 
-def snapshot(*, passed: bool = True) -> ReportSnapshot:
+def snapshot() -> ReportSnapshot:
     usage = UsageWindow(24, 2, 1, 2, 4, 3, 2, 1)
-    exceptions = () if passed else ("row_count_mismatch",)
-    validation = ValidationResult(
-        passed=passed,
-        counts_equal=passed,
-        unique_profile_ids=True,
-        stable_user_order=True,
-        stable_ip_order=True,
-        view_shapes_valid=True,
-        users_within_limit=True,
-        ips_within_limit=True,
-        exceptions=exceptions,
-        view_fingerprints={"app_users_latest_first": "abc"},
-    )
-    users = (
-        UserRow(
-            "session_profile_value",
-            "Example Person",
-            "person@example.test",
-            "en",
-            NOW,
-            NOW,
-            4,
-        ),
-    )
-    latest_ips = (IpRow("8.8.8.8", "United States", NOW),)
     return ReportSnapshot(
         as_of=NOW,
         usage={"24_hours": usage, "7_days": usage, "30_days": usage},
-        users=users if passed else (),
-        latest_ips=latest_ips if passed else (),
-        ip_history=latest_ips,
-        user_count=1,
-        latest_ip_count=1 if passed else 2,
-        ip_history_count=1,
-        validation=validation,
+        locations=(LocationCount("United States", 1),),
+        location_events=1,
     )
 
 
 def test_docx_metadata_is_scrubbed(tmp_path: Path):
     path = tmp_path / "report.docx"
-    document = build_report_document(snapshot(), timezone_name="Europe/London", geoip_db_path=None)
+    document = build_report_document(snapshot(), timezone_name="Europe/London")
     document.save(path)
     _scrub_docx_metadata(path)
 
@@ -80,17 +44,25 @@ def test_docx_metadata_is_scrubbed(tmp_path: Path):
         assert "docProps/custom.xml" not in archive.namelist()
 
 
-def test_failed_validation_omits_linked_personal_rows(tmp_path: Path):
+def test_docx_contains_usage_and_locations_without_raw_ip(tmp_path: Path):
     path = tmp_path / "report.docx"
-    document = build_report_document(
-        snapshot(passed=False), timezone_name="Europe/London", geoip_db_path=None
-    )
+    document = build_report_document(snapshot(), timezone_name="Europe/London")
     document.save(path)
     with ZipFile(path) as archive:
         xml = archive.read("word/document.xml").decode("utf-8")
-    assert "Example Person" not in xml
-    assert "person@example.test" not in xml
-    assert "LINK VALIDATION FAILED" in xml
+    assert "Usage at a glance" in xml
+    assert "Location summary" in xml
+    assert "United States" in xml
+    assert "192.0.2.42" not in xml
+    assert "Profile ID" not in xml
+    assert "Latest profile and IP rows" not in xml
+
+
+def test_legacy_report_cannot_be_downloaded(tmp_path: Path):
+    report_id = str(uuid.uuid4())
+    old_report = tmp_path / f"Arclight_Postgres_Report_test_{report_id}.docx"
+    old_report.write_bytes(b"old report")
+    assert find_report(tmp_path, report_id, 168) is None
 
 
 def test_find_report_rejects_bad_identifier(tmp_path: Path):
@@ -99,7 +71,7 @@ def test_find_report_rejects_bad_identifier(tmp_path: Path):
 
 def test_expired_report_is_inaccessible_before_cleanup(tmp_path: Path):
     report_id = str(uuid.uuid4())
-    report = tmp_path / f"Arclight_Postgres_Report_test_{report_id}.docx"
+    report = tmp_path / f"Arclight_Postgres_Report_Aggregate_test_{report_id}.docx"
     report.write_bytes(b"test report")
     assert find_report(tmp_path, report_id, 168) == report
     expired_at = (datetime.now(UTC) - timedelta(days=8)).timestamp()
@@ -107,6 +79,28 @@ def test_expired_report_is_inaccessible_before_cleanup(tmp_path: Path):
     assert find_report(tmp_path, report_id, 168) is None
     cleanup_expired_reports(tmp_path, 168)
     assert not report.exists()
+
+
+def test_publishes_aggregate_docx_on_output_volume(tmp_path: Path, monkeypatch):
+    from arclight_reporting import reporting
+
+    output = tmp_path / "reports"
+
+    def render(path, _binary):
+        assert path.parent.parent == output
+        assert path.is_file()
+        return 1
+
+    monkeypatch.setattr(reporting, "_render_and_inspect", render)
+    artifact = generate_report(
+        snapshot(),
+        output_dir=output,
+        retention_hours=168,
+        timezone_name="Europe/London",
+        soffice_binary="unused",
+    )
+    assert find_report(output, artifact.report_id, 168) == artifact.path
+    assert tuple(output.iterdir()) == (artifact.path,)
 
 
 @pytest.mark.skipif(
@@ -120,11 +114,10 @@ def test_full_report_is_rendered_and_every_page_checked(tmp_path: Path, monkeypa
         output_dir=tmp_path,
         retention_hours=168,
         timezone_name="Europe/London",
-        geoip_db_path=None,
         soffice_binary=soffice,
     )
     assert artifact.path.is_file()
-    assert artifact.page_count >= 3
+    assert artifact.page_count >= 1
     assert artifact.path.stat().st_mode & 0o777 == 0o600
     assert find_report(tmp_path, artifact.report_id, 168) == artifact.path
     assert not list(tmp_path.glob("*.pdf"))

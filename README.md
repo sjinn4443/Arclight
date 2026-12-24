@@ -615,7 +615,13 @@ Arclight runs in multiple modes (dev/test/prod). A local `.env` is optional for 
 
 ### Reports / admin access
 
-- `REPORTS_ADMIN_PASSWORDS`: secret JSON mapping of administrator IDs to distinct random passwords of at least 24 characters for the reports pages and APIs.
+- `APP_ALLOWED_HOSTS`: comma-separated approved public hostnames. Include each production hostname that should serve the app.
+- `TRUST_PROXY_CIDRS`: optional exact ingress proxy IPs or CIDRs verified for your deployment. This takes precedence over the proxy hop count.
+- `REPORTS_ADMIN_HOSTS`: comma-separated dedicated hostnames for administrator routes.
+- `REPORTS_OIDC_ISSUER`, `REPORTS_OIDC_AUDIENCE`, `REPORTS_OIDC_JWKS_URL`: configure an identity gateway that injects the signed assertion in `X-Arclight-Admin-Assertion`. The application requires an `amr` claim containing `mfa`, or `REPORTS_OIDC_MFA_ACR` matching the gateway's documented MFA policy. Map verified subject IDs to roles.
+- `REPORTS_ADMIN_ROLES`: JSON mapping of admin identities to `["read"]` or `["read","delete"]`. Production deletion also requires `REPORTS_ALLOW_DELETE` and the designated database login.
+- `/readyz` checks access to the app's PostgreSQL writer using a bounded probe. Configure external monitoring for this endpoint while continuing to use `/healthz` for process liveness.
+- `REPORTS_ADMIN_PASSWORDS`: optional administrator passwords for non-production environments. Production reports require the MFA identity gateway.
 - `DASHBOARD_PASSWORD`: optional loopback-only development password for reports.
 - `ADMIN_ALLOWED_IPS`: comma-separated exact client IPs allowed to reach reports/admin routes from non-loopback clients in every environment.
 - `REPORTS_ALLOW_LOCAL_DELETE`: enables report-row deletion only for local development.
@@ -644,11 +650,11 @@ Legacy NDJSON telemetry can be encrypted at rest when that storage module is use
 ### Production DB
 
 - `DATABASE_URL`: enables Postgres storage in production.
-- `REPORTS_READ_DATABASE_URL`: optional read-only Postgres URL for reports reads.
-- `REPORTS_ADMIN_DATABASE_URL`: optional admin Postgres URL for reports deletes and audit logging.
-- `DB_SSL`: set to `disable` to disable SSL.
-- `DB_CA_CERT`: optional CA certificate string for verified TLS.
-- `DB_SSL_ALLOW_SELF_SIGNED`: set to `true` to allow self-signed DB TLS certificates. Railway internal Postgres hosts (`*.railway.internal`) are handled automatically.
+- `REPORTS_READ_DATABASE_URL`: dedicated read-only PostgreSQL URL for production dashboard reads.
+- `REPORTS_ADMIN_DATABASE_URL`: dedicated PostgreSQL URL for report deletes and audit logging when production deletion is enabled.
+- `DB_SSL`: `disable` is a development setting. Production PostgreSQL connections verify TLS certificates and hostnames.
+- `DB_CA_CERT`: trusted CA certificate in PEM format for PostgreSQL endpoints using a private CA. Use a database hostname listed on the server certificate.
+- `DB_SSL_ALLOW_SELF_SIGNED`: development-only certificate verification override. Configure a trusted CA for private PostgreSQL endpoints in production.
 
 ## Telemetry + reports (high level)
 

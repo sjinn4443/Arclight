@@ -1,76 +1,36 @@
 const crypto = require("crypto");
 const { Pool } = require("pg");
-const { URL } = require("url");
 const { enrichIp } = require("../utils/ipEnricher.cjs");
 const {
   resolveAuditRetentionDays,
   resolveTelemetryRetentionDays,
 } = require("../security/privacy.cjs");
 const { maskIp } = require("../security/safe-logging.cjs");
+const { postgresConnectionOptions } = require("../security/postgres.cjs");
 
-const LOCAL_DB_HOSTS = new Set(["localhost", "127.0.0.1", "::1"]);
 const SERVER_PROFILE_ID_PATTERN = /^(?:session|legacy)_[A-Za-z0-9_-]{40,100}$/;
 const poolCache = new Map();
-
-function normalizeCa(value) {
-  const raw = String(value || "");
-  return raw ? raw.replace(/\\n/g, "\n") : null;
-}
-
-function isLocalDatabase(connectionString) {
-  try {
-    const hostname = new URL(connectionString).hostname.toLowerCase();
-    return LOCAL_DB_HOSTS.has(hostname);
-  } catch {
-    return false;
-  }
-}
-
-function isRailwayInternalDatabase(connectionString) {
-  try {
-    const hostname = new URL(connectionString).hostname.toLowerCase();
-    return (
-      hostname === "railway.internal" || hostname.endsWith(".railway.internal")
-    );
-  } catch {
-    return false;
-  }
-}
-
-function resolveSsl(connectionString) {
-  if (!connectionString || process.env.DB_SSL === "disable") return false;
-
-  const ca = normalizeCa(process.env.DB_CA_CERT);
-  if (ca) return { rejectUnauthorized: true, ca };
-  if (process.env.DB_SSL_ALLOW_SELF_SIGNED === "true") {
-    return { rejectUnauthorized: false };
-  }
-  if (isLocalDatabase(connectionString)) return false;
-  if (isRailwayInternalDatabase(connectionString)) {
-    return { rejectUnauthorized: false };
-  }
-  return { rejectUnauthorized: true };
-}
 
 function getPool(connectionString) {
   if (!connectionString) return null;
   if (poolCache.has(connectionString)) return poolCache.get(connectionString);
 
   const pool = new Pool({
-    connectionString,
+    ...postgresConnectionOptions(connectionString),
     connectionTimeoutMillis: 10_000,
-    ssl: resolveSsl(connectionString),
   });
   poolCache.set(connectionString, pool);
   return pool;
 }
 
 const writePool = getPool(process.env.DATABASE_URL);
+const developmentPool =
+  process.env.NODE_ENV === "production" ? undefined : process.env.DATABASE_URL;
 const readPool = getPool(
-  process.env.REPORTS_READ_DATABASE_URL || process.env.DATABASE_URL,
+  process.env.REPORTS_READ_DATABASE_URL || developmentPool,
 );
 const adminPool = getPool(
-  process.env.REPORTS_ADMIN_DATABASE_URL || process.env.DATABASE_URL,
+  process.env.REPORTS_ADMIN_DATABASE_URL || developmentPool,
 );
 
 function telemetrySecret() {
@@ -135,7 +95,7 @@ async function migrateLegacyProfiles(client) {
 }
 
 async function init() {
-  const initPool = writePool || adminPool;
+  const initPool = writePool;
   if (!initPool) return;
 
   const client = await initPool.connect();
@@ -257,7 +217,7 @@ async function init() {
   await pruneExpiredTelemetry(initPool);
 }
 
-async function pruneExpiredTelemetry(pool = writePool || adminPool) {
+async function pruneExpiredTelemetry(pool = writePool) {
   if (!pool) return;
   const telemetryRetentionDays = resolveTelemetryRetentionDays();
   if (telemetryRetentionDays != null) {
@@ -414,6 +374,12 @@ async function deleteUserForDashboard(anonId, actor = {}) {
   }
 }
 
+async function checkReadiness() {
+  if (!writePool) return false;
+  await writePool.query({ text: "SELECT 1", query_timeout: 2000 });
+  return true;
+}
+
 async function closePools() {
   await Promise.all(
     [...new Set(poolCache.values())].map((pool) => pool.end?.()),
@@ -421,6 +387,7 @@ async function closePools() {
 }
 
 module.exports = {
+  checkReadiness,
   bumpRefresh,
   closePools,
   deleteUserForDashboard,
@@ -429,6 +396,8 @@ module.exports = {
   init,
   prune: pruneExpiredTelemetry,
   pruneExpiredTelemetry,
+  reportsReadAvailable: Boolean(readPool),
+  reportsDeleteAvailable: Boolean(adminPool),
   saveIp,
   saveProfile,
   updateIpLocation,

@@ -4,7 +4,7 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
-from psycopg.conninfo import make_conninfo
+from psycopg.conninfo import conninfo_to_dict, make_conninfo
 
 
 def _positive_int(name: str, default: int, minimum: int = 1) -> int:
@@ -23,8 +23,15 @@ def _csv(name: str, default: tuple[str, ...]) -> tuple[str, ...]:
 
 def _database_conninfo() -> str:
     direct_url = os.getenv("REPORTS_READ_DATABASE_URL", "").strip()
+    ca_file = os.getenv("REPORTS_DB_CA_FILE", "").strip()
+    connection = conninfo_to_dict(direct_url) if direct_url else {}
+    tls_options = {
+        "sslmode": "verify-full",
+        "gssencmode": "disable",
+        "sslrootcert": ca_file or connection.get("sslrootcert") or "system",
+    }
     if direct_url:
-        return direct_url
+        return make_conninfo(direct_url, **tls_options)
 
     components = {
         "host": os.getenv("REPORTS_DB_HOST", "").strip(),
@@ -36,10 +43,7 @@ def _database_conninfo() -> str:
     if not all(components.values()):
         return ""
 
-    sslmode = os.getenv("REPORTS_DB_SSLMODE", "").strip()
-    if sslmode:
-        components["sslmode"] = sslmode
-    return make_conninfo(**components)
+    return make_conninfo(**components, **tls_options)
 
 
 @dataclass(frozen=True, slots=True)
@@ -47,9 +51,6 @@ class Settings:
     database_url: str
     report_output_dir: Path
     report_retention_hours: int
-    max_users: int
-    max_ip_history: int
-    geoip_db_path: Path | None
     soffice_binary: str
     railway_api_url: str
     railway_project_token: str
@@ -64,7 +65,6 @@ class Settings:
 
     @classmethod
     def from_env(cls) -> Settings:
-        geoip_path = os.getenv("GEOIP_DB_PATH", "").strip()
         private_domain = os.getenv("RAILWAY_PRIVATE_DOMAIN", "").strip()
         default_hosts = ["localhost", "localhost:*", "127.0.0.1", "127.0.0.1:*"]
         if private_domain:
@@ -74,9 +74,6 @@ class Settings:
             database_url=_database_conninfo(),
             report_output_dir=Path(os.getenv("REPORT_OUTPUT_DIR", "/data/reports")),
             report_retention_hours=_positive_int("REPORT_RETENTION_HOURS", 168),
-            max_users=_positive_int("REPORT_MAX_USERS", 20_000),
-            max_ip_history=_positive_int("REPORT_MAX_IP_HISTORY", 50_000),
-            geoip_db_path=Path(geoip_path) if geoip_path else None,
             soffice_binary=os.getenv("SOFFICE_BINARY", "libreoffice").strip() or "libreoffice",
             railway_api_url=os.getenv(
                 "RAILWAY_API_URL", "https://backboard.railway.com/graphql/v2"

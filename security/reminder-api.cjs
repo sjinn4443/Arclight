@@ -1,10 +1,11 @@
 const express = require("express");
 const crypto = require("node:crypto");
 const rateLimit = require("express-rate-limit");
+const { sharedRateLimitOptions } = require("./rateLimit.cjs");
 const { sameReminderOrigin } = require("./reminder-origin.cjs");
 const { getReminderStore } = require("../storage/reminder-store.cjs");
 const {
-  deliverNotification,
+  deliverQueuedNotification,
   sendPush,
 } = require("../utils/notification-delivery.cjs");
 const {
@@ -67,6 +68,7 @@ function createReminderRouter({
   const configuration = () =>
     config ? config() : resolvePushConfig({ store: providedStore });
   const limit = rateLimit({
+    ...sharedRateLimitOptions("reminder"),
     windowMs: 15 * 60000,
     limit: 120,
     standardHeaders: true,
@@ -141,6 +143,7 @@ function createReminderRouter({
         const next = {
           ...old,
           registeredAt: old ? old.registeredAt : Date.now(),
+          lastSeenAt: Date.now(),
           pendingActivationId:
             enableRequestId && old?.activationSentId !== enableRequestId
               ? enableRequestId
@@ -167,14 +170,15 @@ function createReminderRouter({
         };
         return next;
       });
-      // Persist ownership before sending, so a duplicate endpoint cannot receive
-      // a notification from a registration that will be rejected at commit.
-      const delivered = await store().mutate(req.reminderId, (old) =>
-        deliverNotification(old, {
-          send: (subscription, payload) =>
-            sendNotification(subscription, payload, pushConfig),
-        }),
-      );
+      // Claim this notification after subscription ownership is committed.
+      const { record: delivered } = await deliverQueuedNotification({
+        store: store(),
+        id: req.reminderId,
+        choose: (record) =>
+          record.pendingActivationId || !record.welcomeSentAt ? {} : null,
+        send: (subscription, payload) =>
+          sendNotification(subscription, payload, pushConfig),
+      });
       if (enableRequestId) {
         const delivery =
           delivered?.activationSentId === enableRequestId
@@ -184,7 +188,7 @@ function createReminderRouter({
           `[reminders] enable notification ${delivery}; active=${Boolean(delivered?.subscription)}`,
         );
         return res.json({
-          enabled: Boolean(delivered?.subscription),
+          enabled: delivered ? Boolean(delivered.subscription) : true,
           delivery,
         });
       }
@@ -207,6 +211,7 @@ function createReminderRouter({
         if (!old || timestamp <= old.lastPracticedAt) return old;
         return {
           ...old,
+          lastSeenAt: Date.now(),
           lastPracticedAt: Math.min(timestamp, Date.now()),
           url: safePracticeUrl(req.body.url),
           sentMilestone: 0,

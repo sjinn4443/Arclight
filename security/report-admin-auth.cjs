@@ -68,4 +68,76 @@ function createAdminAuthenticator(env = process.env) {
   };
 }
 
-module.exports = { readAdminPasswords, createAdminAuthenticator };
+function readReportRoles(env = process.env) {
+  const entries = JSON.parse(env.REPORTS_ADMIN_ROLES || "{}");
+  if (!entries || typeof entries !== "object" || Array.isArray(entries))
+    throw new Error("REPORTS_ADMIN_ROLES must be a JSON object");
+  for (const roles of Object.values(entries)) {
+    if (
+      !Array.isArray(roles) ||
+      !roles.length ||
+      roles.some((role) => role !== "read" && role !== "delete") ||
+      !roles.includes("read")
+    ) {
+      throw new Error("Reports roles require read and can also allow delete");
+    }
+  }
+  return new Map(Object.entries(entries));
+}
+
+function createGatewayAuthenticator(env = process.env) {
+  const {
+    REPORTS_OIDC_ISSUER: issuer,
+    REPORTS_OIDC_AUDIENCE: audience,
+    REPORTS_OIDC_JWKS_URL: jwksUrl,
+    REPORTS_OIDC_MFA_ACR: mfaAcr,
+  } = env;
+  if (!issuer && !audience && !jwksUrl && !mfaAcr) return null;
+  if (!issuer || !audience || !jwksUrl || !env.REPORTS_ADMIN_HOSTS?.trim())
+    throw new Error(
+      "Reports OIDC requires issuer, audience, JWKS URL and admin hosts",
+    );
+  const keyUrl = new URL(jwksUrl);
+  if (
+    new URL(issuer).protocol !== "https:" ||
+    keyUrl.protocol !== "https:" ||
+    keyUrl.username ||
+    keyUrl.password
+  ) {
+    throw new Error("Reports OIDC issuer and JWKS must be HTTPS URLs");
+  }
+
+  let verifier;
+  return async (assertion) => {
+    if (typeof assertion !== "string" || !assertion || assertion.length > 8192)
+      return null;
+    try {
+      verifier ||= import("jose").then(({ createRemoteJWKSet, jwtVerify }) => {
+        const keySet = createRemoteJWKSet(keyUrl, { timeoutDuration: 2500 });
+        return (token) =>
+          jwtVerify(token, keySet, {
+            issuer,
+            audience,
+            algorithms: ["RS256", "ES256"],
+            requiredClaims: ["sub", "exp", "iat"],
+            maxTokenAge: "15m",
+          });
+      });
+      const { payload } = await (await verifier)(assertion);
+      const mfa = Array.isArray(payload.amr) && payload.amr.includes("mfa");
+      if (!mfa && (!mfaAcr || payload.acr !== mfaAcr)) return null;
+      return typeof payload.sub === "string" && payload.sub
+        ? payload.sub
+        : null;
+    } catch {
+      return null;
+    }
+  };
+}
+
+module.exports = {
+  readAdminPasswords,
+  readReportRoles,
+  createAdminAuthenticator,
+  createGatewayAuthenticator,
+};
