@@ -5,7 +5,7 @@ FROM alpine:3.25 AS reporting-sqlite
 RUN apk add --no-cache build-base patch readline-dev
 
 ADD --checksum=sha256:926ef8d3eab93fbf6e06011901273eec076b25594a4e1cdadd50c987f4f6d64e https://www.sqlite.org/2026/sqlite-autoconf-3540100.tar.gz /tmp/sqlite.tar.gz
-ADD --checksum=sha256:46e7e7b7a337c404363e8129ff904dabfdef5c01a45bcb9b54c08354c84efd84f https://raw.githubusercontent.com/alpinelinux/aports/ddb607fc6a9760030870a64faf14e207f5aa8b4c/main/sqlite/CVE-2026-119586.patch /tmp/sqlite-backport.patch
+ADD --checksum=sha256:46e7e7b7a337c404363e8129ff904dabfde5c01a45bcb9b54c08354c84efd84f https://raw.githubusercontent.com/alpinelinux/aports/ddb607fc6a9760030870a64faf14e207f5aa8b4c/main/sqlite/CVE-2026-119586.patch /tmp/sqlite-backport.patch
 
 RUN tar -xzf /tmp/sqlite.tar.gz -C /tmp \
     && cd /tmp/sqlite-autoconf-3540100 \
