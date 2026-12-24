@@ -10,7 +10,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 RUN apt-get update \
     && apt-get -y upgrade \
     && apt-get install -y --no-install-recommends \
-       libreoffice-writer \
+       libreoffice-writer-nogui \
        fonts-dejavu-core \
        fonts-liberation \
        fonts-noto-core \
