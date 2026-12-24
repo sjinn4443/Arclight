@@ -64,6 +64,7 @@ jobs:
             if curl --fail --silent http://127.0.0.1:8000/healthz; then
               reporting_uid="$(docker exec "$container_name" id -u arclight)"
               docker top "$container_name" -eo pid,uid,args | grep -E "^[[:space:]]*[0-9]+[[:space:]]+$reporting_uid[[:space:]]+python -m arclight_reporting"
+              docker exec "$container_name" python -c 'from urllib.request import urlopen; assert urlopen("http://[::1]:8000/healthz", timeout=5).status == 200'
               docker exec --user arclight "$container_name" sh -ec '
                 python -c "from docx import Document; document = Document(); document.add_paragraph(\"Fixture\"); document.save(\"/tmp/fixture.docx\")"
                 libreoffice -env:UserInstallation=file:///tmp/office-profile --headless --convert-to pdf --outdir /tmp /tmp/fixture.docx
