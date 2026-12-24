@@ -1,4 +1,4 @@
-FROM python:3.12-slim-trixie
+FROM python:3.12-alpine3.25
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -7,20 +7,19 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     REPORT_TIMEZONE=Europe/London \
     PORT=8000
 
-RUN apt-get update \
-    && apt-get -y upgrade \
-    && apt-get install -y --no-install-recommends \
-       libreoffice-writer-nogui \
-       fonts-dejavu-core \
-       fonts-liberation \
-       fonts-noto-core \
-       fonts-noto-cjk \
+RUN apk upgrade --no-cache \
+    && apk add --no-cache \
+       libreoffice-writer \
+       font-dejavu \
+       font-liberation \
+       font-noto \
+       font-noto-cjk \
+       setpriv \
        tini \
-       util-linux \
-    && rm -rf /var/lib/apt/lists/*
+       tzdata
 
-RUN groupadd --system arclight \
-    && useradd --system --gid arclight --home-dir /app --create-home arclight
+RUN addgroup -S arclight \
+    && adduser -S -D -h /app -G arclight arclight
 
 WORKDIR /app
 
@@ -36,5 +35,5 @@ RUN chmod 0755 /usr/local/bin/arclight-reporting-entrypoint
 
 EXPOSE 8000
 
-ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/arclight-reporting-entrypoint"]
+ENTRYPOINT ["/sbin/tini", "--", "/usr/local/bin/arclight-reporting-entrypoint"]
 
