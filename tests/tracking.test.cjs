@@ -56,7 +56,7 @@ function parseStructuredLogs(spy) {
     .filter(Boolean);
 }
 
-async function loadServer(envOverrides = {}, storageOverrides = {}) {
+async function loadServer(envOverrides = {}, storageOverrides = {}, gateway) {
   jest.resetModules();
 
   process.env = {
@@ -77,6 +77,12 @@ async function loadServer(envOverrides = {}, storageOverrides = {}) {
   };
 
   jest.doMock("../storage/index.cjs", () => mockStorage);
+  if (gateway)
+    jest.doMock("../security/report-admin-auth.cjs", () => ({
+      ...jest.requireActual("../security/report-admin-auth.cjs"),
+      createGatewayAuthenticator: () => gateway,
+    }));
+  else jest.dontMock("../security/report-admin-auth.cjs");
 
   const { app } = require("../server.cjs");
   return { app, mockStorage };
@@ -654,11 +660,71 @@ describe("server security hardening", () => {
     expect(healthResponse.body.emergencyMode).toBe("lockdown");
   });
 
+  test("requires the configured administrator host and explicit delete permission", async () => {
+    const remove = jest.fn();
+    const { app } = await loadServer(
+      {
+        NODE_ENV: "production",
+        REPORTS_ALLOW_DELETE: "true",
+        REPORTS_ADMIN_ROLES: JSON.stringify({ "read-admin": ["read"] }),
+        ADMIN_ALLOWED_IPS: "203.0.113.10",
+        TRUST_PROXY: "1",
+        APP_ALLOWED_HOSTS: "app.example.com",
+        REPORTS_ADMIN_HOSTS: "admin.example.com",
+      },
+      { deleteUserForDashboard: remove },
+      async (assertion) =>
+        assertion === "verified-read-admin" ? "read-admin" : null,
+    );
+    const authenticate = (req, host) =>
+      req
+        .set("Host", host)
+        .set("X-Arclight-Admin-Assertion", "verified-read-admin")
+        .set("X-Forwarded-For", "203.0.113.10");
+
+    expect(
+      (
+        await authenticate(
+          request(app).get("/api/dev/users"),
+          "app.example.com",
+        )
+      ).status,
+    ).toBe(404);
+    expect(
+      (
+        await authenticate(
+          request(app).get("/api/dev/users"),
+          "other.example.com",
+        )
+      ).status,
+    ).toBe(421);
+    expect(
+      (
+        await authenticate(
+          request(app).get("/api/dev/users"),
+          "admin.example.com",
+        )
+      ).status,
+    ).toBe(200);
+    expect(
+      (
+        await authenticate(
+          request(app).delete("/api/dev/users/example"),
+          "admin.example.com",
+        )
+      ).status,
+    ).toBe(403);
+    expect(remove).not.toHaveBeenCalled();
+  });
+
   test("requires an allowlisted IP for admin routes in production", async () => {
     const getUsersSpy = jest.fn().mockResolvedValue([]);
     const deleteSpy = jest.fn().mockResolvedValue(true);
     const logger = jest.spyOn(console, "log").mockImplementation(() => {});
     const adminPassword = "distinct-test-admin-password-12345";
+    const gateway = jest.fn(async (assertion) =>
+      assertion === "test-verified-mfa" ? "test-admin" : null,
+    );
     const { app } = await loadServer(
       {
         NODE_ENV: "production",
@@ -667,6 +733,9 @@ describe("server security hardening", () => {
           "test-admin": adminPassword,
         }),
         REPORTS_ALLOW_DELETE: "true",
+        REPORTS_ADMIN_ROLES: JSON.stringify({
+          "test-admin": ["read", "delete"],
+        }),
         ADMIN_ALLOWED_IPS: "203.0.113.10",
         TRUST_PROXY: "1",
       },
@@ -674,6 +743,7 @@ describe("server security hardening", () => {
         getUsersForDashboard: getUsersSpy,
         deleteUserForDashboard: deleteSpy,
       },
+      gateway,
     );
 
     const blockedResponse = await request(app)
@@ -693,14 +763,14 @@ describe("server security hardening", () => {
 
     const allowedResponse = await request(app)
       .get("/api/dev/users")
-      .set("Authorization", authHeader(adminPassword, "test-admin"))
+      .set("X-Arclight-Admin-Assertion", "test-verified-mfa")
       .set("X-Forwarded-For", "203.0.113.10");
     expect(allowedResponse.status).toBe(200);
     expect(getUsersSpy).toHaveBeenCalledTimes(1);
 
     const deletion = await request(app)
       .delete("/api/dev/users/test-target")
-      .set("Authorization", authHeader(adminPassword, "test-admin"))
+      .set("X-Arclight-Admin-Assertion", "test-verified-mfa")
       .set("X-Forwarded-For", "203.0.113.10");
     expect(deletion.status).toBe(204);
     expect(deleteSpy).toHaveBeenCalledWith(
@@ -774,7 +844,7 @@ describe("server security hardening", () => {
       logs.some(
         (entry) =>
           entry.event === "admin_auth_failed" &&
-          entry.reason === "invalid_password",
+          entry.reason === "mfa_gateway_not_configured",
       ),
     ).toBe(true);
     expect(logs.some((entry) => entry.event === "admin_ip_blocked")).toBe(true);

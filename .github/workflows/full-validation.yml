@@ -5,6 +5,9 @@ on:
     - cron: "27 17 * * *"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   full-validation:
     # Pin the OS to a release supported by the locked Playwright browsers.
@@ -16,13 +19,13 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           lfs: true
           fetch-depth: 0
 
       - name: Set up Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: "24.22.3"
           cache: "npm"
@@ -45,7 +48,9 @@ jobs:
           npm run check:clinical
 
       - name: Security audit
-        run: npm audit --omit=dev --audit-level=moderate
+        run: |
+          npm audit --omit=dev --audit-level=moderate
+          npm audit --audit-level=critical
 
       - name: Verify non-root production container
         shell: bash
@@ -80,6 +85,14 @@ jobs:
           docker logs "$container_name"
           exit 1
 
+      - name: Scan production image
+        uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # v7
+        with:
+          image: arclight-security-check
+          fail-build: true
+          severity-cutoff: high
+          output-format: table
+
       - name: Run accessibility tests
         run: npm run test:a11y
 
@@ -94,7 +107,7 @@ jobs:
 
       - name: Upload Playwright artifacts
         if: ${{ always() && hashFiles('playwright-report/**', 'test-results/**') != '' }}
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: playwright-report
           path: |
@@ -106,7 +119,7 @@ jobs:
 
       - name: Upload responsive and offline evidence
         if: ${{ always() && hashFiles('playwright-report/**', 'test-results/**') != '' }}
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: quality-browser-matrix
           path: |
@@ -118,7 +131,7 @@ jobs:
 
       - name: Upload examination animation evidence
         if: ${{ always() && hashFiles('playwright-report/**', 'test-results/**') != '' }}
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: examination-animation-report
           path: |
@@ -130,7 +143,7 @@ jobs:
 
       - name: Upload quality reports
         if: ${{ always() && hashFiles('quality-reports/**', 'dist-size-report.json') != '' }}
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: quality-reports
           path: |
@@ -143,14 +156,14 @@ jobs:
 
       - name: Upload production artifact
         if: steps.clinical-approval.outputs.approved == 'true'
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: app-shell
           path: dist/
 
       - name: Upload optional content packs
         if: steps.clinical-approval.outputs.approved == 'true'
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: media-packs
           path: dist-media/
@@ -158,7 +171,7 @@ jobs:
 
       - name: Upload source maps separately
         if: steps.clinical-approval.outputs.approved == 'true'
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: source-maps
           path: dist-sourcemaps/

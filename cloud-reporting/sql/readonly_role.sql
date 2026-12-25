@@ -2,45 +2,56 @@
 
 BEGIN;
 
+-- Run as the schema owner. Grant the new role to a distinct login before
+-- moving Cloud Reporting over, then retire the previous login separately.
 DO $role$
 BEGIN
   IF NOT EXISTS (
-    SELECT 1 FROM pg_roles WHERE rolname = 'arclight_reporting_readonly'
+    SELECT 1 FROM pg_roles WHERE rolname = 'arclight_reporting_aggregate'
   ) THEN
-    CREATE ROLE arclight_reporting_readonly
+    CREATE ROLE arclight_reporting_aggregate
       NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT
       NOREPLICATION NOBYPASSRLS;
   END IF;
 END
 $role$;
 
-GRANT CONNECT ON DATABASE railway TO arclight_reporting_readonly;
-REVOKE CREATE ON DATABASE railway FROM arclight_reporting_readonly;
-REVOKE CREATE ON SCHEMA public FROM arclight_reporting_readonly;
-REVOKE ALL PRIVILEGES ON ALL TABLES IN SCHEMA public
-FROM arclight_reporting_readonly;
-REVOKE ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public
-FROM arclight_reporting_readonly;
+CREATE OR REPLACE VIEW public.arclight_usage_summary AS
+SELECT periods.period, periods.hours, profiles.*, ips.*
+FROM (VALUES ('24_hours', 24), ('7_days', 168), ('30_days', 720)) AS periods(period, hours)
+CROSS JOIN LATERAL (
+  SELECT
+    COUNT(*)::bigint AS total_profiles,
+    COUNT(*) FILTER (WHERE first_seen >= CURRENT_TIMESTAMP - make_interval(hours => periods.hours))
+      AS new_profiles,
+    COUNT(*) FILTER (WHERE last_seen >= CURRENT_TIMESTAMP - make_interval(hours => periods.hours))
+      AS active_profiles,
+    COALESCE(SUM(refresh_count) FILTER (
+      WHERE last_seen >= CURRENT_TIMESTAMP - make_interval(hours => periods.hours)
+    ), 0)::bigint AS refresh_count_on_active_profiles
+  FROM public.app_users
+) AS profiles
+CROSS JOIN LATERAL (
+  SELECT COUNT(*)::bigint AS ip_events, COUNT(DISTINCT ip)::bigint AS unique_ips,
+         COUNT(DISTINCT country_name)::bigint AS countries
+  FROM public.ip_logs
+  WHERE ts >= CURRENT_TIMESTAMP - make_interval(hours => periods.hours)
+) AS ips;
 
-GRANT USAGE ON SCHEMA public TO arclight_reporting_readonly;
-GRANT SELECT ON TABLE
-  public.app_users,
-  public.ip_logs,
-  public.app_users_latest_first,
-  public.ip_logs_latest_first
-TO arclight_reporting_readonly;
+CREATE OR REPLACE VIEW public.arclight_location_summary AS
+SELECT COALESCE(NULLIF(BTRIM(country_name), ''), 'Unavailable') AS country,
+       COUNT(*)::bigint AS events
+FROM public.ip_logs
+GROUP BY 1;
 
-REVOKE INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER
-ON TABLE public.app_users, public.ip_logs
-FROM arclight_reporting_readonly;
+DO $grant$
+BEGIN
+  EXECUTE format('GRANT CONNECT ON DATABASE %I TO arclight_reporting_aggregate', current_database());
+END
+$grant$;
 
-ALTER ROLE arclight_reporting_readonly SET default_transaction_read_only = on;
-ALTER ROLE arclight_reporting_readonly SET statement_timeout = '30s';
-ALTER ROLE arclight_reporting_readonly SET lock_timeout = '5s';
+GRANT USAGE ON SCHEMA public TO arclight_reporting_aggregate;
+GRANT SELECT ON public.arclight_usage_summary, public.arclight_location_summary
+TO arclight_reporting_aggregate;
 
 COMMIT;
-
--- Create the LOGIN role separately with a generated password supplied directly
--- to psql, then grant arclight_reporting_readonly to it. Never commit or paste
--- the password into chat, GitHub, logs or this file.
-

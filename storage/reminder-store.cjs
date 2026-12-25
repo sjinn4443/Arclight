@@ -2,11 +2,13 @@ const crypto = require("node:crypto");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const PUSH_CONFIG_ID = "__web_push_config";
+const SUBSCRIPTION_TTL = 180 * 24 * 60 * 60 * 1000;
 
 // The callback serializes updates and delivery for each device. Production uses
 // row locks so multiple app replicas cannot send the same milestone concurrently.
 function createMemoryReminderStore({ file, encrypt, decrypt } = {}) {
   let data = {};
+  let dispatchActive = false;
   let ready;
   let queue = Promise.resolve();
   const run = (operation) => {
@@ -40,12 +42,37 @@ function createMemoryReminderStore({ file, encrypt, decrypt } = {}) {
     async ready() {
       await run(() => {});
     },
-    ids: () =>
-      run((db) =>
-        Object.keys(db).filter(
-          (id) => id !== PUSH_CONFIG_ID && db[id]?.subscription,
-        ),
-      ),
+    async runDispatchBatch(operation) {
+      if (dispatchActive) return 0;
+      dispatchActive = true;
+      try {
+        return await operation();
+      } finally {
+        dispatchActive = false;
+      }
+    },
+    ids: ({ limit = 100, now = Date.now() } = {}) =>
+      run((db) => {
+        const entries = Object.entries(db).filter(
+          ([id]) => id !== PUSH_CONFIG_ID,
+        );
+        for (const [id, row] of entries) {
+          const activeAt = Math.max(
+            row.lastSeenAt || 0,
+            row.registeredAt || 0,
+            row.lastPracticedAt || 0,
+          );
+          if (activeAt && activeAt < now - SUBSCRIPTION_TTL) delete db[id];
+        }
+        return entries
+          .filter(([id]) => db[id]?.subscription)
+          .sort(
+            ([, a], [, b]) =>
+              (a.lastDispatchCheckAt || 0) - (b.lastDispatchCheckAt || 0),
+          )
+          .slice(0, limit)
+          .map(([id]) => id);
+      }),
     getOrCreatePushConfig: (create) =>
       run((db) => {
         db[PUSH_CONFIG_ID] ||= create();
@@ -73,26 +100,9 @@ function createMemoryReminderStore({ file, encrypt, decrypt } = {}) {
 
 function createPostgresReminderStore(connectionString) {
   const { Pool } = require("pg");
-  const host = new URL(connectionString).hostname;
-  const local = ["localhost", "127.0.0.1", "[::1]"].includes(host);
-  const ssl =
-    process.env.DB_SSL === "disable" || local
-      ? false
-      : {
-          rejectUnauthorized: !(
-            host.endsWith(".railway.internal") ||
-            process.env.DB_SSL_ALLOW_SELF_SIGNED === "true"
-          ),
-          ...(process.env.DB_CA_CERT
-            ? {
-                ca: process.env.DB_CA_CERT.replace(/\\n/g, "\n"),
-                rejectUnauthorized: true,
-              }
-            : {}),
-        };
+  const { postgresConnectionOptions } = require("../security/postgres.cjs");
   const pool = new Pool({
-    connectionString,
-    ssl,
+    ...postgresConnectionOptions(connectionString),
     max: 3,
     connectionTimeoutMillis: 10000,
   });
@@ -131,12 +141,52 @@ function createPostgresReminderStore(connectionString) {
         )
       ).rows[0].data;
     },
-    async ids({ campaign = null } = {}) {
+    async runDispatchBatch(operation) {
       await ready();
+      const leader = await pool.connect();
+      let acquired = false;
+      let releaseError;
+      try {
+        acquired = (
+          await leader.query(
+            "SELECT pg_try_advisory_lock(674208, 1) AS acquired",
+          )
+        ).rows[0].acquired;
+        return acquired ? await operation() : 0;
+      } finally {
+        try {
+          if (acquired)
+            await leader.query("SELECT pg_advisory_unlock(674208, 1)");
+        } catch (error) {
+          releaseError = error;
+        } finally {
+          leader.release(releaseError);
+        }
+      }
+    },
+    async ids({ campaign = null, limit = 100, now = Date.now() } = {}) {
+      await ready();
+      await pool.query(
+        `DELETE FROM practice_reminders WHERE id IN (
+           SELECT id FROM practice_reminders
+           WHERE GREATEST((data->>'lastSeenAt')::bigint, (data->>'registeredAt')::bigint,
+                          (data->>'lastPracticedAt')::bigint) BETWEEN 1 AND $1
+           LIMIT $2
+         )`,
+        [now - SUBSCRIPTION_TTL, limit],
+      );
       return (
         await pool.query(
-          "SELECT id FROM practice_reminders WHERE data->'subscription' IS NOT NULL AND data->'subscription' <> 'null'::jsonb AND ((data->>'sentMilestone')::int < 30 OR data->>'pendingActivationId' IS NOT NULL OR data->>'welcomeSentAt' IS NULL OR ($1::text IS NOT NULL AND data->'campaigns'->>$1 IS NULL AND COALESCE((data->>'registeredAt')::bigint,0) <= $2))",
-          [campaign?.id || null, campaign?.cutoff || 0],
+          `SELECT id FROM practice_reminders
+           WHERE data->>'subscription' IS NOT NULL
+             AND ((data->>'sentMilestone')::int < 30
+               OR data->>'pendingActivationId' IS NOT NULL
+               OR data->>'welcomeSentAt' IS NULL
+               OR ($1::text IS NOT NULL AND data->'campaigns'->>$1 IS NULL
+                 AND COALESCE((data->>'registeredAt')::bigint,0) <= $2))
+           ORDER BY COALESCE((data->>'lastDispatchCheckAt')::bigint, 0), id
+           LIMIT $3`,
+          [campaign?.id || null, campaign?.cutoff || 0, limit],
         )
       ).rows.map((r) => r.id);
     },

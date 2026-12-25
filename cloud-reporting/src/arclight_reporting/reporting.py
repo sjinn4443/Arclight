@@ -7,7 +7,6 @@ import subprocess
 import tempfile
 import uuid
 import zipfile
-from collections import Counter
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -15,7 +14,6 @@ from zoneinfo import ZoneInfo
 
 import pymupdf
 from docx import Document
-from docx.enum.section import WD_ORIENT, WD_SECTION
 from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT, WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
@@ -23,8 +21,7 @@ from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
 from lxml import etree
 
-from .database import IpRow, ReportSnapshot, UsageWindow
-from .geo import GeoLocation, GeoResolver
+from .database import ReportSnapshot, UsageWindow
 from .safe import safe_text
 
 NAVY = "18324A"
@@ -43,7 +40,6 @@ class ReportArtifact:
     size: int
     sha256: str
     page_count: int
-    validation_passed: bool
     validation_exceptions: tuple[str, ...]
 
 
@@ -144,23 +140,6 @@ def _configure_document(document: Document, timezone: ZoneInfo) -> None:
     props.modified = datetime.now(timezone).replace(tzinfo=None)
 
 
-def _add_status_banner(document: Document, passed: bool) -> None:
-    table = document.add_table(rows=1, cols=1)
-    table.alignment = WD_TABLE_ALIGNMENT.CENTER
-    cell = table.cell(0, 0)
-    _set_cell_shading(cell, PALE if passed else "F8E8E8")
-    paragraph = cell.paragraphs[0]
-    paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    run = paragraph.add_run(
-        "LINK VALIDATION PASSED — PROFILE AND LATEST-IP ROWS INCLUDED"
-        if passed
-        else "LINK VALIDATION FAILED — LINKED PROFILE/IP ROWS OMITTED"
-    )
-    run.bold = True
-    run.font.size = Pt(9)
-    run.font.color.rgb = RGBColor.from_string(TEAL if passed else RED)
-
-
 def _add_usage_table(document: Document, usage: dict[str, UsageWindow]) -> None:
     headers = (
         "Period",
@@ -215,17 +194,6 @@ def _add_usage_table(document: Document, usage: dict[str, UsageWindow]) -> None:
     note.style = document.styles["Caption"]
 
 
-def _landscape_section(document: Document):
-    section = document.add_section(WD_SECTION.NEW_PAGE)
-    section.orientation = WD_ORIENT.LANDSCAPE
-    section.page_width, section.page_height = section.page_height, section.page_width
-    section.top_margin = Inches(0.45)
-    section.bottom_margin = Inches(0.45)
-    section.left_margin = Inches(0.35)
-    section.right_margin = Inches(0.35)
-    return section
-
-
 def _add_table(
     document: Document,
     headers: tuple[str, ...],
@@ -266,17 +234,10 @@ def _add_table(
         _prevent_row_split(row)
 
 
-def _enrich_history(
-    history: tuple[IpRow, ...], resolver: GeoResolver
-) -> list[tuple[IpRow, GeoLocation]]:
-    return [(row, resolver.resolve(row.ip, row.country_name)) for row in history]
-
-
 def build_report_document(
     snapshot: ReportSnapshot,
     *,
     timezone_name: str,
-    geoip_db_path: Path | None,
 ) -> Document:
     timezone = ZoneInfo(timezone_name)
     document = Document()
@@ -288,134 +249,19 @@ def build_report_document(
     eyebrow.paragraph_format.space_after = Pt(3)
     document.add_heading("Arclight PostgreSQL report", 0)
     subtitle = document.add_paragraph(
-        f"Generated {_format_timestamp(snapshot.as_of, timezone)}  •  Europe/London"
+        f"Generated {_format_timestamp(snapshot.as_of, timezone)}  •  {timezone_name}"
     )
     subtitle.runs[0].font.color.rgb = RGBColor.from_string(GREY)
-    _add_status_banner(document, snapshot.validation.passed)
 
     document.add_heading("Usage at a glance", level=1)
     _add_usage_table(document, snapshot.usage)
 
-    document.add_heading("Data validation", level=1)
-    validation_rows = [
-        ("Profile rows", str(snapshot.user_count)),
-        ("Latest-IP rows", str(snapshot.latest_ip_count)),
-        ("IP history rows", str(snapshot.ip_history_count)),
-        (
-            "Pairing decision",
-            "Included" if snapshot.validation.passed else "Omitted",
-        ),
-        (
-            "Exceptions",
-            ", ".join(snapshot.validation.exceptions) or "None",
-        ),
-        (
-            "GeoIP method",
-            "Offline city database plus stored country"
-            if geoip_db_path and geoip_db_path.is_file()
-            else "Stored country only; city marked unavailable",
-        ),
-    ]
-    _add_table(
-        document,
-        ("Check", "Result"),
-        (1.7, 5.4),
-        validation_rows,
-        font_size=8.5,
-    )
-    paragraph = document.add_paragraph(
-        "Pairing follows row N to row N only after equal counts, unique profile IDs, "
-        "expected view shapes and repeated deterministic ordering all pass."
-    )
-    paragraph.style = document.styles["Caption"]
-
-    with GeoResolver(geoip_db_path) as resolver:
-        history = _enrich_history(snapshot.ip_history, resolver)
-
-        country_counts = Counter(location.country for _, location in history)
-        city_counts = Counter(location.city for _, location in history)
-        document.add_heading("Location summary", level=1)
-        summary_rows: list[tuple[str, str, str]] = []
-        for label, counts in (("Country", country_counts), ("City", city_counts)):
-            for value, count in counts.most_common(20):
-                summary_rows.append((label, value, str(count)))
-        if not summary_rows:
-            summary_rows.append(("Location", "No IP history rows", "0"))
-        _add_table(
-            document,
-            ("Level", "Location", "Events"),
-            (1.0, 4.9, 0.9),
-            summary_rows,
-            font_size=8.5,
-        )
-
-        _landscape_section(document)
-        document.add_heading("Latest profile and IP rows", level=1)
-        if snapshot.validation.passed:
-            linked_rows: list[tuple[str, ...]] = []
-            for user, ip_row in zip(snapshot.users, snapshot.latest_ips, strict=True):
-                location = resolver.resolve(ip_row.ip, ip_row.country_name)
-                linked_rows.append(
-                    (
-                        safe_text(user.name, limit=120) or "—",
-                        safe_text(user.contact, limit=180) or "—",
-                        safe_text(user.profile_id, limit=180),
-                        safe_text(ip_row.ip, limit=64),
-                        location.city,
-                        location.country,
-                        _format_timestamp(user.first_seen, timezone),
-                        _format_timestamp(user.last_seen, timezone),
-                        str(user.refresh_count),
-                    )
-                )
-            _add_table(
-                document,
-                (
-                    "Name",
-                    "Contact",
-                    "Profile ID",
-                    "Raw IP",
-                    "City",
-                    "Country",
-                    "First seen",
-                    "Last seen",
-                    "Refresh",
-                ),
-                (1.05, 1.35, 2.25, 1.15, 0.8, 0.85, 1.15, 1.15, 0.55),
-                linked_rows,
-                font_size=6.8,
-            )
-        else:
-            document.add_paragraph(
-                "No linked name, contact, profile ID and raw-IP rows are included "
-                "because the row-pairing validation failed."
-            )
-
-        _landscape_section(document)
-        document.add_heading("IP history", level=1)
-        document.add_paragraph(
-            "These rows are chronological and intentionally unlinked to profiles "
-            "because the source IP table has no profile identifier."
-        )
-        history_rows = [
-            (
-                safe_text(row.ip, limit=64),
-                location.city,
-                location.country,
-                _format_timestamp(row.ts, timezone),
-            )
-            for row, location in history
-        ]
-        if not history_rows:
-            history_rows = [("—", "—", "—", "No IP history rows")]
-        _add_table(
-            document,
-            ("Raw IP", "City", "Country", "Observed"),
-            (2.0, 2.4, 2.4, 2.4),
-            history_rows,
-            font_size=7.3,
-        )
-
+    document.add_heading("Location summary", level=1)
+    document.add_paragraph(f"{snapshot.location_events:,} retained location observations.")
+    summary_rows = [
+        (safe_text(item.country, limit=80), str(item.events)) for item in snapshot.locations
+    ] or [("No location observations", "0")]
+    _add_table(document, ("Country", "Events"), (5.4, 1.2), summary_rows, font_size=8.5)
     return document
 
 
@@ -533,15 +379,14 @@ def _finalise_document(
     retention_hours: int,
     report_date: str,
     soffice_binary: str,
-    validation_passed: bool,
     validation_exceptions: tuple[str, ...],
 ) -> ReportArtifact:
     output_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
     os.chmod(output_dir, 0o700)
     report_id = str(uuid.uuid4())
     display_name = f"Arclight_Postgres_Report_{report_date}.docx"
-    final_path = output_dir / f"Arclight_Postgres_Report_{report_date}_{report_id}.docx"
-    staging = Path(tempfile.mkdtemp(prefix="arclight-docx-"))
+    final_path = output_dir / f"Arclight_Postgres_Report_Aggregate_{report_date}_{report_id}.docx"
+    staging = Path(tempfile.mkdtemp(prefix=".arclight-docx-", dir=output_dir))
     try:
         staged_path = staging / display_name
         document.save(staged_path)
@@ -561,7 +406,6 @@ def _finalise_document(
         size=final_path.stat().st_size,
         sha256=digest,
         page_count=page_count,
-        validation_passed=validation_passed,
         validation_exceptions=validation_exceptions,
     )
 
@@ -572,7 +416,6 @@ def generate_report(
     output_dir: Path,
     retention_hours: int,
     timezone_name: str,
-    geoip_db_path: Path | None,
     soffice_binary: str,
 ) -> ReportArtifact:
     timezone = ZoneInfo(timezone_name)
@@ -581,7 +424,6 @@ def generate_report(
     document = build_report_document(
         snapshot,
         timezone_name=timezone_name,
-        geoip_db_path=geoip_db_path,
     )
     return _finalise_document(
         document,
@@ -589,8 +431,7 @@ def generate_report(
         retention_hours=retention_hours,
         report_date=report_date,
         soffice_binary=soffice_binary,
-        validation_passed=snapshot.validation.passed,
-        validation_exceptions=snapshot.validation.exceptions,
+        validation_exceptions=(),
     )
 
 
@@ -621,7 +462,6 @@ def generate_error_report(
         retention_hours=retention_hours,
         report_date=now.strftime("%Y-%m-%d"),
         soffice_binary=soffice_binary,
-        validation_passed=False,
         validation_exceptions=(error_code,),
     )
 
@@ -631,7 +471,7 @@ def find_report(output_dir: Path, report_id: str, retention_hours: int) -> Path 
         canonical = str(uuid.UUID(report_id))
     except ValueError:
         return None
-    matches = list(output_dir.glob(f"Arclight_Postgres_Report_*_{canonical}.docx"))
+    matches = list(output_dir.glob(f"Arclight_Postgres_Report_Aggregate_*_{canonical}.docx"))
     if len(matches) != 1:
         return None
     path = matches[0].resolve()

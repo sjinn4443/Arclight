@@ -21,6 +21,7 @@
     "check:miniapps": "node public/subapp/gallery/verify.mjs && node scripts/check-miniapps.cjs",
     "test:a11y": "node scripts/test-a11y.mjs",
     "test:e2e": "playwright test",
+    "test:accounts": "playwright test --config playwright.accounts.config.js",
     "test:fundal": "cross-env BUILD_OUTPUT_DIR=tmp-fundal-dist PLAYWRIGHT_DIST_DIR=tmp-fundal-dist PLAYWRIGHT_PORT=4174 npm run build && cross-env PLAYWRIGHT_DIST_DIR=tmp-fundal-dist PLAYWRIGHT_PORT=4174 playwright test tests-e2e/fundal-final-frame.spec.js tests-e2e/fundal-playback-scroll-lock.spec.js tests-e2e/fundal-ios-renderer-overrides.spec.js tests-e2e/fundal-ios-visual-parity.spec.js tests-e2e/fundal-reflex-ios-eye-rendering.spec.js",
     "test:fundal:ci": "playwright test tests-e2e/fundal-final-frame.spec.js tests-e2e/fundal-playback-scroll-lock.spec.js tests-e2e/fundal-ios-renderer-overrides.spec.js tests-e2e/fundal-ios-visual-parity.spec.js tests-e2e/fundal-reflex-ios-eye-rendering.spec.js",
     "test:fundal:headed": "cross-env BUILD_OUTPUT_DIR=tmp-fundal-dist PLAYWRIGHT_DIST_DIR=tmp-fundal-dist PLAYWRIGHT_PORT=4174 npm run build && cross-env PLAYWRIGHT_DIST_DIR=tmp-fundal-dist PLAYWRIGHT_PORT=4174 playwright test tests-e2e/fundal-final-frame.spec.js tests-e2e/fundal-playback-scroll-lock.spec.js tests-e2e/fundal-ios-renderer-overrides.spec.js tests-e2e/fundal-ios-visual-parity.spec.js tests-e2e/fundal-reflex-ios-eye-rendering.spec.js --headed",
@@ -58,6 +59,7 @@
     "helmet": "^8.1.0",
     "html2canvas": "1.4.1",
     "http-server": "^14.1.1",
+    "jose": "6.3.1",
     "leaflet": "1.9.4",
     "lottie-web": "5.13.0",
     "node-fetch": "^2.7.0",
@@ -69,7 +71,8 @@
   "overrides": {
     "qs": "^6.16.1",
     "semver@>=6 <6.3.2": "6.3.2",
-    "semver@>=7 <7.8.6": "7.8.6"
+    "semver@>=7 <7.8.6": "7.8.6",
+    "cross-spawn@>=7 <7.1.2": "7.1.2"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",

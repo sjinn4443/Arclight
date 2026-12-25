@@ -5,11 +5,11 @@
  */
 
 // ---------- Constants ----------
-const GEO_CACHE_KEY = "profileGeo"; // stores { iso2, country, city, lat, lon, area, classification, ts, isPrecise }
+const GEO_CACHE_KEY = "profileGeo";
 const GEO_CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
 
 // LocalStorage key used by the app for user-selected location
-const LS_KEY_USER_LOCATION = "userLocation"; // { lat, lon, area, source, ts }
+const LS_KEY_USER_LOCATION = "userLocation";
 function locationText(key, fallback) {
   return window.I18N?.t?.(`i18nExtra.${key}`, fallback) || fallback;
 }
@@ -136,16 +136,42 @@ function classifyCountry(iso2) {
 }
 
 // ---------- Storage ----------
-function _readCache() {
+function withoutCoordinates(data) {
+  const filtered = { ...data };
+  for (const key of ["lat", "lon", "latitude", "longitude"])
+    delete filtered[key];
+  return filtered;
+}
+
+function readStoredLocation(key) {
   try {
-    return JSON.parse(localStorage.getItem(GEO_CACHE_KEY) || "null");
+    const data = JSON.parse(localStorage.getItem(key) || "null");
+    if (!data || typeof data !== "object") return null;
+    if (!["lat", "lon", "latitude", "longitude"].some((name) => name in data))
+      return data;
+    const filtered = withoutCoordinates(data);
+    if (filtered.isPrecise || filtered.source === "gps")
+      filtered.area =
+        [filtered.city, filtered.country].filter(Boolean).join(", ") || null;
+    try {
+      localStorage.setItem(key, JSON.stringify(filtered));
+    } catch {
+      // A blocked storage write still permits a safe value for this read.
+    }
+    return filtered;
   } catch {
     return null;
   }
 }
-function _writeCache(obj) {
+function _readCache() {
+  return readStoredLocation(GEO_CACHE_KEY);
+}
+function _writeCache(data) {
   try {
-    localStorage.setItem(GEO_CACHE_KEY, JSON.stringify(obj));
+    localStorage.setItem(
+      GEO_CACHE_KEY,
+      JSON.stringify(withoutCoordinates(data)),
+    );
   } catch {
     void 0;
   }
@@ -167,19 +193,18 @@ async function reverseGeocode(lat, lon, lang = "en") {
   if (!r.ok) throw new Error("reverse geocode failed");
   const d = await r.json();
 
-  // Compose a friendly area string (e.g., “Shoreditch, London, GB”)
-  const parts = [
-    d.locality || d.city || d.localityInfo?.administrative?.[0]?.name,
-    d.principalSubdivision || d.region,
-    d.countryCode,
-  ].filter(Boolean);
+  const city = d.city || d.principalSubdivisionLocality || null;
+  const region = d.principalSubdivision || d.region || null;
+  const area = [...new Set([city, region, d.countryCode].filter(Boolean))].join(
+    ", ",
+  );
 
   return {
-    area: parts.join(", "),
+    area,
     // fields expected elsewhere in the code:
     countryName: d.countryName,
     countryCode: d.countryCode,
-    city: d.city || d.locality || d.principalSubdivisionLocality || null,
+    city,
     locality: d.locality ?? null,
     principalSubdivisionLocality: d.principalSubdivisionLocality ?? null,
     region: d.principalSubdivision || d.region || null,
@@ -223,8 +248,6 @@ export async function initializeLocation() {
       iso2, // "GB"
       country: countryName || iso2,
       city: null,
-      lat: null,
-      lon: null,
       area: null,
       classification: classifyCountry(iso2),
       ts: Date.now(),
@@ -239,8 +262,6 @@ export async function initializeLocation() {
       iso2: "GB",
       country: "United Kingdom",
       city: null,
-      lat: null,
-      lon: null,
       area: null,
       classification: "HI",
       ts: Date.now(),
@@ -272,7 +293,7 @@ export async function refineWithBrowserLocation() {
           console.warn("Reverse geocode failed", e);
         }
 
-        const saved = JSON.parse(localStorage.getItem("profileGeo") || "{}");
+        const saved = _readCache() || {};
 
         // ISO2 from reverse (preferred) or saved cache, then convert to readable name
         const iso2 = (reverse?.countryCode || saved.iso2 || "GB").toUpperCase();
@@ -291,15 +312,13 @@ export async function refineWithBrowserLocation() {
           iso2,
           country: reverse?.countryName || countryName, // prefer BigDataCloud’s full name
           city: reverse?.city || saved.city || null, // prefer reverse geocoded city
-          lat,
-          lon,
           area: reverse?.area ?? saved.area ?? null, // Use the detailed area from reverseGeocode
           classification: classifyCountry(iso2),
           ts: Date.now(),
           isPrecise: true, // Mark this as a precise, user-confirmed location
         };
 
-        localStorage.setItem("profileGeo", JSON.stringify(merged));
+        _writeCache(merged);
         document.dispatchEvent(
           new CustomEvent("location:updated", { detail: merged }),
         );
@@ -407,12 +426,12 @@ export function updateLocationUI(area, from = "gps") {
 }
 
 // Safe wrapper to store the latest user-selected location
-function saveUserLocationToLocalStorage({ lat, lon, area, source }) {
+function saveUserLocationToLocalStorage({ area, city, country, source }) {
   try {
     const payload = {
-      lat,
-      lon,
       area,
+      city,
+      country,
       source, // 'gps' | 'ip'
       ts: Date.now(),
     };
@@ -437,16 +456,14 @@ export async function handleCheckLocationClick() {
       coords.longitude,
     );
 
-    // 3) Save precise location to localStorage for userLocation
     saveUserLocationToLocalStorage({
-      lat: coords.latitude,
-      lon: coords.longitude,
       area,
+      city,
+      country: countryName,
       source: "gps",
     });
 
-    // 4) ALSO update profileGeo (the menu reads this) and dispatch the app-wide event
-    const prev = JSON.parse(localStorage.getItem(GEO_CACHE_KEY) || "{}");
+    const prev = _readCache() || {};
     const iso2 = (countryCode || prev.iso2 || "GB").toUpperCase();
 
     let countryDisplayName;
@@ -462,15 +479,13 @@ export async function handleCheckLocationClick() {
       iso2,
       country: countryName || countryDisplayName, // prefer BigDataCloud’s full name
       city: city || prev.city || null, // prefer reverse geocoded city
-      lat: coords.latitude,
-      lon: coords.longitude,
       area: area ?? prev.area ?? null, // Use the detailed area from reverseGeocode
       classification: classifyCountry(iso2),
       ts: Date.now(),
       isPrecise: true, // persist as the authoritative, user-confirmed location
     };
 
-    localStorage.setItem(GEO_CACHE_KEY, JSON.stringify(precise));
+    _writeCache(precise);
     document.dispatchEvent(
       new CustomEvent("location:updated", { detail: precise }),
     );
@@ -538,10 +553,8 @@ async function requestPreciseLocation() {
 // ---- Hydrate the menu label from cache on load (prefer precise) ----
 function hydrateProfileLocationFromCache() {
   try {
-    const userLoc = JSON.parse(
-      localStorage.getItem(LS_KEY_USER_LOCATION) || "null",
-    );
-    const profGeo = JSON.parse(localStorage.getItem(GEO_CACHE_KEY) || "null");
+    const userLoc = readStoredLocation(LS_KEY_USER_LOCATION);
+    const profGeo = _readCache();
 
     // Prefer the most recent precise/user-confirmed area, then any cached area/city
     const area =
@@ -576,6 +589,10 @@ function hydrateProfileLocationFromCache() {
     /* noop */
   }
 }
+
+// Clear coordinates stored by earlier versions as soon as this module loads.
+readStoredLocation(LS_KEY_USER_LOCATION);
+_readCache();
 
 // Run hydrate once the DOM is ready
 document.addEventListener("DOMContentLoaded", hydrateProfileLocationFromCache);

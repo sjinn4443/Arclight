@@ -1,3 +1,4 @@
+const { randomUUID } = require("node:crypto");
 const { MESSAGES, safePracticeUrl } = require("./practice-reminder-policy.cjs");
 
 // Never log provider response bodies: they can contain subscription details.
@@ -141,4 +142,87 @@ function sendPush(subscription, payload, config) {
     pushOptions(payload, config),
   );
 }
-module.exports = { deliverNotification, sendPush, pushOptions };
+let activeDeliveries = 0;
+
+async function deliverQueuedNotification({
+  store,
+  id,
+  send,
+  choose,
+  now = Date.now(),
+  batch = false,
+}) {
+  if (activeDeliveries >= 4) return { record: null, sent: false };
+  activeDeliveries += 1;
+  try {
+    const lease = randomUUID();
+    let options;
+    const queued = await store.mutate(id, (incoming) => {
+      if (!incoming?.subscription) return incoming;
+      const record = batch
+        ? { ...incoming, lastDispatchCheckAt: now }
+        : incoming;
+      if (record.deliveryLease?.until > Date.now()) return record;
+      options = choose(record);
+      if (!options) return record;
+
+      const window = record.deliveryWindow;
+      const open = window?.startedAt > now - 15 * 60 * 1000;
+      if (open && window.attempts >= 3) return record;
+      return {
+        ...record,
+        deliveryLease: { id: lease, until: Date.now() + 60000 },
+        deliveryWindow: open
+          ? { ...window, attempts: window.attempts + 1 }
+          : {
+              startedAt: now,
+              attempts: 1,
+            },
+      };
+    });
+    if (queued?.deliveryLease?.id !== lease)
+      return { record: queued, sent: false };
+
+    let sent = false;
+    const delivered = await deliverNotification(queued, {
+      ...options,
+      now,
+      send: async (...args) => {
+        await send(...args);
+        sent = true;
+      },
+    });
+    if (sent && options.creditCampaign)
+      delivered.campaigns = {
+        ...delivered.campaigns,
+        [options.creditCampaign]: now,
+      };
+
+    const updates = Object.fromEntries(
+      Object.entries(delivered).filter(([key, value]) => value !== queued[key]),
+    );
+    const record = await store.mutate(id, (current) => {
+      if (current?.deliveryLease?.id !== lease) return current;
+      const next = { ...current };
+      delete next.deliveryLease;
+      if (
+        current.subscription &&
+        current.endpointHash === queued.endpointHash &&
+        current.pendingActivationId === queued.pendingActivationId &&
+        current.lastPracticedAt === queued.lastPracticedAt
+      )
+        Object.assign(next, updates);
+      return next;
+    });
+    return { record, sent };
+  } finally {
+    activeDeliveries -= 1;
+  }
+}
+
+module.exports = {
+  deliverQueuedNotification,
+  deliverNotification,
+  sendPush,
+  pushOptions,
+};

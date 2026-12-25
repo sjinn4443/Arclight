@@ -5,10 +5,16 @@ const os = require("node:os");
 const path = require("node:path");
 const { promisify } = require("node:util");
 const { runInNewContext } = require("node:vm");
+const { createDownloadRateLimiter } = require("../security/rateLimit.cjs");
 
 const run = promisify(execFile);
 const endpoint = "/api/app/video-download";
 const qualityTiers = ["low", "high"];
+const maxGeneratedBytes = 512 * 1024 * 1024;
+const reserveBytes = 256 * 1024 * 1024;
+const maxGeneratedDownloads = 2;
+const maxTransfers = 6;
+const transferTimeoutMs = 10 * 60 * 1000;
 
 const isoLanguages = {
   am: "amh",
@@ -380,12 +386,21 @@ async function createMp4(download, audioCode, subtitleCode, directory, signal) {
   }
 
   const output = path.join(directory, "video.mp4");
-  args.push("-movflags", "+faststart", output);
+  args.push(
+    "-fs",
+    String(maxGeneratedBytes),
+    "-movflags",
+    "+faststart",
+    output,
+  );
   await run(resolveFfmpeg(), args, {
     signal,
     timeout: 120_000,
     windowsHide: true,
   });
+  const { size } = await fs.stat(output);
+  if (!size || size >= maxGeneratedBytes)
+    throw new Error("Generated download exceeded the size limit");
   return output;
 }
 
@@ -417,7 +432,10 @@ function registerVideoDownloads(
     return context.ArclightVideoQuality;
   };
   let catalog;
-  let active = 0;
+  let generated = 0;
+  let transfers = 0;
+  const metadataRateLimiter = createDownloadRateLimiter("catalog", 60);
+  const downloadRateLimiter = createDownloadRateLimiter("transfer", 12);
 
   function fail(res, status, error) {
     return res.status(status).json({ error });
@@ -441,7 +459,7 @@ function registerVideoDownloads(
     return getDownload(input, await catalog, roots);
   }
 
-  app.get(endpoint, async (req, res) => {
+  app.get(endpoint, metadataRateLimiter, async (req, res) => {
     res.set("Cache-Control", "no-store");
     try {
       const download = await resolveDownload(req.query);
@@ -461,13 +479,20 @@ function registerVideoDownloads(
     }
   });
 
-  app.post(endpoint, async (req, res) => {
+  app.post(endpoint, downloadRateLimiter, async (req, res) => {
     res.set("Cache-Control", "no-store");
+    if (transfers >= maxTransfers) {
+      res.set("Retry-After", "15");
+      return fail(res, 503, "busy");
+    }
+    transfers++;
     const input = req.body || {};
     const { audio, subtitle, quality } = input;
     const controller = new AbortController();
     res.once("close", () => controller.abort());
     let directory;
+    let hasGenerationSlot = false;
+    let transferTimeout;
     try {
       const options = await resolveDownload(input);
       if (controller.signal.aborted) return;
@@ -497,24 +522,33 @@ function registerVideoDownloads(
         ".mp4";
       let file = download.filename;
       if (audio !== "original" || subtitle !== "none" || download.timing) {
-        if (active >= 2) return fail(res, 503, "busy");
-        active++;
-        try {
-          directory = await fs.mkdtemp(
-            path.join(os.tmpdir(), "arclight-video-"),
-          );
-          file = await createMp4(
-            download,
-            audio,
-            subtitle,
-            directory,
-            controller.signal,
-          );
-        } finally {
-          active--;
+        if (generated >= maxGeneratedDownloads) {
+          res.set("Retry-After", "15");
+          return fail(res, 503, "busy");
         }
+        generated++;
+        hasGenerationSlot = true;
+        const tempRoot = os.tmpdir();
+        const { bavail, bsize } = await fs.statfs(tempRoot);
+        if (
+          bavail * bsize <
+          reserveBytes + maxGeneratedDownloads * maxGeneratedBytes
+        ) {
+          res.set("Retry-After", "30");
+          return fail(res, 503, "busy");
+        }
+        directory = await fs.mkdtemp(path.join(tempRoot, "arclight-video-"));
+        file = await createMp4(
+          download,
+          audio,
+          subtitle,
+          directory,
+          controller.signal,
+        );
       }
       if (controller.signal.aborted) return;
+      transferTimeout = setTimeout(() => res.destroy(), transferTimeoutMs);
+      transferTimeout.unref();
       await new Promise((resolve, reject) => {
         res.download(file, filename, { acceptRanges: false }, (error) =>
           error ? reject(error) : resolve(),
@@ -526,12 +560,15 @@ function registerVideoDownloads(
       if (!res.headersSent) return fail(res, 503, "failed");
       res.destroy();
     } finally {
+      clearTimeout(transferTimeout);
       if (directory)
         await fs
           .rm(directory, { recursive: true, force: true })
           .catch((error) =>
             logError("[video-download] Could not remove temporary MP4", error),
           );
+      if (hasGenerationSlot) generated--;
+      transfers--;
     }
   });
 }

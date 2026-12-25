@@ -23,6 +23,8 @@ const { execSync } = require("child_process");
 const { isSubappDevelopmentAsset } = require("./utils/subapp-assets.cjs");
 const {
   createAdminAuthenticator,
+  createGatewayAuthenticator,
+  readReportRoles,
 } = require("./security/report-admin-auth.cjs");
 const {
   EMERGENCY_MODE_OFF,
@@ -34,6 +36,7 @@ const {
 const { applyMainAppCsp, applyReportsCsp } = require("./security/csp.cjs");
 const {
   appVersionRateLimiter,
+  adminActorRateLimiter,
   locationLookupRateLimiter,
   offlineManifestRateLimiter,
   sensitiveRateLimiter,
@@ -596,6 +599,44 @@ function isAdminIpAllowed(req) {
   return allowedIps.includes(clientIp);
 }
 
+function configuredHosts(value) {
+  return new Set(
+    String(value || "")
+      .split(",")
+      .map((entry) => entry.trim().toLowerCase())
+      .filter(Boolean),
+  );
+}
+
+const publicIngressHosts = configuredHosts(process.env.APP_ALLOWED_HOSTS);
+const reportIngressHosts = configuredHosts(process.env.REPORTS_ADMIN_HOSTS);
+
+function requestIngressHost(req) {
+  try {
+    const host = new URL("http://" + req.get("host"));
+    if (
+      host.username ||
+      host.password ||
+      host.pathname !== "/" ||
+      host.search ||
+      host.hash
+    )
+      return "";
+    return host.hostname.toLowerCase();
+  } catch {
+    return "";
+  }
+}
+
+function requireReportHost(req, res, next) {
+  if (
+    reportIngressHosts.size &&
+    !reportIngressHosts.has(requestIngressHost(req))
+  )
+    return res.status(404).end();
+  next();
+}
+
 function requireAdminIp(req, res, next) {
   if (isAdminIpAllowed(req)) return next();
   logStructuredEvent("admin_ip_blocked", req);
@@ -607,7 +648,7 @@ function emergencyGate(req, res, next) {
   const isRead = req.method === "GET" || req.method === "HEAD";
   if (
     mode === EMERGENCY_MODE_OFF ||
-    (isRead && /^\/healthz\/?$/i.test(req.path))
+    (isRead && /^\/(?:healthz|readyz)\/?$/i.test(req.path))
   )
     return next();
 
@@ -650,8 +691,13 @@ function emergencyGate(req, res, next) {
 }
 
 function canDeleteReports(req) {
-  if (!writesAllowed()) return false;
-  if (isEnabled(process.env.REPORTS_ALLOW_DELETE)) return true;
+  if (!writesAllowed() || storage.reportsDeleteAvailable === false)
+    return false;
+  if (
+    isEnabled(process.env.REPORTS_ALLOW_DELETE) &&
+    (!prod || req.auth?.permissions.includes("delete"))
+  )
+    return true;
 
   if (!prod && isLoopbackClientIp(getClientIp(req))) {
     return isEnabled(process.env.REPORTS_ALLOW_LOCAL_DELETE);
@@ -688,8 +734,25 @@ app.use((req, res, next) => {
   res.set("Permissions-Policy", "geolocation=(self), camera=(), microphone=()");
   next();
 });
+app.use((req, res, next) => {
+  const probe =
+    /^(GET|HEAD)$/.test(req.method) &&
+    /^\/(?:healthz|readyz)\/?$/i.test(req.path);
+  if (publicIngressHosts.size && !probe) {
+    const host = requestIngressHost(req);
+    if (!publicIngressHosts.has(host) && !reportIngressHosts.has(host))
+      return res.status(421).end();
+  }
+  next();
+});
 app.use(applyMainAppCsp);
-app.use(["/reports.html", "/html/reports.html", "/api/dev"], applyReportsCsp);
+app.use(
+  ["/reports.html", "/html/reports.html", "/api/dev"],
+  (req, res, next) => {
+    res.set("Cache-Control", "private, no-store");
+    applyReportsCsp(req, res, next);
+  },
+);
 app.use(
   ["/reports.html", "/html/reports.html", "/api/dev"],
   sensitiveRateLimiter,
@@ -826,6 +889,32 @@ app.get("/healthz", (req, res) => {
   res.json({ ok: true, emergencyMode: getEmergencyMode() });
 });
 
+let readinessProbe;
+app.get("/readyz", async (req, res) => {
+  res.set("Cache-Control", "no-store");
+  if (!storage.checkReadiness)
+    return res.status(503).json({ ok: false, database: "not_configured" });
+
+  if (!readinessProbe) {
+    let timer;
+    const query = storage.checkReadiness().catch(() => false);
+    readinessProbe = Promise.race([
+      query,
+      new Promise((resolve) => {
+        timer = setTimeout(() => resolve(false), 2500);
+      }),
+    ]);
+    void query.finally(() => {
+      clearTimeout(timer);
+      readinessProbe = null;
+    });
+  }
+  const ok = await readinessProbe;
+  return res
+    .status(ok ? 200 : 503)
+    .json({ ok, database: ok ? "ready" : "unavailable" });
+});
+
 app.get("/api/app/version", appVersionRateLimiter, (req, res) => {
   res.set("Cache-Control", "public, max-age=300");
   res.json({
@@ -896,55 +985,27 @@ app.get("/api/location/ip", locationLookupRateLimiter, async (req, res) => {
   }
 });
 
-const devDashboardAuthAttempts = new Map();
-const MAX_TRACKED_ADMIN_AUTH_IPS = 10000;
 const authenticateAdmin = createAdminAuthenticator();
+const authenticateGateway = createGatewayAuthenticator();
+const reportRoles = readReportRoles();
 
-function pruneAdminAuthAttempts(now, windowMs) {
-  if (devDashboardAuthAttempts.size < MAX_TRACKED_ADMIN_AUTH_IPS) return;
-  for (const [ip, attempts] of devDashboardAuthAttempts) {
-    const recent = attempts.filter((timestamp) => now - timestamp < windowMs);
-    if (recent.length) devDashboardAuthAttempts.set(ip, recent);
-    else devDashboardAuthAttempts.delete(ip);
-  }
-  while (devDashboardAuthAttempts.size >= MAX_TRACKED_ADMIN_AUTH_IPS) {
-    devDashboardAuthAttempts.delete(
-      devDashboardAuthAttempts.keys().next().value,
-    );
-  }
-}
-
-function basicAuth(req, res, next) {
-  const header = req.headers.authorization || "";
-
-  try {
-    const ip = getClientIp(req);
-    const now = Date.now();
-    const windowMs = 15 * 60 * 1000;
-    const maxAttempts = 10;
-    pruneAdminAuthAttempts(now, windowMs);
-    const attempts = devDashboardAuthAttempts.get(ip) || [];
-    const recent = attempts.filter((ts) => now - ts < windowMs);
-    recent.push(now);
-    devDashboardAuthAttempts.set(ip, recent);
-    if (recent.length > maxAttempts) {
-      res.set("Retry-After", String(Math.ceil(windowMs / 1000)));
-      logStructuredEvent("admin_auth_failed", req, {
-        reason: "rate_limited",
-      });
-      return res
-        .status(429)
-        .send("Too many authentication attempts. Please try again later.");
-    }
-  } catch (error) {
-    logServerError("[dev] rate limiter error", error);
+async function reportAuth(req, res, next) {
+  if (prod && !authenticateGateway) {
+    logStructuredEvent("admin_auth_failed", req, {
+      reason: "mfa_gateway_not_configured",
+    });
+    return res.status(403).send("Forbidden.");
   }
 
-  const ip = getClientIp(req);
-  const actor = authenticateAdmin(header, isLoopbackClientIp(ip));
-  if (actor) {
-    devDashboardAuthAttempts.delete(ip);
-    req.auth = { user: actor };
+  const header = req.get("authorization");
+  const actor = authenticateGateway
+    ? await authenticateGateway(req.get("x-arclight-admin-assertion"))
+    : authenticateAdmin(header, isLoopbackClientIp(getClientIp(req)));
+  const permissions = actor
+    ? reportRoles.get(actor) || (authenticateGateway ? [] : ["read"])
+    : [];
+  if (actor && permissions.includes("read")) {
+    req.auth = { user: actor, permissions };
     const route = req.route.path;
     res.once("finish", () => {
       logStructuredEvent("admin_access", req, {
@@ -957,13 +1018,25 @@ function basicAuth(req, res, next) {
   }
 
   logStructuredEvent("admin_auth_failed", req, {
-    reason: header ? "invalid_password" : "missing_credentials",
+    reason: actor
+      ? "missing_role"
+      : authenticateGateway
+        ? "invalid_assertion"
+        : header
+          ? "invalid_password"
+          : "missing_credentials",
   });
-  res.set("WWW-Authenticate", 'Basic realm="Arclight Dev Dashboard"');
-  return res.status(401).send("Authentication required.");
+  if (!authenticateGateway)
+    res.set("WWW-Authenticate", 'Basic realm="Arclight Dev Dashboard"');
+  return res.status(actor ? 403 : 401).send("Authentication required.");
 }
 
-const adminAccess = [requireAdminIp, basicAuth];
+const adminAccess = [
+  requireReportHost,
+  requireAdminIp,
+  reportAuth,
+  adminActorRateLimiter,
+];
 
 app.get("/reports.html", adminAccess, (req, res) => {
   res.set("Cache-Control", "no-store");
@@ -986,6 +1059,8 @@ app.get("/html/reports.html", adminAccess, (req, res) => {
 app.get("/api/dev/users", adminAccess, async (req, res) => {
   try {
     res.set("Cache-Control", "no-store");
+    if (storage.reportsReadAvailable === false)
+      return res.status(503).json({ error: "reports_database_not_configured" });
     res.set("X-Reports-Delete-Enabled", canDeleteReports(req) ? "1" : "0");
     const rows = await storage.getUsersForDashboard();
     return res.json(rows);
@@ -998,6 +1073,8 @@ app.get("/api/dev/users", adminAccess, async (req, res) => {
 app.get("/api/dev/ip-locations", adminAccess, async (req, res) => {
   try {
     res.set("Cache-Control", "no-store");
+    if (storage.reportsReadAvailable === false)
+      return res.status(503).json({ error: "reports_database_not_configured" });
     const rows = await storage.getIpLocationsForDashboard();
     return res.json(rows);
   } catch (error) {

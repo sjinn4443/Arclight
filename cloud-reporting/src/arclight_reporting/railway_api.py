@@ -124,8 +124,9 @@ class RailwayStatusClient:
                 {str(item.get("kind", "unknown")).lower() for item in schedules}
             )
             has_daily = any("daily" in kind for kind in schedule_kinds)
+            fresh_backup = age_hours is not None and 0 <= age_hours <= 36
             return {
-                "status": "ok" if backups and schedules else "degraded",
+                "status": "ok" if fresh_backup and has_daily else "degraded",
                 "configured": True,
                 "backup_count": len(backups),
                 "latest_backup_at": latest,
@@ -133,7 +134,7 @@ class RailwayStatusClient:
                 "schedule_count": len(schedules),
                 "schedule_kinds": schedule_kinds,
                 "daily_schedule_present": has_daily,
-                "latest_backup_within_36_hours": (age_hours is not None and age_hours <= 36),
+                "latest_backup_within_36_hours": fresh_backup,
             }
         except Exception:
             return {
